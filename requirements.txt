@@ -1,0 +1,17 @@
+# Collecte
+requests
+beautifulsoup4
+
+# Lecture des PDF
+pymupdf
+pdfplumber
+
+# Recherche
+rank_bm25
+
+# Modèle de langage (Gemini)
+google-genai
+python-dotenv
+
+# Interface
+streamlit
