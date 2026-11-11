@@ -6,6 +6,9 @@ beautifulsoup4
 pymupdf
 pdfplumber
 
+# Nettoyage du texte
+ftfy
+
 # Recherche
 rank_bm25
 

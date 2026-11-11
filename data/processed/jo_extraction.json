@@ -1,0 +1,18 @@
+[
+  {
+    "fichier_pdf": "data/raw/pdf/F2026076.pdf",
+    "nb_pages": 26,
+    "nb_caracteres": 113577,
+    "pages_sans_texte": [],
+    "caracteres_suspects": 0,
+    "fichier_txt": "data/raw/txt/F2026076.txt"
+  },
+  {
+    "fichier_pdf": "data/raw/pdf/F2026077.pdf",
+    "nb_pages": 32,
+    "nb_caracteres": 133082,
+    "pages_sans_texte": [],
+    "caracteres_suspects": 0,
+    "fichier_txt": "data/raw/txt/F2026077.txt"
+  }
+]
