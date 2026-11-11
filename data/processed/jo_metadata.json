@@ -1,0 +1,28 @@
+[
+  {
+    "id": "JO-2026-076",
+    "annee": 2026,
+    "numero": 76,
+    "date_publication": "2026-10-29",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026076.pdf",
+    "fichier": "data/raw/pdf/F2026076.pdf",
+    "taille_octets": 1142389,
+    "sha256": "22de57fe386f2a15fed21477b966f7c2dcc6f99f68cc181106c755bff554a5ce",
+    "date_collecte": "2026-11-11T19:34:14"
+  },
+  {
+    "id": "JO-2026-077",
+    "annee": 2026,
+    "numero": 77,
+    "date_publication": "2026-11-04",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026077.pdf",
+    "fichier": "data/raw/pdf/F2026077.pdf",
+    "taille_octets": 270672,
+    "sha256": "c1d092086ba1bd8462b63b46833447346592c4775f648f3bcbaf062cebc1e409",
+    "date_collecte": "2026-11-11T19:29:47"
+  }
+]
