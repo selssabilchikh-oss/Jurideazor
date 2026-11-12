@@ -31,7 +31,7 @@ responsable RH, étudiant) qui pose une question pratique.
 ## Question-test
 
 ### Énoncé
-Karim a été recruté le 1er mars 1995 en CDD de 6 mois sur un poste
+En droit du travail algérien : Karim a été recruté le 1er mars 1995 en CDD de 6 mois sur un poste
 permanent de l'entreprise (pas pour un remplacement). Son contrat a été
 renouvelé plusieurs fois sans interruption. Le 1er juillet 1998, après
 3 ans et 4 mois, son employeur met fin au contrat du jour au lendemain,
