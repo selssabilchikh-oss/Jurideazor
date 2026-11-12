@@ -1,0 +1,58 @@
+
+# Versions de la loi n° 90-11 du 21 avril 1990
+
+La loi n° 90-11 du 21 avril 1990 relative aux relations de travail a fait l'objet de plusieurs modifications, compléments et abrogations par les textes législatifs suivants.
+
+## Tableau des textes modificatifs et complémentaires
+
+| Type de texte | Numéro | Date du texte | Journal officiel | Articles touchés |
+|---|---|---|---|---|
+| Loi | 91-29 | 21 décembre 1991 | N° 68 du 25 décembre 1991 | Art. 73 (modifié) ; art. 73-1, 73-2, 73-3, 73-4, 73-5 et 73-6 (ajoutés) |
+| Décret législatif | 94-03 | 11 avril 1994 | N° 20 du 13 avril 1994 | Art. 87 bis (ajouté) |
+| Décret législatif | 94-09 | 26 mai 1994 | N° 34 du 1er juin 1994 | Art. 72 (abrogé par l'article 35 du décret législatif) |
+| Ordonnance | 96-21 | 9 juillet 1996 | N° 43 du 10 juillet 1996 | Art. 12, 13, 31, 42, 44, 54, 73-4, 91, 93, 97, 98, 100, 102, 114 et 134 (modifiés ou complétés) ; art. 12 bis, 93 bis, 143 bis et 146 bis (ajoutés) ; art. 115, 116, 117, 118, 119, 121, 122, 123, 124, 126, 127, 128, 129, 130, 131, 132 et 133 (complétés) |
+| Ordonnance | 97-02 | 11 janvier 1997 | N° 3 du 12 janvier 1997 | Art. 52 bis, 52 ter et 52 quater (ajoutés) |
+| Ordonnance | 97-03 | 11 janvier 1997 | N° 3 du 12 janvier 1997 | Art. 22, 23, 24, 25 et 26 (abrogés) |
+| Loi | 22-16 | 20 juillet 2022 | N° 49 du 20 juillet 2022 | Art. 56 bis, 56 bis 1, 56 bis 2, 56 bis 3, 56 bis 4, 56 bis 5 et 56 bis 6 (ajoutés) ; art. 64 (complété) |
+
+## Liens vers les textes officiels
+
+1. Loi n° 91-29 du 21 décembre 1991 :
+   https://www.joradp.dz/FTP/Jo-Francais/1991/F1991068.pdf
+
+2. Décret législatif n° 94-03 du 11 avril 1994 :
+   https://www.joradp.dz/FTP/jo-francais/1994/F1994020.PDF
+
+3. Décret législatif n° 94-09 du 26 mai 1994 :
+   https://www.joradp.dz/FTP/jo-francais/1994/F1994034.pdf
+
+4. Ordonnance n° 96-21 du 9 juillet 1996 :
+   https://www.joradp.dz/FTP/Jo-Francais/1996/F1996043.pdf
+
+5. Ordonnance n° 97-02 du 11 janvier 1997 :
+   https://www.joradp.dz/FTP/jo-francais/1997/F1997003.PDF
+
+6. Ordonnance n° 97-03 du 11 janvier 1997 :
+   https://www.joradp.dz/FTP/jo-francais/1997/F1997003.PDF
+
+7. Loi n° 22-16 du 20 juillet 2022 :
+   https://www.joradp.dz/FTP/jo-francais/2022/F2022049.pdf
+
+## Sources complémentaires
+
+- Ministère de la Justice :
+  https://droit.mjustice.gov.dz/fr/content/codes-0
+
+- Ministère du Travail :
+  https://www.mtess.gov.dz/fr/loi-n-90-11-du-21-avril-1990-relative-aux-relations-de-travail-page-488-rectificatif/
+
+- Organisation internationale du Travail (NATLEX) :
+  https://natlex.ilo.org/dyn/natlex2/r/natlex/fe/details?p3_isn=9557
+
+## Remarque méthodologique
+
+Le tableau distingue les textes qui modifient ou complètent directement les dispositions de la loi n° 90-11 de ceux qui ont abrogé certains de ses articles.
+
+Les décrets législatifs n° 94-09 et l'ordonnance n° 97-03 sont également mentionnés en raison de leurs effets directs sur les articles 72 et 22 à 26 de la loi n° 90-11.
+
+Les références des Journaux officiels renvoient aux publications originales disponibles sur le site du Journal officiel de la République algérienne démocratique et populaire (JORADP).
