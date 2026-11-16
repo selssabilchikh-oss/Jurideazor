@@ -2,9 +2,11 @@
 requests
 beautifulsoup4
 
-# Lecture des PDF
+# Lecture des PDF + OCR (scans d'avant 2002)
 pymupdf
 pdfplumber
+pytesseract
+pillow
 
 # Nettoyage du texte
 ftfy
