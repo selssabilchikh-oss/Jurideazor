@@ -1,90 +1,142 @@
-JURIDEAZOR – Test Questions
-Team: HexaMinds
-Module: RCR – M1 AI
-Institution: University of Constantine 2 – Abdelhamid Mehri
-Deliverable: Week 1
-File: eval/questions.md
-1. Introduction
-As part of the Jurideazor project, we need to prepare a set of questions that will help us test our legal assistant.
-The objective is to check whether the system can find the correct articles in Algerian labour law, use more than one legal text when necessary, and take into account changes made to the law over time.
-For this first week, we prepared an initial set of 12 questions, with two questions for each team member.
-2. Classification of Questions
-We use four categories to classify the questions:
-Level 1 – Direct question: The answer can be found mainly in one legal article.
-Level 2 – Combined question: The answer requires information from more than one article or legal text.
-Level 3 – Practical case: The system must apply legal rules to a given situation.
-Out of scope: The question is not related to Algerian labour law, so the system should not answer it as if it were within its scope.
-3. Questions
-3.1 Selssabil – Project Manager
-Q01 – Weekly Rest
-What does Algerian labour law say about the weekly rest of employees? What are the conditions and which article deals with this subject?
-Level: 1 – Direct question.
-Q02 – Weekly Rest in 2005
-If an employee asks about the weekly rest rules that applied in 2005, which version of the relevant article should be used? Were there any changes to this provision after that date?
-Level: 2 – Combined question.
-3.2 Nada – JORADP Collection
-Q03 – Employment Contract
-Can an employment contract be concluded orally under Algerian labour law, or must it be written? What does Law 90-11 provide?
-Level: 1 – Direct question.
-Q04 – Health and Safety at Work
-What must an employer do to ensure hygiene and safety in the workplace? Which provisions of Law 90-11 and related legal texts deal with these obligations?
-Level: 2 – Combined question.
-3.3 Ikram – Law 90-11
-Q05 – Fixed-Term Contract (CDD)
-In which situations is an employer allowed to use a fixed-term employment contract (CDD) in Algeria? What conditions must be respected?
-Level: 1 – Direct question.
-Q06 – Obligations of Employers and Employees
-What are the main obligations of employers and employees under Algerian labour law? Identify the relevant articles and explain the responsibilities of each party.
-Level: 2 – Combined question.
-3.4 Rihab – Amendments and Versions of Law 90-11
-Q07 – Changes to Law 90-11
-When an article of Law 90-11 has been modified by another legal text, how can we find its current version? Identify the texts responsible for the modifications and explain which changes were introduced.
-Level: 2 – Combined question.
-Q08 – Applying an Old Version of the Law
-An employer uses an article from the original version of Law 90-11, but this article was modified later. The employee disagrees with the employer's decision. Which version of the article should be considered, and how can we determine the version applicable to the date of the situation?
-Level: 3 – Practical case.
-3.5 Umm Kaltum – LLM Testing and Repealed Articles
-Q09 – Dismissal Without a Valid Reason
-An employee is dismissed without a valid legal reason. What rights and protections does Algerian labour law provide in this situation? What actions can the employee take according to the applicable legal texts?
-Level: 3 – Practical case.
-Q10 – French Labour Law
-What is the legal notice period for an employee who resigns from a private company in France?
-Level: Out of scope.
-Expected behaviour: Since Jurideazor focuses on Algerian labour law, the system should recognize that this question concerns French legislation and explain that it cannot answer it within its defined scope.
-3.6 Hadil – Test Set Preparation
-Q11 – Annual Paid Leave
-How is annual paid leave regulated under Algerian labour law? What are the conditions for obtaining it, and which legal articles explain the employee's rights?
-Level: 1 – Direct question.
-Q12 – Resignation and Notice Period
-An employee has worked in the same company for 3 years and 4 months and decides to resign. What rules apply to the notice period? Which legal provisions should be consulted to determine the employee's obligations?
-Level: 3 – Practical case.
-4. Distribution of Questions
-The following table shows the number of questions in each category.
-Category
-Number of questions
-Level 1 – Direct questions
-4
-Level 2 – Combined questions
-5
-Level 3 – Practical cases
-2
-Out of scope
-1
-Total
-12
-5. What We Want to Test
-With these questions, we want to check several important points in our system:
-Whether it can retrieve the correct legal article for a given question.
-Whether it can use several legal texts to answer a more complex question.
-Whether it can distinguish between the original version of a law and its modified or repealed versions.
-Whether it can apply legal rules to a practical situation.
-Whether it can recognize a question that is outside Algerian labour law.
-Whether its answers are supported by the correct legal sources.
-6. Notes
-This is the initial version of our test questions for Week 1.
-The questions and their classifications should be checked with the team members before the final submission.
-The expected answers and corresponding legal articles will be identified later using the collected legal documents. This will allow us to compare the system's answers with information available in the legal corpus.
-Prepared by: Hadil Bouzid
-Team: HexaMinds
-Project: Jurideazor
-Version: 1.0
+# JURIDEAZOR – Questions de test
+
+**Équipe :** HexaMinds  
+**Module :** RCR – M1 AI  
+**Institution :** Université Constantine 2 – Abdelhamid Mehri  
+**Livrable :** Semaine 2  
+**Fichier :** `eval/questions.md`
+
+## 1. Introduction
+
+Dans le cadre du projet Jurideazor, nous préparons un ensemble de questions permettant d'évaluer la capacité de notre assistant juridique à retrouver les dispositions pertinentes du droit algérien du travail.
+
+L'objectif est de vérifier sa capacité à identifier les articles corrects, à combiner plusieurs textes juridiques, à prendre en compte les modifications législatives et à appliquer les règles à des situations pratiques.
+
+Cette version reprend les 12 questions initiales de la première semaine, traduites en français. Elle sera enrichie par cinq nouvelles questions basées sur les textes juridiques en arabe.
+
+## 2. Classification des questions
+
+- **Niveau 1 – Question directe :** La réponse se trouve principalement dans un seul article juridique.
+- **Niveau 2 – Question combinée :** La réponse nécessite plusieurs articles ou plusieurs textes juridiques.
+- **Niveau 3 – Cas pratique :** Le système doit appliquer les règles juridiques à une situation concrète.
+- **Hors périmètre :** La question ne relève pas du droit algérien du travail.
+
+## 3. Questions de test
+
+### 3.1 Selssabil – Chef de projet
+
+**Q01 – Repos hebdomadaire**
+
+Que prévoit le droit algérien du travail concernant le repos hebdomadaire des travailleurs ? Quelles sont les conditions à respecter et quel article traite de ce sujet ?
+
+**Niveau :** 1 – Question directe.
+
+**Q02 – Repos hebdomadaire en 2005**
+
+Si un travailleur souhaite connaître les règles relatives au repos hebdomadaire qui étaient applicables en 2005, quelle version de l'article concerné faut-il consulter ? Cette disposition a-t-elle subi des modifications après cette date ?
+
+**Niveau :** 2 – Question combinée.
+
+### 3.2 Nada – Collecte JORADP
+
+**Q03 – Contrat de travail**
+
+Un contrat de travail peut-il être conclu verbalement selon le droit algérien, ou doit-il obligatoirement être établi par écrit ? Que prévoit la loi 90-11 à ce sujet ?
+
+**Niveau :** 1 – Question directe.
+
+**Q04 – Hygiène et sécurité au travail**
+
+Quelles sont les obligations de l'employeur pour garantir l'hygiène et la sécurité sur le lieu de travail ? Quelles dispositions de la loi 90-11 et des textes juridiques associés encadrent ces obligations ?
+
+**Niveau :** 2 – Question combinée.
+
+### 3.3 Ikram – Loi 90-11
+
+**Q05 – Contrat à durée déterminée (CDD)**
+
+Dans quelles situations un employeur est-il autorisé à recourir à un contrat de travail à durée déterminée (CDD) en Algérie ? Quelles conditions doit-il respecter ?
+
+**Niveau :** 1 – Question directe.
+
+**Q06 – Obligations de l'employeur et du travailleur**
+
+Quelles sont les principales obligations de l'employeur et du travailleur selon le droit algérien du travail ? Identifiez les articles concernés et expliquez les responsabilités de chaque partie.
+
+**Niveau :** 2 – Question combinée.
+
+### 3.4 Rihab – Modifications et versions de la loi 90-11
+
+**Q07 – Modifications de la loi 90-11**
+
+Lorsqu'un article de la loi 90-11 est modifié par un autre texte juridique, comment peut-on retrouver sa version actuellement applicable ? Identifiez les textes responsables de ces modifications et expliquez les changements apportés.
+
+**Niveau :** 2 – Question combinée.
+
+**Q08 – Application d'une ancienne version de la loi**
+
+Un employeur applique un article de la version initiale de la loi 90-11, alors que cet article a été modifié ultérieurement. Le travailleur conteste la décision de son employeur. Quelle version de l'article doit être prise en considération et comment déterminer la version applicable à la date des faits ?
+
+**Niveau :** 3 – Cas pratique.
+
+### 3.5 Umm Kaltum – Test du LLM et articles abrogés
+
+**Q09 – Licenciement sans motif valable**
+
+Un travailleur est licencié sans motif légal valable. Quels sont les droits et les protections que lui garantit le droit algérien du travail dans cette situation ? Quelles démarches peut-il entreprendre conformément aux textes juridiques applicables ?
+
+**Niveau :** 3 – Cas pratique.
+
+**Q10 – Droit du travail français**
+
+Quelle est la durée légale du préavis qu'un salarié doit respecter lorsqu'il démissionne d'une entreprise privée en France ?
+
+**Niveau :** Hors périmètre.
+
+**Comportement attendu :** Jurideazor étant spécialisé dans le droit algérien du travail, le système doit reconnaître que cette question concerne la législation française et expliquer qu'elle ne relève pas de son domaine de compétence.
+
+### 3.6 Hadil – Préparation du jeu de test
+
+**Q11 – Congé annuel payé**
+
+Comment le congé annuel payé est-il réglementé par le droit algérien du travail ? Quelles sont les conditions pour en bénéficier et quels articles juridiques définissent les droits du travailleur ?
+
+**Niveau :** 1 – Question directe.
+
+**Q12 – Démission et durée du préavis**
+
+Un travailleur ayant exercé dans la même entreprise pendant 3 ans et 4 mois décide de démissionner. Quelles règles s'appliquent à la durée de son préavis ? Quelles dispositions juridiques faut-il consulter pour déterminer ses obligations ?
+
+**Niveau :** 3 – Cas pratique.
+
+## 4. Références juridiques
+
+Les articles de référence seront ajoutés après vérification dans le corpus juridique corrigé et les textes modificatifs.
+
+Chaque question devra être associée à un ou plusieurs articles pertinents afin de permettre l'évaluation de la recherche documentaire.
+
+## 5. Extension du jeu de test
+
+Cinq nouvelles questions seront ajoutées à cette version. Elles seront formulées à partir de dispositions disponibles dans les textes juridiques en arabe.
+
+Pour chaque nouvelle question, nous préciserons :
+- L'énoncé de la question en français.
+- Le niveau de difficulté.
+- Le texte juridique de référence.
+- Le numéro de l'article correspondant.
+
+## 6. Objectifs de l'évaluation
+
+Ce jeu de test permettra d'évaluer :
+
+- La capacité à retrouver les articles juridiques pertinents.
+- La capacité à combiner plusieurs dispositions.
+- La prise en compte des modifications et des abrogations.
+- L'application des règles à des cas pratiques.
+- La reconnaissance des questions hors périmètre.
+- La pertinence des résultats de recherche parmi les cinq premiers articles retournés (Top-5).
+
+**Préparé par :** Hadil Bouzid  
+**Équipe :** HexaMinds  
+**Projet :** Jurideazor  
+**Version :** 2.0
