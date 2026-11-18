@@ -33,9 +33,9 @@ text = text.replace("etla productivité", "et la productivité")
 text = text.replace("-ne pas divulguer", "- ne pas divulguer")
 text = text.replace("(2 1)", "(21)")
 text = text.replace("ler degré", "1er degré")
+text = text.replace("réglementation, accepter les contrôles", "réglementation, - accepter les contrôles")
 text = re.sub(r"\s+,", ",", text)                        # "continue ,l'" -> "continue,l'"
 text = re.sub(r"([,;:])(?=[A-Za-zÀ-ÿ])", r"\1 ", text)   # "besoin,le" -> "besoin, le"
-text = text.replace("réglementation, accepter les contrôles", "réglementation, - accepter les contrôles")
 # 4. Split on article markers
 marker = re.compile(
     r"(?:Article|Art\.?)\s+(ler|1er|\d+(?:-\d+)?(?:\s+(?:bis|ter|quater))?)\.?\s*[-–—]\s*"
