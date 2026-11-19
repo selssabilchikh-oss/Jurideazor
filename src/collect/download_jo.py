@@ -1,9 +1,10 @@
-"""Télécharge les derniers numéros du Journal officiel (édition française) depuis JORADP.
+"""Télécharge des numéros du Journal officiel depuis JORADP (édition française ou arabe).
 
 Usage :
-    python src/collect/download_jo.py              # les 2 derniers numéros
-    python src/collect/download_jo.py --nombre 5   # les 5 derniers
+    python src/collect/download_jo.py
+    python src/collect/download_jo.py --nombre 5
     python src/collect/download_jo.py --annee 2026 --numeros 76 77
+    python src/collect/download_jo.py --annee 1990 --numeros 17 --langue ar
 
 - Les PDF sont enregistrés dans data/raw/pdf/ (ignoré par Git).
 - Les métadonnées (lien source, date, taille, empreinte SHA-256) vont dans
@@ -24,10 +25,14 @@ import requests
 
 BASE_URL = "https://www.joradp.dz"
 ACCUEIL_URL = BASE_URL + "/HFR/Accueil.htm"
-PDF_URL = BASE_URL + "/FTP/jo-francais/{annee}/F{annee}{numero:03d}.pdf"
+EDITIONS = {
+    "fr": ("jo-francais", "F"),
+    "ar": ("jo-arabe", "A"),
+}
+PDF_URL = BASE_URL + "/FTP/{dossier}/{annee}/{lettre}{annee}{numero:03d}.pdf"
 
 USER_AGENT = "Jurideazor/0.1 (projet etudiant M1 IA, Universite Constantine 2)"
-PAUSE_SECONDES = 3  # pause entre deux requêtes pour ne pas surcharger le site
+PAUSE_SECONDES = 3
 
 RACINE = Path(__file__).resolve().parents[2]
 DOSSIER_PDF = RACINE / "data" / "raw" / "pdf"
@@ -47,10 +52,6 @@ def session_http():
 
 
 def derniers_numeros(s, nombre):
-    """Lit la page d'accueil et renvoie les derniers numéros publiés.
-
-    Exemple de ligne lue : "Journal officiel n° 77 du 04 Novembre 2026".
-    """
     r = s.get(ACCUEIL_URL, timeout=30)
     r.raise_for_status()
     r.encoding = r.apparent_encoding
@@ -76,17 +77,11 @@ def charger_meta():
 
 def sauver_meta(meta):
     FICHIER_META.parent.mkdir(parents=True, exist_ok=True)
-    meta.sort(key=lambda m: (m["annee"], m["numero"]))
+    meta.sort(key=lambda m: (m["annee"], m["numero"], m.get("langue", "fr")))
     FICHIER_META.write_text(json.dumps(meta, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def telecharger_fichier(s, url, chemin, essais=3):
-    """Télécharge par morceaux dans un fichier temporaire, puis le renomme.
-
-    Le serveur JORADP est parfois lent : on lit en flux (stream) et on
-    réessaie en cas d'échec. Un téléchargement interrompu ne laisse jamais
-    de PDF incomplet.
-    """
     tmp = chemin.with_suffix(".part")
     for essai in range(1, essais + 1):
         try:
@@ -110,10 +105,10 @@ def telecharger_fichier(s, url, chemin, essais=3):
             time.sleep(PAUSE_SECONDES * essai)
 
 
-def telecharger(s, annee, numero, date_publication=None):
-    """Télécharge un numéro. Renvoie sa fiche de métadonnées."""
-    url = PDF_URL.format(annee=annee, numero=numero)
-    nom = f"F{annee}{numero:03d}.pdf"
+def telecharger(s, annee, numero, date_publication=None, langue="fr"):
+    dossier, lettre = EDITIONS[langue]
+    url = PDF_URL.format(dossier=dossier, lettre=lettre, annee=annee, numero=numero)
+    nom = f"{lettre}{annee}{numero:03d}.pdf"
     chemin = DOSSIER_PDF / nom
 
     if chemin.exists():
@@ -128,11 +123,11 @@ def telecharger(s, annee, numero, date_publication=None):
         nouveau = True
 
     fiche = {
-        "id": f"JO-{annee}-{numero:03d}",
+        "id": f"JO-{annee}-{numero:03d}" + ("" if langue == "fr" else f"-{langue}"),
         "annee": annee,
         "numero": numero,
         "date_publication": date_publication,
-        "langue": "fr",
+        "langue": langue,
         "source": "JORADP",
         "url_source": url,
         "fichier": str(chemin.relative_to(RACINE)).replace("\\", "/"),
@@ -148,6 +143,7 @@ def main():
     p.add_argument("--nombre", type=int, default=2, help="nombre de derniers numéros (défaut : 2)")
     p.add_argument("--annee", type=int, help="année (avec --numeros)")
     p.add_argument("--numeros", type=int, nargs="+", help="numéros précis à télécharger")
+    p.add_argument("--langue", choices=["fr", "ar"], default="fr", help="édition : fr (défaut) ou ar")
     args = p.parse_args()
 
     s = session_http()
@@ -165,10 +161,10 @@ def main():
     par_id = {m["id"]: m for m in meta}
 
     for c in cibles:
-        fiche, nouveau = telecharger(s, c["annee"], c["numero"], c["date_publication"])
+        fiche, nouveau = telecharger(s, c["annee"], c["numero"], c["date_publication"], args.langue)
         ancienne = par_id.get(fiche["id"])
         if ancienne and ancienne["sha256"] == fiche["sha256"]:
-            continue  # rien de nouveau : on garde la fiche d'origine
+            continue
         if ancienne and not fiche["date_publication"]:
             fiche["date_publication"] = ancienne.get("date_publication")
         par_id[fiche["id"]] = fiche
