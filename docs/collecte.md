@@ -1,127 +1,81 @@
-# Collecte JORADP — Semaine 1
+# Collecte JORADP
 
-**Responsable :** Nada · **Branche :** `feature/collecte` · **Date :** 11/11/2026
+**Responsable :** Nada · **Branches :** `feature/collecte` (S1), `feature/corpus-arabe` (S2)
 
-## 1. Objectif
+## 1. robots.txt et conditions d'utilisation
 
-Démontrer une collecte automatique sur quelques numéros du Journal officiel (JORADP) :
-télécharger 2 numéros récents (édition française) et en extraire le texte avec PyMuPDF.
+- `https://www.joradp.dz/robots.txt` **n'existe pas** (404, vérifié le 11/11/2026) : aucune règle d'exclusion.
+- **Aucune page** de conditions d'utilisation ou de mentions légales trouvée sur le site.
 
-## 2. robots.txt et conditions d'utilisation
+Nous restons prudents : **pause de 3 s** entre deux requêtes, **un seul PDF à la fois**, User-Agent qui identifie
+le projet, et **aucun re-téléchargement** d'un fichier déjà présent.
 
-| Vérification | Résultat |
-|---|---|
-| `https://www.joradp.dz/robots.txt` | **N'existe pas** (erreur 404, vérifié le 11/11/2026) : aucune règle d'exclusion n'est déclarée pour les robots. |
-| Conditions d'utilisation / mentions légales | **Aucune page trouvée** sur le site (`/HFR/Mentions.htm`, `/HFR/Conditions.htm`, `/HFR/Copyright.htm` → 404 ; rien dans l'accueil ni dans l'aide `/HFR/Help.htm`). |
-| Nature du contenu | Textes officiels publiés par le Secrétariat Général du Gouvernement, en accès libre. |
+## 2. Liens des PDF
 
-L'absence de robots.txt ne veut pas dire « tout est permis ». Nous appliquons donc les règles de prudence
-demandées dans le cahier des charges :
-
-- **pause de 3 secondes** entre deux requêtes ;
-- **un seul PDF à la fois**, aucun téléchargement en parallèle ;
-- **User-Agent explicite** qui identifie le projet (`Jurideazor/0.1 (projet etudiant M1 IA, Universite Constantine 2)`) ;
-- **pas de re-téléchargement** d'un fichier déjà présent ;
-- uniquement les pages publiques (accueil + PDF), pas de moteur de recherche du site.
-
-## 3. Comment le site organise les PDF
-
-En lisant le script du site (`/JVS/Journal.js`, fonction `JoOpen`), on trouve le modèle des liens pour
-l'édition française à partir de 1994 :
+Trouvés dans le script du site (`/JVS/Journal.js`) :
 
 ```
-https://www.joradp.dz/FTP/jo-francais/{année}/F{année}{numéro sur 3 chiffres}.pdf
-exemple : https://www.joradp.dz/FTP/jo-francais/2026/F2026077.pdf
+français : https://www.joradp.dz/FTP/jo-francais/{année}/F{année}{numéro sur 3 chiffres}.pdf
+arabe    : https://www.joradp.dz/FTP/jo-arabe/{année}/A{année}{numéro sur 3 chiffres}.pdf
 ```
 
-Les années plus anciennes utilisent d'autres dossiers (`/Jo6283/`, `/Jo8499/`) et sont découpées page par page.
+Ce modèle fonctionne aussi pour les numéros anciens que nous avons collectés (1990, 1991).
 
-La page d'accueil (`/HFR/Accueil.htm`) liste les derniers numéros sous la forme
-« Journal officiel n° 77 du 04 Novembre 2026 » : le script la lit pour trouver les numéros récents.
-
-## 4. Numéros collectés
-
-| Id | N° | Date | Pages | Taille | Lien source |
-|---|---|---|---|---|---|
-| JO-2026-076 | 76 | 29/10/2026 | 26 | 1,1 Mo | [F2026076.pdf](https://www.joradp.dz/FTP/jo-francais/2026/F2026076.pdf) |
-| JO-2026-077 | 77 | 04/11/2026 | 32 | 265 Ko | [F2026077.pdf](https://www.joradp.dz/FTP/jo-francais/2026/F2026077.pdf) |
-
-Les métadonnées complètes (lien source, taille, empreinte SHA-256, date de collecte) sont dans
-[`data/processed/jo_metadata.json`](../data/processed/jo_metadata.json).
-
-## 5. Scripts
+## 3. Scripts
 
 | Script | Rôle |
 |---|---|
-| [`src/collect/download_jo.py`](../src/collect/download_jo.py) | Lit l'accueil, télécharge les N derniers numéros dans `data/raw/pdf/`, écrit les métadonnées. |
-| [`src/collect/extract_text.py`](../src/collect/extract_text.py) | Extrait le texte de chaque PDF avec PyMuPDF dans `data/raw/txt/`, avec un repère `=== PAGE n ===` par page, et écrit un rapport de qualité. |
-
-Lancer (depuis la racine du projet, avec l'environnement activé) :
+| `src/collect/download_jo.py` | Télécharge des numéros du JO dans `data/raw/pdf/` et écrit les métadonnées (lien source, taille, SHA-256) dans `data/processed/jo_metadata.json`. |
+| `src/collect/extract_text.py` | Extrait le texte des PDF avec PyMuPDF dans `data/raw/txt/`, avec un rapport de qualité. |
+| `src/collect/ocr.py` | OCR (Tesseract) des PDF scannés. |
 
 ```bash
-python src/collect/download_jo.py              # 2 derniers numéros
-python src/collect/download_jo.py --nombre 5   # 5 derniers
-python src/collect/download_jo.py --annee 2026 --numeros 70 71
+python src/collect/download_jo.py                                  # 2 derniers numéros
+python src/collect/download_jo.py --annee 1996 --numeros 43        # un numéro précis
+python src/collect/download_jo.py --annee 1990 --numeros 17 --langue ar
 python src/collect/extract_text.py
 ```
 
-Les dossiers `data/raw/pdf/` et `data/raw/txt/` sont ignorés par Git : chacun relance les scripts pour les obtenir.
+La collecte peut être relancée **sans doublons** : un PDF déjà présent n'est pas re-téléchargé.
+Les dossiers `data/raw/` sont ignorés par Git : chacun relance les scripts pour obtenir les PDF.
 
-### Collecte rejouable sans doublons
+**Problème rencontré :** le serveur JORADP est lent (55 s pour un PDF de 1 Mo). Solution : téléchargement par
+morceaux (`stream=True`) avec 3 essais. Le même fichier passe en ~5 s.
 
-- Un PDF déjà présent n'est pas re-téléchargé (testé : le 2ᵉ lancement affiche `[deja present]` pour les 2 numéros).
-- Les métadonnées sont indexées par identifiant (`JO-2026-077`) : relancer ne crée pas de doublon.
-- Le téléchargement passe par un fichier temporaire `.part`, renommé seulement si la taille reçue est complète :
-  une coupure ne laisse jamais de PDF à moitié téléchargé.
+## 4. Numéros collectés (10)
 
-## 6. Qualité du texte extrait (PyMuPDF)
+| Texte | JO | Langue | Fichier |
+|---|---|---|---|
+| Loi 90-11 | n° 17 du 25/04/1990 | arabe | `A1990017.pdf` (pages 2 à 16) |
+| Loi 91-29 | n° 68 du 25/12/1991 | français | `F1991068.pdf` |
+| D.L. 94-03 | n° 20 du 13/04/1994 | français | `F1994020.pdf` |
+| D.L. 94-09 | n° 34 du 01/06/1994 | français | `F1994034.pdf` |
+| Ord. 96-21 | n° 43 du 10/07/1996 | français + arabe | `F1996043.pdf`, `A1996043.pdf` (pages 7 à 11) |
+| Ord. 97-02 et 97-03 | n° 3 du 12/01/1997 | français | `F1997003.pdf` |
+| Loi 22-16 | n° 49 du 20/07/2022 | français | `F2022049.pdf` |
+| Test S1 (numéros récents) | n° 76 et 77 de 2026 | français | `F2026076.pdf`, `F2026077.pdf` |
 
-| Numéro | Pages | Caractères | Pages sans texte | Caractères suspects |
-|---|---|---|---|---|
-| F2026076 | 26 | 113 577 | 0 | 0 |
-| F2026077 | 32 | 133 082 | 0 | 0 |
+Les textes modificatifs viennent de la liste de `docs/versions.md`.
 
-Détail dans [`data/processed/jo_extraction.json`](../data/processed/jo_extraction.json).
+## 5. Qualité du texte
 
-**Ce qui marche bien**
+### PDF récents (2026) : PyMuPDF
 
-- Les PDF récents contiennent du **vrai texte** (pas des scans) : pas besoin d'OCR.
-- Les **accents sont corrects** (é, è, ç, ï…) : aucun caractère cassé détecté.
-- La **mise en page en 2 colonnes** est lue dans le bon ordre (vérifié à la main sur la page 6 du n° 76).
-- Les repères d'articles sont lisibles (`Article 1er. —`, `Art. 2. —`) : utile pour le découpage en articles.
+- Vrai texte (pas de scan), **accents corrects**, 2 colonnes lues dans le bon ordre.
+- À nettoyer : en-tête répété sur chaque page, sommaire avec `.......`, tableaux, page de couverture.
+- Ces 2 numéros ne contiennent **aucun texte de droit du travail** (crédits, nominations…) :
+  le filtre est nécessaire, et un simple mot-clé ne suffit pas (« effectifs par **emploi** »).
 
-**Problèmes à traiter au nettoyage**
+### PDF arabes (1990, 1996) : OCR
 
-1. **En-tête répété sur chaque page** : `JOURNAL OFFICIEL DE LA REPUBLIQUE ALGERIENNE N° 76`, la date hégirienne
-   et grégorienne, et le numéro de page. À supprimer avant le découpage.
-2. **Un article peut être coupé entre deux pages** (ou deux colonnes) : il faut recoller le texte après avoir
-   enlevé les en-têtes.
-3. **Sommaire (page 2-3)** : lignes avec de longues suites de points `.......` et numéros de page séparés.
-   Il ne faut pas le confondre avec le texte lui-même.
-4. **Tableaux** (états annexes, effectifs par emploi) : les cellules sortent une par ligne, l'ordre est difficile à lire.
-   Ils ne concernent pas le droit du travail dans ces deux numéros.
-5. **Page 1** : couverture avec tarifs d'abonnement et adresses, à ignorer.
+Les PDF arabes sont **entièrement scannés** (0 caractère avec PyMuPDF). OCR avec Tesseract (`ara`),
+sans l'option `--colonnes` de `ocr.py` (elle lit la colonne de gauche en premier, ce qui est faux pour l'arabe).
+Résultats dans `data/processed/ar/`.
 
-## 7. Contenu de ces deux numéros (aperçu pour le filtrage)
+- Loi 90-11 : **127 articles sur 158** reconnus directement. Les autres sont présents mais le mot « المادة »
+  est mal lu (ex. `الملدة 157`).
+- Erreurs fréquentes : chiffres inversés ou perdus (`11-90` au lieu de `90-11`), points des lettres
+  (`سئة` au lieu de `سنة`).
 
-Ces deux numéros contiennent surtout des **transferts de crédits**, des **déclassements de terres**, des
-**nominations / fins de fonctions** et des arrêtés fixant les **effectifs par emploi** d'administrations.
-Le seul texte lié au ministère du Travail est un arrêté de **délégation de signature à l'inspecteur général du
-travail** (n° 76), qui est une décision administrative et pas une règle du droit du travail.
-
-→ Ces numéros montrent bien la nécessité du filtre : la grande majorité des textes d'un numéro est hors
-périmètre. Le mot « emploi » apparaît souvent sans rapport avec le droit du travail (« effectifs par emploi »),
-donc un filtre par simple mot-clé ne suffira pas.
-
-## 8. Problème rencontré
-
-Le serveur JORADP est **lent et irrégulier** : le même PDF de 1,1 Mo a pris 1 s avec `curl` et 55 s avec un
-simple `requests.get`. Solution : téléchargement en flux (`stream=True`) par morceaux de 64 Ko, délai maximum
-de 60 s, et 3 essais en cas d'échec. Le même fichier passe alors en ~5 s.
-
-## 9. Suite proposée
-
-- Découper chaque numéro en **textes séparés** (repérer « Décret exécutif n° … », « Arrêté du … »)
-  avec leurs métadonnées : type, numéro, date, n° du JO, page, lien source.
-- Écrire le **filtre droit du travail** et le mesurer sur 20 textes vérifiés à la main.
-- Collecter les numéros qui ont publié la **loi 90-11** et ses modifications (liste préparée par Rihab).
+**Conclusion :** le texte arabe est utile pour la recherche par mots, mais **les chiffres ne sont pas fiables**.
+Pour citer un article, il faut s'appuyer sur la version française ou vérifier dans le PDF.
