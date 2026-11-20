@@ -48,3 +48,26 @@
 - Corrections du texte 90-11 + ajout des articles 56 bis + version arabe (Ikram)
 - Questions traduites en français + 5 questions en arabe (Hadil)
 - Découpage en articles, embeddings, comparaison BM25 / sémantique
+
+
+## Semaine 2
+
+### Lundi 16/11
+- Ikram : loi 90-11 corrigée (mots collés, art. 7) → 172 articles. Les 7 articles ajoutés par la loi 22-16 (56 bis à 56 bis 6) sont séparés dans loi_22_16.txt. PR fusionnée.
+- Selssabil : OCR de l'ordonnance 96-21 (JO n° 43/1996) avec Tesseract + mesure sur une référence (art. 1er à 6).
+  v1 (page entière) : CER 7,32 %, nombres 34/45. v2 (colonne par colonne) : CER 2,62 %, nombres 40/45. Voir docs/ocr.md.
+- Rihab : début du découpage en articles sur le texte corrigé.
+
+### Vendredi 20/11
+- Vérification complète du dépôt (script) → liste des manques de la semaine.
+- Découpage du texte arabe de la loi 90-11, puis nouvelle OCR arabe
+  (colonnes de droite à gauche, 3 lectures fusionnées) : 155 articles sur 158.
+  articles.json : 334 articles (179 FR + 155 AR).
+- Jeu de test v3 : 20 questions avec articles de référence et réponse
+  attendue (dont 5 en arabe et 4 hors corpus) + eval/questions.json.
+- Script d'évaluation eval/run_eval.py (Recall@5, MRR, refus, par niveau
+  et par langue).
+- Remarque 1 : liste des textes modificatifs vérifiée (NATLEX, WIPO Lex) ;
+  8e texte trouvé : loi de finances 2015 (art. 87 modifié, 87 bis abrogé).
+- Corrections : art. 73-4 (numéro de page dans le texte), requirements.txt
+  (groq, sentence-transformers, faiss-cpu, numpy).

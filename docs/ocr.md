@@ -44,3 +44,24 @@ python eval/ocr/mesure_ocr.py eval/ocr/reference_96_21.txt <fichier>
 - Règles de correction simples après l'OCR (« ler » → « 1er », lettre devant « ème » → chiffre)
 - Appliquer la v2 aux 5 autres textes modificatifs scannés (semaine 5, suivi des versions)
 - OCR arabe (`--lang ara`) pour l'édition arabe, avec Nada
+
+## OCR de l'édition arabe de la loi 90-11 (JO n° 17/1990)
+
+| Version | Méthode | Articles retrouvés |
+|---|---|---|
+| v1 | page entière | 144 / 158 |
+| v2 | colonne de droite d'abord + détection de l'espace entre les colonnes + fusion de 3 lectures (300 dpi, 400 dpi, psm 4) | 155 / 158 |
+
+- Les lignes perdues sont surtout celles qui commencent par « المادة » en gras.
+- Chaque lecture perd des articles différents : la fusion garde, pour chaque
+  article, la première lecture qui l'a trouvé (champ « source » dans articles.json).
+- Les articles complétés ont été comparés au texte français : même contenu.
+- Manquent encore : art. 20, 69, 100.
+- Erreurs de chiffres restantes (ex. art. 101 : « (30) » au lieu de « (3) ») :
+  le texte arabe doit être relu avant d'être cité.
+
+Commandes :
+python src/collect/ocr.py data/raw/A1990017.pdf 2 16 --colonnes --lang ara --out data/processed/ar/loi_90_11_ar_v2_300dpi.txt
+python src/collect/ocr.py data/raw/A1990017.pdf 2 16 --colonnes --lang ara --dpi 400 --out data/processed/ar/loi_90_11_ar_v2_400dpi.txt
+python src/collect/ocr.py data/raw/A1990017.pdf 2 16 --colonnes --lang ara --psm 4 --out data/processed/ar/loi_90_11_ar_v2_psm4.txt
+python src/parse/split_articles_ar.py data/processed/ar/loi_90_11_ar_v2_300dpi.txt data/processed/ar/loi_90_11_ar_v2_400dpi.txt data/processed/ar/loi_90_11_ar_v2_psm4.txt data/processed/ar/loi_90_11_ar.txt

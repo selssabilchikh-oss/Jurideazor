@@ -9,10 +9,12 @@ Chaque méthode est un module src/search/<nom>.py qui fournit :
     seuil=False : pas de refus (pour mesurer Recall@5)
     seuil=True  : liste vide si la question est jugée hors corpus
 
-Métriques :
-- Recall@5 : % des questions (dans le périmètre) dont AU MOINS un article de référence
-             est dans les 5 premiers résultats
-- MRR      : moyenne de 1 / rang du premier article de référence (0 s'il n'est pas trouvé)
+Métriques (mêmes noms que eval/evaluate_bm25.py) :
+- Hit@5       : % des questions (dans le périmètre) dont AU MOINS un article de référence
+                est dans les 5 premiers résultats
+- MRR         : moyenne de 1 / rang du premier article de référence (0 s'il n'est pas trouvé)
+- Recall@5    : part moyenne des articles de référence retrouvés dans le top-5
+- Precision@5 : part moyenne des 5 résultats qui sont des articles de référence
 - Refus    : % des questions hors corpus refusées (vrais refus)
              et % des questions dans le périmètre refusées à tort (faux refus)
 Un article compte s'il a le bon (texte, numéro), en français OU en arabe.
@@ -63,6 +65,11 @@ def chercher(search, question, seuil):
     return uniques[:K]
 
 
+def trouves(resultats, refs):
+    refs = {(t, n) for t, n in refs}
+    return len(refs & {(t, n) for t, n, _ in resultats})
+
+
 def rang(resultats, refs):
     refs = {(t, n) for t, n in refs}
     for i, (t, n, _) in enumerate(resultats, 1):
@@ -82,6 +89,8 @@ def evaluer(nom, search, questions):
             "id": q["id"], "niveau": q["niveau"], "langue": q["langue"],
             "hors": not q["articles_reference"],
             "rang": r,
+            "trouves": trouves(sans_seuil, q["articles_reference"]),
+            "n_refs": len(q["articles_reference"]),
             "refuse": not avec_seuil,
             "top5": [f"{t} art. {n} ({s:.3f})" if s is not None else f"{t} art. {n}"
                      for t, n, s in sans_seuil],
@@ -99,7 +108,9 @@ def metriques(lignes):
     hors = [d for d in lignes if d["hors"]]
     m = {"n": len(dans), "n_hors": len(hors)}
     if dans:
-        m["recall"] = sum(d["rang"] is not None for d in dans) / len(dans)
+        m["hit"] = sum(d["rang"] is not None for d in dans) / len(dans)
+        m["recall"] = sum(d["trouves"] / d["n_refs"] for d in dans) / len(dans)
+        m["precision"] = sum(d["trouves"] / K for d in dans) / len(dans)
         m["mrr"] = sum(1 / d["rang"] for d in dans if d["rang"]) / len(dans)
         m["faux_refus"] = sum(d["refuse"] for d in dans) / len(dans)
     if hors:
@@ -112,11 +123,12 @@ def pct(x):
 
 
 def tableau(resultats):
-    lignes = ["| Méthode | Questions | Recall@5 | MRR | Hors corpus refusées | Refus à tort |",
-              "|---|---|---|---|---|---|"]
+    lignes = ["| Méthode | Questions | Hit@5 | MRR | Recall@5 | Precision@5 | Hors corpus refusées | Refus à tort |",
+              "|---|---|---|---|---|---|---|---|"]
     for nom, (detail, _) in resultats.items():
         m = metriques(detail)
-        lignes.append(f"| {nom} | {m['n']} | {pct(m.get('recall'))} | {m.get('mrr', 0):.2f} | "
+        lignes.append(f"| {nom} | {m['n']} | {pct(m.get('hit'))} | {m.get('mrr', 0):.2f} | "
+                      f"{pct(m.get('recall'))} | {pct(m.get('precision'))} | "
                       f"{pct(m.get('vrais_refus'))} | {pct(m.get('faux_refus'))} |")
     return "\n".join(lignes)
 
@@ -130,7 +142,7 @@ def tableau_par(resultats, cle, titre):
         for g in groupes:
             sous = [d for d in detail if str(d[cle]) == g]
             m = metriques(sous)
-            cases.append(f"R@5 {pct(m.get('recall'))} · MRR {m.get('mrr', 0):.2f} (n={m['n']})")
+            cases.append(f"Hit@5 {pct(m.get('hit'))} · MRR {m.get('mrr', 0):.2f} (n={m['n']})")
         lignes.append(f"| {nom} | " + " | ".join(cases) + " |")
     return "\n".join(lignes)
 

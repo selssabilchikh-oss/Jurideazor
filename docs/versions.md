@@ -56,3 +56,22 @@ Le tableau distingue les textes qui modifient ou complètent directement les dis
 Les décrets législatifs n° 94-09 et l'ordonnance n° 97-03 sont également mentionnés en raison de leurs effets directs sur les articles 72 et 22 à 26 de la loi n° 90-11.
 
 Les références des Journaux officiels renvoient aux publications originales disponibles sur le site du Journal officiel de la République algérienne démocratique et populaire (JORADP).
+
+## Vérification de la liste (remarque 1 de l'enseignant)
+
+Méthode : comparaison du tableau avec les listes de textes modificatifs
+de NATLEX (OIT) et de WIPO Lex, puis recherche des textes qui modifient
+la loi 90-11 sans le dire dans leur titre (lois de finances).
+
+Résultat :
+- Les 7 textes du tableau sont confirmés par NATLEX et WIPO Lex.
+- 1 texte manquant : la loi de finances pour 2015 (JO n° 78 de 2014),
+  dont l'art. 89 modifie l'art. 87 (SNMG) et l'art. 90 abroge l'art. 87 bis.
+  Il n'apparaît pas dans une recherche par titre, car son titre ne cite
+  pas la loi 90-11.
+- articles.json corrigé : art. 87 bis → abrogé ; art. 87 → modifié en 2014
+  (notre texte est la version de 1997).
+
+Limite : d'autres lois de finances ont pu modifier la loi 90-11 de la
+même façon. Une vérification complète demanderait de lire les lois de
+finances de 1991 à 2022 (prévu pour le suivi des versions, semaine 5).
