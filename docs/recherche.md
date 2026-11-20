@@ -1,173 +1,178 @@
-# Search comparison: BM25 vs semantic search
+# Comparaison de la recherche : BM25 vs recherche sémantique
 
-**Project:** HexaMinds, Jurideazor  
-**Week:** 2  
-**Authors:** Hadil (BM25), Umm Kaltum (semantic search)  
-**Branches:** `feature/bm25`, `feature/embeddings`
+**Projet :** HexaMinds, Jurideazor  
+**Semaine :** 2  
+**Auteures :** Hadil (BM25), Umm Kaltum (recherche sémantique)  
+**Branches :** `feature/bm25`, `feature/embeddings`
 
 ---
 
-## 1. Goal
+## 1. Objectif
 
-Find out which retrieval method returns the right article of Law 90-11 more often, so we can choose the base of the system. Each method returns the **top-5 articles** for every question.
+Savoir quelle méthode de recherche retrouve le plus souvent le bon article, pour choisir la base du système. Chaque méthode renvoie les **5 premiers articles** pour chaque question.
 
-## 2. Data
+## 2. Données
 
-| Item | Value |
+| Élément | Valeur |
 |---|---|
-| Corpus | `data/processed/articles.json` (corrected version of Law 90-11) |
-| Number of articles | 	334 entries: 179 French (172 of Law 90-11 + 7 of Law 22-16) and 155 Arabic (Law 90-11, OCR) |
-| Evaluated questions (both methods) | 16 questions with reference articles (Q01-Q09, Q11-Q17) |
-| Questions in Arabic | 5 (Q13-Q17) |
-| Out-of-corpus questions (HORS) | 4 (Q10, Q18, Q19, Q20) |
+| Corpus | `data/processed/articles.json` |
+| Nombre d'articles | 334 : 179 en français (172 de la loi 90-11 + 7 de la loi 22-16) et 155 en arabe (loi 90-11, OCR) |
+| Questions évaluées (les deux méthodes) | 16 questions avec articles de référence (Q01-Q09, Q11-Q17) |
+| Questions en arabe | 5 (Q13-Q17) |
+| Questions hors corpus | 4 (Q10, Q18, Q19, Q20) |
 
-Both evaluations use the same 16 questions, the same reference articles and the same top-5 cutoff, so the results can be compared directly. The 4 HORS questions have no reference article: they are excluded from Hit@5, Recall@5, MRR and Precision@5, and are used only to test the refusal threshold of the semantic search.
+Les deux méthodes sont évaluées sur les mêmes 16 questions, les mêmes articles de référence (`eval/questions.json`) et le même seuil de 5 résultats : les chiffres sont directement comparables. Les 4 questions hors corpus n'ont pas d'article de référence : elles sont exclues de Hit@5, Recall@5, MRR et Precision@5, et servent uniquement à tester le refus.
 
-## 3. Methods
+## 3. Méthodes
 
-### 3.1 BM25 (`src/search/bm25.py`)
+### 3.1 BM25 (`src/search/bm25.py`, Hadil)
 
-- Library: `rank_bm25` (`BM25Okapi`).
-- Tokenization: lowercase, split on words (`\w+`).
-- Index: the `contenu` field of each article.
-- Output: top-5 articles with their BM25 score.
+- Bibliothèque : `rank_bm25` (`BM25Okapi`).
+- Normalisation : minuscules, suppression des accents ; pour l'arabe, suppression des voyelles (harakat) et unification des lettres (أ/إ/آ → ا, ى → ي, ة → ه).
+- Texte indexé : texte de loi, numéro, chapitre et contenu de chaque article.
+- Un index par langue : une question en arabe est cherchée dans les articles arabes, une question en français dans les articles français.
+- Refus : si le score du 1er résultat est inférieur au seuil (18 en français, 10 en arabe), la question est jugée hors corpus.
 
-### 3.2 Semantic search (`src/search/semantic.py`)
+### 3.2 Recherche sémantique (`src/search/semantic.py`, Umm Kaltum)
 
-- Model: `BAAI/bge-m3` (multilingual, French and Arabic).
-- Vector database: FAISS `IndexFlatIP` on normalized vectors (inner product = cosine similarity).
-- Output: top-5 articles with their cosine score.
-- Refusal: if the top-1 score is below the threshold, the system returns nothing (out of corpus).
-- Threshold: the evaluated run used **0.45**. The calibration suggests **0.53** (see section 5.3). The retrieval metrics do not depend on the threshold.
+- Modèle : `BAAI/bge-m3` (multilingue, français et arabe), exécuté localement.
+- Base vectorielle : FAISS `IndexFlatIP` sur des vecteurs normalisés (produit scalaire = similarité cosinus).
+- Vecteurs des 334 articles calculés une fois et enregistrés dans `data/processed/emb.npy`.
+- Refus : si le score du 1er résultat est inférieur au seuil, le système ne renvoie rien.
+- Seuil : l'évaluation a été faite avec **0,45** ; la calibration propose **0,53** (section 5.3). Les mesures de recherche (Hit@5, MRR…) ne dépendent pas du seuil.
 
-## 4. Metrics
+## 4. Mesures
 
-- **Hit@5:** share of questions for which at least one expected article appears in the top 5.
-- **Recall@5:** share of expected reference articles retrieved in the top 5, averaged over questions.
-- **MRR (Mean Reciprocal Rank):** average of the reciprocal rank of the first expected article (1 if first, 0.5 if second, and 0 if no expected article appears in the top 5).
-- **Precision@5:** share of the five retrieved articles that are expected reference articles, averaged over questions. Most questions have only one or two reference articles, so this value stays low for any method (maximum 0.2 for a question with one reference article).
-- **Refusal rate:** share of HORS questions correctly refused (semantic search only).
-- **False refusal rate:** share of real questions refused by mistake.
+- **Hit@5** : part des questions pour lesquelles au moins un article attendu est dans les 5 premiers résultats.
+- **Recall@5** : part des articles de référence retrouvés dans les 5 premiers, en moyenne par question.
+- **MRR (Mean Reciprocal Rank)** : moyenne de 1 / rang du premier article attendu (1 s'il est 1er, 0,5 s'il est 2e, 0 s'il n'est pas dans les 5 premiers).
+- **Precision@5** : part des 5 résultats qui sont des articles attendus, en moyenne. La plupart des questions n'ont qu'un ou deux articles de référence : cette valeur reste basse pour toute méthode (maximum 0,2 pour une question à un seul article).
+- **Taux de refus** : part des questions hors corpus correctement refusées.
+- **Refus à tort** : part des questions réelles refusées par erreur.
 
-## 5. Results
+Scripts : `eval/evaluate_bm25.py` (Hadil), `eval/evaluate_semantic.py` (Umm Kaltum) et `eval/run_eval.py` (évaluation commune des deux méthodes). Pour BM25, `run_eval.py` et `evaluate_bm25.py` donnent les mêmes chiffres.
 
-### 5.1 Global results
+## 5. Résultats
 
-| Method | Hit@5 | Recall@5 | MRR | Precision@5 |
+### 5.1 Résultats globaux
+
+| Méthode | Hit@5 | Recall@5 | MRR | Precision@5 |
 |---|---:|---:|---:|---:|
-| BM25 (Hadil) | 0.6875 (68.75%) | 0.6250 (62.50%) | 0.4687 | 0.1750 (17.50%) |
-| **Semantic (BGE-M3 + FAISS)** | **0.9375 (93.75%)** | **0.8281 (82.81%)** | **0.8646** | **0.2625 (26.25%)** |
+| BM25 | 0,6875 (68,75 %) | 0,6250 (62,50 %) | 0,4687 | 0,1750 (17,50 %) |
+| **Sémantique (BGE-M3 + FAISS)** | **0,9375 (93,75 %)** | **0,8281 (82,81 %)** | **0,8646** | **0,2625 (26,25 %)** |
 
-**BM25:** at least one expected article in the top 5 for 11 of 16 questions.  
-**Semantic:** at least one expected article in the top 5 for 15 of 16 questions. The only miss is Q07.
+**BM25 :** au moins un article attendu dans les 5 premiers pour 11 questions sur 16.  
+**Sémantique :** au moins un article attendu dans les 5 premiers pour 15 questions sur 16. Le seul échec est Q07.
 
-### 5.2 Results by question
+### 5.2 Résultats par question
 
-| Question | Expected article(s) | BM25 top-5 | BM25 rank | Semantic top-5 | Semantic rank | Semantic Recall@5 |
+| Question | Article(s) attendu(s) | Top-5 BM25 | Rang BM25 | Top-5 sémantique | Rang sémantique | Recall@5 sémantique |
 |---|---|---|---:|---|---:|---:|
-| Q01 | 33 | 37, 89, 33, 35, 31 | 3 | 33, 37, 38, 23, 36 | 1 | 1.00 |
-| Q02 | 33 | 56bis2, 73-2, 52ter, 72, 98 | miss | 157, 33, 23, 37, 143 | 2 | 1.00 |
-| Q03 | 8, 9, 10, 11 | 11, 13, 12, 8, 12bis | 1 | 8, 9, 10 | 1 | 0.75 |
-| Q04 | 5, 7 | 7, 89, 5, 94, 77 | 1 | 7, 157, 120, 75 | 1 | 0.50 |
-| Q05 | 12, 12 bis | 12, 146bis, 14, 12bis, 89 | 1 | 12, 12bis, 59, 23, 146bis | 1 | 1.00 |
-| Q06 | 6, 7 | 38, 7, 97, 67, 94 | 2 | 7, 6, 8 | 1 | 1.00 |
-| Q07 | 12 | 12bis, 146bis, 12, 66, 139 | 3 | 146bis, 12bis, 157, 14, 62 | miss | 0.00 |
-| Q08 | 12 | 73-2, 72, 12bis, 18, 89 | miss | 12, 14, 13, 157, 60 | 1 | 1.00 |
-| Q09 | 73-2, 73-3, 73-4 | 73, 19, 73-6, 36, 74 | miss | 73-4, 73-5, 5, 50, 6 | 1 | 0.33 |
-| Q11 | 39, 40, 41 | 50, 56bis3, 46, 55, 27 | miss | 39, 40, 50, 49, 46 | 1 | 0.67 |
-| Q12 | 68, 120 | 73-6, 56bis3, 89, 56bis4, 103 | miss | 68, 120, 72, 19 | 1 | 1.00 |
-| Q13 (AR) | 22 | 22, 31, 21, 23, 13 | 1 | 23, 157, 22 | 3 | 1.00 |
-| Q14 (AR) | 31 | 30, 31, 143, 54, 59 | 2 | 31, 32, 48 | 1 | 1.00 |
-| Q15 (AR) | 32 | 32, 31, 42, 64, 53 | 1 | 32, 31, 80 | 1 | 1.00 |
-| Q16 (AR) | 39 | 131, 39, 72, 41, 34 | 2 | 39, 49, 41, 52 | 1 | 1.00 |
-| Q17 (AR) | 84 | 2, 45, 84, 66, 27 | 3 | 84, 88, 80 | 1 | 1.00 |
+| Q01 | 33 | 37, 89, 33, 35, 31 | 3 | 33, 37, 38, 23, 36 | 1 | 1,00 |
+| Q02 | 33 | 56 bis 2, 73-2, 52 ter, 72, 98 | — | 157, 33, 23, 37, 143 | 2 | 1,00 |
+| Q03 | 8, 9, 10, 11 | 11, 13, 12, 8, 12 bis | 1 | 8, 9, 10 | 1 | 0,75 |
+| Q04 | 5, 7 | 7, 89, 5, 94, 77 | 1 | 7, 157, 120, 75 | 1 | 0,50 |
+| Q05 | 12, 12 bis | 12, 146 bis, 14, 12 bis, 89 | 1 | 12, 12 bis, 59, 23, 146 bis | 1 | 1,00 |
+| Q06 | 6, 7 | 38, 7, 97, 67, 94 | 2 | 7, 6, 8 | 1 | 1,00 |
+| Q07 | 12 | 12 bis, 146 bis, 12, 66, 139 | 3 | 146 bis, 12 bis, 157, 14, 62 | — | 0,00 |
+| Q08 | 12 | 73-2, 72, 12 bis, 18, 89 | — | 12, 14, 13, 157, 60 | 1 | 1,00 |
+| Q09 | 73-2, 73-3, 73-4 | 73, 19, 73-6, 36, 74 | — | 73-4, 73-5, 5, 50, 6 | 1 | 0,33 |
+| Q11 | 39, 40, 41 | 50, 56 bis 3, 46, 55, 27 | — | 39, 40, 50, 49, 46 | 1 | 0,67 |
+| Q12 | 68, 120 | 73-6, 56 bis 3, 89, 56 bis 4, 103 | — | 68, 120, 72, 19 | 1 | 1,00 |
+| Q13 (AR) | 22 | 22, 31, 21, 23, 13 | 1 | 23, 157, 22 | 3 | 1,00 |
+| Q14 (AR) | 31 | 30, 31, 143, 54, 59 | 2 | 31, 32, 48 | 1 | 1,00 |
+| Q15 (AR) | 32 | 32, 31, 42, 64, 53 | 1 | 32, 31, 80 | 1 | 1,00 |
+| Q16 (AR) | 39 | 131, 39, 72, 41, 34 | 2 | 39, 49, 41, 52 | 1 | 1,00 |
+| Q17 (AR) | 84 | 2, 45, 84, 66, 27 | 3 | 84, 88, 80 | 1 | 1,00 |
 
-"Rank" is the position of the first expected article in the top 5. Some semantic lists contain fewer than 5 articles because articles with the same number are merged before evaluation.
+« Rang » : position du premier article attendu (— : absent des 5 premiers). Certaines listes sémantiques ont moins de 5 articles, car un même article présent en français et en arabe n'est compté qu'une fois.
 
-### 5.3 Refusal of out-of-corpus questions (semantic)
+### 5.3 Refus des questions hors corpus
 
-Top-1 cosine scores:
+**Recherche sémantique** — score cosinus du 1er résultat :
 
-| Group | Questions | Min | Mean | Max |
+| Groupe | Questions | Min | Moyenne | Max |
 |---|---|---:|---:|---:|
-| Real questions | 16 | 0.541 (Q13) | 0.637 | 0.721 (Q14) |
-| HORS questions | 4 | 0.512 (Q19) | 0.553 | 0.595 (Q10) |
+| Questions réelles | 16 | 0,541 (Q13) | 0,637 | 0,721 (Q14) |
+| Questions hors corpus | 4 | 0,512 (Q19) | 0,553 | 0,595 (Q10) |
 
-| HORS question | Top-1 score | Article returned |
+| Question hors corpus | Score du 1er résultat | Article renvoyé |
 |---|---:|---|
-| Q10 (French labour law) | 0.595 | 68 |
-| Q18 (minimum wage in Tunisia) | 0.589 | 87 bis |
-| Q19 (divorce procedure) | 0.512 | 158 |
-| Q20 (retirement pension) | 0.515 | 41 |
+| Q10 (droit du travail français) | 0,595 | 68 |
+| Q18 (salaire minimum en Tunisie) | 0,589 | 87 bis |
+| Q19 (procédure de divorce) | 0,512 | 158 |
+| Q20 (pension de retraite) | 0,515 | 41 |
 
-| Threshold | HORS refused | Real questions refused by mistake |
+| Seuil sémantique | Hors corpus refusées | Questions réelles refusées à tort |
 |---|---:|---:|
-| 0.45 (used in the evaluated run) | 0 / 4 | 0 / 16 |
-| 0.53 (best value found by the calibration) | 2 / 4 | 0 / 16 |
-| about 0.60 (needed to refuse all 4) | 4 / 4 | 4 / 16 (Q03, Q07, Q08, Q13) |
+| 0,45 (utilisé pour l'évaluation) | 0 / 4 | 0 / 16 |
+| 0,53 (meilleure valeur trouvée) | 2 / 4 | 0 / 16 |
+| environ 0,60 (pour refuser les 4) | 4 / 4 | 4 / 16 (Q03, Q07, Q08, Q13) |
 
-The two groups overlap: Q10 and Q18 score higher (0.595, 0.589) than four real questions (Q03, Q07, Q08, Q13). No single threshold separates them cleanly.
+**BM25** (seuil 18 en français, 10 en arabe) : 3 / 4 questions hors corpus refusées, 0 / 16 refus à tort (`eval/run_eval.py`).
 
-### 5.4 Results by question language
+Dans les deux méthodes, les deux groupes se chevauchent : Q10 et Q18 obtiennent un score aussi élevé que des questions réelles, car elles sont proches du droit du travail (démission, salaire minimum). Aucun seuil ne les sépare parfaitement. Les seuils ont été choisis sur ces mêmes questions : les taux de refus sont donc optimistes.
 
-| Language | n | BM25 Hit@5 | BM25 Recall@5 | BM25 MRR | Semantic Hit@5 | Semantic Recall@5 | Semantic MRR |
+### 5.4 Résultats par langue de la question
+
+| Langue | n | BM25 Hit@5 | BM25 Recall@5 | BM25 MRR | Sém. Hit@5 | Sém. Recall@5 | Sém. MRR |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| French (Q01-Q09, Q11, Q12) | 11 | 0.5455 | 0.4545 | 0.3788 | 0.9091 | 0.7500 | 0.8636 |
-| Arabic (Q13-Q17) | 5 | 1.0000 | 1.0000 | 0.6667 | 1.0000 | 1.0000 | 0.8667 |
+| Français (Q01-Q09, Q11, Q12) | 11 | 0,5455 | 0,4545 | 0,3788 | 0,9091 | 0,7500 | 0,8636 |
+| Arabe (Q13-Q17) | 5 | 1,0000 | 1,0000 | 0,6667 | 1,0000 | 1,0000 | 0,8667 |
 
-## 6. Examples where the methods disagree
+## 6. Exemples où les méthodes diffèrent
 
-| Question | Reference | BM25 top-5 | Semantic top-5 | Comment |
+| Question | Référence | Top-5 BM25 | Top-5 sémantique | Commentaire |
 |---|---|---|---|---|
-| Q12 (resignation, notice period) | 68, 120 | 73-6, 56bis3, 89, 56bis4, 103 | 68, 120, 72, 19 | BM25 misses both articles; semantic finds both in ranks 1-2. The question describes a situation (3 years 4 months) rather than quoting the law's words. |
-| Q08 (version applicable at the date of facts) | 12 | 73-2, 72, 12bis, 18, 89 | 12, 14, 13, 157, 60 | BM25 is pulled towards dismissal articles; semantic finds article 12 at rank 1. |
-| Q11 (paid annual leave) | 39, 40, 41 | 50, 56bis3, 46, 55, 27 | 39, 40, 50, 49, 46 | BM25 misses all three; semantic finds 39 and 40 at ranks 1-2. |
-| Q07 (modification of article 12) | 12 | 12bis, 146bis, 12, 66, 139 | 146bis, 12bis, 157, 14, 62 | The only question where BM25 wins: semantic returns related articles (12 bis, 146 bis) but not article 12 itself. |
-| Q04 (hygiene and safety) | 5, 7 | 7, 89, 5, 94, 77 | 7, 157, 120, 75 | BM25 finds both articles (Recall 1.0); semantic finds only article 7 (Recall 0.5). |
-| Q13 (Arabic, repealed article 22) | 22 | 22, 31, 21, 23, 13 | 23, 157, 22 | BM25 ranks article 22 first; semantic ranks it third. |
+| Q12 (démission, préavis) | 68, 120 | 73-6, 56 bis 3, 89, 56 bis 4, 103 | 68, 120, 72, 19 | BM25 manque les deux articles ; la recherche sémantique les place aux rangs 1 et 2. La question décrit une situation (3 ans et 4 mois) au lieu de reprendre les mots de la loi. |
+| Q08 (version applicable à la date des faits) | 12 | 73-2, 72, 12 bis, 18, 89 | 12, 14, 13, 157, 60 | BM25 est attiré par les articles sur le licenciement ; la recherche sémantique trouve l'article 12 au rang 1. |
+| Q11 (congé annuel) | 39, 40, 41 | 50, 56 bis 3, 46, 55, 27 | 39, 40, 50, 49, 46 | BM25 manque les trois articles ; la recherche sémantique trouve 39 et 40 aux rangs 1 et 2. |
+| Q07 (modification de l'article 12) | 12 | 12 bis, 146 bis, 12, 66, 139 | 146 bis, 12 bis, 157, 14, 62 | Seule question où BM25 gagne : la recherche sémantique renvoie des articles voisins (12 bis, 146 bis), mais pas l'article 12. |
+| Q04 (hygiène et sécurité) | 5, 7 | 7, 89, 5, 94, 77 | 7, 157, 120, 75 | BM25 trouve les deux articles (Recall 1,0) ; la recherche sémantique ne trouve que l'article 7 (Recall 0,5). |
+| Q13 (arabe, article 22 abrogé) | 22 | 22, 31, 21, 23, 13 | 23, 157, 22 | BM25 classe l'article 22 en 1er ; la recherche sémantique en 3e. |
 
-## 7. Analysis
+## 7. Analyse
 
 ### 7.1 BM25
 
-- **Hit@5 = 68.75%**: at least one expected article in the top 5 for 11 of 16 questions.
-- **Recall@5 = 62.50%** and **MRR = 0.4687**: the first expected article is often not near the top.
-- BM25 retrieved none of the expected articles for Q02, Q08, Q09, Q11 and Q12. These are mostly French questions written as situations or in general terms, where the question words differ from the words of the article.
-- BM25 is strong when the question shares exact terms with the article (Q05, Q13, Q15 have the expected article at rank 1).
-- BM25 reached Hit@5 = 100% on the 5 Arabic questions. The reason (language of the indexed text) should be checked before drawing conclusions about Arabic.
+- **Hit@5 = 68,75 %** : au moins un article attendu dans les 5 premiers pour 11 questions sur 16.
+- **Recall@5 = 62,50 %** et **MRR = 0,4687** : le premier article attendu est souvent loin du haut de la liste.
+- BM25 ne retrouve aucun article attendu pour Q02, Q08, Q09, Q11 et Q12 : surtout des questions en français formulées comme des situations ou en termes généraux, dont les mots diffèrent de ceux de l'article.
+- BM25 est fort quand la question reprend les termes exacts de l'article (Q05, Q13, Q15 : article attendu au rang 1).
+- Hit@5 = 100 % sur les 5 questions en arabe. Ces questions sont courtes et reprennent les mots de l'article (et Q13 cite même le numéro « المادة 22 », qui est indexé) : ce résultat ne doit pas être généralisé à l'arabe.
 
-### 7.2 Semantic search
+### 7.2 Recherche sémantique
 
-- **Hit@5 = 93.75%**, **Recall@5 = 82.81%**, **MRR = 0.8646**, **Precision@5 = 26.25%**. Semantic search is higher than BM25 on all four metrics.
-- The expected article is at rank 1 for 13 of 16 questions (including all 5 Arabic questions except Q13).
-- The gain is largest on French questions: Hit@5 goes from 0.55 (BM25) to 0.91, and MRR from 0.38 to 0.86. The 5 questions that BM25 missed completely (Q02, Q08, Q09, Q11, Q12) are all found by semantic search.
-- The one complete miss is Q07, where semantic search returns related articles (12 bis, 146 bis) but not article 12.
-- Semantic search also found 1 of 3 expected articles for Q09 (Recall 0.33) and 1 of 2 for Q04 (Recall 0.50), so complete coverage of multi-article questions is still imperfect.
-- **Refusal:** the top-1 score alone does not separate out-of-corpus questions. Two HORS questions (Q10 and Q18) score as high as real questions, because they are close to labour law (resignation, minimum wage). The threshold of 0.53 refuses only 2 of 4 HORS questions with no false refusal. Refusing all 4 would also refuse 4 of 16 real questions.
+- **Hit@5 = 93,75 %**, **Recall@5 = 82,81 %**, **MRR = 0,8646**, **Precision@5 = 26,25 %** : meilleure que BM25 sur les quatre mesures.
+- L'article attendu est au rang 1 pour 13 questions sur 16 (dont toutes les questions arabes sauf Q13).
+- Le gain est le plus fort sur les questions en français : Hit@5 passe de 0,55 (BM25) à 0,91, et le MRR de 0,38 à 0,86. Les 5 questions complètement manquées par BM25 (Q02, Q08, Q09, Q11, Q12) sont toutes trouvées.
+- Seul échec complet : Q07, où des articles voisins (12 bis, 146 bis) sont renvoyés à la place de l'article 12.
+- Pour les questions à plusieurs articles, la couverture reste incomplète : 1 article sur 3 pour Q09 (Recall 0,33), 1 sur 2 pour Q04 (Recall 0,50).
+- **Refus :** le score du 1er résultat ne suffit pas à reconnaître une question hors corpus. Avec 0,53, 2 questions hors corpus sur 4 sont refusées, sans refus à tort ; refuser les 4 ferait aussi refuser 4 questions réelles sur 16.
 
-### 7.3 Main observation
+### 7.3 Observation principale
 
-On these 16 questions, semantic search (Recall@5 = 82.81%, MRR = 0.8646) is clearly better than BM25 (Recall@5 = 62.50%, MRR = 0.4687), mainly on French questions written as practical situations. BM25 remains better on a few questions with exact legal wording (Q04, Q07, Q13). The refusal of out-of-corpus questions is not solved by the threshold alone.
+Sur ces 16 questions, la recherche sémantique (Recall@5 = 82,81 %, MRR = 0,8646) est nettement meilleure que BM25 (Recall@5 = 62,50 %, MRR = 0,4687), surtout sur les questions en français formulées comme des cas pratiques. BM25 reste meilleur sur quelques questions qui reprennent la formulation exacte de la loi (Q04, Q07, Q13). Le refus des questions hors corpus n'est pas résolu par un seuil seul, pour aucune des deux méthodes.
 
-## 8. Limits
+## 8. Limites
 
-- Only 16 evaluated questions and 4 HORS questions: the figures are indicative and should not be generalized too broadly.
-- With 4 HORS questions, the threshold is a first estimate, not a reliable calibration.
-- Matching uses the article number only. If several entries of `articles.json` share the same number, they are merged before evaluation, so a result can be counted as correct without checking the text it comes from.
-- Precision@5 is limited by the number of reference articles (most questions have only one or two).
-- The quality of retrieval depends on the corrected legal text and the article splitting.
-- Arabic text extraction (PDF/OCR) can affect the results on Arabic questions.
-- Some reference articles are repealed or modified by other texts (for example article 22 in Q13), which are not all in the corpus.
+- Seulement 16 questions évaluées et 4 questions hors corpus : les chiffres sont indicatifs.
+- Avec 4 questions hors corpus, et des seuils choisis sur ces mêmes questions, la calibration est une première estimation.
+- La correspondance se fait sur le texte de loi et le numéro d'article : un article est compté comme trouvé en français ou en arabe.
+- La Precision@5 est limitée par le nombre d'articles de référence (un ou deux pour la plupart des questions).
+- La qualité de la recherche dépend du texte corrigé et du découpage en articles ; en arabe, de la qualité de l'OCR (3 articles manquants, erreurs de chiffres).
+- Certains articles de référence sont abrogés ou modifiés par des textes qui ne sont pas encore dans le corpus (par exemple l'article 22 pour Q13, abrogé par l'ordonnance 97-03).
 
-## 9. Conclusion and next steps
+## 9. Conclusion et suite
 
-- **Best method on our data:** semantic search (BGE-M3 + FAISS), with Hit@5 = 93.75%, Recall@5 = 82.81%, MRR = 0.8646, against 68.75%, 62.50% and 0.4687 for BM25.
-- **Refusal:** set `THRESHOLD = 0.53` in `semantic.py`, but add a second check for questions close to labour law (for example a verification of the country and legal domain in the question, or a check by the LLM).
-- **Proposal for Week 3:**
-  - test a hybrid search combining BM25 and semantic scores, since BM25 finds exact legal wording (Q04, Q07, Q13) where semantic search fails;
-  - add more HORS questions, especially ones close to labour law, to calibrate the threshold;
-  - check the article-number matching once the ordinances are added to the corpus.
+- **Méthode retenue :** la recherche sémantique (BGE-M3 + FAISS), avec Hit@5 = 93,75 %, Recall@5 = 82,81 %, MRR = 0,8646, contre 68,75 %, 62,50 % et 0,4687 pour BM25.
+- **Refus :** `THRESHOLD = 0,53` dans `semantic.py`, complété par une seconde vérification pour les questions proches du droit du travail (pays et domaine juridique de la question, ou vérification par le modèle de langage à l'étape de réponse).
+- **Pour la suite :**
+  - tester une recherche hybride combinant les scores BM25 et sémantique, car BM25 trouve la formulation exacte là où la recherche sémantique échoue (Q04, Q07, Q13) ;
+  - ajouter des questions hors corpus, surtout proches du droit du travail, pour calibrer le seuil ;
+  - atteindre au moins 30 questions (cahier des charges) ;
+  - vérifier la correspondance des numéros d'articles quand les ordonnances seront ajoutées au corpus.
 
 ---
 
-*AI used for: writing the structure of this document and the evaluation scripts, which were reviewed and tested by the authors.*
+*IA utilisée : aide à la structure de ce document, aux scripts d'évaluation et à la traduction en français ; résultats relus et vérifiés par l'équipe.*

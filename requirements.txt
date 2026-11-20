@@ -11,7 +11,7 @@ pillow
 # Nettoyage du texte
 ftfy
 
-# Recherche
+# Recherche (BM25 + sémantique)
 rank_bm25
 sentence-transformers
 faiss-cpu
@@ -22,13 +22,4 @@ groq
 python-dotenv
 
 # Interface
-<<<<<<< Updated upstream
 streamlit
-=======
-streamlit
-
-# Embedding
-sentence-transformers 
-faiss-cpu
-numpy
->>>>>>> Stashed changes
