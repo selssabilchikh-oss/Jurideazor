@@ -4,15 +4,17 @@ from pathlib import Path
 from sentence_transformers import SentenceTransformer
 
 BASE = Path(__file__).resolve().parents[2]
-arts = json.load(open("../../data/processed/articles.json", encoding="utf-8"))
+arts = json.load(open(BASE / "data/processed/articles.json", encoding="utf-8"))
 model = SentenceTransformer("BAAI/bge-m3")
 model.max_seq_length = 512
 
-# encode once, then reuse the saved file
+# encode once, reuse the saved file, recompute if it doesn't match the articles
 EMB = BASE / "data/processed/emb.npy"
-if EMB.exists():
-    emb = np.load(EMB)
-else:
+emb = np.load(EMB) if EMB.exists() else None
+
+if emb is None or len(emb) != len(arts):
+    if emb is not None:
+        print(f"emb.npy has {len(emb)} vectors but there are {len(arts)} articles: recomputing")
     emb = model.encode([a["contenu"] for a in arts],
                        normalize_embeddings=True, batch_size=8,
                        show_progress_bar=True).astype("float32")

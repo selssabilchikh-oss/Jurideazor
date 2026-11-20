@@ -22,4 +22,13 @@ groq
 python-dotenv
 
 # Interface
+<<<<<<< Updated upstream
 streamlit
+=======
+streamlit
+
+# Embedding
+sentence-transformers 
+faiss-cpu
+numpy
+>>>>>>> Stashed changes
