@@ -1064,7 +1064,8 @@
     "version": "1997",
     "langue": "fr",
     "statut": "en vigueur",
-    "abroge_par": null
+    "abroge_par": null,
+    "modifie_par": "Loi de finances pour 2015 (JO n° 78/2014), art. 89"
   },
   {
     "texte": "Loi 90-11",
@@ -1074,8 +1075,8 @@
     "contenu": "Le salaire national minimum garanti, prévu à l'article 87 ci-dessus, comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur.\n\n#",
     "version": "1997",
     "langue": "fr",
-    "statut": "en vigueur",
-    "abroge_par": null
+    "statut": "abrogé",
+    "abroge_par": "Loi de finances pour 2015 (JO n° 78/2014), art. 90"
   },
   {
     "texte": "Loi 90-11",
@@ -2890,7 +2891,8 @@
     "statut": "en vigueur",
     "abroge_par": null,
     "source": "JO n° 17/1990, édition arabe (OCR)",
-    "ocr_corrige": null
+    "ocr_corrige": null,
+    "modifie_par": "Loi de finances pour 2015 (JO n° 78/2014), art. 89"
   },
   {
     "texte": "Loi 90-11",
