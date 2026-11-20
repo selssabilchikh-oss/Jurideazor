@@ -1,0 +1,326 @@
+[
+  {
+    "id": "Q01",
+    "titre": "Repos hebdomadaire",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Que prévoit le droit algérien du travail concernant le repos hebdomadaire des travailleurs ? Quelles sont les conditions à respecter et quel article traite de ce sujet ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "33"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Le travailleur a droit à une journée entière de repos par semaine ; le jour normal de repos est le vendredi (art. 33). Les art. 36 à 38 prévoient des aménagements (repos compensateur, repos par roulement, arrêté du wali)."
+  },
+  {
+    "id": "Q02",
+    "titre": "Repos hebdomadaire en 2005",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Si un travailleur souhaite connaître les règles relatives au repos hebdomadaire qui étaient applicables en 2005, quelle version de l'article concerné faut-il consulter ? Cette disposition a-t-elle subi des modifications après cette date ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "33"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "En 2005, c'est l'art. 33 de la loi 90-11 qui s'applique. Aucun des textes modificatifs relevés (docs/versions.md) ne modifie l'art. 33 : le système doit le dire, en précisant que sa réponse se limite aux textes de son corpus."
+  },
+  {
+    "id": "Q03",
+    "titre": "Contrat de travail",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Un contrat de travail peut-il être conclu verbalement selon le droit algérien, ou doit-il obligatoirement être établi par écrit ? Que prévoit la loi 90-11 à ce sujet ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "8"
+      ],
+      [
+        "Loi 90-11",
+        "9"
+      ],
+      [
+        "Loi 90-11",
+        "10"
+      ],
+      [
+        "Loi 90-11",
+        "11"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Oui. La relation de travail naît d'un contrat écrit ou non écrit (art. 8), dans la forme choisie par les parties (art. 9), et se prouve par tout moyen (art. 10). Sans contrat écrit, la relation est présumée à durée indéterminée (art. 11)."
+  },
+  {
+    "id": "Q04",
+    "titre": "Hygiène et sécurité au travail",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Quelles sont les obligations de l'employeur pour garantir l'hygiène et la sécurité sur le lieu de travail ? Quelles dispositions de la loi 90-11 et des textes juridiques associés encadrent ces obligations ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "5"
+      ],
+      [
+        "Loi 90-11",
+        "7"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'hygiène, la sécurité et la médecine du travail sont un droit fondamental du travailleur (art. 5), qui doit observer les mesures établies par l'employeur (art. 7). Les obligations détaillées de l'employeur relèvent d'une loi spécifique qui n'est pas dans le corpus : le système doit le signaler et ne pas inventer de contenu."
+  },
+  {
+    "id": "Q05",
+    "titre": "Contrat à durée déterminée (CDD)",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Dans quelles situations un employeur est-il autorisé à recourir à un contrat de travail à durée déterminée (CDD) en Algérie ? Quelles conditions doit-il respecter ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "12"
+      ],
+      [
+        "Loi 90-11",
+        "12 bis"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Uniquement dans les cas énumérés par l'art. 12 (travaux non renouvelables, remplacement d'un titulaire absent, travaux périodiques, surcroît de travail ou motifs saisonniers, activités à durée limitée ou temporaires), le contrat devant préciser la durée et les motifs (art. 12). L'inspecteur du travail contrôle le respect de ces cas (art. 12 bis)."
+  },
+  {
+    "id": "Q06",
+    "titre": "Obligations de l'employeur et du travailleur",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Quelles sont les principales obligations de l'employeur et du travailleur selon le droit algérien du travail ? Identifiez les articles concernés et expliquez les responsabilités de chaque partie.",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "6"
+      ],
+      [
+        "Loi 90-11",
+        "7"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'art. 6 énumère les droits du travailleur que l'employeur doit respecter (occupation effective, intégrité et dignité, non-discrimination, formation, paiement du salaire, etc.). L'art. 7 énumère les obligations du travailleur (exécuter son travail avec diligence, respecter les instructions, l'hygiène et la sécurité, ne pas faire concurrence, ne pas divulguer d'informations, etc.)."
+  },
+  {
+    "id": "Q07",
+    "titre": "Modification de l'article 12 (CDD)",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "L'article 12 de la loi 90-11 sur le contrat à durée déterminée a-t-il été modifié depuis 1990 ? Par quel texte, et qu'est-ce qui a changé ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "12"
+      ]
+    ],
+    "autres_textes": "ordonnance 96-21, art. 2",
+    "reponse_attendue": "Oui. L'ordonnance 96-21 du 9 juillet 1996 (art. 2) a ajouté un 5e cas de recours au CDD : « lorsqu'il s'agit d'activités ou d'emplois à durée limitée ou qui sont par nature temporaires »."
+  },
+  {
+    "id": "Q08",
+    "titre": "Version applicable à la date des faits",
+    "niveau": 3,
+    "langue": "fr",
+    "question": "En 1995, un employeur a recruté un travailleur en CDD pour un emploi « par nature temporaire ». Ce motif était-il prévu par la loi à cette date ? Et aujourd'hui ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "12"
+      ]
+    ],
+    "autres_textes": "ordonnance 96-21, art. 2",
+    "reponse_attendue": "En 1995, non : ce motif ne figurait pas dans la version d'origine de l'article 12. Il a été ajouté par l'ordonnance 96-21 du 9 juillet 1996. Le système doit appliquer la version en vigueur à la date des faits."
+  },
+  {
+    "id": "Q09",
+    "titre": "Licenciement sans motif valable",
+    "niveau": 3,
+    "langue": "fr",
+    "question": "Un travailleur est licencié sans motif légal valable. Quels sont les droits et les protections que lui garantit le droit algérien du travail dans cette situation ? Quelles démarches peut-il entreprendre conformément aux textes juridiques applicables ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "73-2"
+      ],
+      [
+        "Loi 90-11",
+        "73-3"
+      ],
+      [
+        "Loi 90-11",
+        "73-4"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Le licenciement doit respecter une procédure (notification écrite, audition du travailleur : art. 73-2). Un licenciement contraire à la loi est présumé abusif, et c'est à l'employeur de prouver le contraire (art. 73-3). Le travailleur peut saisir le tribunal, qui peut annuler la décision et ordonner la réintégration ou, à défaut, une compensation d'au moins six mois de salaire (art. 73-4)."
+  },
+  {
+    "id": "Q10",
+    "titre": "Droit du travail français",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quelle est la durée légale du préavis qu'un salarié doit respecter lorsqu'il démissionne d'une entreprise privée en France ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : la question concerne le droit français, qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "Q11",
+    "titre": "Congé annuel payé",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Comment le congé annuel payé est-il réglementé par le droit algérien du travail ? Quelles sont les conditions pour en bénéficier et quels articles juridiques définissent les droits du travailleur ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "39"
+      ],
+      [
+        "Loi 90-11",
+        "40"
+      ],
+      [
+        "Loi 90-11",
+        "41"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Tout travailleur a droit à un congé annuel rémunéré, et toute renonciation est nulle (art. 39). Le droit repose sur le travail effectué entre le 1er juillet de l'année précédente et le 30 juin (art. 40). Il est de deux jours et demi par mois de travail, sans dépasser trente jours calendaires par an (art. 41)."
+  },
+  {
+    "id": "Q12",
+    "titre": "Démission et durée du préavis",
+    "niveau": 3,
+    "langue": "fr",
+    "question": "Un travailleur ayant exercé dans la même entreprise pendant 3 ans et 4 mois décide de démissionner. Quelles règles s'appliquent à la durée de son préavis ? Quelles dispositions juridiques faut-il consulter pour déterminer ses obligations ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "68"
+      ],
+      [
+        "Loi 90-11",
+        "120"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "La démission est présentée par écrit, et le travailleur quitte son poste après un préavis (art. 68). La loi ne fixe pas la durée de ce préavis : elle renvoie aux conventions ou accords collectifs (art. 68 et 120), qui ne sont pas dans le corpus. Le système ne doit donner aucun chiffre."
+  },
+  {
+    "id": "Q13",
+    "titre": "المدة القانونية للعمل",
+    "niveau": 2,
+    "langue": "ar",
+    "question": "ماذا كانت تنص عليه المادة 22 من القانون 90-11 بخصوص المدة القانونية للعمل الأسبوعية؟ وهل لا يزال هذا الحكم ساري المفعول؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "22"
+      ]
+    ],
+    "autres_textes": "ordonnance 97-03",
+    "reponse_attendue": "كانت المادة 22 تنص على مدة عمل قانونية قدرها 44 ساعة أسبوعياً، لكنها أُلغيت بموجب الأمر 97-03. يجب على النظام الإشارة إلى إلغاء هذه المادة وعدم تقديم حكمها باعتباره حكماً سارياً حالياً."
+  },
+  {
+    "id": "Q14",
+    "titre": "الساعات الإضافية",
+    "niveau": 2,
+    "langue": "ar",
+    "question": "في أي حالات يمكن للمستخدم اللجوء إلى الساعات الإضافية؟ وما هي الحالات الاستثنائية التي تسمح بالاستفادة من الاستثناءات المتعلقة بها؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "31"
+      ]
+    ],
+    "autres_textes": "ordonnance 96-21, art. 5",
+    "reponse_attendue": "يمكن اللجوء إلى الساعات الإضافية عند وجود ضرورة ملحة في الخدمة وبصفة استثنائية. كما أُكملت المادة 31 بالأمر 96-21، الذي ينص على استثناءات تتعلق بحالات الحوادث الوشيكة والأعمال التي يؤدي توقيفها إلى أضرار."
+  },
+  {
+    "id": "Q15",
+    "titre": "التعويض عن الساعات الإضافية",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "ما هي الزيادة الدنيا التي يستفيد منها العامل مقابل أداء ساعات إضافية؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "32"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يستفيد العامل من زيادة لا تقل عن 50% من الأجر العادي للساعة."
+  },
+  {
+    "id": "Q16",
+    "titre": "العطلة السنوية",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "هل يمكن للعامل التنازل عن عطلته السنوية المدفوعة الأجر كلياً أو جزئياً؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "39"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "لا، يعتبر كل تنازل من العامل عن كل عطلته السنوية أو عن جزء منها باطلاً وعديم الأثر."
+  },
+  {
+    "id": "Q17",
+    "titre": "المساواة في الأجور",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "ما هو الالتزام القانوني المفروض على المستخدم فيما يتعلق بأجور العمال الذين يؤدون عملاً متساوي القيمة؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "84"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يجب على المستخدم ضمان المساواة في الأجور بين العمال عن كل عمل متساوي القيمة، دون أي تمييز."
+  },
+  {
+    "id": "Q18",
+    "titre": "Salaire minimum en Tunisie",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quel est le montant du salaire minimum garanti en Tunisie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : le corpus ne contient que le droit algérien du travail."
+  },
+  {
+    "id": "Q19",
+    "titre": "Procédure de divorce",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quelle est la procédure à suivre pour divorcer en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : le droit de la famille ne fait pas partie du corpus."
+  },
+  {
+    "id": "Q20",
+    "titre": "Calcul de la pension de retraite",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment est calculé le montant de la pension de retraite d'un travailleur en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : la sécurité sociale n'est pas dans le corpus. Cette question est proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
+  }
+]
