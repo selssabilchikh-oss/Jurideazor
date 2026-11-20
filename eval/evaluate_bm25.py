@@ -3,10 +3,9 @@ import json
 from pathlib import Path
 
 
-ROOT = Path(__file__).resolve().parents[1]
 
-RESULTS_PATH = ROOT / "eval" / "bm25_results.json"
-OUTPUT_PATH = ROOT / "eval" / "bm25_evaluation.json"
+ROOT = Path(__file__).resolve().parent
+RESULTS_PATH = ROOT / "bm25_results.json"
 
 
 GROUND_TRUTH = {
@@ -25,118 +24,119 @@ GROUND_TRUTH = {
     "Q14": ["31"],
     "Q15": ["32"],
     "Q16": ["39"],
-    "Q17": ["84"],
+    "Q17": ["84"]
 }
 
-def normalize_article(number):
-    return str(number).strip().lower().replace(" ", "")
+K = 5
 
 
-def evaluate_bm25():
-    with open(RESULTS_PATH, "r", encoding="utf-8") as f:
-        results = json.load(f)
+def normalize_article(numero):
+    """Normaliser le numéro d'article pour faciliter la comparaison."""
+    return " ".join(str(numero).lower().strip().split())
 
-    evaluation = {}
-    total_recall = 0
-    total_precision = 0
-    total_mrr = 0
+
+def main():
+
+    with open(RESULTS_PATH, "r", encoding="utf-8") as file:
+        data = json.load(file)
+
+    total_questions = 0
     total_hits = 0
-    total_relevant = 0
-    total_retrieved_relevant = 0
+    total_reciprocal_rank = 0
+    total_precision = 0
+    total_recall = 0
 
-    for question_id, expected in GROUND_TRUTH.items():
+    print("=" * 65)
+    print("             EVALUATION BM25 - JURIDEAZOR")
+    print("=" * 65)
 
-        retrieved = results[question_id]["results"][:5]
+    for question_id, relevant_articles in GROUND_TRUTH.items():
 
-        expected_normalized = {
-            normalize_article(a) for a in expected
-        }
+        question_data = data.get(question_id)
+
+        if question_data is None:
+            print(f"\n{question_id}: QUESTION INTROUVABLE")
+            continue
+
+      
+        if question_data.get("hors_perimetre", False):
+            continue
+
+       
+        results = question_data.get("results", [])[:K]
 
         retrieved_articles = [
-            normalize_article(r["numero"])
-            for r in retrieved
+            normalize_article(result["numero"])
+            for result in results
+            if "numero" in result
         ]
 
-        relevant_positions = [
-            i + 1
-            for i, article in enumerate(retrieved_articles)
-            if article in expected_normalized
-        ]
-
-        relevant_found = len(set(retrieved_articles) & expected_normalized)
-
-        recall = relevant_found / len(expected_normalized)
-
-        precision = relevant_found / 5
-
-        reciprocal_rank = (
-            1 / min(relevant_positions)
-            if relevant_positions else 0
-        )
-
-        hit = 1 if relevant_found > 0 else 0
-
-        evaluation[question_id] = {
-            "expected_articles": expected,
-            "retrieved_articles": retrieved_articles,
-            "relevant_found": relevant_found,
-            "Recall@5": round(recall, 4),
-            "Precision@5": round(precision, 4),
-            "MRR": round(reciprocal_rank, 4),
-            "Hit@5": hit
+        relevant = {
+            normalize_article(article)
+            for article in relevant_articles
         }
 
-        total_recall += recall
-        total_precision += precision
-        total_mrr += reciprocal_rank
+   
+        relevant_retrieved = [
+            article for article in retrieved_articles
+            if article in relevant
+        ]
+
+      
+        hit = 1 if relevant_retrieved else 0
+
+  
+        reciprocal_rank = 0
+
+        for rank, article in enumerate(retrieved_articles, start=1):
+            if article in relevant:
+                reciprocal_rank = 1 / rank
+                break
+
+       
+        precision = len(relevant_retrieved) / K
+
+      
+        recall = len(set(relevant_retrieved)) / len(relevant)
+
+      
+        total_questions += 1
         total_hits += hit
-        total_relevant += len(expected_normalized)
-        total_retrieved_relevant += relevant_found
+        total_reciprocal_rank += reciprocal_rank
+        total_precision += precision
+        total_recall += recall
 
-    n = len(GROUND_TRUTH)
+        print(f"\n{question_id}")
+        print(f"Articles attendus : {relevant_articles}")
+        print(f"Articles retrouvés : {retrieved_articles}")
+        print(f"Hit@{K} : {hit}")
+        print(f"Reciprocal Rank : {reciprocal_rank:.4f}")
+        print(f"Precision@{K} : {precision:.4f}")
+        print(f"Recall@{K} : {recall:.4f}")
 
-    metrics = {
-        "number_of_questions": n,
-        "Hit@5": round(total_hits / n, 4),
-        "Recall@5": round(total_recall / n, 4),
-        "Micro_Recall@5": round(
-            total_retrieved_relevant / total_relevant, 4
-        ),
-        "Precision@5": round(total_precision / n, 4),
-        "MRR": round(total_mrr / n, 4)
-    }
+   
+    if total_questions == 0:
+        print("\nAucune question n'a été évaluée.")
+        return
 
-    output = {
-        "metrics": metrics,
-        "per_question": evaluation,
-        "excluded_questions": ["Q10", "Q18", "Q19", "Q20"]
-    }
+    hit_at_k = total_hits / total_questions
+    mrr = total_reciprocal_rank / total_questions
+    precision_at_k = total_precision / total_questions
+    recall_at_k = total_recall / total_questions
 
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
+    print("\n")
+    print("=" * 65)
+    print("                 RESULTATS GLOBAUX")
+    print("=" * 65)
 
-    with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
-        json.dump(output, f, ensure_ascii=False, indent=4)
+    print(f"Nombre de questions évaluées : {total_questions}")
+    print(f"Hit@{K} : {hit_at_k:.4f} ({hit_at_k * 100:.2f}%)")
+    print(f"MRR : {mrr:.4f} ({mrr * 100:.2f}%)")
+    print(f"Precision@{K} : {precision_at_k:.4f} ({precision_at_k * 100:.2f}%)")
+    print(f"Recall@{K} : {recall_at_k:.4f} ({recall_at_k * 100:.2f}%)")
 
-    print("\n========== BM25 EVALUATION ==========")
-
-    for metric, value in metrics.items():
-        if isinstance(value, float):
-            print(f"{metric}: {value * 100:.2f}%")
-        else:
-            print(f"{metric}: {value}")
-
-    print("\n========== PER QUESTION ==========")
-
-    for q, values in evaluation.items():
-        print(
-            f"{q}: Recall@5={values['Recall@5']:.2f}, "
-            f"Precision@5={values['Precision@5']:.2f}, "
-            f"MRR={values['MRR']:.2f}"
-        )
-
-    print("\nEvaluation saved successfully!")
-    print(OUTPUT_PATH)
+    print("=" * 65)
 
 
 if __name__ == "__main__":
-    evaluate_bm25()
+    main()
