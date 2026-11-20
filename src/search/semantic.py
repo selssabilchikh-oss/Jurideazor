@@ -23,13 +23,13 @@ if emb is None or len(emb) != len(arts):
 index = faiss.IndexFlatIP(emb.shape[1])   # inner product = cosine
 index.add(emb)
 
-THRESHOLD = 0.45   # replace with your calibrated value
+THRESHOLD = 0.53   # calibré sur Q10, Q18, Q19, Q20 (voir docs/recherche.md)
 
-def search(question, k=5):
+def search(question, k=5, seuil=True):
     q = model.encode([question], normalize_embeddings=True).astype("float32")
     scores, ids = index.search(q, k)
-    if scores[0][0] < THRESHOLD:
-        return []                          # refusal: out of corpus
+    if seuil and scores[0][0] < THRESHOLD:
+        return []                          # refusal: out of corpus                          # refusal: out of corpus
     return [(arts[i]["texte"], arts[i]["numero"], float(s))
             for i, s in zip(ids[0], scores[0])]
 
