@@ -222,3 +222,7 @@ __marimo__/
 # Jurideazor
 .env
 data/raw/
+# Résultats générés par les scripts
+eval/bm25_results.json
+eval/bm25_evaluation.json
+eval/resultats/
