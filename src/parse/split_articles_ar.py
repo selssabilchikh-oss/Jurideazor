@@ -2,7 +2,8 @@
 et ajout des fiches à data/processed/articles.json (langue = "ar").
 
 Usage (racine du dépôt) :
-    python src/parse/split_articles_ar.py data/processed/ar/loi_90_11_ar.txt
+    python src/parse/split_articles_ar.py LECTURE1.txt [LECTURE2.txt ...]
+    La 1re lecture OCR est la principale ; les suivantes comblent les articles manquants.
 
 - Tolère les erreurs d'OCR sur le mot « المادة » (الملدة, لملدة, | المادة...)
 - Corrige un numéro d'article quand il casse la suite (ex. 38 entre 27 et 29 -> 28)
@@ -19,7 +20,10 @@ BASE = Path(__file__).resolve().parents[2]
 ARTICLES = BASE / "data/processed/articles.json"
 
 ENTETE = re.compile(
-    r"(?m)^[\s‏|'\"“\d]*?ا?ل?م[اـلأح]{0,2}ل?ا?دة\s+([0-9٠-٩/]+|الأولى)\s*[:؛.]+")
+    # début de ligne : quelques signes parasites de l'OCR (« : », « | », « ‏. »)
+    # ou une lettre isolée (« ش ») avant « المادة »
+    r"(?m)^[^\nء-ي]{0,6}(?:[ء-ي]\s+)?"
+    r"ا?ل?م[اـلأح]{0,2}ل?ا?دة\s+([0-9٠-٩/]+|الأولى)\s*[:؛.]+")
 BRUIT = re.compile(
     r"^=+ Page \d+ =+$|الجريدة\s+الرسمية|العدد\s*17|عام\s+1410|^\s*\d{1,4}\s*$|^<<")
 CHAPITRE = re.compile(r"^[\s‏|.]*((?:الباب|الفصل)\.?\s+\S+)")
@@ -82,8 +86,17 @@ def decouper(texte):
 
 
 if __name__ == "__main__":
-    src = Path(sys.argv[1] if len(sys.argv) > 1 else BASE / "data/processed/ar/loi_90_11_ar.txt")
-    fiches = decouper(src.read_text(encoding="utf-8"))
+    # plusieurs lectures OCR possibles : la première est la principale,
+    # les suivantes complètent les articles manquants (numéro lu sans correction seulement)
+    sources = [Path(s) for s in sys.argv[1:]] or [BASE / "data/processed/ar/loi_90_11_ar.txt"]
+    retenues, origine = {}, {}
+    for i, src in enumerate(sources):
+        for f in decouper(src.read_text(encoding="utf-8")):
+            n = f["numero"]
+            if n in retenues or (i > 0 and f["ocr_corrige"]):
+                continue
+            retenues[n], origine[n] = f, src.name
+    fiches = sorted(retenues.values(), key=lambda f: int(f["numero"]))
 
     arts = json.loads(ARTICLES.read_text(encoding="utf-8"))
     arts = [a for a in arts if not (a.get("texte") == "Loi 90-11" and a.get("langue") == "ar")]
@@ -100,15 +113,18 @@ if __name__ == "__main__":
             "langue": "ar",
             "statut": a_fr.get("statut", "en vigueur"),
             "abroge_par": a_fr.get("abroge_par"),
-            "source": "JO n° 17/1990, édition arabe (OCR)",
+            "modifie_par": a_fr.get("modifie_par"),
+            "source": f"JO n° 17/1990, édition arabe (OCR : {origine[f['numero']]})",
             "ocr_corrige": f["ocr_corrige"],
         })
     ARTICLES.write_text(json.dumps(arts, ensure_ascii=False, indent=2), encoding="utf-8")
 
     nums = {int(f["numero"]) for f in fiches}
-    manquants = [i for i in range(1, 158) if i not in nums]   # art. 158 = fin du texte
+    manquants = [i for i in range(1, 159) if i not in nums]
     corriges = [(f["numero"], f["ocr_corrige"]) for f in fiches if f["ocr_corrige"]]
-    print(f"Articles arabes extraits : {len(fiches)} (texte d'origine : 1 à 158)")
+    par_source = {s.name: sum(1 for v in origine.values() if v == s.name) for s in sources}
+    print(f"Articles arabes extraits : {len(fiches)} / 158")
+    print(f"Par lecture OCR          : {par_source}")
     print(f"Numéros corrigés         : {corriges or 'aucun'}")
     print(f"Articles manquants       : {manquants or 'aucun'}")
     print(f"Total articles.json      : {len(arts)}")
