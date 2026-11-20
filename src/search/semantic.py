@@ -9,7 +9,7 @@ model = SentenceTransformer("BAAI/bge-m3")
 model.max_seq_length = 512
 
 # encode once, then reuse the saved file
-EMB = BASE / "data/processed/emb_temp.npy"
+EMB = BASE / "data/processed/emb.npy"
 if EMB.exists():
     emb = np.load(EMB)
 else:
