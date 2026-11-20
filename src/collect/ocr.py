@@ -25,6 +25,8 @@ def ocr_pages(pdf_path, first, last, lang="fra", dpi=300, colonnes=False):
             w, h = img.size
             haut = int(h * 0.055)                # en-tête : n° du JO + date
             morceaux = [img.crop((0, haut, w // 2, h)), img.crop((w // 2, haut, w, h))]
+            if lang.startswith("ara"):            # l'arabe se lit de droite à gauche :
+                morceaux.reverse()                # colonne de droite d'abord
             config = "--psm 6"                   # un bloc de texte, lu de haut en bas
         else:
             morceaux, config = [img], "--psm 3"
