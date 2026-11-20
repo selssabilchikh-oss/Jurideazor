@@ -13,9 +13,12 @@ ftfy
 
 # Recherche
 rank_bm25
+sentence-transformers
+faiss-cpu
+numpy
 
-# Modèle de langage (Gemini)
-google-genai
+# Modèle de langage commun (Groq, openai/gpt-oss-120b)
+groq
 python-dotenv
 
 # Interface
