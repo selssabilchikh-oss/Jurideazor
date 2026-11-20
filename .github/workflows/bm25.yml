@@ -25,3 +25,9 @@ jobs:
 
       - name: Run BM25
         run: python src/search/bm25.py
+
+      - name: Upload BM25 results
+        uses: actions/upload-artifact@v4
+        with:
+          name: bm25-results
+          path: eval/bm25_results.json
