@@ -12,137 +12,46 @@ from rank_bm25 import BM25Okapi
 ROOT = Path(__file__).resolve().parents[2]
 
 ARTICLES_PATH = ROOT / "data" / "processed" / "articles.json"
+QUESTIONS_PATH = ROOT / "eval" / "questions.json"
 OUTPUT_PATH = ROOT / "eval" / "bm25_results.json"
 
 TOP_K = 5
 
 
 
-
-QUESTIONS = {
-    "Q01": {
-        "langue": "fr",
-        "question": "Que prévoit le droit algérien du travail concernant le repos hebdomadaire ?",
-        "query": "repos hebdomadaire travailleur durée conditions repos légal"
-    },
-    "Q02": {
-        "langue": "fr",
-        "question": "Quelles règles relatives au repos hebdomadaire étaient applicables en 2005 ?",
-        "query": "repos hebdomadaire version historique année 2005 modification"
-    },
-    "Q03": {
-        "langue": "fr",
-        "question": "Un contrat de travail peut-il être conclu verbalement ?",
-        "query": "contrat travail écrit non écrit relation preuve contrat"
-    },
-    "Q04": {
-        "langue": "fr",
-        "question": "Quelles sont les obligations de l'employeur concernant l'hygiène et la sécurité ?",
-        "query": "employeur obligations hygiène sécurité médecine prévention travail"
-    },
-    "Q05": {
-        "langue": "fr",
-        "question": "Dans quelles situations un employeur peut-il recourir à un CDD ?",
-        "query": "contrat durée déterminée CDD remplacement travail saisonnier conditions"
-    },
-    "Q06": {
-        "langue": "fr",
-        "question": "Quelles sont les principales obligations de l'employeur et du travailleur ?",
-        "query": "obligations employeur travailleur responsabilités relation travail"
-    },
-    "Q07": {
-        "langue": "fr",
-        "question": "Comment retrouver la version actuellement applicable d'un article modifié ?",
-        "query": "modification loi textes modificatifs version article applicable"
-    },
-    "Q08": {
-        "langue": "fr",
-        "question": "Quelle version d'un article faut-il appliquer à la date des faits ?",
-        "query": "ancienne version article modification législative date application"
-    },
-    "Q09": {
-        "langue": "fr",
-        "question": "Quels sont les droits d'un travailleur licencié sans motif valable ?",
-        "query": "licenciement abusif motif valable droits travailleur réintégration indemnisation"
-    },
-    "Q10": {
-        "langue": "fr",
-        "question": "Quelle est la durée légale du préavis de démission en France ?",
-        "query": "droit français durée préavis démission salarié entreprise privée",
-        "hors_perimetre": True
-    },
-    "Q11": {
-        "langue": "fr",
-        "question": "Comment le congé annuel payé est-il réglementé ?",
-        "query": "congé annuel payé durée conditions droit travailleur"
-    },
-    "Q12": {
-        "langue": "fr",
-        "question": "Quelles règles s'appliquent au préavis après trois ans et quatre mois de travail ?",
-        "query": "démission durée préavis ancienneté conventions accords collectifs"
-    },
-    "Q13": {
-        "langue": "ar",
-        "question": "ماذا كانت تنص عليه المادة 22 بخصوص مدة العمل الأسبوعية؟",
-        "query": "المادة 22 المدة القانونية للعمل أربع وأربعون 44 ساعة أسبوعيا إلغاء الأمر 97-03"
-    },
-    "Q14": {
-        "langue": "ar",
-        "question": "في أي حالات يمكن اللجوء إلى الساعات الإضافية؟",
-        "query": "الساعات الإضافية الضرورة الملحة الخدمة بصفة استثنائية الحوادث الأعمال المستعجلة"
-    },
-    "Q15": {
-        "langue": "ar",
-        "question": "ما هي الزيادة الدنيا مقابل أداء ساعات إضافية؟",
-        "query": "الزيادة الساعات الإضافية خمسون بالمائة 50 بالمائة الأجر العادي"
-    },
-    "Q16": {
-        "langue": "ar",
-        "question": "هل يمكن للعامل التنازل عن عطلته السنوية المدفوعة الأجر؟",
-        "query": "العطلة السنوية المدفوعة الأجر التنازل كليا جزئيا باطل"
-    },
-    "Q17": {
-        "langue": "ar",
-        "question": "ما هو الالتزام المتعلق بالمساواة في الأجور عن العمل المتساوي القيمة؟",
-        "query": "المساواة في الأجور العمال عمل متساوي القيمة دون تمييز"
-    }
-}
-
-
-
-
 def normalize_text(text):
+
+    if not text:
+        return ""
 
     text = str(text).lower()
 
-  
-    text = unicodedata.normalize("NFKC", text)
-
-   
-    text = re.sub(r"[\u064B-\u065F\u0670ـ]", "", text)
-
-   
-    text = text.translate(str.maketrans({
-        "أ": "ا",
-        "إ": "ا",
-        "آ": "ا",
-        "ى": "ي",
-        "ة": "ه",
-        "ؤ": "و",
-        "ئ": "ي"
-    }))
-
-  
-    text = unicodedata.normalize("NFKD", text)
+    text = unicodedata.normalize("NFD", text)
     text = "".join(
-        c for c in text
-        if not unicodedata.combining(c)
+        char for char in text
+        if unicodedata.category(char) != "Mn"
     )
 
- 
-    tokens = re.findall(r"\w+", text, flags=re.UNICODE)
+  
+    text = re.sub(r"[ًٌٍَُِّْـ]", "", text)
+    text = re.sub(r"[أإآٱ]", "ا", text)
+    text = re.sub(r"ى", "ي", text)
+    text = re.sub(r"ة", "ه", text)
 
-    return tokens
+  
+    text = re.sub(r"[^\w\s]", " ", text)
+
+ 
+    text = re.sub(r"\s+", " ", text).strip()
+
+    return text
+
+
+def tokenize(text):
+
+    normalized = normalize_text(text)
+
+    return normalized.split()
 
 
 
@@ -151,15 +60,18 @@ def load_articles():
 
     if not ARTICLES_PATH.exists():
         raise FileNotFoundError(
-            f"File not found: {ARTICLES_PATH}"
+            f"Articles file not found: {ARTICLES_PATH}"
         )
 
     with open(ARTICLES_PATH, "r", encoding="utf-8") as f:
         articles = json.load(f)
 
     if not isinstance(articles, list):
-        raise ValueError("articles.json must contain a JSON list")
+        raise ValueError(
+            "articles.json must contain a JSON list"
+        )
 
+  
     articles = [
         article for article in articles
         if article.get("contenu")
@@ -172,58 +84,109 @@ def load_articles():
 
 
 
+def load_questions():
+
+    if not QUESTIONS_PATH.exists():
+        raise FileNotFoundError(
+            f"Questions file not found: {QUESTIONS_PATH}"
+        )
+
+    with open(QUESTIONS_PATH, "r", encoding="utf-8") as f:
+        questions = json.load(f)
+
+    if not isinstance(questions, list):
+        raise ValueError(
+            "questions.json must contain a JSON list"
+        )
+
+    questions_dict = {}
+
+    for q in questions:
+
+        question_id = q["id"]
+
+        questions_dict[question_id] = {
+            "langue": q["langue"],
+            "question": q["question"],
+            "query": q.get("query") or q["question"],
+            "hors_perimetre": q.get("niveau") == "hors"
+        }
+
+    print(f"Total questions loaded: {len(questions_dict)}")
+
+    return questions_dict
+
+
+
+
 def build_bm25(articles):
 
-    documents = []
+    tokenized_corpus = []
 
     for article in articles:
 
+     
         text = " ".join([
-            str(article.get("texte") or ""),
-            str(article.get("numero") or ""),
-            str(article.get("titre") or ""),
-            str(article.get("chapitre") or ""),
-            str(article.get("contenu") or "")
+            str(article.get("texte", "")),
+            str(article.get("numero", "")),
+            str(article.get("titre", "")),
+            str(article.get("chapitre", "")),
+            str(article.get("contenu", ""))
         ])
 
-        documents.append(normalize_text(text))
+        tokens = tokenize(text)
 
-    return BM25Okapi(documents)
+        tokenized_corpus.append(tokens)
+
+    bm25 = BM25Okapi(tokenized_corpus)
+
+    return bm25
 
 
 
 
 def search_articles(question_data, articles):
 
+    langue = question_data["langue"]
+    query = question_data["query"]
+
  
     language_articles = [
         article for article in articles
-        if article.get("langue") == question_data["langue"]
-        and article.get("contenu")
+        if article.get("langue") == langue
     ]
 
+   
     if not language_articles:
+
+        print(f"No articles found for language: {langue}")
+
         return []
 
+    
     bm25 = build_bm25(language_articles)
 
-    query_tokens = normalize_text(question_data["query"])
+  
+    query_tokens = tokenize(query)
 
+ 
     scores = bm25.get_scores(query_tokens)
 
+   
     ranked_indices = sorted(
         range(len(scores)),
         key=lambda i: scores[i],
         reverse=True
-    )
+    )[:TOP_K]
 
     results = []
 
-    for index in ranked_indices[:TOP_K]:
+    for rank, index in enumerate(ranked_indices, start=1):
 
         article = language_articles[index]
 
-        results.append({
+        result = {
+            "rank": rank,
             "texte": article.get("texte"),
             "numero": article.get("numero"),
             "titre": article.get("titre"),
@@ -234,7 +197,9 @@ def search_articles(question_data, articles):
             "statut": article.get("statut"),
             "abroge_par": article.get("abroge_par"),
             "bm25_score": round(float(scores[index]), 4)
-        })
+        }
+
+        results.append(result)
 
     return results
 
@@ -243,44 +208,62 @@ def search_articles(question_data, articles):
 
 def main():
 
+    print("\n========== JURIDEAZOR - BM25 SEARCH ==========\n")
+
+  
     articles = load_articles()
+    questions = load_questions()
 
     all_results = {}
 
-    print("\n===================================")
-    print("JURIDEAZOR - BM25 SEARCH")
-    print("===================================")
+   
+    for question_id, question_data in questions.items():
 
-    for question_id, question_data in QUESTIONS.items():
+        print("\n--------------------------------------------")
+        print(f"Question: {question_id}")
+        print(f"Language: {question_data['langue']}")
+        print(f"Question: {question_data['question']}")
 
-        results = search_articles(question_data, articles)
+       
+        results = search_articles(
+            question_data,
+            articles
+        )
 
         all_results[question_id] = {
             "question": question_data["question"],
-            "query": question_data["query"],
             "langue": question_data["langue"],
-            "hors_perimetre": question_data.get(
-                "hors_perimetre", False
-            ),
-            "top_5": results
+            "hors_perimetre": question_data["hors_perimetre"],
+            "results": results
         }
 
-        print(f"\n{question_id}: {question_data['question']}")
+      
+        if question_data["hors_perimetre"]:
+            print("Status: OUT OF SCOPE")
 
-        for rank, result in enumerate(results, start=1):
+        elif results:
+            print(f"Top-{TOP_K} articles:")
 
-            print(
-                f"Rank {rank} | "
-                f"{result['texte']} | "
-                f"Article {result['numero']} | "
-                f"Score: {result['bm25_score']} | "
-                f"Status: {result['statut']}"
-            )
+            for result in results:
+                print(
+                    f"Rank {result['rank']} | "
+                    f"{result['texte']} - "
+                    f"Article {result['numero']} | "
+                    f"Score: {result['bm25_score']}"
+                )
+
+        else:
+            print("No results found.")
+
+    # Create output directory if necessary
+    OUTPUT_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
     
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
+
         json.dump(
             all_results,
             f,
@@ -288,10 +271,12 @@ def main():
             indent=4
         )
 
-    print("\n===================================")
-    print("BM25 SEARCH COMPLETED")
-    print(f"Results saved: {OUTPUT_PATH}")
-    print("===================================")
+    print("\n============================================")
+    print("BM25 SEARCH COMPLETED SUCCESSFULLY")
+    print(f"Total questions processed: {len(all_results)}")
+    print(f"Results saved to: {OUTPUT_PATH}")
+    print("============================================\n")
+
 
 
 if __name__ == "__main__":
