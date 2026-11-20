@@ -255,7 +255,7 @@ def main():
         else:
             print("No results found.")
 
-    # Create output directory if necessary
+
     OUTPUT_PATH.parent.mkdir(
         parents=True,
         exist_ok=True
@@ -277,6 +277,49 @@ def main():
     print(f"Results saved to: {OUTPUT_PATH}")
     print("============================================\n")
 
+
+
+SEUIL = {"fr": 18.0, "ar": 10.0}
+
+_INDEX = {}
+
+
+def _langue(question):
+    return "ar" if re.search(r"[؀-ۿ]", question) else "fr"
+
+
+def _index(langue):
+    """Construit l'index BM25 d'une langue une seule fois."""
+    if langue not in _INDEX:
+        arts = [
+            a for a in json.loads(
+                ARTICLES_PATH.read_text(encoding="utf-8")
+            )
+            if a.get("contenu") and a.get("langue") == langue
+        ]
+        _INDEX[langue] = (arts, build_bm25(arts))
+    return _INDEX[langue]
+
+
+def search(question, k=5, seuil=True):
+    """Retourne [(texte, numero, score), ...] du meilleur au moins bon.
+    seuil=True : liste vide si la question est jugée hors corpus."""
+    langue = _langue(question)
+    arts, bm25 = _index(langue)
+    scores = bm25.get_scores(tokenize(question))
+    ordre = sorted(
+        range(len(scores)),
+        key=lambda i: scores[i],
+        reverse=True
+    )[:k]
+
+    if seuil and (not ordre or scores[ordre[0]] < SEUIL[langue]):
+        return []
+
+    return [
+        (arts[i]["texte"], arts[i]["numero"], float(scores[i]))
+        for i in ordre
+    ]
 
 
 if __name__ == "__main__":
