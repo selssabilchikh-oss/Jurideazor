@@ -1,0 +1,27 @@
+
+name: BM25
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/bm25
+
+jobs:
+  run-bm25:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependency
+        run: pip install rank_bm25
+
+      - name: Run BM25
+        run: python src/search/bm25.py
