@@ -77,5 +77,12 @@ Résultats dans `data/processed/ar/`.
 - Erreurs fréquentes : chiffres inversés ou perdus (`11-90` au lieu de `90-11`), points des lettres
   (`سئة` au lieu de `سنة`).
 
+#### Mesure manuelle du taux d'erreur
+
+j'ai compare 5 ligne de la page 8 du pdf avec de ocr mot a mot 
+les mots :45 faux: 2 taux :4.4%
+nombre : 7 faux: 1 taux: 14.3%
+les nombres sont 3 fois plus souvent faux que les mots , alors que ce sont les informations les plus importants 
+
 **Conclusion :** le texte arabe est utile pour la recherche par mots, mais **les chiffres ne sont pas fiables**.
 Pour citer un article, il faut s'appuyer sur la version française ou vérifier dans le PDF.
