@@ -79,3 +79,34 @@ Résultats dans `data/processed/ar/`.
 
 **Conclusion :** le texte arabe est utile pour la recherche par mots, mais **les chiffres ne sont pas fiables**.
 Pour citer un article, il faut s'appuyer sur la version française ou vérifier dans le PDF.
+
+
+## 6. Collecte rejouable : preuve (semaine 3)
+
+**Test fait le 24/11/2026.** Les 10 PDF ont été supprimés de `data/raw/pdf/`, puis le script a été lancé 2 fois
+avec les mêmes commandes :
+
+```bash
+python src/collect/download_jo.py --annee 1990 --numeros 17 --langue ar
+python src/collect/download_jo.py --annee 1991 --numeros 68
+python src/collect/download_jo.py --annee 1994 --numeros 20 34
+python src/collect/download_jo.py --annee 1996 --numeros 43
+python src/collect/download_jo.py --annee 1996 --numeros 43 --langue ar
+python src/collect/download_jo.py --annee 1997 --numeros 3
+python src/collect/download_jo.py --annee 2022 --numeros 49
+python src/collect/download_jo.py --annee 2026 --numeros 76 77
+```
+
+| | 1er lancement | 2e lancement |
+|---|---|---|
+| PDF téléchargés | 10 (`[telechargement]`) | 0 (`[deja present]` × 10) |
+| Fiches dans `jo_metadata.json` | 10 | 10 |
+| Fiches avec `url_source` | 10 | 10 |
+
+**Résultat :** la collecte peut être relancée **sans doublons**, et chaque JO garde le lien vers son PDF sur JORADP.
+
+**Ce que j'ai observé :** le PDF du JO n° 77 de 2026 a changé sur le site entre le 11/11 et le 24/11
+(270 672 → 303 462 octets). Le script l'a vu grâce à l'empreinte SHA-256 : il a mis à jour la fiche existante
+au lieu d'en créer une nouvelle.
+
+**Limite :** l'ancienne version du PDF est remplacée, on ne garde pas l'historique des versions d'un même PDF.
