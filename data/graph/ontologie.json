@@ -1,0 +1,233 @@
+{
+  "version": "1.0",
+  "description": "Ontologie minimale du graphe Jurideazor (voir docs/ontologie.md)",
+  "classes": {
+    "Texte": {
+      "id": "^(const|loi|ord|dl|lf|dp|de|arr|circ):[0-9A-Za-z-]+$",
+      "obligatoires": [
+        "id",
+        "type",
+        "numero",
+        "date",
+        "rang"
+      ],
+      "facultatifs": [
+        "jo",
+        "titre",
+        "lien_source"
+      ]
+    },
+    "Article": {
+      "id": "^(const|loi|ord|dl|lf|dp|de|arr|circ):[0-9A-Za-z-]+/art:[0-9]+(-[0-9]+)?( (bis|ter|quater)( [0-9]+)?)?$",
+      "obligatoires": [
+        "id",
+        "texte",
+        "numero",
+        "statut"
+      ],
+      "facultatifs": [
+        "titre",
+        "chapitre"
+      ],
+      "valeurs": {
+        "statut": [
+          "en vigueur",
+          "abrogé"
+        ]
+      }
+    },
+    "Version": {
+      "id": "^.+/art:.+/v:[0-9]{4}/(fr|ar)$",
+      "obligatoires": [
+        "id",
+        "article",
+        "langue",
+        "edition",
+        "contenu",
+        "relu"
+      ],
+      "facultatifs": [
+        "source"
+      ],
+      "valeurs": {
+        "langue": [
+          "fr",
+          "ar"
+        ]
+      }
+    },
+    "Notion": {
+      "id": "^notion:[a-z_]+$",
+      "obligatoires": [
+        "id",
+        "libelle_fr"
+      ],
+      "facultatifs": [
+        "libelle_ar"
+      ]
+    }
+  },
+  "relations": {
+    "contient": {
+      "de": [
+        "Texte"
+      ],
+      "vers": [
+        "Article"
+      ],
+      "attributs": []
+    },
+    "a_version": {
+      "de": [
+        "Article"
+      ],
+      "vers": [
+        "Version"
+      ],
+      "attributs": []
+    },
+    "modifie": {
+      "de": [
+        "Article",
+        "Texte"
+      ],
+      "vers": [
+        "Article"
+      ],
+      "attributs": [
+        "date",
+        "jo"
+      ]
+    },
+    "ajoute": {
+      "de": [
+        "Article",
+        "Texte"
+      ],
+      "vers": [
+        "Article"
+      ],
+      "attributs": [
+        "date",
+        "jo"
+      ]
+    },
+    "abroge": {
+      "de": [
+        "Article",
+        "Texte"
+      ],
+      "vers": [
+        "Article",
+        "Texte"
+      ],
+      "attributs": [
+        "date",
+        "jo"
+      ]
+    },
+    "applique": {
+      "de": [
+        "Texte"
+      ],
+      "vers": [
+        "Article"
+      ],
+      "attributs": [
+        "date",
+        "jo"
+      ]
+    },
+    "renvoie_a": {
+      "de": [
+        "Article"
+      ],
+      "vers": [
+        "Article"
+      ],
+      "attributs": []
+    },
+    "concerne": {
+      "de": [
+        "Article"
+      ],
+      "vers": [
+        "Notion"
+      ],
+      "attributs": []
+    }
+  },
+  "regles": [
+    "chaque relation relie deux noeuds existants, avec les classes autorisées",
+    "chaque article abrogé reçoit au moins une relation abroge (sur lui ou sur son texte)",
+    "modifie, ajoute, abroge et applique ont une date",
+    "un texte ne modifie ni n'abroge un texte de rang supérieur",
+    "pas de relation d'un article vers lui-même"
+  ],
+  "rangs": {
+    "constitution": 1,
+    "loi": 2,
+    "ordonnance": 2,
+    "décret législatif": 2,
+    "loi de finances": 2,
+    "décret présidentiel": 3,
+    "décret exécutif": 3,
+    "arrêté": 4,
+    "circulaire": 5,
+    "instruction": 5
+  },
+  "prefixes": {
+    "const": "constitution",
+    "loi": "loi",
+    "ord": "ordonnance",
+    "dl": "décret législatif",
+    "lf": "loi de finances",
+    "dp": "décret présidentiel",
+    "de": "décret exécutif",
+    "arr": "arrêté",
+    "circ": "circulaire"
+  },
+  "textes_articles": {
+    "Loi 90-11": "loi:90-11",
+    "Loi 22-16": "loi:22-16",
+    "Ordonnance 96-21": "ord:96-21",
+    "Constitution": "const:2020"
+  },
+  "notions": {
+    "cdd": "contrat à durée déterminée",
+    "cdi": "contrat à durée indéterminée",
+    "periode_essai": "période d'essai",
+    "duree_travail": "durée du travail",
+    "heures_supplementaires": "heures supplémentaires",
+    "travail_nuit": "travail de nuit",
+    "repos_hebdomadaire": "repos hebdomadaire",
+    "conge_annuel": "congé annuel",
+    "absence": "absences",
+    "salaire": "salaire, rémunération",
+    "snmg": "salaire national minimum garanti",
+    "preavis": "préavis, délai-congé",
+    "demission": "démission",
+    "licenciement": "licenciement",
+    "compression_effectifs": "compression d'effectifs",
+    "faute_grave": "faute grave",
+    "reglement_interieur": "règlement intérieur",
+    "delegue_personnel": "délégués du personnel, comité de participation",
+    "convention_collective": "convention ou accord collectif",
+    "droit_syndical": "droit syndical",
+    "greve": "grève",
+    "hygiene_securite": "hygiène et sécurité",
+    "formation": "formation et promotion",
+    "sanction_penale": "dispositions pénales, amendes"
+  },
+  "questions_competence": {
+    "Q1": "Quels articles l'ordonnance 97-03 a-t-elle abrogés ?",
+    "Q2": "Quels textes ont modifié l'article 12 de la loi 90-11, et quand ?",
+    "Q3": "Quels articles du chapitre « Durée du travail » sont encore en vigueur ?",
+    "Q4": "Quels décrets appliquent un article de la loi 90-11 ?",
+    "Q5": "Quels articles traitent du préavis ?",
+    "Q6": "Quels articles renvoient à l'article 73 ?",
+    "Q7": "L'article 87 bis est-il en vigueur ? Sinon, quel texte l'a abrogé ?",
+    "Q8": "Existe-t-il une version arabe relue de l'article 22 ?",
+    "Q9": "Quels articles de la Constitution parlent du droit de grève ?"
+  }
+}
