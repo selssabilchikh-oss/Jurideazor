@@ -1,0 +1,127 @@
+[
+  {
+    "id": "C01",
+    "titre": "Âge minimum de recrutement",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Quel est l'âge minimum requis pour être recruté comme travailleur selon le droit algérien du travail ? Existe-t-il des exceptions ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "15"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'âge minimum de recrutement est de seize (16) ans, sauf dans le cadre de contrats d'apprentissage établis conformément à la législation en vigueur. Un mineur ne peut être recruté qu'avec l'autorisation de son tuteur légal (art. 15)."
+  },
+  {
+    "id": "C02",
+    "titre": "الأجر الوطني الأدنى المضمون",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "كيف يتم تحديد الأجر الوطني الأدنى المضمون في الجزائر؟ وما هي الجهات التي تُستشار في ذلك؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "87"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يحدد الأجر الوطني الأدنى المضمون المطبق في قطاعات النشاط بموجب مرسوم، بعد استشارة نقابات العمال والمستخدمين الأكثر تمثيلاً (المادة 87)."
+  },
+  {
+    "id": "C03",
+    "titre": "العمل الليلي",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "ما هي الفترة التي يعتبر فيها العمل عملاً ليلياً بموجب قانون علاقات العمل؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "27"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يعتبر عملاً ليلياً كل عمل ينفذ ما بين الساعة التاسعة ليلاً (21:00) والساعة الخامسة صباحاً (5:00) (المادة 27)."
+  },
+  {
+    "id": "C04",
+    "titre": "Fautes graves et licenciement sans préavis",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Un employeur peut-il licencier un travailleur sans préavis ni indemnité ? Quels comportements sont considérés comme des fautes graves ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "73"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Oui, en cas de faute grave. L'art. 73 énumère notamment : le refus sans motif d'exécuter les instructions liées au travail, la divulgation d'informations professionnelles confidentielles, la participation à un arrêt collectif et concerté illégal, les voies de fait, la destruction volontaire de matériel, l'ivresse ou la consommation de stupéfiants sur le lieu de travail."
+  },
+  {
+    "id": "C05",
+    "titre": "Fin de la relation de travail",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Dans quels cas la relation de travail prend-elle fin selon la loi 90-11 ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "66"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'art. 66 énumère les causes de cessation de la relation de travail : nullité ou abrogation légale du contrat, arrivée du terme du CDD, démission, licenciement, incapacité totale de travail, compression d'effectifs, cessation légale d'activité de l'employeur, retraite, décès."
+  },
+  {
+    "id": "C06",
+    "titre": "Impôt sur le salaire",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment l'impôt sur le revenu global (IRG) est-il calculé et retenu sur le salaire d'un travailleur ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : la fiscalité des salaires relève du code des impôts directs, qui ne fait pas partie du corpus. Question proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
+  },
+  {
+    "id": "C07",
+    "titre": "Recrutement dans la fonction publique",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quelles sont les conditions de recrutement et de titularisation d'un fonctionnaire dans la fonction publique algérienne ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : le statut général de la fonction publique relève d'un texte distinct de la loi 90-11, qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C08",
+    "titre": "Accident du travail",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment un travailleur victime d'un accident du travail est-il indemnisé et quelles démarches doit-il effectuer ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : les accidents du travail et maladies professionnelles relèvent de la loi 83-13 (sécurité sociale), qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C09",
+    "titre": "Cotisations de sécurité sociale",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quel est le taux de cotisation de sécurité sociale à la charge de l'employeur en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : les cotisations relèvent de la législation de sécurité sociale (loi 83-11 et textes associés), qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C10",
+    "titre": "Allocation chômage",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment un travailleur licencié pour raisons économiques peut-il bénéficier de l'allocation chômage ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : l'assurance chômage relève d'un régime distinct de la loi 90-11, qui ne fait pas partie du corpus. Question proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
+  }
+]
