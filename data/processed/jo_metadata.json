@@ -13,6 +13,19 @@
     "date_collecte": "2026-11-18T20:45:18"
   },
   {
+    "id": "JO-1990-042",
+    "annee": 1990,
+    "numero": 42,
+    "date_publication": null,
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/1990/F1990042.pdf",
+    "fichier": "data/raw/pdf/F1990042.pdf",
+    "taille_octets": 1436105,
+    "sha256": "47605e0081f98f752e3a46359a128c0cb2bdf898a39e8de2447e160ed9bf6661",
+    "date_collecte": "2026-11-24T20:07:12"
+  },
+  {
     "id": "JO-1991-068",
     "annee": 1991,
     "numero": 68,
@@ -52,6 +65,19 @@
     "date_collecte": "2026-11-18T20:39:06"
   },
   {
+    "id": "JO-1996-017",
+    "annee": 1996,
+    "numero": 17,
+    "date_publication": null,
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/1996/F1996017.pdf",
+    "fichier": "data/raw/pdf/F1996017.pdf",
+    "taille_octets": 1663563,
+    "sha256": "996dae1d439c5e20d6a121da367cef23aaca2da7eb9fe1b9bb0338e474f6ffae",
+    "date_collecte": "2026-11-24T20:07:22"
+  },
+  {
     "id": "JO-1996-043-ar",
     "annee": 1996,
     "numero": 43,
@@ -89,6 +115,19 @@
     "taille_octets": 1328057,
     "sha256": "8fe254d8c46e81a57a1d3e7f07668019b1280a95edb1b802e4c619450dca0501",
     "date_collecte": "2026-11-18T20:40:05"
+  },
+  {
+    "id": "JO-1997-082",
+    "annee": 1997,
+    "numero": 82,
+    "date_publication": null,
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/1997/F1997082.pdf",
+    "fichier": "data/raw/pdf/F1997082.pdf",
+    "taille_octets": 1469898,
+    "sha256": "fa6dda51b4848b172cedcfed0d8c067ed5b3931f35c9f790b1421b7d13f5f971",
+    "date_collecte": "2026-11-24T20:07:33"
   },
   {
     "id": "JO-2022-049",
