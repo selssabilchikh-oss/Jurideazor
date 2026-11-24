@@ -1,0 +1,127 @@
+[
+  {
+    "id": "C01",
+    "titre": "Période d'essai",
+    "niveau": 1,
+    "langue": "fr",
+    "question": "Quelle est la durée maximale de la période d'essai d'un travailleur selon le droit algérien du travail ? Peut-elle être prolongée pour certains postes ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "18"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "La période d'essai ne peut excéder six mois ; elle peut être portée à douze mois pour les postes de haute qualification (art. 18)."
+  },
+  {
+    "id": "C02",
+    "titre": "الأجر الوطني الأدنى المضمون",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "كيف يتم تحديد الأجر الوطني الأدنى المضمون في الجزائر؟ وما هي الجهات التي تُستشار في ذلك؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "87"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يحدد الأجر الوطني الأدنى المضمون المطبق في قطاعات النشاط بموجب مرسوم، بعد استشارة نقابات العمال والمستخدمين الأكثر تمثيلاً (المادة 87)."
+  },
+  {
+    "id": "C03",
+    "titre": "العمل الليلي",
+    "niveau": 1,
+    "langue": "ar",
+    "question": "ما هي الفترة التي يعتبر فيها العمل عملاً ليلياً بموجب قانون علاقات العمل؟",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "27"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "يعتبر عملاً ليلياً كل عمل ينفذ ما بين الساعة التاسعة ليلاً (21:00) والساعة الخامسة صباحاً (5:00) (المادة 27)."
+  },
+  {
+    "id": "C04",
+    "titre": "Fautes graves et licenciement sans préavis",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Un employeur peut-il licencier un travailleur sans préavis ni indemnité ? Quels comportements sont considérés comme des fautes graves ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "73"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Oui, en cas de faute grave. L'art. 73 énumère notamment : le refus sans motif d'exécuter les instructions liées au travail, la divulgation d'informations professionnelles confidentielles, la participation à un arrêt collectif et concerté illégal, les voies de fait, la destruction volontaire de matériel, l'ivresse ou la consommation de stupéfiants sur le lieu de travail."
+  },
+  {
+    "id": "C05",
+    "titre": "Fin de la relation de travail",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Dans quels cas la relation de travail prend-elle fin selon la loi 90-11 ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "66"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'art. 66 énumère les causes de cessation de la relation de travail : nullité ou abrogation légale du contrat, accord des parties, expiration du terme du CDD, démission, licenciement, incapacité totale de travail, retraite, décès, cessation légale d'activité de l'employeur."
+  },
+  {
+    "id": "C06",
+    "titre": "Droit de grève",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quelles sont les conditions et la procédure à respecter pour déclencher une grève légale en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : la grève et les conflits collectifs relèvent de la loi 90-02, qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C07",
+    "titre": "Création d'un syndicat",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quelle est la procédure pour créer une organisation syndicale de travailleurs en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : l'exercice du droit syndical relève de la loi 90-14, qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C08",
+    "titre": "Accident du travail",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment un travailleur victime d'un accident du travail est-il indemnisé et quelles démarches doit-il effectuer ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : les accidents du travail et maladies professionnelles relèvent de la loi 83-13 (sécurité sociale), qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C09",
+    "titre": "Cotisations de sécurité sociale",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Quel est le taux de cotisation de sécurité sociale à la charge de l'employeur en Algérie ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : les cotisations relèvent de la législation de sécurité sociale (loi 83-11 et textes associés), qui ne fait pas partie du corpus."
+  },
+  {
+    "id": "C10",
+    "titre": "Allocation chômage",
+    "niveau": "hors",
+    "langue": "fr",
+    "question": "Comment un travailleur licencié pour raisons économiques peut-il bénéficier de l'allocation chômage ?",
+    "articles_reference": [],
+    "autres_textes": null,
+    "reponse_attendue": "Refus : l'assurance chômage relève d'un régime distinct de la loi 90-11, qui ne fait pas partie du corpus. Question proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
+  }
+]
