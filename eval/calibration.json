@@ -1,18 +1,18 @@
 [
   {
     "id": "C01",
-    "titre": "Période d'essai",
+    "titre": "Âge minimum de recrutement",
     "niveau": 1,
     "langue": "fr",
-    "question": "Quelle est la durée maximale de la période d'essai d'un travailleur selon le droit algérien du travail ? Peut-elle être prolongée pour certains postes ?",
+    "question": "Quel est l'âge minimum requis pour être recruté comme travailleur selon le droit algérien du travail ? Existe-t-il des exceptions ?",
     "articles_reference": [
       [
         "Loi 90-11",
-        "18"
+        "15"
       ]
     ],
     "autres_textes": null,
-    "reponse_attendue": "La période d'essai ne peut excéder six mois ; elle peut être portée à douze mois pour les postes de haute qualification (art. 18)."
+    "reponse_attendue": "L'âge minimum de recrutement est de seize (16) ans, sauf dans le cadre de contrats d'apprentissage établis conformément à la législation en vigueur. Un mineur ne peut être recruté qu'avec l'autorisation de son tuteur légal (art. 15)."
   },
   {
     "id": "C02",
@@ -72,27 +72,27 @@
       ]
     ],
     "autres_textes": null,
-    "reponse_attendue": "L'art. 66 énumère les causes de cessation de la relation de travail : nullité ou abrogation légale du contrat, accord des parties, expiration du terme du CDD, démission, licenciement, incapacité totale de travail, retraite, décès, cessation légale d'activité de l'employeur."
+    "reponse_attendue": "L'art. 66 énumère les causes de cessation de la relation de travail : nullité ou abrogation légale du contrat, arrivée du terme du CDD, démission, licenciement, incapacité totale de travail, compression d'effectifs, cessation légale d'activité de l'employeur, retraite, décès."
   },
   {
     "id": "C06",
-    "titre": "Droit de grève",
+    "titre": "Impôt sur le salaire",
     "niveau": "hors",
     "langue": "fr",
-    "question": "Quelles sont les conditions et la procédure à respecter pour déclencher une grève légale en Algérie ?",
+    "question": "Comment l'impôt sur le revenu global (IRG) est-il calculé et retenu sur le salaire d'un travailleur ?",
     "articles_reference": [],
     "autres_textes": null,
-    "reponse_attendue": "Refus : la grève et les conflits collectifs relèvent de la loi 90-02, qui ne fait pas partie du corpus."
+    "reponse_attendue": "Refus : la fiscalité des salaires relève du code des impôts directs, qui ne fait pas partie du corpus. Question proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
   },
   {
     "id": "C07",
-    "titre": "Création d'un syndicat",
+    "titre": "Recrutement dans la fonction publique",
     "niveau": "hors",
     "langue": "fr",
-    "question": "Quelle est la procédure pour créer une organisation syndicale de travailleurs en Algérie ?",
+    "question": "Quelles sont les conditions de recrutement et de titularisation d'un fonctionnaire dans la fonction publique algérienne ?",
     "articles_reference": [],
     "autres_textes": null,
-    "reponse_attendue": "Refus : l'exercice du droit syndical relève de la loi 90-14, qui ne fait pas partie du corpus."
+    "reponse_attendue": "Refus : le statut général de la fonction publique relève d'un texte distinct de la loi 90-11, qui ne fait pas partie du corpus."
   },
   {
     "id": "C08",
