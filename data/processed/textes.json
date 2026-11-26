@@ -1,0 +1,127 @@
+[
+    {
+        "id": "const:2020",
+        "type": "constitution",
+        "numero": "2020",
+        "date": "2020-12-30",
+        "jo": "JO n° 82 du 30/12/2020",
+        "rang": 1,
+        "titre": "Constitution de la République algérienne démocratique et populaire (révision adoptée par référendum du 1er novembre 2020, promulguée par le décret présidentiel n° 20-442 du 30 décembre 2020)",
+        "lien_source": "https://www.wipo.int/wipolex/en/legislation/details/20552"
+    },
+    {
+        "id": "loi:90-11",
+        "type": "loi",
+        "numero": "90-11",
+        "date": "1990-04-21",
+        "jo": "JO n° 17 du 25/04/1990",
+        "rang": 2,
+        "titre": "Loi relative aux relations de travail",
+        "lien_source": "https://www.joradp.dz/FTP/jo-arabe/1990/A1990017.pdf"
+    },
+    {
+        "id": "loi:22-16",
+        "type": "loi",
+        "numero": "22-16",
+        "date": "2022-07-20",
+        "jo": "JO n° 49 du 20/07/2022",
+        "rang": 2,
+        "titre": "Loi complétant la loi n° 90-11 du 21 avril 1990 relative aux relations de travail",
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/2022/F2022049.pdf"
+    },
+    {
+        "id": "loi:91-29",
+        "type": "loi",
+        "numero": "91-29",
+        "date": "1991-12-21",
+        "jo": "JO n° 68 du 25/12/1991",
+        "rang": 2,
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1991/F1991068.pdf"
+    },
+    {
+        "id": "dl:94-03",
+        "type": "décret législatif",
+        "numero": "94-03",
+        "date": "1994-04-11",
+        "jo": "JO n° 20 du 13/04/1994",
+        "rang": 2,
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1994/F1994020.pdf"
+    },
+    {
+        "id": "dl:94-09",
+        "type": "décret législatif",
+        "numero": "94-09",
+        "date": "1994-05-26",
+        "jo": "JO n° 34 du 01/06/1994",
+        "rang": 2,
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1994/F1994034.pdf"
+    },
+    {
+        "id": "ord:96-21",
+        "type": "ordonnance",
+        "numero": "96-21",
+        "date": "1996-07-09",
+        "jo": "JO n° 43 du 10/07/1996",
+        "rang": 2,
+        "titre": "Ordonnance modifiant et complétant la loi n° 90-11 relative aux relations de travail",
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf"
+    },
+    {
+        "id": "ord:97-02",
+        "type": "ordonnance",
+        "numero": "97-02",
+        "date": "1997-01-11",
+        "jo": "JO n° 3 du 12/01/1997",
+        "rang": 2,
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1997/F1997003.pdf"
+    },
+    {
+        "id": "ord:97-03",
+        "type": "ordonnance",
+        "numero": "97-03",
+        "date": "1997-01-11",
+        "jo": "JO n° 3 du 12/01/1997",
+        "rang": 2,
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1997/F1997003.pdf"
+    },
+    {
+        "id": "lf:2015",
+        "type": "loi de finances",
+        "numero": "14-10",
+        "date": "2014-12-30",
+        "jo": "JO n° 78 du 31/12/2014",
+        "rang": 2,
+        "titre": "Loi n° 14-10 du 30 décembre 2014 portant loi de finances pour 2015",
+        "lien_source": "https://www.commerce.gov.dz/reglementation/loi-n-deg-14-10"
+    },
+    {
+        "id": "de:90-290",
+        "type": "décret exécutif",
+        "numero": "90-290",
+        "date": "1990-09-29",
+        "jo": "JO n° 42 du 03/10/1990",
+        "rang": 3,
+        "titre": "Décret exécutif relatif au régime spécifique des relations de travail concernant les dirigeants d'entreprises",
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1990/F1990042.PDF"
+    },
+    {
+        "id": "de:97-473",
+        "type": "décret exécutif",
+        "numero": "97-473",
+        "date": "1997-12-08",
+        "jo": "JO n° 82 du 14/12/1997",
+        "rang": 3,
+        "titre": "Décret exécutif relatif au travail à temps partiel",
+        "lien_source": "https://www.joradp.dz/FTP/Jo-Francais/1997/F1997082.pdf"
+    },
+    {
+        "id": "de:97-474",
+        "type": "décret exécutif",
+        "numero": "97-474",
+        "date": "1997-12-08",
+        "jo": "JO n° 82 du 14/12/1997",
+        "rang": 3,
+        "titre": "Décret exécutif fixant le régime spécifique des relations de travail concernant les travailleurs à domicile",
+        "lien_source": "https://www.joradp.dz/FTP/Jo-Francais/1997/F1997082.pdf"
+    }
+]
