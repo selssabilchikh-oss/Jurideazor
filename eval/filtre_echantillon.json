@@ -1,0 +1,182 @@
+[
+  {
+    "id": "f_01",
+    "titre": "Loi n° 90-11 du 26 Ramadhan 1410 (21 avril 1990) relative aux relations de travail",
+    "numero_jo": "JO n° 17 du 25 avril 1990",
+    "page": 562,
+    "lien": "https://www.joradp.dz (JO 17/1990, p. 562)",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_02",
+    "titre": "Décret exécutif n° 90-117 du 26 Ramadhan 1410 (21 avril 1990) portant statut particulier des travailleurs de la formation professionnelle",
+    "numero_jo": "JO n° 18 du 2 mai 1990",
+    "page": 590,
+    "lien": "https://www.joradp.dz (JO 18/1990, p. 590)",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite : statut particulier d'un secteur."
+  },
+  {
+    "id": "f_03",
+    "titre": "Arrêté interministériel du 27 Chaâbane 1447 (15 février 2026) fixant les conditions et modalités d'organisation des formations au profit des bénéficiaires de l'allocation chômage",
+    "numero_jo": "JO n° 23 du 29 mars 2026",
+    "page": 23,
+    "lien": "https://www.joradp.dz (JO 23/2026, p. 23)",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite : politique de l'emploi."
+  },
+  {
+    "id": "f_04",
+    "titre": "Ordonnance n° 96-21 du 23 Safar 1417 (9 juillet 1996) modifiant et complétant la loi n° 90-11 du 21 avril 1990 relative aux relations de travail",
+    "numero_jo": "JO n° 43 du 10 juillet 1996",
+    "page": 6,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_05",
+    "titre": "Décret exécutif n° 26-357 du 28 Joumada El Oula 1448 (8 novembre 2026) fixant les modalités de conduite des opérations conjointes entre les inspecteurs du travail et les inspecteurs chargés de l'apprentissage, pour le contrôle de l'apprentissage auprès des employeurs",
+    "numero_jo": "JO n° 79 du 15 novembre 2026",
+    "page": 13,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/2026/F2026079.pdf",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_06",
+    "titre": "Arrêté interministériel du 19 Rabie Ethani 1448 (1er octobre 2026) modifiant l'arrêté interministériel du 28 novembre 2021 fixant les effectifs par emploi, leur classification et la durée du contrat des agents exerçant des activités d'entretien, de maintenance ou de service, au titre de l'organe national de la protection et de la promotion de l'enfance",
+    "numero_jo": "JO n° 79 du 15 novembre 2026",
+    "page": 17,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/2026/F2026079.pdf",
+    "droit_du_travail": "oui",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite : durée du contrat et classification d'agents."
+  },
+  {
+    "id": "f_07",
+    "titre": "Loi n° 90-02 du 6 février 1990 relative à la prévention et au règlement des conflits collectifs de travail et à l'exercice du droit de grève",
+    "numero_jo": "JO n° 6 du 7 février 1990",
+    "page": 200,
+    "lien": "http://www.joradp.dz/JO8499/1990/006/F_Pag.htm",
+    "droit_du_travail": "oui",
+    "remarque": "Titre issu d'une source secondaire (non lu dans le PDF) : à vérifier sur le JO."
+  },
+  {
+    "id": "f_08",
+    "titre": "Loi n° 90-03 du 6 février 1990 relative à l'inspection du travail",
+    "numero_jo": "JO n° 6 du 7 février 1990",
+    "page": 206,
+    "lien": "http://www.joradp.dz/JO8499/1990/006/F_Pag.htm",
+    "droit_du_travail": "oui",
+    "remarque": "Titre issu d'une source secondaire (non lu dans le PDF) : à vérifier sur le JO."
+  },
+  {
+    "id": "f_09",
+    "titre": "Loi n° 90-04 du 6 février 1990 relative au règlement des conflits individuels de travail",
+    "numero_jo": "JO n° 6 du 7 février 1990",
+    "page": 208,
+    "lien": "http://www.joradp.dz/JO8499/1990/006/F_Pag.htm",
+    "droit_du_travail": "oui",
+    "remarque": "Titre issu d'une source secondaire (non lu dans le PDF) : à vérifier sur le JO."
+  },
+  {
+    "id": "f_10",
+    "titre": "Décret exécutif n° 90-49 du 6 février 1990 portant statut particulier des travailleurs de l'éducation",
+    "numero_jo": "JO n° 6 du 7 février 1990",
+    "page": 212,
+    "lien": "http://www.joradp.dz/JO8499/1990/006/F_Pag.htm",
+    "droit_du_travail": "oui",
+    "remarque": "Titre issu d'une source secondaire (non lu dans le PDF) : à vérifier sur le JO. Cas limite : statut particulier d'un secteur."
+  },
+  {
+    "id": "f_11",
+    "titre": "Décret exécutif n° 90-114 du 26 Ramadhan 1410 (21 avril 1990) portant création de l'Agence nationale des forêts",
+    "numero_jo": "JO n° 18 du 2 mai 1990",
+    "page": 579,
+    "lien": "https://www.joradp.dz (JO 18/1990, p. 579)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_12",
+    "titre": "Décret exécutif n° 90-116 du 26 Ramadhan 1410 (21 avril 1990) portant statut-type des offices régionaux de développement forestier",
+    "numero_jo": "JO n° 18 du 2 mai 1990",
+    "page": 586,
+    "lien": "https://www.joradp.dz (JO 18/1990, p. 586)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Statut d'un organisme, pas des travailleurs."
+  },
+  {
+    "id": "f_13",
+    "titre": "Décret exécutif du 6 Ramadhan 1410 (1er avril 1990) portant nomination du directeur général de l'Institut national de planification et de statistique",
+    "numero_jo": "JO n° 18 du 2 mai 1990",
+    "page": 620,
+    "lien": "https://www.joradp.dz (JO 18/1990, p. 620)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_14",
+    "titre": "Loi n° 90-25 du 1er Joumada I 1411 (18 novembre 1990) portant orientation foncière (rectificatif)",
+    "numero_jo": "JO n° 55 du 19 décembre 1990",
+    "page": 1743,
+    "lien": "https://www.joradp.dz (JO 55/1990, p. 1743)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_15",
+    "titre": "Décret exécutif n° 90-402 du 28 Joumada I 1411 (15 décembre 1990) portant organisation et fonctionnement du fonds des catastrophes naturelles et des grands risques technologiques",
+    "numero_jo": "JO n° 55 du 19 décembre 1990",
+    "page": 1749,
+    "lien": "https://www.joradp.dz (JO 55/1990, p. 1749)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni."
+  },
+  {
+    "id": "f_16",
+    "titre": "Loi organique n° 26-03 du 4 Chaoual 1447 (23 mars 2026) portant statut de la magistrature",
+    "numero_jo": "JO n° 23 du 29 mars 2026",
+    "page": 7,
+    "lien": "https://www.joradp.dz (JO 23/2026, p. 7)",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite (difficile) : statut particulier des magistrats."
+  },
+  {
+    "id": "f_17",
+    "titre": "Ordonnance n° 96-23 du 23 Safar 1417 (9 juillet 1996) relative au syndic-administrateur judiciaire",
+    "numero_jo": "JO n° 43 du 10 juillet 1996",
+    "page": 11,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite : droit commercial / faillite."
+  },
+  {
+    "id": "f_18",
+    "titre": "Arrêté du 16 Moharram 1448 (1er juillet 2026) portant constitution des commissions administratives paritaires compétentes à l'égard des corps des fonctionnaires de l'administration centrale du ministère de l'énergie et des énergies renouvelables",
+    "numero_jo": "JO n° 79 du 15 novembre 2026",
+    "page": 19,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/2026/F2026079.pdf",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite (difficile) : commissions paritaires, fonction publique."
+  },
+  {
+    "id": "f_19",
+    "titre": "Arrêté du 1er Rabie Ethani 1448 (13 septembre 2026) modifiant l'arrêté du 5 Dhou El Hidja 1446 (1er juin 2025) fixant la composition de la commission de recours compétente à l'égard des fonctionnaires de l'administration centrale du ministère des moudjahidine et des ayants droit",
+    "numero_jo": "JO n° 80 du 18 novembre 2026",
+    "page": 52,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/2026/F2026080.pdf",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite (difficile) : recours disciplinaire d'agents publics."
+  },
+  {
+    "id": "f_20",
+    "titre": "Décision du 28 Rabie El Aouel 1448 (10 septembre 2026) portant renouvellement de la composition de la commission administrative paritaire compétente à l'égard des corps des fonctionnaires du Haut Conseil islamique",
+    "numero_jo": "JO n° 80 du 18 novembre 2026",
+    "page": 54,
+    "lien": "https://www.joradp.dz/FTP/jo-francais/2026/F2026080.pdf",
+    "droit_du_travail": "non",
+    "remarque": "Titre lu dans le PDF fourni. Cas limite (difficile) : commission paritaire, fonction publique."
+  }
+]
