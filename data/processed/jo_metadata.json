@@ -125,8 +125,34 @@
     "source": "JORADP",
     "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026077.pdf",
     "fichier": "data/raw/pdf/F2026077.pdf",
-    "taille_octets": 303462,
-    "sha256": "ec01ddfc26adfe45b3641fea075004b8a18e3a1bf2523ec4c0ea3b8ceaa31a09",
-    "date_collecte": "2026-11-24T19:40:39"
+    "taille_octets": 270672,
+    "sha256": "c1d092086ba1bd8462b63b46833447346592c4775f648f3bcbaf062cebc1e409",
+    "date_collecte": "2026-11-11T19:29:47"
+  },
+  {
+    "id": "JO-2026-079",
+    "annee": 2026,
+    "numero": 79,
+    "date_publication": "2026-11-15",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026079.pdf",
+    "fichier": "data/raw/pdf/F2026079.pdf",
+    "taille_octets": 265653,
+    "sha256": "69e2584f8704c4242cf0cb1117090c80c9520b99235cc2f96503c2d953e0e456",
+    "date_collecte": "2026-11-24T20:27:09"
+  },
+  {
+    "id": "JO-2026-080",
+    "annee": 2026,
+    "numero": 80,
+    "date_publication": "2026-11-18",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026080.pdf",
+    "fichier": "data/raw/pdf/F2026080.pdf",
+    "taille_octets": 222341,
+    "sha256": "2e4ad4a944997300c047840ba86c5c061a59feafd5f147b60d47d3b446081e3f",
+    "date_collecte": "2026-11-24T20:27:06"
   }
 ]
