@@ -93,5 +93,35 @@
         "rang": 2,
         "titre": "Loi n° 14-10 du 30 décembre 2014 portant loi de finances pour 2015",
         "lien_source": "https://www.commerce.gov.dz/reglementation/loi-n-deg-14-10"
+    },
+    {
+        "id": "de:90-290",
+        "type": "décret exécutif",
+        "numero": "90-290",
+        "date": "1990-09-29",
+        "jo": "JO n° 42 du 03/10/1990",
+        "rang": 3,
+        "titre": "Décret exécutif relatif au régime spécifique des relations de travail concernant les dirigeants d'entreprises",
+        "lien_source": "https://www.joradp.dz/FTP/jo-francais/1990/F1990042.PDF"
+    },
+    {
+        "id": "de:97-473",
+        "type": "décret exécutif",
+        "numero": "97-473",
+        "date": "1997-12-08",
+        "jo": "JO n° 82 du 14/12/1997",
+        "rang": 3,
+        "titre": "Décret exécutif relatif au travail à temps partiel",
+        "lien_source": "https://www.joradp.dz/FTP/Jo-Francais/1997/F1997082.pdf"
+    },
+    {
+        "id": "de:97-474",
+        "type": "décret exécutif",
+        "numero": "97-474",
+        "date": "1997-12-08",
+        "jo": "JO n° 82 du 14/12/1997",
+        "rang": 3,
+        "titre": "Décret exécutif fixant le régime spécifique des relations de travail concernant les travailleurs à domicile",
+        "lien_source": "https://www.joradp.dz/FTP/Jo-Francais/1997/F1997082.pdf"
     }
 ]
