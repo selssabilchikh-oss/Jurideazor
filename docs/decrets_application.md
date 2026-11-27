@@ -31,3 +31,16 @@
 - Ligne « Vu la loi 90-11 » : « Vu la loi n° 90-11 du 21 avril 1990, modifiée et complétée, relative aux relations de travail ; » (sans « notamment »)
 - Preuve (Article 1er) : « En application des dispositions de l'article 4 de la loi n° 90-11 du 21 avril 1990, modifiée et complétée, relative aux relations de travail, le présent décret a pour objet de fixer le régime spécifique des relations de travail concernant les travailleurs à domicile.»
 - Article(s) de la 90-11 appliqué(s) : 4
+
+
+## Décret exécutif 96-98
+
+- Titre : déterminant la liste et le contenu des livres et registres spéciaux obligatoires pour les employeurs
+- Date : 06/03/1996
+- JO : n° 17 du 13/03/1996
+- Page du Journal : 11
+- Page du PDF : 11
+- Ligne « Vu la loi 90-11 » : « Vu la loi n° 90-11 du 21 avril 1990, modifiée et complétée, relative aux relations de travail, notamment son article 156 ; »
+- Preuve (Article 1er) : « En application des dispositions de l'article 156 de la loi n° 90-11 du 21 avril 1990 susvisée, le présent décret a pour objet de déterminer la liste et le contenu des livres et registres spéciaux obligatoires pour les employeurs. »
+- Article(s) de la 90-11 appliqué(s) : 156
+- Remarque : JO n° 17/1996 téléchargé pour vérifier ce décret (4e piste). Vérifié le 27/11/2026, pas encore ajouté dans relations.json (il faut d'abord sa fiche dans textes.json).
