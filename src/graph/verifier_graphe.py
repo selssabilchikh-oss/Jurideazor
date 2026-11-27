@@ -195,7 +195,7 @@ for noeud in NOEUDS:
             )
 
 
-# Règle 7 : un texte ne peut pas modifier ou abroger
+# Règle 4 : un texte ne peut pas modifier ou abroger
 # un texte de rang supérieur.
 
 noeuds_par_id = {
@@ -244,7 +244,7 @@ for relation in RELATIONS:
                 f"{relation.get('cible')} "
                 f"(rang {rang_cible})"
             )
-# Règle 8 : tout article abrogé doit recevoir une relation
+# Règle 2 : tout article abrogé doit recevoir une relation
 # "abroge", directement sur lui ou sur son texte parent.
 
 for noeud in NOEUDS:
