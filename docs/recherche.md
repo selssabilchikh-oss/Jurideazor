@@ -376,3 +376,5 @@ Le seuil 0,604 n'est donc pas encore validé pour une utilisation définitive.
 - Améliorer et vérifier la qualité de l'OCR pour les articles en arabe.
 
 **Conclusion générale :** la recherche sémantique constitue actuellement la meilleure base pour la recherche juridique dans Jurideazor. Le travail restant concerne principalement l'amélioration du refus des questions hors corpus, la validation du seuil et l'élargissement du jeu d'évaluation.
+
+*IA utilisée : aide à la structure de ce document, aux scripts d'évaluation et à la traduction en français ; résultats relus et vérifiés par l'équipe.*
