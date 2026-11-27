@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 MOTS_CLES_TRAVAIL = (
     r"\brelations? de travail\b",
     r"\bdroit du travail\b",
-    r"\btravail(?:leur|leurs|le)?\b",
+    r"\btravail(?:leur|leurs|leuse|leuses|le)?\b",
     r"\bconflits? (?:collectifs?|individuels?) de travail\b",
     r"\binspection du travail\b",
     r"\bgreve\b",
