@@ -7,7 +7,7 @@ Jeu de test : `eval/questions.json` (20 questions). Un article est trouvé si so
 | Méthode | Questions | Hit@5 | MRR | Recall@5 | Precision@5 | Hors corpus refusées | Refus à tort |
 |---|---|---|---|---|---|---|---|
 | bm25 | 16 | 69% | 0.50 | 62% | 18% | 100% | 19% |
-| semantic | 16 | 94% | 0.86 | 84% | 28% | 100% | 31% |
+| semantic | 16 | 94% | 0.86 | 84% | 28% | 50% | 0% |
 
 ## Par niveau
 
@@ -36,7 +36,7 @@ Jeu de test : `eval/questions.json` (20 questions). Un article est trouvé si so
 | Q07 | 2 | fr | Loi 90-11 art. 12 | 3 | ✘ |
 | Q08 | 3 | fr | Loi 90-11 art. 12 | ✘ | 1 |
 | Q09 | 3 | fr | Loi 90-11 art. 73-2, Loi 90-11 art. 73-3, Loi 90-11 art. 73-4 | ✘ | 1 |
-| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
+| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | non refusée ✘ |
 | Q11 | 1 | fr | Loi 90-11 art. 39, Loi 90-11 art. 40, Loi 90-11 art. 41 | ✘ | 1 |
 | Q12 | 3 | fr | Loi 90-11 art. 68, Loi 90-11 art. 120 | ✘ | 1 |
 | Q13 | 2 | ar | Loi 90-11 art. 22 | 1 | 3 |
@@ -44,7 +44,7 @@ Jeu de test : `eval/questions.json` (20 questions). Un article est trouvé si so
 | Q15 | 1 | ar | Loi 90-11 art. 32 | 1 | 1 |
 | Q16 | 1 | ar | Loi 90-11 art. 39 | 2 | 1 |
 | Q17 | 1 | ar | Loi 90-11 art. 84 | 3 | 1 |
-| Q18 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
+| Q18 | hors | fr | aucune (hors corpus) | refusée ✔ | non refusée ✘ |
 | Q19 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 | Q20 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 
