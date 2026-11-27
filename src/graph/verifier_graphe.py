@@ -161,7 +161,111 @@ for i, relation in enumerate(RELATIONS, 1):
         (source, type_relation, cible)
     ] += 1
 
+# 2 bis. Vérifier les règles spécifiques de l'ontologie
 
+# Règle 6 : les articles insérés (bis, ter, quater...)
+# doivent appartenir à leur texte parent et recevoir une relation "ajoute".
+for noeud in NOEUDS:
+    if noeud.get("classe") != "Article":
+        continue
+
+    numero = noeud.get("numero", "")
+    article_id = noeud.get("id", "")
+    texte_parent = noeud.get("texte", "")
+
+    if re.search(
+      r"\b(bis|ter|quater|quinquies)\b|\d+-\d+",
+      numero,
+      re.IGNORECASE
+    ):
+        if not article_id.startswith(f"{texte_parent}/art:"):
+            erreurs.append(
+                f"Article inséré mal rattaché à son texte parent : {article_id}"
+            )
+
+        relations_ajoute = [
+            r for r in RELATIONS
+            if r.get("relation") == "ajoute"
+            and r.get("cible") == article_id
+        ]
+
+        if not relations_ajoute:
+            erreurs.append(
+                f"Article inséré sans relation 'ajoute' : {article_id}"
+            )
+
+
+# Règle 7 : un texte ne peut pas modifier ou abroger
+# un texte de rang supérieur.
+
+noeuds_par_id = {
+    noeud.get("id"): noeud
+    for noeud in NOEUDS
+    if isinstance(noeud, dict)
+}
+
+
+def obtenir_texte_parent(identifiant):
+    noeud = noeuds_par_id.get(identifiant)
+
+    if not noeud:
+        return None
+
+    if noeud.get("classe") == "Texte":
+        return noeud
+
+    if noeud.get("classe") == "Article":
+        return noeuds_par_id.get(noeud.get("texte"))
+
+    return None
+
+
+for relation in RELATIONS:
+    if relation.get("relation") not in ("modifie", "abroge"):
+        continue
+
+    texte_source = obtenir_texte_parent(relation.get("source"))
+    texte_cible = obtenir_texte_parent(relation.get("cible"))
+
+    if texte_source and texte_cible:
+        rang_source = texte_source.get("rang")
+        rang_cible = texte_cible.get("rang")
+
+        if (
+            rang_source is not None
+            and rang_cible is not None
+            and rang_source > rang_cible
+        ):
+            erreurs.append(
+                f"Violation de hiérarchie juridique : "
+                f"{relation.get('source')} "
+                f"(rang {rang_source}) ne peut pas "
+                f"{relation.get('relation')} "
+                f"{relation.get('cible')} "
+                f"(rang {rang_cible})"
+            )
+# Règle 8 : tout article abrogé doit recevoir une relation
+# "abroge", directement sur lui ou sur son texte parent.
+
+for noeud in NOEUDS:
+    if (
+        noeud.get("classe") == "Article"
+        and "abrog" in noeud.get("statut", "").lower()
+    ):
+        article_id = noeud.get("id")
+        texte_parent = noeud.get("texte")
+
+        relations_abroge = [
+            r for r in RELATIONS
+            if r.get("relation") == "abroge"
+            and r.get("cible") in (article_id, texte_parent)
+        ]
+
+        if not relations_abroge:
+            erreurs.append(
+                f"Article abrogé sans relation 'abroge' "
+                f"sur lui ou sur son texte parent : {article_id}"
+            )
 # 3. Détecter les doublons
 for cle, nombre in cles_relations.items():
     if nombre > 1:
