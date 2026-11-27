@@ -23,9 +23,11 @@ NUMEROS_DE_PAGE = {   # article : (texte fautif, texte corrigé)
 NOTES = {
     "93 bis": "« articles 91 et 199 » : erreur du texte source (WIPO). L'édition arabe de l'ordonnance "
               "96-21 (art. 12) cite les articles 91 et 92.",
-    "18": "Durée de la période d'essai : « dix (10) mois » dans le texte WIPO (1997), « ستة (06) أشهر » "
-          "dans l'édition arabe de 1990. Aucun texte modificatif connu ne vise l'art. 18 : à vérifier "
-          "dans l'édition française du JO n° 17/1990.",
+    "18": "Durée de la période d'essai : l'édition arabe originale (JO n° 17/1990) dit « ستة (06) أشهر », "
+          "la traduction française du même JO (p. 490) et le texte WIPO (1997) disent « dix (10) mois ». "
+          "Écart de traduction présent dès 1990, aucun texte modificatif ne vise l'art. 18 : "
+          "la valeur de l'original est six (6) mois (douze (12) mois pour les postes de haute qualification). "
+          "Voir docs/versions.md.",
 }
 
 arts = json.loads(P.read_text(encoding="utf-8"))
