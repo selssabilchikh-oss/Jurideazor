@@ -1,0 +1,159 @@
+{
+  "methode": "Filtre lexical sur le titre",
+  "fichier_evalue": "eval/filtre_test.json",
+  "nombre_exemples": 20,
+  "matrice_confusion": {
+    "TP": 1,
+    "FP": 0,
+    "TN": 18,
+    "FN": 1
+  },
+  "metriques": {
+    "precision": 1.0,
+    "recall": 0.5,
+    "f1": 0.6667,
+    "accuracy": 0.95
+  },
+  "details": [
+    {
+      "id": "jo77_01",
+      "titre": "Décret présidentiel n° 26-332 du 7 Joumada El Oula 1448 correspondant au 18 octobre 2026 portant transfert de crédits, au titre du budget de l’Etat, mis à la disposition du ministre de l’intérieur et des collectivités locales",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_02",
+      "titre": "Décret présidentiel n° 26-333 du 7 Joumada El Oula 1448 correspondant au 18 octobre 2026 portant transfert de crédits, au titre du budget de l'Etat, mis à la disposition du ministre de la justice, garde des sceaux",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_03",
+      "titre": "Décret présidentiel n° 26-334 du 7 Joumada El Oula 1448 correspondant au 18 octobre 2026 portant transfert de crédits, au titre du budget de l’Etat, mis à la disposition du ministre de l’agriculture, du développement rural et de la pêche",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_04",
+      "titre": "Décret présidentiel n° 26-349 du 20 Joumada El Oula 1448 correspondant au 31 octobre 2026 portant mesures de grâce à l'occasion de la célébration du soixante-douzième (72ème) anniversaire du déclenchement de la révolution du 1er novembre 1954",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_05",
+      "titre": "Décret exécutif n° 26-350 du 20 Joumada El Oula 448 correspondant au 31 octobre 2026 portant transformation de l'institut national de formation supérieure des cadres de la jeunesse « Madani Souahi » de Tixeraïne en école supérieure des sciences et techniques d'encadrement de la jeunesse",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_06",
+      "titre": "Décret exécutif n° 26-205 du 8 Dhou El Hidja 1447 correspondant au 25 mai 2026 portant déclassement de parcelles de terres agricoles destinées à la réalisation d'une plate-forme logistique multimodale au niveau des communes de Bethioua et de Aïn Biya, wilaya d'Oran. (Rectificatif)",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_07",
+      "titre": "Décret exécutif n° 26-227 du 23 Dhou El Hidja 1447 correspondant au 9 juin 2026 portant déclassement de parcelles de terres agricoles destinées à la réalisation d'un complexe sidérurgique au niveau de la commune de Aïn Biya, wilaya d'Oran. (Rectificatif)",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_08",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 mettant fin aux fonctions du directeur général du centre hospitalo-universitaire de Douéra",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_09",
+      "titre": "Décret exécutif du 9 Joumada El Oula 1448 correspondant au 20 octobre 2026 mettant fin aux fonctions du directeur de la culture de la wilaya de Laghouat",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_10",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 portant nomination au ministère de l'enseignement supérieur et de la recherche scientifique",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_11",
+      "titre": "Décret exécutif du 9 Joumada El Oula 1448 correspondant au 20 octobre 2026 portant nomination du doyen de la faculté des sciences sociales et humaines à l'université d'Oum El Bouaghi",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_12",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 portant nomination d'un sous-directeur au ministère de la santé",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_13",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 portant nomination de directeurs de la santé et de la population aux wilayas",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_14",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 portant nomination de directeurs généraux de centres hospitalo-universitaires",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_15",
+      "titre": "Décret exécutif du 9 Joumada El Oula 1448 correspondant au 20 octobre 2026 portant nomination de sous-directeurs au ministère du commerce extérieur et de la promotion des exportations",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_16",
+      "titre": "Décret exécutif du 9 Joumada El Oula 1448 correspondant au 20 octobre 2026 portant nomination du directeur de la formation et de l'enseignement professionnels à la wilaya de Sétif",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_17",
+      "titre": "Décret exécutif du 14 Joumada El Oula 1448 correspondant au 25 octobre 2026 portant nomination du directeur de la jeunesse et des sports à la wilaya de Naâma",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_18",
+      "titre": "Décret exécutif du 9 Joumada El Oula 1448 correspondant au 20 octobre 2026 portant nomination du directeur de la jeunesse et des sports à la wilaya de Annaba",
+      "attendu": "non",
+      "prediction": "non",
+      "correct": true
+    },
+    {
+      "id": "jo77_19",
+      "titre": "Arrêté interministériel du 22 Rabie Ethani 1448 correspondant au 4 octobre 2026 fixant les effectifs par emploi, leur classification et la durée du contrat des agents exerçant des activités d’entretien de maintenance ou de service au titre de l’organisme algérien des exportations",
+      "attendu": "oui",
+      "prediction": "oui",
+      "correct": true
+    },
+    {
+      "id": "jo77_20",
+      "titre": "Arrêté interministériel du 18 Rabie El Aouel 1448 correspondant au 31 août 2026 fixant le nombre de postes supérieurs des ouvriers professionnels, des conducteurs d’automobiles et des appariteurs au titre de l’administration centrale du ministère de l’économie de la connaissance, des sart-up et des micro-entreprises",
+      "attendu": "oui",
+      "prediction": "non",
+      "correct": false
+    }
+  ]
+}
