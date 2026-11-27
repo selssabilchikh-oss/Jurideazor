@@ -1,9 +1,9 @@
 # Comparaison de la recherche : BM25 vs recherche sémantique
 
 **Projet :** HexaMinds, Jurideazor  
-**Semaine :** 2  
+**Semaines :** 2 et 3  
 **Auteures :** Hadil (BM25), Umm Kaltum (recherche sémantique)  
-**Branches :** `feature/bm25`, `feature/embeddings`
+**Fichiers :** `src/search/bm25.py`, `src/search/semantic.py`, `eval/run_eval.py`, `eval/calibrate_bm25.py`, `eval/calibrate_semantic.py`
 
 ---
 
@@ -46,7 +46,7 @@ Les 10 questions de calibration sont distinctes des questions de l'évaluation i
 - **Normalisation :** passage en minuscules et suppression des accents. Pour l'arabe, suppression des voyelles (harakat) et unification de certaines lettres (أ/إ/آ → ا, ى → ي, ة → ه).
 - **Texte indexé :** texte de loi, numéro, chapitre et contenu de chaque article.
 - **Indexation par langue :** une question en arabe est recherchée dans les articles arabes ; une question en français dans les articles français.
-- **Refus :** si le score du premier résultat est inférieur au seuil, la question est considérée comme hors corpus (seuil de 18 en français et de 10 en arabe).
+- **Refus :** si le score du premier résultat est inférieur au seuil, la question est considérée comme hors corpus (seuil de 20,09 en français, calibré sur `eval/calibration.json` ; seuil de 10 en arabe, conservé à titre provisoire faute de questions arabes hors périmètre dans le jeu de calibration).
 
 BM25 repose principalement sur la correspondance entre les mots de la question et les mots présents dans les articles.
 
@@ -82,6 +82,7 @@ Les mesures de classement (Hit@5, Recall@5, MRR et Precision@5) présentées dan
 - `eval/evaluate_semantic.py` : évaluation de la recherche sémantique.
 - `eval/run_eval.py` : évaluation commune des deux méthodes.
 - `eval/calibrate_semantic.py` : calibration du seuil sémantique.
+- `eval/calibrate_bm25.py` : calibration du seuil BM25 sur `eval/calibration.json`, puis test sur `eval/questions.json` (résultats dans `eval/bm25_seuil_evaluation.json`).
 
 Pour BM25, `run_eval.py` et `evaluate_bm25.py` donnent les mêmes résultats.
 
@@ -166,9 +167,17 @@ Avec le seuil 0,60, les quatre questions hors corpus sont refusées. Cependant, 
 
 Les scores montrent donc un chevauchement entre les questions réelles et les questions hors corpus. Un seuil plus élevé améliore le refus des questions hors corpus, mais augmente aussi le risque de rejeter des questions juridiques pertinentes.
 
-**Résultats BM25 :**
+**Résultats BM25 avant calibration :**
 
-Avec les seuils utilisés (18 en français et 10 en arabe), BM25 refuse correctement 3 questions hors corpus sur 4, sans refuser de question réelle à tort, selon `eval/run_eval.py`.
+Avec les seuils initiaux (18 en français et 10 en arabe), BM25 refuse correctement 3 questions hors corpus sur 4, sans refuser de question réelle à tort, selon `eval/run_eval.py`. Ces seuils avaient été choisis sur ces mêmes questions : ce résultat est donc optimiste.
+
+**Résultats BM25 après calibration :**
+
+Avec les seuils calibrés (20,09 en français et 10 en arabe à titre provisoire), BM25 refuse correctement les 4 questions hors corpus sur 4 dans `eval/questions.json`. En contrepartie, 3 questions appartenant au périmètre sont refusées à tort : Q05, Q08 et Q09.
+
+La matrice de confusion sur le jeu de test est : **TP = 13, FP = 0, TN = 4, FN = 3** (précision d'acceptation : 100 % ; rappel d'acceptation : 81,25 %). Le seuil français de 20,09 est choisi en maximisant la balanced accuracy sur les exemples français de `eval/calibration.json` (0,90 sur 8 exemples : 3 positifs et 5 négatifs ; C09 reste accepté à tort). Les questions de `eval/questions.json` n'ont pas servi à choisir ce seuil.
+
+Le seuil arabe de 10 reste provisoire : le jeu `eval/calibration.json` contient 2 questions arabes dans le périmètre et aucune question arabe hors périmètre. Le détail reproductible est généré par `python eval/calibrate_bm25.py` dans `eval/bm25_seuil_evaluation.json`.
 
 ### 5.4 Résultats par langue de la question
 
@@ -258,12 +267,14 @@ Le seuil de 0,604 reste donc un seuil candidat et ne doit pas être considéré 
 
 ### 5.6 Synthèse des résultats de refus
 
-| Expérience | Seuil | Hors corpus refusées | Questions réelles refusées à tort |
-|---|---:|---:|---:|
-| Première évaluation | 0,45 | 0 / 4 | 0 / 16 |
-| Première analyse | 0,53 | 2 / 4 | 0 / 16 |
-| Calibration (10 questions) | 0,604 | 5 / 5 | 0 / 5 |
-| Test sur l'évaluation initiale | 0,60 | 4 / 4 | 5 / 16 |
+| Méthode | Expérience | Seuil | Hors corpus refusées | Questions réelles refusées à tort |
+|---|---|---:|---:|---:|
+| Sémantique | Première évaluation | 0,45 | 0 / 4 | 0 / 16 |
+| Sémantique | Première analyse (retenu) | 0,53 | 2 / 4 | 0 / 16 |
+| Sémantique | Calibration (C01-C10) | 0,604 | 5 / 5 | 0 / 5 |
+| Sémantique | Test sur l'évaluation initiale | 0,60 | 4 / 4 | 5 / 16 |
+| BM25 | Seuil initial (fr) | 18 | 3 / 4 | 0 / 16 |
+| BM25 | Calibration (C01-C10, fr), test sur Q01-Q20 | 20,09 | 4 / 4 | 3 / 16 |
 
 **Attention :** les résultats de calibration et ceux de l'évaluation initiale proviennent de deux ensembles différents. Ils ne doivent pas être interprétés comme une seule mesure de performance.
 
@@ -313,7 +324,9 @@ Le seuil 0,60 refuse les 4 questions hors corpus, mais rejette également 5 ques
 
 La calibration indépendante a proposé 0,604 avec 100 % de réussite sur ses 10 questions. Cependant, le test sur l'évaluation initiale révèle que ce seuil ne garantit pas une bonne généralisation.
 
-Il est donc préférable de ne pas augmenter le seuil uniquement pour obtenir un taux de refus plus élevé, car cela peut dégrader l'accessibilité des articles pertinents.
+Il est donc préférable de ne pas augmenter le seuil uniquement pour obtenir un taux de refus plus élevé, car cela peut empêcher de retrouver des articles pertinents.
+
+Le même compromis apparaît pour BM25 : le seuil calibré de 20,09 refuse les 4 questions hors corpus, mais aussi 3 questions réelles sur 16 (Q05, Q08, Q09), contre 0 avec le seuil initial de 18.
 
 ### 7.4 Observation principale
 
@@ -326,6 +339,7 @@ Les deux méthodes présentent donc des avantages complémentaires. Une recherch
 ## 8. Limites
 
 - Le nombre de questions reste limité : 16 questions pour l'évaluation principale et 10 questions supplémentaires pour la calibration.
+- Le jeu `eval/calibration.json` contient 5 questions hors corpus en français et aucune en arabe ; le seuil BM25 arabe de 10 reste donc provisoire.
 - Les résultats ne garantissent pas les mêmes performances sur de nouvelles questions.
 - La calibration a obtenu 100 % de réussite sur son échantillon, mais le test sur l'évaluation initiale montre que le seuil candidat de 0,604 peut provoquer des refus incorrects.
 - Les questions hors corpus proches du droit du travail sont difficiles à distinguer des questions appartenant réellement au corpus.
@@ -362,7 +376,9 @@ Cependant, son test à 0,60 sur l'évaluation initiale a montré :
 
 Le seuil 0,604 n'est donc pas encore validé pour une utilisation définitive.
 
-**Décision provisoire :** conserver le seuil 0,53 dans `semantic.py` si la priorité est d'éviter le refus des questions juridiques pertinentes, puis poursuivre les tests avant de choisir le seuil final.
+**Décision provisoire :** le seuil 0,53 est conservé dans `semantic.py`. Il a été choisi sur les 4 questions hors corpus du jeu de test (Q10, Q18, Q19, Q20) : son taux de refus de 2 / 4 est donc optimiste. La recherche sémantique est la méthode utilisée par le système, et refuser à tort une question juridique pertinente (5 sur 16 avec 0,60) est plus coûteux qu'accepter une question hors corpus proche du droit du travail, qui pourra être écartée à l'étape suivante (vérification du périmètre par le modèle de langage). Le seuil sera revu quand le jeu de calibration sera plus grand.
+
+**Seuil BM25 :** BM25 n'est pas la méthode retenue ; le seuil calibré de 20,09 est conservé dans `bm25.py` pour la comparaison, car il a été choisi sans utiliser les questions de test.
 
 ### 9.3 Travaux futurs
 
