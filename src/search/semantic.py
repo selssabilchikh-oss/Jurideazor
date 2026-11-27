@@ -24,7 +24,7 @@ index = faiss.IndexFlatIP(emb.shape[1])   # inner product = cosine
 index.add(emb)
 
 THRESHOLD = 0.53   # seuil provisoire retenu après évaluation sur questions.json
-#THRESHOLD = 0.604   # calibré sur C01 - C10 (eval/calibration.json)
+#THRESHOLD = 0.606   # calibré sur C01 - C10 (eval/calibration.json)
 
 def search(question, k=5, seuil=True):
     q = model.encode([question], normalize_embeddings=True).astype("float32")

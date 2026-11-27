@@ -237,6 +237,7 @@ Le seuil candidat de 0,604 se situe entre :
 - Le score le plus faible des questions appartenant au corpus : 0,6099.
 
 Il sépare donc correctement les deux groupes sur les 10 questions de calibration.
+Après la fusion finale du texte arabe relu (embeddings recalculés sur 337 articles), la calibration donne 0,606, toujours sans erreur sur C01-C10. Les mesures de classement de la recherche sémantique sont inchangées ; pour BM25, le MRR passe de 0,47 à 0,50 grâce au texte arabe relu (Q14 passe du rang 3 au rang 1). Les chiffres à jour sont dans `docs/recherche_resultats.md`.
 
 **Vérification sur les questions de l'évaluation initiale :**
 
