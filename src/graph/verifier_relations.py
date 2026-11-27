@@ -4,6 +4,7 @@
 Usage :
     python src/graph/verifier_relations.py
 """
+
 import json
 import re
 import sys
@@ -15,9 +16,11 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 BASE = Path(__file__).resolve().parents[2]
 
+
 def lire_json(path):
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
 
 ONTO = lire_json(BASE / "data/graph/ontologie.json")
 TEXTES_LISTE = lire_json(BASE / "data/processed/textes.json")
@@ -44,6 +47,8 @@ for a in ARTICLES:
         article_id = f"{texte_id}/art:{a['numero']}"
         ARTICLES_IDS.add(article_id)
         ARTICLE_TEXTE[article_id] = texte_id
+
+
 # Ajouter les articles de l'ordonnance 96-21
 ORDONNANCE_96 = lire_json(
     BASE / "data/processed/ordonnance_96_21_ar.json"
@@ -54,13 +59,17 @@ for a in ORDONNANCE_96:
         article_id = f"ord:96-21/art:{a['numero']}"
         ARTICLES_IDS.add(article_id)
         ARTICLE_TEXTE[article_id] = "ord:96-21"
+
+
 # Ajouter les articles sources des autres textes
 for a in ARTICLES_SOURCES:
     article_id = a.get("id")
 
     if article_id and RE_ARTICLE.fullmatch(article_id):
         ARTICLES_IDS.add(article_id)
-        ARTICLE_TEXTE[article_id] = article_id.split("/art:", 1)[0]        
+        ARTICLE_TEXTE[article_id] = article_id.split("/art:", 1)[0]
+
+
 erreurs = []
 
 
@@ -95,15 +104,15 @@ def date_valide(valeur):
 
 # Vérification des relations
 for i, r in enumerate(RELATIONS, 1):
+    if not isinstance(r, dict):
+        erreurs.append(f"relation {i} : format invalide")
+        continue
+
     source = r.get("source")
     relation = r.get("relation")
     cible = r.get("cible")
 
     ou = f"relation {i} ({source} —{relation}→ {cible})"
-
-    if not isinstance(r, dict):
-        erreurs.append(f"relation {i} : format invalide")
-        continue
 
     regle = ONTO["relations"].get(relation)
 
@@ -149,29 +158,39 @@ for i, r in enumerate(RELATIONS, 1):
     if c_src == "Article" and c_cib == "Article" and source == cible:
         erreurs.append(f"{ou} : relation d'un article vers lui-même")
 
-    # Un texte ne peut pas modifier ou abroger un texte de rang supérieur
-    if (
-        c_src == "Texte"
-        and c_cib == "Texte"
-        and relation in ("modifie", "abroge")
-        and source in TEXTES
-        and cible in TEXTES
-    ):
-        rang_src = TEXTES[source].get("rang")
-        rang_cib = TEXTES[cible].get("rang")
+    # Vérifier le rang des textes parents,
+    # y compris pour les relations entre articles.
+    if relation in ("modifie", "abroge"):
 
-        if rang_src is not None and rang_cib is not None:
-            if rang_src > rang_cib:
-                erreurs.append(
-                    f"{ou} : un texte de rang {rang_src} ne peut pas "
-                    f"{relation} un texte de rang supérieur {rang_cib}"
-                )
+        texte_src = (
+            source if c_src == "Texte"
+            else texte_de(source) if c_src == "Article"
+            else None
+        )
+
+        texte_cib = (
+            cible if c_cib == "Texte"
+            else texte_de(cible) if c_cib == "Article"
+            else None
+        )
+
+        if texte_src in TEXTES and texte_cib in TEXTES:
+            rang_src = TEXTES[texte_src].get("rang")
+            rang_cib = TEXTES[texte_cib].get("rang")
+
+            if rang_src is not None and rang_cib is not None:
+                if rang_src > rang_cib:
+                    erreurs.append(
+                        f"{ou} : un texte de rang {rang_src} ne peut pas "
+                        f"{relation} un texte de rang supérieur {rang_cib}"
+                    )
 
 
 # Détection des doublons
 cles = Counter(
     (r.get("source"), r.get("relation"), r.get("cible"))
     for r in RELATIONS
+    if isinstance(r, dict)
 )
 
 for (source, relation, cible), n in cles.items():
@@ -185,7 +204,7 @@ for (source, relation, cible), n in cles.items():
 abroges_recus = {
     r.get("cible")
     for r in RELATIONS
-    if r.get("relation") == "abroge"
+    if isinstance(r, dict) and r.get("relation") == "abroge"
 }
 
 for a in ARTICLES:
@@ -218,7 +237,7 @@ print(
     + ", ".join(sorted({
         texte_de(r["source"])
         for r in RELATIONS
-        if isinstance(r.get("source"), str)
+        if isinstance(r, dict) and isinstance(r.get("source"), str)
     }))
 )
 

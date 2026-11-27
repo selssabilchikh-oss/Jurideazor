@@ -106,9 +106,9 @@ for article in articles_fr:
 pattern_renvoi = re.compile(
     r"\barticles?\s+"
     r"(?P<refs>"
-    r"\d+(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?"
+    r"\d+(?:-\d+)?(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?"
     r"(?:\s*(?:,|et|ou)\s*"
-    r"\d+(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?"
+    r"\d+(?:-\d+)?(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?"
     r"|"
     r"\s+à\s+\d+"
     r")*"
@@ -138,7 +138,7 @@ def extraire_numeros(refs):
         return []
 
     pattern_numero = re.compile(
-        r"\d+(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?",
+        r"\d+(?:-\d+)?(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?",
         re.IGNORECASE
     )
 
