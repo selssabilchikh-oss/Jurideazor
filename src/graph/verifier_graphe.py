@@ -31,6 +31,9 @@ RE_ARTICLE = re.compile(r"^[a-z]+:[0-9A-Za-z-]+/art:")
 RE_VERSION = re.compile(r"/v:[0-9]{4}/(fr|ar)$")
 RELATIONS_AVEC_DATE = {"modifie", "ajoute", "abroge", "applique"}
 RELATIONS_RANG = {"modifie", "abroge"}
+RE_ARTICLE_INSERE = re.compile(
+    r"/art:\d+ (?:bis|ter|quater)(?: \d+)?$"
+)
 
 
 def classe_de(noeud):
@@ -116,7 +119,32 @@ def verifier(noeuds, relations, onto):
     for r in relations:
         if r["source"] == r["cible"]:
             erreurs.append(f"[règle 5] relation d'un nœud vers lui-même : {r['source']} ({r['relation']})")
+    # Règle 6 : articles insérés (bis, ter, quater...)
+    for i, n in par_id.items():
+        if classes[i] != "Article" or not RE_ARTICLE_INSERE.search(i):
+            continue
 
+        texte_parent = texte_de(i)
+
+        # L'article inséré doit appartenir au texte indiqué dans son ID
+        if n.get("texte") != texte_parent:
+            erreurs.append(
+                f"[règle 6] article inséré mal rattaché au texte "
+                f"{texte_parent} : {i} (texte={n.get('texte')})"
+            )
+
+        # Le texte qui insère l'article doit avoir une relation "ajoute" vers lui
+        if not any(
+            r["relation"] == "ajoute"
+            and r["cible"] == i
+            and r["source"] in par_id
+            and classes[r["source"]] == "Texte"
+            and r["source"] != texte_parent
+            for r in relations
+        ):
+            erreurs.append(
+                f"[règle 6] article inséré sans relation « ajoute » depuis un Texte : {i}"
+            )
     return erreurs, Counter(classes.values()), Counter(r["relation"] for r in relations)
 
 
