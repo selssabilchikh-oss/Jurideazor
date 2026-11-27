@@ -56,7 +56,7 @@ def query_articles_abroges(
                     "date_abrogation": relation.get("date", ""),
                     "jo": relation.get("jo", ""),
                 })
-    return sorted(results, key=lambda item: item["numero"])
+    return sorted(results, key=lambda item: _article_number_key(item["numero"]))
 
 
 def query_textes_modifiant_article(
