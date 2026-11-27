@@ -23,7 +23,8 @@ if emb is None or len(emb) != len(arts):
 index = faiss.IndexFlatIP(emb.shape[1])   # inner product = cosine
 index.add(emb)
 
-THRESHOLD = 0.53   # calibré sur Q10, Q18, Q19, Q20 (voir docs/recherche.md)
+THRESHOLD = 0.53   # calibré sur Q10, Q18, Q19, Q20 => questions.json  (voir docs/recherche.md)
+#THRESHOLD = 0.604   # calibré sur Q1 - Q10 => calibration.json (voir docs/recherche.md)
 
 def search(question, k=5, seuil=True):
     q = model.encode([question], normalize_embeddings=True).astype("float32")
