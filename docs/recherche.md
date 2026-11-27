@@ -31,7 +31,7 @@ Les deux méthodes sont évaluées sur les mêmes 16 questions, les mêmes artic
 - Normalisation : minuscules, suppression des accents ; pour l'arabe, suppression des voyelles (harakat) et unification des lettres (أ/إ/آ → ا, ى → ي, ة → ه).
 - Texte indexé : texte de loi, numéro, chapitre et contenu de chaque article.
 - Un index par langue : une question en arabe est cherchée dans les articles arabes, une question en français dans les articles français.
-- Refus : si le score du 1er résultat est inférieur au seuil (18 en français, 10 en arabe), la question est jugée hors corpus.
+- Refus : si le score du 1er résultat est inférieur au seuil (20,09 en français, 10 en arabe), la question est jugée hors corpus. Le seuil français est calibré sur `eval/calibration.json` ; le seuil arabe reste provisoire faute de questions arabes hors périmètre dans ce fichier.
 
 ### 3.2 Recherche sémantique (`src/search/semantic.py`, Umm Kaltum)
 
@@ -109,7 +109,9 @@ Scripts : `eval/evaluate_bm25.py` (Hadil), `eval/evaluate_semantic.py` (Umm Kalt
 | 0,53 (meilleure valeur trouvée) | 2 / 4 | 0 / 16 |
 | environ 0,60 (pour refuser les 4) | 4 / 4 | 4 / 16 (Q03, Q07, Q08, Q13) |
 
-**BM25** (seuil 18 en français, 10 en arabe) : 3 / 4 questions hors corpus refusées, 0 / 16 refus à tort (`eval/run_eval.py`).
+**BM25 après calibration** (seuil 20,09 en français, 10 en arabe) : sur `eval/questions.json`, 4 / 4 questions hors corpus sont refusées, mais 3 / 16 questions dans le périmètre sont également refusées (Q05, Q08 et Q09). Le seuil français est choisi en maximisant la balanced accuracy sur les exemples français de calibration : 0,90 sur 8 exemples (3 positifs, 5 négatifs). Sur le jeu de test, la matrice est TP=13, FP=0, TN=4, FN=3 (précision d’acceptation : 100 %, rappel d’acceptation : 81,25 %). Le cas C09 reste un faux positif pendant la calibration : sa question sur les cotisations de sécurité sociale obtient un score élevé.
+
+Le seuil arabe n'est pas calibrable avec le jeu actuel : `calibration.json` contient 2 questions arabes dans le périmètre et aucune question arabe hors périmètre. Le seuil de 10 est donc conservé à titre provisoire ; il ne doit pas être présenté comme validé. Le détail reproductible est généré par `python eval/calibrate_bm25.py` dans `eval/bm25_seuil_evaluation.json`.
 
 Dans les deux méthodes, les deux groupes se chevauchent : Q10 et Q18 obtiennent un score aussi élevé que des questions réelles, car elles sont proches du droit du travail (démission, salaire minimum). Aucun seuil ne les sépare parfaitement. Les seuils ont été choisis sur ces mêmes questions : les taux de refus sont donc optimistes.
 
@@ -157,7 +159,7 @@ Sur ces 16 questions, la recherche sémantique (Recall@5 = 82,81 %, MRR = 0,8646
 ## 8. Limites
 
 - Seulement 16 questions évaluées et 4 questions hors corpus : les chiffres sont indicatifs.
-- Avec 4 questions hors corpus, et des seuils choisis sur ces mêmes questions, la calibration est une première estimation.
+- Le jeu `calibration.json` ne contient que 5 questions hors corpus en français et aucune en arabe ; les seuils restent donc une première estimation. Sur le jeu de test, le seuil français plus strict améliore le refus des questions hors corpus, au prix de faux refus (Q05, Q08, Q09).
 - La correspondance se fait sur le texte de loi et le numéro d'article : un article est compté comme trouvé en français ou en arabe.
 - La Precision@5 est limitée par le nombre d'articles de référence (un ou deux pour la plupart des questions).
 - La qualité de la recherche dépend du texte corrigé et du découpage en articles ; en arabe, de la qualité de l'OCR (3 articles manquants, erreurs de chiffres).
