@@ -77,6 +77,26 @@ Résultats dans `data/processed/ar/`.
 - Erreurs fréquentes : chiffres inversés ou perdus (`11-90` au lieu de `90-11`), points des lettres
   (`سئة` au lieu de `سنة`).
 
+#### Mesure manuelle du taux d'erreur
+
+**Fichier mesuré :** `data/processed/ar/ordonnance_96_21_ar.txt` (OCR de `A1996043.pdf`, page 8),
+lignes 81, 82, 83, 85 et 86 : fin de l'article 3 et début de l'article 4 de l'ordonnance 96-21.
+
+J'ai comparé ces 5 lignes avec le PDF, mot à mot.
+
+| | Total | Faux | Taux d'erreur |
+|---|---|---|---|
+| Mots | 45 | 2 | 4,4 % |
+| Nombres | 7 | 1 | 14,3 % |
+
+Exemple : à la ligne 86, l'OCR a lu `0- 11` au lieu de `90-11`.
+
+Les nombres sont environ 3 fois plus souvent faux que les mots, alors que ce sont les informations
+les plus importantes (numéros d'articles, de lois, dates).
+
+**Attention :** c'est un sondage sur un petit échantillon (5 lignes), pas une mesure sur tout le texte.
+Le taux réel sur l'ensemble de l'ordonnance peut être différent.
+
 **Conclusion :** le texte arabe est utile pour la recherche par mots, mais **les chiffres ne sont pas fiables**.
 Pour citer un article, il faut s'appuyer sur la version française ou vérifier dans le PDF.
 
