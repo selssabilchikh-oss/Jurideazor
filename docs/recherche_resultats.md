@@ -6,21 +6,21 @@ Jeu de test : `eval/questions.json` (20 questions). Un article est trouvé si so
 
 | Méthode | Questions | Hit@5 | MRR | Recall@5 | Precision@5 | Hors corpus refusées | Refus à tort |
 |---|---|---|---|---|---|---|---|
-| bm25 | 16 | 69% | 0.47 | 62% | 18% | 75% | 0% |
-| semantic | 16 | 94% | 0.86 | 84% | 28% | 50% | 0% |
+| bm25 | 16 | 69% | 0.50 | 62% | 18% | 100% | 19% |
+| semantic | 16 | 94% | 0.86 | 84% | 28% | 100% | 31% |
 
 ## Par niveau
 
 | Méthode | Niveau 1 | Niveau 2 | Niveau 3 |
 |---|---|---|---|
-| bm25 | Hit@5 86% · MRR 0.62 (n=7) | Hit@5 83% · MRR 0.53 (n=6) | Hit@5 0% · MRR 0.00 (n=3) |
+| bm25 | Hit@5 86% · MRR 0.60 (n=7) | Hit@5 83% · MRR 0.64 (n=6) | Hit@5 0% · MRR 0.00 (n=3) |
 | semantic | Hit@5 100% · MRR 1.00 (n=7) | Hit@5 83% · MRR 0.64 (n=6) | Hit@5 100% · MRR 1.00 (n=3) |
 
 ## Par langue de la question
 
 | Méthode | Langue ar | Langue fr |
 |---|---|---|
-| bm25 | Hit@5 100% · MRR 0.67 (n=5) | Hit@5 55% · MRR 0.38 (n=11) |
+| bm25 | Hit@5 100% · MRR 0.77 (n=5) | Hit@5 55% · MRR 0.38 (n=11) |
 | semantic | Hit@5 100% · MRR 0.87 (n=5) | Hit@5 91% · MRR 0.86 (n=11) |
 
 ## Détail par question
@@ -36,15 +36,15 @@ Jeu de test : `eval/questions.json` (20 questions). Un article est trouvé si so
 | Q07 | 2 | fr | Loi 90-11 art. 12 | 3 | ✘ |
 | Q08 | 3 | fr | Loi 90-11 art. 12 | ✘ | 1 |
 | Q09 | 3 | fr | Loi 90-11 art. 73-2, Loi 90-11 art. 73-3, Loi 90-11 art. 73-4 | ✘ | 1 |
-| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | non refusée ✘ |
+| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 | Q11 | 1 | fr | Loi 90-11 art. 39, Loi 90-11 art. 40, Loi 90-11 art. 41 | ✘ | 1 |
 | Q12 | 3 | fr | Loi 90-11 art. 68, Loi 90-11 art. 120 | ✘ | 1 |
 | Q13 | 2 | ar | Loi 90-11 art. 22 | 1 | 3 |
-| Q14 | 2 | ar | Loi 90-11 art. 31 | 3 | 1 |
+| Q14 | 2 | ar | Loi 90-11 art. 31 | 1 | 1 |
 | Q15 | 1 | ar | Loi 90-11 art. 32 | 1 | 1 |
 | Q16 | 1 | ar | Loi 90-11 art. 39 | 2 | 1 |
-| Q17 | 1 | ar | Loi 90-11 art. 84 | 2 | 1 |
-| Q18 | hors | fr | aucune (hors corpus) | non refusée ✘ | non refusée ✘ |
+| Q17 | 1 | ar | Loi 90-11 art. 84 | 3 | 1 |
+| Q18 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 | Q19 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 | Q20 | hors | fr | aucune (hors corpus) | refusée ✔ | refusée ✔ |
 

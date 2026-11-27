@@ -3,7 +3,7 @@
     "total_questions": 10,
     "in_corpus": 5,
     "out_of_corpus": 5,
-    "threshold_best": 0.604,
+    "threshold_best": 0.606,
     "total_errors": 0,
     "false_rejections": 0,
     "false_acceptances": 0,
@@ -20,13 +20,13 @@
         {
             "id": "C02",
             "type": "IN",
-            "score": 0.6098730564117432,
+            "score": 0.6494373679161072,
             "matched_article": "87"
         },
         {
             "id": "C03",
             "type": "IN",
-            "score": 0.6861714124679565,
+            "score": 0.7071285843849182,
             "matched_article": "27"
         },
         {
@@ -38,14 +38,14 @@
         {
             "id": "C05",
             "type": "IN",
-            "score": 0.611939013004303,
+            "score": 0.6140878796577454,
             "matched_article": "66"
         },
         {
             "id": "C06",
             "type": "HORS",
-            "score": 0.5559924244880676,
-            "matched_article": "85"
+            "score": 0.526749312877655,
+            "matched_article": "41"
         },
         {
             "id": "C07",
