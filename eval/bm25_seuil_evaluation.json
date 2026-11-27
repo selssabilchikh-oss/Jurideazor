@@ -1,0 +1,221 @@
+{
+  "methode": "Seuil BM25 calibre uniquement sur calibration.json",
+  "seuils_retenus": {
+    "fr": 20.09,
+    "ar": 10.0
+  },
+  "calibration": {
+    "fr": {
+      "statut": "calibre",
+      "positifs": 3,
+      "negatifs": 5,
+      "seuil_brut": 20.093089,
+      "balanced_accuracy": 0.9,
+      "TP": 3,
+      "FP": 1,
+      "TN": 4,
+      "FN": 0
+    },
+    "ar": {
+      "statut": "non_calibrable",
+      "raison": "Il faut des exemples positifs et hors périmètre dans cette langue.",
+      "positifs": 2,
+      "negatifs": 0
+    }
+  },
+  "evaluation_questions": {
+    "nombre_questions": 20,
+    "matrice_confusion": {
+      "TP": 13,
+      "FP": 0,
+      "TN": 4,
+      "FN": 3
+    },
+    "precision_acceptation": 1.0,
+    "recall_acceptation": 0.8125,
+    "taux_refus_hors_perimetre": 1.0,
+    "taux_faux_refus": 0.1875,
+    "details": [
+      {
+        "id": "Q01",
+        "langue": "fr",
+        "score_top1": 21.0006,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q02",
+        "langue": "fr",
+        "score_top1": 21.2725,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q03",
+        "langue": "fr",
+        "score_top1": 27.1517,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q04",
+        "langue": "fr",
+        "score_top1": 37.814,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q05",
+        "langue": "fr",
+        "score_top1": 20.0028,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "refuser",
+        "correct": false
+      },
+      {
+        "id": "Q06",
+        "langue": "fr",
+        "score_top1": 25.9934,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q07",
+        "langue": "fr",
+        "score_top1": 36.787,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q08",
+        "langue": "fr",
+        "score_top1": 18.7437,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "refuser",
+        "correct": false
+      },
+      {
+        "id": "Q09",
+        "langue": "fr",
+        "score_top1": 18.3775,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "refuser",
+        "correct": false
+      },
+      {
+        "id": "Q10",
+        "langue": "fr",
+        "score_top1": 12.6906,
+        "seuil": 20.09,
+        "attendu": "hors_perimetre",
+        "decision": "refuser",
+        "correct": true
+      },
+      {
+        "id": "Q11",
+        "langue": "fr",
+        "score_top1": 23.5637,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q12",
+        "langue": "fr",
+        "score_top1": 27.3457,
+        "seuil": 20.09,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q13",
+        "langue": "ar",
+        "score_top1": 16.3411,
+        "seuil": 10.0,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q14",
+        "langue": "ar",
+        "score_top1": 13.4989,
+        "seuil": 10.0,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q15",
+        "langue": "ar",
+        "score_top1": 11.0259,
+        "seuil": 10.0,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q16",
+        "langue": "ar",
+        "score_top1": 13.5844,
+        "seuil": 10.0,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q17",
+        "langue": "ar",
+        "score_top1": 13.0126,
+        "seuil": 10.0,
+        "attendu": "dans_perimetre",
+        "decision": "accepter",
+        "correct": true
+      },
+      {
+        "id": "Q18",
+        "langue": "fr",
+        "score_top1": 19.1429,
+        "seuil": 20.09,
+        "attendu": "hors_perimetre",
+        "decision": "refuser",
+        "correct": true
+      },
+      {
+        "id": "Q19",
+        "langue": "fr",
+        "score_top1": 8.6964,
+        "seuil": 20.09,
+        "attendu": "hors_perimetre",
+        "decision": "refuser",
+        "correct": true
+      },
+      {
+        "id": "Q20",
+        "langue": "fr",
+        "score_top1": 17.7671,
+        "seuil": 20.09,
+        "attendu": "hors_perimetre",
+        "decision": "refuser",
+        "correct": true
+      }
+    ]
+  }
+}
