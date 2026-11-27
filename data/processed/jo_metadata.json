@@ -13,6 +13,19 @@
     "date_collecte": "2026-11-18T20:45:18"
   },
   {
+    "id": "JO-1990-017",
+    "annee": 1990,
+    "numero": 17,
+    "date_publication": "1990-04-25",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/1990/F1990017.pdf",
+    "fichier": "data/raw/pdf/F1990017.pdf",
+    "taille_octets": 958334,
+    "sha256": "b7c60b8cee3d5a6ca2ef1e3df2e0263d9da823196220ed8597da4e6132d101d1",
+    "date_collecte": "2026-11-27T20:01:29"
+  },
+  {
     "id": "JO-1990-042",
     "annee": 1990,
     "numero": 42,
