@@ -56,7 +56,7 @@ Ce script vérifie les relations contenues dans `data/processed/relations.json`,
 
 ## 3. Statistiques du graphe
 
-Résultats obtenus lors de la dernière exécution de `build_graph.py` :
+Résultats obtenus lors de la dernière exécution de `build_graph.py` et confirmés par `verifier_graphe.py`, après la fusion finale sur `main` (PR #72).
 
 ### Nœuds par classe
 
@@ -64,33 +64,32 @@ Résultats obtenus lors de la dernière exécution de `build_graph.py` :
 |---|---:|
 | Texte | 13 |
 | Article | 211 |
-| Version | 372 |
+| Version | 375 |
 | Notion | 24 |
-| **Total** | **620** |
+| **Total** | **623** |
 
 ### Relations par type
 
 | Type de relation | Nombre |
 |---|---:|
 | contient | 211 |
-| a_version | 372 |
+| a_version | 375 |
 | modifie | 35 |
 | ajoute | 21 |
 | abroge | 7 |
 | applique | 3 |
 | renvoie_a | 46 |
 | concerne | 136 |
-| **Total** | **831** |
+| **Total** | **834** |
 
 ### Résultat de la vérification
 
-- Nombre de nœuds : 620
-- Nombre de relations : 831
+- Nombre de nœuds : 623
+- Nombre de relations : 834
 - Avertissements : 0
-- Vérification structurelle : OK
-- Vérification des relations juridiques : OK
+- Vérification structurelle de l'ontologie : OK
 
-Ces statistiques correspondent à l'état des données au moment de la dernière génération du graphe.
+Ces statistiques correspondent à la dernière génération du graphe sur la branche créée à partir de `main` après la fusion finale (PR #72).
 
 ## 4. Fichiers d'export
 
