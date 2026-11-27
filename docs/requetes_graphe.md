@@ -92,3 +92,5 @@ Soit **6 articles** dans cet export.
 - `data/graph/graphe.json` : export JSON lu par le script.
 - `data/graph/ontologie.json` : définition des classes et relations du graphe.
 - `src/graph/build_graph.py` : génération des exports du graphe.
+
+*IA utilisée : aide à la rédaction et à la vérification du script et de la documentation ; les requêtes ont été exécutées sur l’export du graphe fourni.*
