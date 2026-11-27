@@ -1,6 +1,6 @@
 # Ontologie minimale du graphe de connaissances — Jurideazor
 
-**Semaine 3** · version 1.0 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
+**Semaine 3** · version 1.1 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
 
 L'ontologie décrit **ce que contient le graphe** : les types de nœuds (classes), les liens entre eux
 (relations) et les identifiants communs. Elle est volontairement **minimale** : chaque classe et chaque
@@ -108,8 +108,19 @@ Préfixes de type : `const` Constitution · `loi` loi · `ord` ordonnance · `dl
 `circ` circulaire.
 
 Correspondance avec le champ `texte` des fichiers d'articles : `"Loi 90-11"` → `loi:90-11` ·
-`"Loi 22-16"` → `loi:22-16` · `"Ordonnance 96-21"` → `ord:96-21` · `"Constitution"` → `const:2020`.
+`"Ordonnance 96-21"` → `ord:96-21` · `"Constitution"` → `const:2020` ·
+`"Loi 22-16"` → **`loi:90-11`** (voir la règle ci-dessous).
 Le numéro d'article est recopié **tel quel** (`"12 bis"`, `"73-4"`, `"1"` pour « Article 1er »).
+
+**Règle des articles insérés.** Un article ajouté dans un texte (« 12 bis », « 56 bis »…) appartient au
+texte **modifié**, pas au texte qui l'ajoute. Les articles 56 bis à 56 bis 6, rangés sous
+`"Loi 22-16"` dans `articles.json`, sont donc `loi:90-11/art:56 bis` … `loi:90-11/art:56 bis 6`, avec une
+version d'édition 2022 et la relation `loi:22-16/art:2` —ajoute→ `loi:90-11/art:56 bis` (idem pour
+12 bis : `ord:96-21/art:3` —ajoute→ `loi:90-11/art:12 bis`).
+
+**Numéro officiel d'une loi de finances.** L'identifiant reste `lf:<année>` (plus lisible), mais le
+champ `numero` de `textes.json` contient le vrai numéro : loi de finances pour 2015 = loi n° 14-10 du
+30 décembre 2014.
 
 **Notions** (liste fermée, extensible) : `cdd`, `cdi`, `periode_essai`, `duree_travail`,
 `heures_supplementaires`, `travail_nuit`, `repos_hebdomadaire`, `conge_annuel`, `absence`, `salaire`,
@@ -140,10 +151,14 @@ Q1 à Q3 sont les 3 requêtes d'exemple demandées par l'enseignant (Hadil).
 
 **`data/processed/textes.json`** (Ikram) — un objet par texte :
 ```json
-{"id": "ord:96-21", "type": "ordonnance", "numero": "96-21", "date": "1996-07-09",
- "jo": "JO n° 43 du 10/07/1996", "rang": 2,
- "titre": "Ordonnance modifiant et complétant la loi n° 90-11 relative aux relations de travail",
- "lien_source": "https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf"}
+[
+ {"id": "ord:96-21", "type": "ordonnance", "numero": "96-21", "date": "1996-07-09",
+  "jo": "JO n° 43 du 10/07/1996", "rang": 2,
+  "titre": "Ordonnance modifiant et complétant la loi n° 90-11 relative aux relations de travail",
+  "lien_source": "https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf"},
+ {"id": "lf:2015", "type": "loi de finances", "numero": "14-10", "date": "2014-12-30",
+  "jo": "JO n° 78 du 31/12/2014", "rang": 2, "titre": "Loi de finances pour 2015"}
+]
 ```
 
 **`data/processed/relations.json`** (Nada) — un objet par relation :
@@ -155,6 +170,8 @@ Q1 à Q3 sont les 3 requêtes d'exemple demandées par l'enseignant (Hadil).
   "date": "1996-07-09", "jo": "JO n° 43/1996"},
  {"source": "ord:97-03", "relation": "abroge", "cible": "loi:90-11/art:22",
   "date": "1997-01-11", "jo": "JO n° 3/1997"},
+ {"source": "loi:22-16/art:2", "relation": "ajoute", "cible": "loi:90-11/art:56 bis",
+  "date": "2022-07-20", "jo": "JO n° 49/2022"},
  {"source": "lf:2015/art:90", "relation": "abroge", "cible": "loi:90-11/art:87 bis",
   "date": "2014-12-30", "jo": "JO n° 78/2014"}
 ]

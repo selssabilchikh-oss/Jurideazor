@@ -1,5 +1,5 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "description": "Ontologie minimale du graphe Jurideazor (voir docs/ontologie.md)",
   "classes": {
     "Texte": {
@@ -162,7 +162,8 @@
     "chaque article abrogé reçoit au moins une relation abroge (sur lui ou sur son texte)",
     "modifie, ajoute, abroge et applique ont une date",
     "un texte ne modifie ni n'abroge un texte de rang supérieur",
-    "pas de relation d'un article vers lui-même"
+    "pas de relation d'un article vers lui-même",
+    "un article inséré (bis, ter, 56 bis…) appartient au texte modifié ; le texte qui l'insère le relie par « ajoute »"
   ],
   "rangs": {
     "constitution": 1,
@@ -189,9 +190,9 @@
   },
   "textes_articles": {
     "Loi 90-11": "loi:90-11",
-    "Loi 22-16": "loi:22-16",
     "Ordonnance 96-21": "ord:96-21",
-    "Constitution": "const:2020"
+    "Constitution": "const:2020",
+    "Loi 22-16": "loi:90-11"
   },
   "notions": {
     "cdd": "contrat à durée déterminée",
@@ -229,5 +230,9 @@
     "Q7": "L'article 87 bis est-il en vigueur ? Sinon, quel texte l'a abrogé ?",
     "Q8": "Existe-t-il une version arabe relue de l'article 22 ?",
     "Q9": "Quels articles de la Constitution parlent du droit de grève ?"
+  },
+  "remarques": {
+    "Loi 22-16": "les articles 56 bis à 56 bis 6 rangés sous « Loi 22-16 » dans articles.json sont des articles de la loi 90-11 (édition 2022), ajoutés par loi:22-16/art:2",
+    "lf:2015": "loi de finances pour 2015 = loi n° 14-10 du 30/12/2014 (champ numero = « 14-10 »)"
   }
 }
