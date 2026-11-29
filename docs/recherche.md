@@ -62,7 +62,7 @@ BM25 repose principalement sur la correspondance entre les mots de la question e
 Le seuil sémantique a évolué au cours des expérimentations :
 - **0,45 :** seuil utilisé lors de l'évaluation initiale.
 - **0,53 :** seuil proposé après l'analyse des 4 questions hors corpus de l'évaluation initiale.
-- **0,604 :** seuil candidat obtenu lors d'une nouvelle calibration indépendante de ces questions.
+- **0,606 :** seuil obtenu lors de la calibration finale sur le jeu indépendant C01-C10.
 - **0,60 :** valeur arrondie testée ensuite dans `semantic.py` sur les 20 questions de l'évaluation initiale.
 
 Les mesures de classement (Hit@5, Recall@5, MRR et Precision@5) présentées dans ce rapport sont calculées à partir des résultats de recherche avant application du refus par seuil. Elles ne changent donc pas lorsque le seuil varie. En revanche, le seuil détermine si les résultats sont effectivement acceptés ou refusés.
@@ -201,28 +201,54 @@ Ce fichier contient 10 nouvelles questions, distinctes des questions de l'évalu
 - 5 questions appartenant au corpus (IN-CORPUS), avec des articles de référence.
 - 5 questions hors corpus (OUT-OF-CORPUS), sans articles de référence dans le corpus.
 
-Pour chaque question, le score de similarité cosinus du premier article retourné (Top-1) a été calculé.
+Pour chaque question, le score de similarité cosinus du premier article retourné (Top-1) a été calculé après la mise à jour du corpus et le recalcul des embeddings.
 
-**Résultats de la calibration :**
+**Résultats de la calibration finale :**
 
 | ID | Type | Score Top-1 | Article retourné |
 |---|---|---:|---|
 | C01 | IN-CORPUS | 0,6993 | 15 |
-| C02 | IN-CORPUS | 0,6099 | 87 |
-| C03 | IN-CORPUS | 0,6862 | 27 |
+| C02 | IN-CORPUS | 0,6494 | 87 |
+| C03 | IN-CORPUS | 0,7071 | 27 |
 | C04 | IN-CORPUS | 0,7548 | 73 |
-| C05 | IN-CORPUS | 0,6119 | 66 |
-| C06 | OUT-OF-CORPUS | 0,5560 | 85 |
+| C05 | IN-CORPUS | 0,6141 | 66 |
+| C06 | OUT-OF-CORPUS | 0,5267 | 41 |
 | C07 | OUT-OF-CORPUS | 0,4883 | 158 |
 | C08 | OUT-OF-CORPUS | 0,5872 | 88 |
 | C09 | OUT-OF-CORPUS | 0,5112 | 52 ter |
 | C10 | OUT-OF-CORPUS | 0,5977 | 72 |
 
-Après avoir testé plusieurs valeurs du seuil, le script `eval/calibrate_semantic.py` a proposé le seuil candidat suivant :
+**Comparaison des seuils sur le jeu indépendant C01-C10 :**
 
-**THRESHOLD candidat = 0,604**
+La règle appliquée est la suivante : un résultat est refusé si son score Top-1 est inférieur au seuil.
 
-| Métrique | Résultat |
+| ID | Type | Score Top-1 | Décision à 0,53 | Décision à 0,606 |
+|---|---|---:|---|---|
+| C01 | IN-CORPUS | 0,6993 | Acceptée | Acceptée |
+| C02 | IN-CORPUS | 0,6494 | Acceptée | Acceptée |
+| C03 | IN-CORPUS | 0,7071 | Acceptée | Acceptée |
+| C04 | IN-CORPUS | 0,7548 | Acceptée | Acceptée |
+| C05 | IN-CORPUS | 0,6141 | Acceptée | Acceptée |
+| C06 | OUT-OF-CORPUS | 0,5267 | Refusée | Refusée |
+| C07 | OUT-OF-CORPUS | 0,4883 | Refusée | Refusée |
+| C08 | OUT-OF-CORPUS | 0,5872 | Acceptée | Refusée |
+| C09 | OUT-OF-CORPUS | 0,5112 | Refusée | Refusée |
+| C10 | OUT-OF-CORPUS | 0,5977 | Acceptée | Refusée |
+
+**Bilan comparatif :**
+
+| Seuil | Refus corrects (sur 5 hors corpus) | Refus à tort (sur 5 in-corpus) |
+|---|---:|---:|
+| 0,53 | 3 / 5 | 0 / 5 |
+| 0,606 | 5 / 5 | 0 / 5 |
+
+Avec le seuil 0,53, trois questions hors corpus sont correctement refusées : C06, C07 et C09. Avec le seuil 0,606, les cinq questions hors corpus sont refusées, sans aucun refus à tort parmi les questions in-corpus.
+
+Le seuil final de calibration est **0,606**. Il permet de séparer les deux groupes sur les 10 questions de calibration : les cinq questions appartenant au corpus sont acceptées et les cinq questions hors corpus sont refusées.
+
+Le score hors corpus le plus élevé est celui de C10 (0,5977), tandis que le score in-corpus le plus faible est celui de C05 (0,6141). Le seuil 0,606 se situe entre ces deux valeurs.
+
+| Métrique | Résultat avec le seuil 0,606 |
 |---|---:|
 | Nombre total de questions | 10 |
 | Questions correctement acceptées | 5 / 5 |
@@ -232,11 +258,6 @@ Après avoir testé plusieurs valeurs du seuil, le script `eval/calibrate_semant
 | Total Errors | 0 |
 | Accuracy sur l'échantillon de calibration | 100 % |
 
-Le seuil candidat de 0,604 se situe entre :
-- Le score le plus élevé des questions hors corpus : 0,5977.
-- Le score le plus faible des questions appartenant au corpus : 0,6099.
-
-Il sépare donc correctement les deux groupes sur les 10 questions de calibration.
 Après la fusion finale du texte arabe relu (embeddings recalculés sur 337 articles), la calibration donne 0,606, toujours sans erreur sur C01-C10. Les mesures de classement de la recherche sémantique sont inchangées ; pour BM25, le MRR passe de 0,47 à 0,50 grâce au texte arabe relu (Q14 passe du rang 3 au rang 1). Les chiffres à jour sont dans `docs/recherche_resultats.md`.
 
 **Vérification sur les questions de l'évaluation initiale :**
@@ -260,11 +281,9 @@ Les cinq questions réelles refusées à tort sont :
 
 **Interprétation :**
 
-La calibration a obtenu 100 % de réussite sur son propre échantillon de 10 questions. Cependant, le test sur les questions de l'évaluation initiale montre que le seuil de 0,60 entraîne cinq refus incorrects sur les 16 questions réelles.
+La calibration a obtenu 100 % de réussite sur son propre échantillon indépendant de 10 questions. Cependant, le test sur les questions de l'évaluation initiale montre que le seuil de 0,60 entraîne cinq refus incorrects sur les 16 questions réelles.
 
-Ce résultat montre que la séparation parfaite observée pendant la calibration ne se généralise pas automatiquement à un autre ensemble de questions.
-
-Le seuil de 0,604 reste donc un seuil candidat et ne doit pas être considéré comme définitivement validé.
+Ce résultat montre que la séparation parfaite observée pendant la calibration ne se généralise pas automatiquement à un autre ensemble de questions. Le seuil 0,606 est donc performant sur le jeu C01-C10, mais doit encore être testé sur un ensemble plus large avant d'être considéré comme définitivement validé.
 
 ### 5.6 Synthèse des résultats de refus
 
@@ -272,7 +291,7 @@ Le seuil de 0,604 reste donc un seuil candidat et ne doit pas être considéré 
 |---|---|---:|---:|---:|
 | Sémantique | Première évaluation | 0,45 | 0 / 4 | 0 / 16 |
 | Sémantique | Première analyse (retenu) | 0,53 | 2 / 4 | 0 / 16 |
-| Sémantique | Calibration (C01-C10) | 0,604 | 5 / 5 | 0 / 5 |
+| Sémantique | Calibration finale (C01-C10) | 0,606 | 5 / 5 | 0 / 5 |
 | Sémantique | Test sur l'évaluation initiale | 0,60 | 4 / 4 | 5 / 16 |
 | BM25 | Seuil initial (fr) | 18 | 3 / 4 | 0 / 16 |
 | BM25 | Calibration (C01-C10, fr), test sur Q01-Q20 | 20,09 | 4 / 4 | 3 / 16 |
@@ -319,11 +338,13 @@ Les expérimentations montrent que le choix du seuil représente un compromis en
 1. Refuser les questions qui ne concernent pas le corpus.
 2. Éviter de refuser les questions juridiques pertinentes.
 
-Le seuil 0,53 ne refuse que 2 questions hors corpus sur 4, mais ne refuse aucune question réelle à tort.
+Sur le jeu initial Q01-Q20, le seuil 0,53 ne refuse que 2 questions hors corpus sur 4, mais ne refuse aucune question réelle à tort.
 
-Le seuil 0,60 refuse les 4 questions hors corpus, mais rejette également 5 questions réelles sur 16.
+Sur ce même jeu initial, le seuil 0,60 refuse les 4 questions hors corpus, mais rejette également 5 questions réelles sur 16.
 
-La calibration indépendante a proposé 0,604 avec 100 % de réussite sur ses 10 questions. Cependant, le test sur l'évaluation initiale révèle que ce seuil ne garantit pas une bonne généralisation.
+Sur le jeu indépendant C01-C10, la comparaison donne un résultat différent : le seuil 0,53 refuse correctement 3 questions hors corpus sur 5, tandis que le seuil 0,606 en refuse 5 sur 5. Aucun des deux seuils ne refuse à tort une question in-corpus sur ce jeu.
+
+La calibration indépendante a donc obtenu 100 % de réussite avec le seuil 0,606 sur ses 10 questions. Cependant, le test sur l'évaluation initiale révèle que cette performance ne garantit pas une bonne généralisation à d'autres questions.
 
 Il est donc préférable de ne pas augmenter le seuil uniquement pour obtenir un taux de refus plus élevé, car cela peut empêcher de retrouver des articles pertinents.
 
@@ -342,7 +363,7 @@ Les deux méthodes présentent donc des avantages complémentaires. Une recherch
 - Le nombre de questions reste limité : 16 questions pour l'évaluation principale et 10 questions supplémentaires pour la calibration.
 - Le jeu `eval/calibration.json` contient 5 questions hors corpus en français et aucune en arabe ; le seuil BM25 arabe de 10 reste donc provisoire.
 - Les résultats ne garantissent pas les mêmes performances sur de nouvelles questions.
-- La calibration a obtenu 100 % de réussite sur son échantillon, mais le test sur l'évaluation initiale montre que le seuil candidat de 0,604 peut provoquer des refus incorrects.
+- La calibration a obtenu 100 % de réussite sur son échantillon, mais le test sur l'évaluation initiale montre que le seuil candidat de 0,606 peut provoquer des refus incorrects lorsqu'il est approché par la valeur 0,60.
 - Les questions hors corpus proches du droit du travail sont difficiles à distinguer des questions appartenant réellement au corpus.
 - La Precision@5 reste limitée par le nombre d'articles de référence, souvent égal à un ou deux par question.
 - La qualité de la recherche dépend de la qualité du texte extrait et du découpage des articles.
@@ -369,13 +390,13 @@ La recherche sémantique est particulièrement efficace lorsque les questions so
 
 ### 9.2 Décision concernant le seuil sémantique
 
-La calibration supplémentaire a proposé un seuil candidat de **0,604**, avec zéro erreur sur les 10 questions de calibration.
+La calibration finale sur le jeu indépendant C01-C10 donne un seuil de **0,606**, avec zéro erreur sur les 10 questions.
 
-Cependant, son test à 0,60 sur l'évaluation initiale a montré :
+Cependant, le test à 0,60 sur l'évaluation initiale a montré :
 - 4 questions hors corpus correctement refusées sur 4.
 - 5 questions réelles refusées à tort sur 16.
 
-Le seuil 0,604 n'est donc pas encore validé pour une utilisation définitive.
+Le seuil 0,606 est donc performant sur le jeu de calibration, mais il n'est pas encore validé pour une utilisation définitive sur des questions nouvelles.
 
 **Décision provisoire :** le seuil 0,53 est conservé dans `semantic.py`. Il a été choisi sur les 4 questions hors corpus du jeu de test (Q10, Q18, Q19, Q20) : son taux de refus de 2 / 4 est donc optimiste. La recherche sémantique est la méthode utilisée par le système, et refuser à tort une question juridique pertinente (5 sur 16 avec 0,60) est plus coûteux qu'accepter une question hors corpus proche du droit du travail, qui pourra être écartée à l'étape suivante (vérification du périmètre par le modèle de langage). Le seuil sera revu quand le jeu de calibration sera plus grand.
 
