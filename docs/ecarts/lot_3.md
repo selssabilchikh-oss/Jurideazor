@@ -23,12 +23,12 @@ Pour chaque article du tableau :
 
 | Art. | Nombres arabe (relu) | Nombres WIPO 1997 | Indice automatique | Modifié après 1990 | Nombre AR | Nombre FR | Page AR | Page FR | Écart | Texte arabe | Texte français |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 54 | 3 | 1, 3 | **oui** | modifie 1996 (ord:96-21) |  |  |  |  |  |  |  |
-| 72 | 5, 15 | 3, 15 | **oui** | abroge 1994 (dl:94-09) |  |  |  |  |  |  |  |
-| 75 | 20 | 20 | non | non |  |  |  |  |  |  |  |
-| 76 | 20 | 20 | non | non |  |  |  |  |  |  |  |
-| 79 | 8 | 8 | non | non |  |  |  |  |  |  |  |
+| 54 | 3 | 1, 3 | **oui** | modifie 1996 (ord:96-21) | 3 jours, 1 fois | 3 jours, 1 fois | 567 | 492 | non |  |  |
+| 72 | 5, 15 | 3, 15 | **oui** | abroge 1994 (dl:94-09) | 15 mois, 3 ans | 15 mois, 3 ans | 569 | 494 | non |  |  |
+| 75 | 20 | 20 | non | non | 20 travailleurs | 20 travailleurs | 569 | 494 | non |  |  |
+| 76 | 20 | 20 | non | non | 20 travailleurs | 20 travailleurs | 569 | 494 | non |  |  |
+| 79 | 8 | 8 | non | non | 8 jours | 8 jours | 569 | 494 | non |  |  |
 
 5 articles à vérifier.
 
-Relu par : 
+Relu par : nada
