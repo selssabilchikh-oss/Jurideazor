@@ -1,4 +1,4 @@
-# Écarts arabe / français — lot 4 (art. 80 à 105) — Ikram
+﻿# Écarts arabe / français — lot 4 (art. 80 à 105) — Ikram
 
 Comparaison des deux éditions du **même JO n° 17 du 25/04/1990** :
 - arabe : https://www.joradp.dz/FTP/jo-arabe/1990/A1990017.pdf
@@ -27,6 +27,7 @@ Pour chaque article du tableau :
 | 94 | 1, 2, 3, 3, 4, 5, 5, 6, 7, 15 | 1, 2, 3, 4, 5, 6, 7, 15 | **oui** | non |  |  |  |  |  |  |  |
 | 97 | 21, 91, 92 | 20, 21 | **oui** | modifie 1996 (ord:96-21) |  |  |  |  |  |  |  |
 | 98 | — | 2, 2, 30 | **oui** | modifie 1996 (ord:96-21) |  |  |  |  |  |  |  |
+| 99 |  |  |  |  | 161 | 151 | 571 | 496 | **oui** |  |  |
 | 100 | 30 | 30, 30 | **oui** | modifie 1996 (ord:96-21) |  |  |  |  |  |  |  |
 | 101 | 30 | 3 | **oui** | non |  |  |  |  |  |  |  |
 | 103 | 3, 15 | 3, 15 | non | non |  |  |  |  |  |  |  |
@@ -35,4 +36,5 @@ Pour chaque article du tableau :
 
 9 articles à vérifier.
 
-Relu par : 
+Relu par :Ikram
+
