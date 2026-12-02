@@ -39,6 +39,19 @@
     "date_collecte": "2026-11-18T20:36:42"
   },
   {
+    "id": "JO-1994-020-ar",
+    "annee": 1994,
+    "numero": 20,
+    "date_publication": "1994-04-13",
+    "langue": "ar",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-arabe/1994/A1994020.pdf",
+    "fichier": "data/raw/pdf/A1994020.pdf",
+    "taille_octets": 1070528,
+    "sha256": "e23aa4bf4e7984a383a561385b96634d8736c4eb8b58fa1ff4b0de60d833efd2",
+    "date_collecte": "2026-12-01T17:15:54"
+  },
+  {
     "id": "JO-1994-020",
     "annee": 1994,
     "numero": 20,
@@ -128,6 +141,32 @@
     "taille_octets": 1469898,
     "sha256": "fa6dda51b4848b172cedcfed0d8c067ed5b3931f35c9f790b1421b7d13f5f971",
     "date_collecte": "2026-11-24T20:07:33"
+  },
+  {
+    "id": "JO-2014-078-ar",
+    "annee": 2014,
+    "numero": 78,
+    "date_publication": "2014-12-31",
+    "langue": "ar",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-arabe/2014/A2014078.pdf",
+    "fichier": "data/raw/pdf/A2014078.pdf",
+    "taille_octets": 416866,
+    "sha256": "a8b96b9b60ac05da25615c38b6d6f6ebb52d3cce792e90209fbd7c12d4f3990b",
+    "date_collecte": "2026-12-01T17:15:45"
+  },
+  {
+    "id": "JO-2014-078",
+    "annee": 2014,
+    "numero": 78,
+    "date_publication": "2014-12-31",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2014/F2014078.pdf",
+    "fichier": "data/raw/pdf/F2014078.pdf",
+    "taille_octets": 329540,
+    "sha256": "2176bf2c02b022324e51ead8980fd838b1c078e710656405e5765e2aee51fcf4",
+    "date_collecte": "2026-12-01T17:15:32"
   },
   {
     "id": "JO-2022-049",
