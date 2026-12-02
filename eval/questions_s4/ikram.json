@@ -2,7 +2,7 @@
   {
     "id": "Q27",
     "titre": "Divergence entre les éditions arabe et française de l'article 18",
-    "niveau": 3,
+    "niveau": "multi-étapes",
     "langue": "fr",
     "question": "Les deux éditions de la loi 90-11 disponibles dans le corpus présentent des valeurs différentes concernant la durée prévue par l'article 18 : l'édition arabe indique six mois, tandis que la traduction française indique dix mois. Quelle valeur faut-il retenir juridiquement ? Expliquez comment le système doit traiter cette divergence et quelles précautions doit-il prendre dans sa réponse.",
     "articles_reference": [
@@ -12,25 +12,23 @@
       ]
     ],
     "autres_textes": null,
-    "reponse_attendue": "La valeur de six (6) mois doit être retenue selon l’édition arabe originale, qui fait foi. Le système doit signaler explicitement la divergence avec la traduction française, qui indique dix (10) mois, citer les deux sources et préciser que la traduction présente une incohérence sur ce point. Aucun rectificatif n’a été identifié dans le corpus consulté ; une vérification des journaux officiels ultérieurs reste nécessaire avant d’affirmer qu’aucun rectificatif n’existe."
+    "reponse_attendue": "La valeur de six (6) mois doit être retenue selon l’édition arabe originale, qui fait foi. Le système doit signaler explicitement la divergence avec la traduction française, qui indique dix (10) mois, citer les deux sources et préciser que la traduction présente une incohérence sur ce point. Aucun rectificatif n’a été identifié dans le corpus consulté ; une vérification des journaux officiels ultérieurs reste nécessaire avant d’affirmer qu’aucun rectificatif n’existe.",
+    "date_faits": null
   },
   {
     "id": "Q28",
-    "titre": "Modification indirecte de la loi 90-11 par une loi de finances",
-    "niveau": 3,
+    "titre": "Abrogation de l'article 87 bis et vérification de son application en juin 2016",
+    "niveau": "datée",
     "langue": "fr",
-    "question": "En vérifiant les versions de la loi 90-11, on constate que l'article 87 a été modifié et que l'article 87 bis a été abrogé par la loi de finances pour 2015, alors que ce texte ne cite pas la loi 90-11 dans son titre. Quel texte est à l'origine de ces changements, quelles dispositions ont été affectées et pourquoi cette modification risque-t-elle d'être manquée lors d'une recherche fondée uniquement sur les titres des textes modificatifs ?",
+    "question": "En juin 2016, l'article 87 bis de la loi 90-11 s'applique-t-il encore au calcul du SNMG ? Identifiez le texte et la disposition qui ont mis fin à son application.",
     "articles_reference": [
-      [
-        "Loi 90-11",
-        "87"
-      ],
       [
         "Loi 90-11",
         "87 bis"
       ]
     ],
-    "autres_textes": "Loi de finances pour 2015, art. 89 et 90, JO n° 78 de 2014",
-    "reponse_attendue": "La loi de finances pour 2015, publiée au JO n° 78 de 2014, est le texte concerné. Son article 89 modifie l'article 87 de la loi 90-11 concernant le SNMG, tandis que son article 90 abroge l'article 87 bis. Cette modification indirecte peut être manquée par une recherche basée uniquement sur les titres des textes, car la loi de finances ne mentionne pas la loi 90-11 dans son titre. Le système doit donc exploiter les liens de modification entre dispositions et textes, et signaler les limites de son corpus."
+    "autres_textes": "Loi de finances pour 2015, art. 90, JO n° 78 de 2014",
+    "reponse_attendue": "Non. En juin 2016, l'article 87 bis de la loi 90-11 ne s'applique plus, car il a été abrogé par l'article 90 de la loi de finances pour 2015, publiée au JO n° 78 de 2014. Le système doit tenir compte de cette abrogation et ne pas présenter l'article 87 bis comme une disposition en vigueur à cette date.",
+    "date_faits": "2016-06-01"
   }
 ]
