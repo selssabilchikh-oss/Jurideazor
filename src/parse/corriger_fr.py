@@ -25,7 +25,7 @@ NOTES = {
               "96-21 (art. 12) cite les articles 91 et 92.",
     "18": "Durée de la période d'essai : l'édition arabe originale (JO n° 17/1990) dit « ستة (06) أشهر », "
           "la traduction française du même JO (p. 490) et le texte WIPO (1997) disent « dix (10) mois ». "
-          "Écart de traduction présent dès 1990, aucun texte modificatif ne vise l'art. 18 : "
+          "écart de traduction présent dès 1990, aucun texte modificatif ne vise l'art. 18 : "
           "la valeur de l'original est six (6) mois (douze (12) mois pour les postes de haute qualification). "
           "Voir docs/versions.md.",
 }
