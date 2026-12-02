@@ -121,7 +121,7 @@
 
 ### Constats
 - La loi de finances pour 2015 (loi n° 14-10, JO n° 78/2014) est un 8e texte modificatif : art. 89 (modifie l'art. 87) et art. 90 (abroge l'art. 87 bis).
-- Art. 18 (période d'essai) : l'édition arabe originale du JO n° 17/1990 dit « six (6) mois », la traduction française du même JO dit « dix (10) mois » : erreur de traduction présente dès 1990, aucun texte modificatif ; l'édition arabe fait foi (`docs/versions.md`).
+- Art. 18 (période d'essai) : l'édition arabe originale du JO n° 17/1990 dit « six (6) mois », la traduction française du même JO dit « dix (10) mois » : écart constaté entre les deux éditions, présent dès 1990, aucun texte modificatif ; l'édition arabe fait foi (`docs/versions.md`).
 - Un 4e décret d'application est identifié (décret exécutif 96-98, art. 156), pas encore intégré au graphe.
 - Les articles insérés (12 bis, 56 bis…) sont rattachés au texte qu'ils complètent (`loi:90-11/art:56 bis`), le texte modificatif porte la relation « ajoute ».
 - Le seuil qui sépare parfaitement la calibration ne se généralise pas aux questions de test : la séparation entre questions réelles et hors corpus proches du droit du travail reste difficile.
