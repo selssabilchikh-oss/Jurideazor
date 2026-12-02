@@ -27,8 +27,9 @@ Pour chaque article du tableau :
 | 94 | 1, 2, 3, 3, 4, 5, 5, 6, 7, 15 | 1, 2, 3, 4, 5, 6, 7, 15 | **oui** | non | 1, 2, 3, 4, 5, 6, 7 (alinéas) ; 3 mois (« ثلاثة أشهر ») ; 15 | 1, 2, 3, 4, 5, 6, 7 (alinéas) ; « trimestre » (= 3 mois) ; 15 | 570-571 | 495-496 | non |  |  |
 | 97 | 21, 91, 92 | 20, 21 | **oui** | modifie 1996 (ord:96-21) | 91, 92 ; 21 ; « سنة » (= 1 an, en lettres) ; « الدرجة الاولى » (= 1er degré) | 91, 92 ; 21 ; « une année » (= 1 an) ; « premier degré » | 571 | 496 | non |  |  |
 | 98 | — | 2, 2, 30 | **oui** | modifie 1996 (ord:96-21) | — (aucun nombre) | — (aucun nombre) | 571 | 496 | non |  |  |
+| 99 |  |  |  |  | 161 | 151 | 571 | 496 | oui | من 161 إلى 400 عامل: أربعة (04) مندوبين | de 151 à 400 travailleurs : 4 délégués |
 | 100 | 30 | 30, 30 | **oui** | modifie 1996 (ord:96-21) | 30 | 30 | 571 | 496 | non |  |  |
-| 101 | 3, 102 | 3, 102 | **oui** | non | « ثلاث » (= 3, en lettres) mais chiffre imprimé **(30)** ; 102 | 3 (« trois (3) ans ») ; 102 | 571 | 496 | **oui** | تدوم عضوية مندوبي المستخدمين ثلاث (30) سنوات | La durée du mandat des délégués du personnel est de trois (3) ans |
+| 101 | 3, 102 | 3, 102 | **oui** | non | « ثلاث » (= 3, en lettres) mais chiffre imprimé **(30)** ; 102 | 3 (« trois (3) ans ») ; 102 | 571 | 496 | oui | تدوم عضوية مندوبي المستخدمين ثلاث (30) سنوات | La durée du mandat des délégués du personnel est de trois (3) ans |
 | 102 | — | — | non | non | — (aucun nombre ; « رئيس ونائب رئيس » = un président et un vice-président) | — (aucun nombre ; « un président et un vice-président ») | 571 | 497 | non |  |  |
 | 103 | 3, 15 | 3, 15 | **oui** | non | 3 (« ثلاثة (03) أشهر ») ; 15 (« 15 يوما ») | 3 (« trois mois ») ; 15 (« quinze (15) jours ») | 571 | 497 | non |  |  |
 | 104 | 3, 15, 30 | 3, 15, 30 | **oui** | non | 3 mois (« كل ثلاثة أشهر ») ; 30 (« ثلاثين (30) يوما ») ; 15 (« خمسة عشر (15) يوما ») | « trimestre » (= 3 mois) ; 30 (« trente (30) jours ») ; 15 (« quinze (15) jours ») | 571-572 | 497 | non |  |  |
@@ -51,7 +52,6 @@ Pour chaque article du tableau :
 - **Art. 97** : l'ancienne mention `oui` était une erreur. Les deux éditions de 1990 disent la même chose : 21 ans révolus (« 21 سنة كاملة » / « vingt et un (21) ans révolus »), plus d'un an d'ancienneté (« أكثر من سنة » / « plus d'une année »), premier degré (« الدرجة الاولى » / « premier degré »). La colonne WIPO (20, 21) vient du texte modifié après 1990 : elle ne sert pas de référence.
 - **Art. 98, 102** : aucun nombre dans les deux éditions.
 - **Art. 94 et 104** : « chaque trimestre » / « par trimestre » (FR) = « كل ثلاثة أشهر » (AR) : même durée écrite autrement.
-- **Hors lot (signalé, non traité ici)** : à l'art. 99, l'édition arabe imprime « من 161 الى 400 عامل » alors que l'édition française imprime « de 151 à 400 travailleurs » (page AR 571, FR 496). À vérifier dans le lot qui contient l'article 99 (cet article n'est pas dans le tableau ci-dessus).
 - Limite : le PDF français local `F1990017.pdf` est tronqué (sans fin de fichier) ; ses pages 1 à 4 (JO 487 à 490) sont vides. Les pages 495 à 497 sont intactes et ont été lues.
 
-Relu par :
+Relu par : Ikram
