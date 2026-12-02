@@ -1,4 +1,4 @@
-﻿# Audit preliminaire de justesse du graphe
+﻿# Audit de justesse du graphe
 
 ## 1. Objectif
 
@@ -10,14 +10,11 @@ Echantillon genere avec la seed 2026 :
 
 ## 2. Relations modifie / abroge
 
-Source principale examinee :
-`data/processed/ocr/ordonnance_96_21_ocr_v2.txt`
+### Relations confirmees (10/10)
 
-### Relations confirmees (8/10)
-
-| Source | Cible | Relation | Verdict |
+| Source | Cible | Relation | Preuve |
 |---|---|---|---|
-| ord:96-21 | art:54 | modifie | Confirmee - Art. 8 |
+| ord:96-21 | art:54 | modifie | Confirmee - Art. 8 de l'ordonnance 96-21 |
 | ord:96-21 | art:73-4 | modifie | Confirmee - Art. 9 |
 | ord:96-21 | art:114 | modifie | Confirmee - Art. 17 |
 | ord:96-21 | art:119 | modifie | Confirmee - Art. 18, ajout de « accord collectif » |
@@ -25,17 +22,18 @@ Source principale examinee :
 | ord:96-21 | art:129 | modifie | Confirmee - Art. 18, ajout de « accord collectif » |
 | ord:96-21 | art:132 | modifie | Confirmee - Art. 18, ajout de « accord collectif » |
 | ord:96-21 | art:133 | modifie | Confirmee - Art. 18, ajout de « accord collectif » |
+| lf:2015/art:89 | loi:90-11/art:87 | modifie | Confirmee - `articles_sources.json`, JO n° 78 du 31 decembre 2014 |
+| ord:97-03 | loi:90-11/art:24 | abroge | Confirmee - Art. 8, JO n° 03 du 12 janvier 1997 |
 
 Pour les articles 119, 127, 129, 132 et 133, la modification verifiee correspond notamment a l'ajout de l'expression « accord collectif » apres « convention collective », et non necessairement a une reformulation integrale.
 
-### Relations non verifiees (2/10)
+La relation issue de l'article 89 de la loi de finances pour 2015 est explicite : l'article 87 de la loi 90-11 est modifie et redige comme suit.
 
-| Source | Cible | Relation | Statut |
-|---|---|---|---|
-| lf:2015/art:89 | loi:90-11/art:87 | modifie | Non verifiee |
-| ord:97-03 | loi:90-11/art:24 | abroge | Non verifiee |
+L'article 8 de l'ordonnance 97-03 abroge explicitement les articles 22 a 26 de la loi 90-11, ce qui confirme la relation vers l'article 24.
 
-Ces relations ne sont pas classees comme fausses : les preuves primaires n'ont pas ete confirmees lors de cet audit.
+### Observation supplementaire hors echantillon
+
+L'article 90 de la loi de finances pour 2015 abroge les dispositions de l'article 87 bis de la loi 90-11. Cette relation est mentionnee dans `articles_sources.json`, mais elle ne fait pas partie des 20 relations de l'echantillon audite.
 
 ## 3. Relations renvoie_a
 
@@ -65,20 +63,22 @@ Source examinee :
 
 ## 4. Bilan de l'echantillon
 
-| Type de relation | Echantillon | Confirme | Non verifie |
+| Type de relation | Echantillon | Confirme | Non confirme |
 |---|---:|---:|---:|
-| modifie / abroge | 10 | 8 | 2 |
+| modifie / abroge | 10 | 10 | 0 |
 | renvoie_a | 10 | 10 | 0 |
-| Total | 20 | 18 | 2 |
+| Total | 20 | 20 | 0 |
 
-Aucune relation incorrecte n'a ete detectee parmi les relations confirmees.
+Taux de confirmation sur cet echantillon : 100 % (20 relations confirmees sur 20).
 
-Ce resultat constitue un audit preliminaire sur un echantillon de 20 relations. Il ne represente pas une mesure de precision globale du graphe. Les deux relations non verifiees necessitent une consultation de leurs textes juridiques sources.
+Aucune relation incorrecte n'a ete detectee dans l'echantillon examine.
+
+Ce resultat constitue un audit sur un echantillon limite de 20 relations. Il ne represente pas une mesure de precision globale du graphe.
 
 ## 5. Limites
 
 - Echantillon limite a 20 relations.
-- Verification manuelle basee sur les fichiers textuels/OCR disponibles localement.
+- Verification manuelle basee sur les fichiers textuels/OCR et les sources juridiques disponibles localement.
 - Certaines modifications sont confirmees par OCR et doivent etre interpretees selon leur portee exacte.
-- Deux relations `modifie` / `abroge` restent a confirmer.
+- La relation relative a l'article 87 bis est une observation supplementaire hors echantillon.
 - Aucun changement n'a ete apporte au graphe durant cette verification.
