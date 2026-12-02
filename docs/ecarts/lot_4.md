@@ -1,4 +1,4 @@
-# Écarts arabe / français — lot 4 (art. 80 à 105) — Ikram
+﻿# Écarts arabe / français — lot 4 (art. 80 à 105) — Ikram
 
 Comparaison des deux éditions du **même JO n° 17 du 25/04/1990** :
 - arabe : https://www.joradp.dz/FTP/jo-arabe/1990/A1990017.pdf
@@ -27,7 +27,7 @@ Pour chaque article du tableau :
 | 94 | 1, 2, 3, 3, 4, 5, 5, 6, 7, 15 | 1, 2, 3, 4, 5, 6, 7, 15 | **oui** | non | 1, 2, 3, 4, 5, 6, 7 (alinéas) ; 3 mois (« ثلاثة أشهر ») ; 15 | 1, 2, 3, 4, 5, 6, 7 (alinéas) ; « trimestre » (= 3 mois) ; 15 | 570-571 | 495-496 | non |  |  |
 | 97 | 21, 91, 92 | 20, 21 | **oui** | modifie 1996 (ord:96-21) | 91, 92 ; 21 ; « سنة » (= 1 an, en lettres) ; « الدرجة الاولى » (= 1er degré) | 91, 92 ; 21 ; « une année » (= 1 an) ; « premier degré » | 571 | 496 | non |  |  |
 | 98 | — | 2, 2, 30 | **oui** | modifie 1996 (ord:96-21) | — (aucun nombre) | — (aucun nombre) | 571 | 496 | non |  |  |
-| 99 |  |  |  |  | 161 | 151 | 571 | 496 | oui | من 161 إلى 400 عامل: أربعة (04) مندوبين | de 151 à 400 travailleurs : 4 délégués |
+| 99 | 161, 400 | — | — | non | 161, 400 | 151, 400 | 571 | 496 | oui | من 161 إلى 400 عامل: أربعة (04) مندوبين | de 151 à 400 travailleurs : 4 délégués |
 | 100 | 30 | 30, 30 | **oui** | modifie 1996 (ord:96-21) | 30 | 30 | 571 | 496 | non |  |  |
 | 101 | 3, 102 | 3, 102 | **oui** | non | « ثلاث » (= 3, en lettres) mais chiffre imprimé **(30)** ; 102 | 3 (« trois (3) ans ») ; 102 | 571 | 496 | oui | تدوم عضوية مندوبي المستخدمين ثلاث (30) سنوات | La durée du mandat des délégués du personnel est de trois (3) ans |
 | 102 | — | — | non | non | — (aucun nombre ; « رئيس ونائب رئيس » = un président et un vice-président) | — (aucun nombre ; « un président et un vice-président ») | 571 | 497 | non |  |  |
@@ -35,7 +35,7 @@ Pour chaque article du tableau :
 | 104 | 3, 15, 30 | 3, 15, 30 | **oui** | non | 3 mois (« كل ثلاثة أشهر ») ; 30 (« ثلاثين (30) يوما ») ; 15 (« خمسة عشر (15) يوما ») | « trimestre » (= 3 mois) ; 30 (« trente (30) jours ») ; 15 (« quinze (15) jours ») | 571-572 | 497 | non |  |  |
 | 105 | 3, 7 | 3, 7 | **oui** | non | 3 (« ثلاثة (03) أشهر ») ; 7 (« سبعة أيام », en lettres) ; 96 (renvoi) | 3 (« trois (03) mois ») ; 7 (« sept (7) jours ») ; 96 (renvoi) | 572 | 497 | non |  |  |
 
-10 articles vérifiés.
+11 articles vérifiés.
 
 ## Écart confirmé : article 101
 
@@ -53,5 +53,5 @@ Pour chaque article du tableau :
 - **Art. 98, 102** : aucun nombre dans les deux éditions.
 - **Art. 94 et 104** : « chaque trimestre » / « par trimestre » (FR) = « كل ثلاثة أشهر » (AR) : même durée écrite autrement.
 - Limite : le PDF français local `F1990017.pdf` est tronqué (sans fin de fichier) ; ses pages 1 à 4 (JO 487 à 490) sont vides. Les pages 495 à 497 sont intactes et ont été lues.
-
+- **Art. 99** : différence entre les deux éditions de 1990 : 161 à 400 travailleurs (AR) contre 151 à 400 travailleurs (FR), pages imprimées 571 et 496.
 Relu par : Ikram
