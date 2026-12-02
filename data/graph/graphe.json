@@ -1,10 +1,10 @@
 {
   "ontologie_version": "1.1",
   "statistiques": {
-    "noeuds": 623,
-    "relations": 834,
+    "noeuds": 624,
+    "relations": 835,
     "classes": {
-      "Texte": 13,
+      "Texte": 14,
       "Notion": 24,
       "Article": 211,
       "Version": 375
@@ -14,7 +14,7 @@
       "modifie": 35,
       "ajoute": 21,
       "abroge": 7,
-      "applique": 3,
+      "applique": 4,
       "a_version": 375,
       "concerne": 136,
       "renvoie_a": 46
@@ -141,6 +141,17 @@
       "jo": "JO n° 42 du 03/10/1990",
       "titre": "Décret exécutif relatif au régime spécifique des relations de travail concernant les dirigeants d'entreprises",
       "lien_source": "https://www.joradp.dz/FTP/jo-francais/1990/F1990042.PDF"
+    },
+    {
+      "id": "de:96-98",
+      "classe": "Texte",
+      "type": "décret exécutif",
+      "numero": "96-98",
+      "date": "1996-03-06",
+      "rang": 3,
+      "jo": "JO n° 17 du 13/03/1996",
+      "titre": "Décret exécutif n° 96-98 déterminant la liste et le contenu des livres et registres spéciaux obligatoires pour les employeurs",
+      "lien_source": "https://www.joradp.dz/FTP/jo-francais/1996/F1996017.pdf"
     },
     {
       "id": "de:97-473",
@@ -7425,6 +7436,14 @@
       "relation": "applique",
       "date": "1990-09-29",
       "jo": "JO n° 42/1990"
+    },
+    {
+      "source": "de:96-98",
+      "cible": "loi:90-11/art:156",
+      "key": "0",
+      "relation": "applique",
+      "date": "1996-03-06",
+      "jo": "JO n° 17/1996"
     },
     {
       "source": "de:97-473",
