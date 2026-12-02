@@ -23,12 +23,22 @@ Pour chaque article du tableau :
 
 | Art. | Nombres arabe (relu) | Nombres WIPO 1997 | Indice automatique | Modifié après 1990 | Nombre AR | Nombre FR | Page AR | Page FR | Écart | Texte arabe | Texte français |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 15 | 16 | — | **oui** | non |  |  |  |  |  |  |  |
-| 18 | 6, 12 | 10, 12 | **oui** | non |  |  |  |  |  |  |  |
-| 22 | 5, 44 | 5, 40, 44 | **oui** | abroge 1997 (ord:97-03) |  |  |  |  |  |  |  |
-| 24 | 2000 | 2000 | non | abroge 1997 (ord:97-03) |  |  |  |  |  |  |  |
-| 26 | 10, 12 | 12 | **oui** | abroge 1997 (ord:97-03) |  |  |  |  |  |  |  |
+| 15 | 16 | — | **oui** | non | 16 (« ست عشرة (16) سنة ») | 16 (« seize ans », en lettres) | 564 | 490 | non |  |  |
+| 18 | 6, 12 | 10, 12 | **oui** | non | 6 ; 12 | 10 ; 12 | 564 | 490 | oui | « لمدة تجريبية لاتتعدى ستة (06) اشهر، كما يمكن ان ترفع هذه المدة الى اثني عشر (12) شهرا لمناصب العمل ذات التأهيل العالي » | « une période d'essai dont la durée ne peut excéder dix (10) mois. Cette période peut être portée à douze (12) mois pour les postes de travail de haute qualification » |
+| 22 | 5, 44 | 5, 40, 44 | **oui** | abroge 1997 (ord:97-03) | 44 (« أربع وأربعون (44) ساعة ») ; 5 (« خمسة أيام ») | 44 (« quarante quatre (44) heures ») ; 5 (« cinq (5) jours ») | 565 | 490 | non |  |  |
+| 24 | 2000 | 2000 | non | abroge 1997 (ord:97-03) | 2000 (« ألفا (2000) ساعة في السنة ») | 2000 (« 2000 heures par année ») | 565 | 490 | non |  |  |
+| 25 | — | — | non | abroge 1997 (ord:97-03) | 1 heure, ½ heure (« ساعة واحدة »، « نصفها ») | 1 heure, ½ heure (« une heure dont une demi-heure ») | 565 | 490 | non |  |  |
+| 26 | 10, 12 | 12 | **oui** | abroge 1997 (ord:97-03) | 12 (« اثني عشرة ساعة (12) في اليوم ») | 12 (« douze heures », en lettres) | 565 | 490 | non |  |  |
 
-5 articles à vérifier.
+6 articles vérifiés (5 listés par le script + l'art. 25, ajouté car il contient une durée écrite en lettres).
 
-Relu par : 
+## Notes de vérification
+
+- Pages lues sur l'image des deux PDF : arabe pp. 562 à 565, français pp. 488 à 490.
+- Art. 1 à 12, 14, 16, 17, 19 à 21 : aucun délai, durée, taux ni montant dans les deux éditions.
+- Art. 13 : « نصف المدة القانونية » / « la moitié de la durée légale » : même règle, sans nombre.
+- Art. 18 : seul écart du lot. L'édition arabe (originale) dit six (6) mois, l'édition française du même JO dit dix (10) mois ; la durée pour la haute qualification est la même (12 mois). Aucun texte modificatif ne vise l'art. 18 : écart constaté entre les deux éditions de 1990.
+- Art. 22 : la valeur 40 de la colonne WIPO vient de l'ordonnance 97-03 (après 1990) ; en 1990, les deux éditions disent 44 heures.
+- Observation hors lot (pour le lot 6, art. 157) : dans les visas de la loi, l'édition française cite « l'ordonnance n° 71-74 du 16 novembre 1971 » (p. 488), comme l'édition arabe. Le « 8 novembre » de l'art. 157 en français est donc une incohérence interne à l'édition française.
+
+Relu par : Selssabil
