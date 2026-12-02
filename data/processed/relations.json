@@ -68,6 +68,7 @@
   {"source": "loi:22-16", "relation": "modifie", "cible": "loi:90-11/art:64", "date": "2022-07-20", "jo": "JO n° 49/2022"},
 
   {"source": "de:90-290", "relation": "applique", "cible": "loi:90-11/art:4", "date": "1990-09-29", "jo": "JO n° 42/1990"},
+  {"source":"de:96-98","relation":"applique","cible":"loi:90-11/art:156","date":"1996-03-06","jo":"JO n° 17/1996"},
   {"source": "de:97-473", "relation": "applique", "cible": "loi:90-11/art:13", "date": "1997-12-08", "jo": "JO n° 82/1997"},
   {"source": "de:97-474", "relation": "applique", "cible": "loi:90-11/art:4", "date": "1997-12-08", "jo": "JO n° 82/1997"}
 ]

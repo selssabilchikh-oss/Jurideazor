@@ -132,6 +132,16 @@
       <data key="d6">Décret exécutif relatif au régime spécifique des relations de travail concernant les dirigeants d'entreprises</data>
       <data key="d7">https://www.joradp.dz/FTP/jo-francais/1990/F1990042.PDF</data>
     </node>
+    <node id="de:96-98">
+      <data key="d0">Texte</data>
+      <data key="d1">décret exécutif</data>
+      <data key="d2">96-98</data>
+      <data key="d3">1996-03-06</data>
+      <data key="d4">3</data>
+      <data key="d5">JO n° 17 du 13/03/1996</data>
+      <data key="d6">Décret exécutif n° 96-98 déterminant la liste et le contenu des livres et registres spéciaux obligatoires pour les employeurs</data>
+      <data key="d7">https://www.joradp.dz/FTP/jo-francais/1996/F1996017.pdf</data>
+    </node>
     <node id="de:97-473">
       <data key="d0">Texte</data>
       <data key="d1">décret exécutif</data>
@@ -6094,6 +6104,11 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d18">applique</data>
       <data key="d19">1990-09-29</data>
       <data key="d20">JO n° 42/1990</data>
+    </edge>
+    <edge source="de:96-98" target="loi:90-11/art:156" id="0">
+      <data key="d18">applique</data>
+      <data key="d19">1996-03-06</data>
+      <data key="d20">JO n° 17/1996</data>
     </edge>
     <edge source="de:97-473" target="loi:90-11/art:13" id="0">
       <data key="d18">applique</data>
