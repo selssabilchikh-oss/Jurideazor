@@ -1,0 +1,912 @@
+[
+  {
+    "source": "loi:90-11/art:12 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:12"
+  },
+  {
+    "source": "loi:90-11/art:23",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:22"
+  },
+  {
+    "source": "loi:90-11/art:31",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:26"
+  },
+  {
+    "source": "loi:90-11/art:52 ter",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:52 bis"
+  },
+  {
+    "source": "loi:90-11/art:65",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:64"
+  },
+  {
+    "source": "loi:90-11/art:73-2",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:73"
+  },
+  {
+    "source": "loi:90-11/art:73-4",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:73"
+  },
+  {
+    "source": "loi:90-11/art:79",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:75"
+  },
+  {
+    "source": "loi:90-11/art:87 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:87"
+  },
+  {
+    "source": "loi:90-11/art:91",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:93"
+  },
+  {
+    "source": "loi:90-11/art:93",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:91"
+  },
+  {
+    "source": "loi:90-11/art:93",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:92"
+  },
+  {
+    "source": "loi:90-11/art:93",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:99"
+  },
+  {
+    "source": "loi:90-11/art:93 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:91"
+  },
+  {
+    "source": "loi:90-11/art:93 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:94"
+  },
+  {
+    "source": "loi:90-11/art:96",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:94"
+  },
+  {
+    "source": "loi:90-11/art:97",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:91"
+  },
+  {
+    "source": "loi:90-11/art:97",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:92"
+  },
+  {
+    "source": "loi:90-11/art:98",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:97"
+  },
+  {
+    "source": "loi:90-11/art:101",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:102"
+  },
+  {
+    "source": "loi:90-11/art:105",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:96"
+  },
+  {
+    "source": "loi:90-11/art:108",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:106"
+  },
+  {
+    "source": "loi:90-11/art:111",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:110"
+  },
+  {
+    "source": "loi:90-11/art:123",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:114"
+  },
+  {
+    "source": "loi:90-11/art:142",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:17"
+  },
+  {
+    "source": "loi:90-11/art:143 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:31"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:38"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:39"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:40"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:41"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:42"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:43"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:44"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:45"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:46"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:47"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:48"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:49"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:50"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:51"
+  },
+  {
+    "source": "loi:90-11/art:145",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:52"
+  },
+  {
+    "source": "loi:90-11/art:146 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:12"
+  },
+  {
+    "source": "loi:90-11/art:146 bis",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:12 bis"
+  },
+  {
+    "source": "loi:90-11/art:154",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:156"
+  },
+  {
+    "source": "loi:90-11/art:157",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:3"
+  },
+  {
+    "source": "loi:90-11/art:56 bis 5",
+    "relation": "renvoie_a",
+    "cible": "loi:90-11/art:56 bis 4"
+  },
+  {
+    "source": "loi:90-11/art:2",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:5",
+    "relation": "concerne",
+    "cible": "notion:droit_syndical"
+  },
+  {
+    "source": "loi:90-11/art:5",
+    "relation": "concerne",
+    "cible": "notion:greve"
+  },
+  {
+    "source": "loi:90-11/art:6",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:17",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:18",
+    "relation": "concerne",
+    "cible": "notion:periode_essai"
+  },
+  {
+    "source": "loi:90-11/art:19",
+    "relation": "concerne",
+    "cible": "notion:periode_essai"
+  },
+  {
+    "source": "loi:90-11/art:20",
+    "relation": "concerne",
+    "cible": "notion:periode_essai"
+  },
+  {
+    "source": "loi:90-11/art:20",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:23",
+    "relation": "concerne",
+    "cible": "notion:duree_travail"
+  },
+  {
+    "source": "loi:90-11/art:27",
+    "relation": "concerne",
+    "cible": "notion:travail_nuit"
+  },
+  {
+    "source": "loi:90-11/art:28",
+    "relation": "concerne",
+    "cible": "notion:travail_nuit"
+  },
+  {
+    "source": "loi:90-11/art:31",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:32",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:32",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:33",
+    "relation": "concerne",
+    "cible": "notion:repos_hebdomadaire"
+  },
+  {
+    "source": "loi:90-11/art:35",
+    "relation": "concerne",
+    "cible": "notion:repos_hebdomadaire"
+  },
+  {
+    "source": "loi:90-11/art:36",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:37",
+    "relation": "concerne",
+    "cible": "notion:repos_hebdomadaire"
+  },
+  {
+    "source": "loi:90-11/art:38",
+    "relation": "concerne",
+    "cible": "notion:repos_hebdomadaire"
+  },
+  {
+    "source": "loi:90-11/art:39",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:40",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:43",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:44",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:46",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:46",
+    "relation": "concerne",
+    "cible": "notion:absence"
+  },
+  {
+    "source": "loi:90-11/art:47",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:49",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:50",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:51",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:51",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:52",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:52",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:52 bis",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:53",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:54",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:54",
+    "relation": "concerne",
+    "cible": "notion:absence"
+  },
+  {
+    "source": "loi:90-11/art:55",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:56",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:56",
+    "relation": "concerne",
+    "cible": "notion:absence"
+  },
+  {
+    "source": "loi:90-11/art:57",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:64",
+    "relation": "concerne",
+    "cible": "notion:greve"
+  },
+  {
+    "source": "loi:90-11/art:65",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:66",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:66",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:66",
+    "relation": "concerne",
+    "cible": "notion:demission"
+  },
+  {
+    "source": "loi:90-11/art:68",
+    "relation": "concerne",
+    "cible": "notion:demission"
+  },
+  {
+    "source": "loi:90-11/art:68",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:69",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:69",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:70",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:70",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:71",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:72",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:72",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:73-1",
+    "relation": "concerne",
+    "cible": "notion:faute_grave"
+  },
+  {
+    "source": "loi:90-11/art:73-2",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:73-2",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73-3",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73-4",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73-4",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:73-5",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:73-5",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:73-5",
+    "relation": "concerne",
+    "cible": "notion:faute_grave"
+  },
+  {
+    "source": "loi:90-11/art:73-6",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:73-6",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:75",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:76",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:77",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:78",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:79",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:80",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:81",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:81",
+    "relation": "concerne",
+    "cible": "notion:travail_nuit"
+  },
+  {
+    "source": "loi:90-11/art:81",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:82",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:84",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:85",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:86",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:87",
+    "relation": "concerne",
+    "cible": "notion:snmg"
+  },
+  {
+    "source": "loi:90-11/art:87",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:87 bis",
+    "relation": "concerne",
+    "cible": "notion:snmg"
+  },
+  {
+    "source": "loi:90-11/art:87 bis",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:88",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:91",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:92",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:93",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:93 bis",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:94",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:94",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:94",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:95",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:96",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:97",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:98",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:99",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:100",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:101",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:102",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:102",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:103",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:104",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:105",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:106",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:106",
+    "relation": "concerne",
+    "cible": "notion:conge_annuel"
+  },
+  {
+    "source": "loi:90-11/art:107",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:108",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:109",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:110",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:110",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:112",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:113",
+    "relation": "concerne",
+    "cible": "notion:licenciement"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:periode_essai"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:droit_syndical"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:absence"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:preavis"
+  },
+  {
+    "source": "loi:90-11/art:120",
+    "relation": "concerne",
+    "cible": "notion:greve"
+  },
+  {
+    "source": "loi:90-11/art:135",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:142",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:143",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:143",
+    "relation": "concerne",
+    "cible": "notion:travail_nuit"
+  },
+  {
+    "source": "loi:90-11/art:143 bis",
+    "relation": "concerne",
+    "cible": "notion:heures_supplementaires"
+  },
+  {
+    "source": "loi:90-11/art:146",
+    "relation": "concerne",
+    "cible": "notion:compression_effectifs"
+  },
+  {
+    "source": "loi:90-11/art:146 bis",
+    "relation": "concerne",
+    "cible": "notion:cdd"
+  },
+  {
+    "source": "loi:90-11/art:147",
+    "relation": "concerne",
+    "cible": "notion:reglement_interieur"
+  },
+  {
+    "source": "loi:90-11/art:148",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:149",
+    "relation": "concerne",
+    "cible": "notion:snmg"
+  },
+  {
+    "source": "loi:90-11/art:149",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:150",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  },
+  {
+    "source": "loi:90-11/art:151",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:56 bis 2",
+    "relation": "concerne",
+    "cible": "notion:delegue_personnel"
+  },
+  {
+    "source": "loi:90-11/art:56 bis 3",
+    "relation": "concerne",
+    "cible": "notion:salaire"
+  }
+]

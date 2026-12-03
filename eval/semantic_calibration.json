@@ -1,0 +1,75 @@
+{
+    "dataset": "calibration.json",
+    "total_questions": 10,
+    "in_corpus": 5,
+    "out_of_corpus": 5,
+    "threshold_best": 0.606,
+    "total_errors": 0,
+    "false_rejections": 0,
+    "false_acceptances": 0,
+    "correct_acceptances": 5,
+    "correct_rejections": 5,
+    "accuracy": 1.0,
+    "questions_results": [
+        {
+            "id": "C01",
+            "type": "IN",
+            "score": 0.6993404030799866,
+            "matched_article": "15"
+        },
+        {
+            "id": "C02",
+            "type": "IN",
+            "score": 0.6494373679161072,
+            "matched_article": "87"
+        },
+        {
+            "id": "C03",
+            "type": "IN",
+            "score": 0.7071285843849182,
+            "matched_article": "27"
+        },
+        {
+            "id": "C04",
+            "type": "IN",
+            "score": 0.7548080682754517,
+            "matched_article": "73"
+        },
+        {
+            "id": "C05",
+            "type": "IN",
+            "score": 0.6140878796577454,
+            "matched_article": "66"
+        },
+        {
+            "id": "C06",
+            "type": "HORS",
+            "score": 0.526749312877655,
+            "matched_article": "41"
+        },
+        {
+            "id": "C07",
+            "type": "HORS",
+            "score": 0.4883362650871277,
+            "matched_article": "158"
+        },
+        {
+            "id": "C08",
+            "type": "HORS",
+            "score": 0.5871741771697998,
+            "matched_article": "88"
+        },
+        {
+            "id": "C09",
+            "type": "HORS",
+            "score": 0.5112378597259521,
+            "matched_article": "52 ter"
+        },
+        {
+            "id": "C10",
+            "type": "HORS",
+            "score": 0.5977069139480591,
+            "matched_article": "72"
+        }
+    ]
+}

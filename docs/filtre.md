@@ -98,6 +98,7 @@ Le filtre ne détecte pas ce titre car il ne contient aucun des mots-clés posit
 
 Le détail des prédictions est enregistré dans `eval/filtre_test_evaluation.json`.
 
+
 ### 3.3 Texte pertinent manqué — faux négatif `jo77_20`
 
 Le test externe contient un faux négatif : `jo77_20` est annoté « oui » (texte pertinent pour le droit du travail), mais le filtre prédit « non ».

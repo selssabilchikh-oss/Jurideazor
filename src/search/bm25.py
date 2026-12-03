@@ -279,7 +279,7 @@ def main():
 
 
 
-SEUIL = {"fr": 18.0, "ar": 10.0}
+SEUIL = {"fr": 20.09, "ar": 10.0}
 
 _INDEX = {}
 

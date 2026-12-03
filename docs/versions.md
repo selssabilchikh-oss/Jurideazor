@@ -75,3 +75,14 @@ Résultat :
 Limite : d'autres lois de finances ont pu modifier la loi 90-11 de la
 même façon. Une vérification complète demanderait de lire les lois de
 finances de 1991 à 2022 (prévu pour le suivi des versions, semaine 5).
+
+
+## Écarts entre l'édition arabe et la traduction française
+
+| Article | Édition arabe (originale) | Traduction française | Origine de l'écart |
+|---|---|---|---|
+| 18 | « ستة (06) أشهر » (12 شهرا pour la haute qualification), JO n° 17/1990, p. 564 (p. 4 du PDF) | « dix (10) mois » (12 mois), JO n° 17/1990, p. 490, repris par WIPO (1997) | Écart constaté dès 1990, aucun texte modificatif ne vise l'art. 18 |
+
+Vérifié le 27/11/2026 par Nada, dans les deux PDF du JO n° 17 du 25/04/1990 (`A1990017.pdf` et `F1990017.pdf`).
+
+**Conclusion :** l'édition arabe fait foi, la valeur légale est six (6) mois. Aucun rectificatif connu pour l'instant : nous n'avons pas encore fait de recherche systématique (le lien du ministère, qui mentionne un « rectificatif », est à vérifier). Le système doit citer l'édition arabe pour cet article, ou signaler l'écart.

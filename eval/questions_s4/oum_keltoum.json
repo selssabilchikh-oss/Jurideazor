@@ -1,0 +1,27 @@
+
+[
+  {
+    "id": "Q31",
+    "question": "En 1995, dans les conditions normales de travail, quelle était la limite hebdomadaire des heures supplémentaires qu'un employeur pouvait demander à un travailleur, selon les articles 22 et 31 de la loi 90-11 ?",
+    "langue": "fr",
+    "niveau": "datée",
+    "date_faits": "1995-06-01",
+    "articles_reference": [
+      ["Loi 90-11", "22"],
+      ["Loi 90-11", "31"]
+    ],
+    "reponse_attendue": "Selon l'article 22, la durée légale du travail était de 44 heures par semaine. L'article 31 limitait les heures supplémentaires à 20 % de cette durée, soit 44 × 0,20 = 8,8 heures (8 heures et 48 minutes) par semaine, hors dérogations exceptionnelles expressément prévues par l'article 31."
+  },
+  {
+    "id": "Q32",
+    "question": "Un travailleur saisonnier a effectué 1 440 heures de travail pendant la période de référence. Selon les articles 43 et 41 de la loi 90-11, à combien de jours calendaires de congé annuel rémunéré a-t-il droit ?",
+    "langue": "fr",
+    "niveau": "multi-étapes",
+    "date_faits": null,
+    "articles_reference": [
+      ["Loi 90-11", "43"],
+      ["Loi 90-11", "41"]
+    ],
+    "reponse_attendue": "Selon l'article 43, 180 heures de travail équivalent à un mois de travail pour un travailleur saisonnier. Ainsi, 1 440 ÷ 180 = 8 mois de travail. Selon l'article 41, le congé rémunéré est calculé à raison de 2,5 jours par mois : 8 × 2,5 = 20 jours calendaires de congé annuel rémunéré."
+  }
+]
