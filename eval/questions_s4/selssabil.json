@@ -1,0 +1,20 @@
+[
+  {
+    "id": "Q21",
+    "question": "En mars 1995, dans quels cas un employeur pouvait-il conclure un contrat de travail à durée déterminée ?",
+    "langue": "fr",
+    "niveau": "datée",
+    "date_faits": "1995-03-01",
+    "articles_reference": [["Loi 90-11", "12"]],
+    "reponse_attendue": "Selon l'article 12 de la loi 90-11 dans sa version de 1990 (en vigueur en 1995, avant l'ordonnance 96-21), le contrat à durée déterminée, à temps plein ou partiel, n'était possible que dans quatre cas : (1) exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables ; (2) remplacement du titulaire d'un poste temporairement absent, dont l'employeur doit conserver le poste ; (3) travaux périodiques à caractère discontinu ; (4) surcroît de travail ou motifs saisonniers. Le contrat doit préciser la durée de la relation de travail et les motifs de la durée arrêtée. La version de 1990 doit être citée, pas celle modifiée par l'ordonnance 96-21 (JO n° 43/1996)."
+  },
+  {
+    "id": "Q22",
+    "question": "وظّف مستخدم عاملا بعقد عمل لمدة محدودة في منصب دائم، دون أن تتوفر أي حالة من الحالات التي ينص عليها القانون. ما هو الوصف القانوني لهذا العقد؟",
+    "langue": "ar",
+    "niveau": "multi-étapes",
+    "date_faits": null,
+    "articles_reference": [["Loi 90-11", "12"], ["Loi 90-11", "14"]],
+    "reponse_attendue": "المادة 12 تحدد على سبيل الحصر الحالات التي يجوز فيها إبرام عقد العمل لمدة محدودة. وبما أن العقد أبرم خارج هذه الحالات، فإن المادة 14 تنص على أن عقد العمل المبرم لمدة محدودة خلافا لأحكام هذا القانون يعتبر عقد عمل لمدة غير محدودة، دون الإخلال بالأحكام الأخرى الواردة في القانون. إذن يعتبر العقد عقدا لمدة غير محدودة."
+  }
+]

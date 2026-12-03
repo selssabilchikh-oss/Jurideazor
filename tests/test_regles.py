@@ -1,0 +1,146 @@
+
+import unittest
+
+from src.reasoning.regles import (
+    version_en_vigueur,
+    est_abroge,
+    texte_prevaut,
+    anciennete
+)
+
+
+class TestVersionEnVigueur(unittest.TestCase):
+
+    def test_article_12_avant_modification(self):
+        resultat = version_en_vigueur(
+            "loi:90-11/art:12",
+            "1995-03-01"
+        )
+
+        self.assertEqual(resultat["statut"], "version_disponible")
+        self.assertEqual(resultat["edition"], "1990")
+
+    def test_article_12_apres_modification(self):
+        resultat = version_en_vigueur(
+            "loi:90-11/art:12",
+            "1998-07-01"
+        )
+
+        self.assertEqual(resultat["edition"], "1997")
+        self.assertEqual(
+            resultat["derniere_modification"]["date"],
+            "1996-07-09"
+        )
+
+    def test_article_inexistant(self):
+        resultat = version_en_vigueur(
+            "article:inexistant",
+            "1998-01-01"
+        )
+
+        self.assertEqual(resultat["statut"], "article_introuvable")
+
+
+class TestEstAbroge(unittest.TestCase):
+
+    def test_article_22_avant_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1997-01-10"
+        )
+
+        self.assertFalse(resultat["abroge"])
+
+    def test_article_22_apres_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1997-01-11"
+        )
+
+        self.assertTrue(resultat["abroge"])
+        self.assertEqual(
+            resultat["source_abrogation"],
+            "ord:97-03"
+        )
+
+    def test_article_72_abroge(self):
+        resultat = est_abroge(
+            "loi:90-11/art:72",
+            "1994-05-26"
+        )
+
+        self.assertTrue(resultat["abroge"])
+
+
+class TestTextePrevaut(unittest.TestCase):
+
+    def test_constitution_prevaut_sur_loi(self):
+        resultat = texte_prevaut(
+            "const:2020",
+            "loi:90-11"
+        )
+
+        self.assertEqual(resultat["statut"], "texte_a")
+
+    def test_loi_prevaut_sur_decret(self):
+        resultat = texte_prevaut(
+            "loi:90-11",
+            "de:90-290"
+        )
+
+        self.assertEqual(resultat["statut"], "texte_a")
+
+    def test_meme_rang_indetermine(self):
+        resultat = texte_prevaut(
+            "loi:90-11",
+            "loi:22-16"
+        )
+
+        self.assertEqual(resultat["statut"], "indetermine")
+
+
+class TestAnciennete(unittest.TestCase):
+
+    def test_duree_normale(self):
+        resultat = anciennete(
+            "2020-01-15",
+            "2023-04-20"
+        )
+
+        self.assertEqual(
+            resultat,
+            {"annees": 3, "mois": 3, "jours": 5}
+        )
+
+    def test_fin_de_mois(self):
+        resultat = anciennete(
+            "2023-01-31",
+            "2023-03-01"
+        )
+
+        self.assertEqual(
+            resultat,
+            {"annees": 0, "mois": 1, "jours": 1}
+        )
+
+    def test_annee_bissextile(self):
+        resultat = anciennete(
+            "2020-02-29",
+            "2021-03-01"
+        )
+
+        self.assertEqual(
+            resultat,
+            {"annees": 1, "mois": 0, "jours": 1}
+        )
+
+    def test_date_fin_avant_debut(self):
+        with self.assertRaises(ValueError):
+            anciennete(
+                "2024-01-01",
+                "2023-01-01"
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

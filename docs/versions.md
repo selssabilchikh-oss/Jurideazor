@@ -81,7 +81,7 @@ finances de 1991 à 2022 (prévu pour le suivi des versions, semaine 5).
 
 | Article | Édition arabe (originale) | Traduction française | Origine de l'écart |
 |---|---|---|---|
-| 18 | « ستة (06) أشهر » (12 شهرا pour la haute qualification), JO n° 17/1990, p. 4 du PDF | « dix (10) mois » (12 mois), JO n° 17/1990, p. 490, repris par WIPO (1997) | Écart de traduction présent dès 1990, aucun texte modificatif ne vise l'art. 18 |
+| 18 | « ستة (06) أشهر » (12 شهرا pour la haute qualification), JO n° 17/1990, p. 564 (p. 4 du PDF) | « dix (10) mois » (12 mois), JO n° 17/1990, p. 490, repris par WIPO (1997) | Écart constaté dès 1990, aucun texte modificatif ne vise l'art. 18 |
 
 Vérifié le 27/11/2026 par Nada, dans les deux PDF du JO n° 17 du 25/04/1990 (`A1990017.pdf` et `F1990017.pdf`).
 
