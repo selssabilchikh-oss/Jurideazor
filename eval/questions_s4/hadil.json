@@ -1,0 +1,32 @@
+[
+  {
+    "id": "Q29",
+    "titre": "Crédit d'heures des délégués du personnel",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Quel crédit d'heures mensuel les délégués du personnel peuvent-ils utiliser pour exercer leur mandat ? Ces heures sont-elles rémunérées et quelle exception prévoit l'article 106 de la loi 90-11 ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "106"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'article 106 prévoit un crédit mensuel de dix (10) heures, payé par l'employeur comme temps de travail, pour l'exercice du mandat des délégués du personnel. Ce droit ne s'applique pas durant leur congé annuel. Les modalités d'utilisation du crédit horaire font l'objet d'un accord avec l'employeur."
+  },
+  {
+    "id": "Q30",
+    "titre": "Composition des parties aux conventions collectives",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Combien de membres peuvent représenter chacune des parties lors de la conclusion d'une convention collective d'entreprise ? Quelle est la limite applicable aux conventions collectives de rang supérieur ?",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "124"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Selon l'article 124, chacune des parties à une convention collective d'entreprise peut être représentée par trois (3) à sept (7) membres. Pour les conventions collectives de rang supérieur, les représentants de chaque partie ne peuvent pas dépasser onze (11) membres."
+  }
+]
