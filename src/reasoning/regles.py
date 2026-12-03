@@ -5,9 +5,10 @@ from pathlib import Path
 from datetime import date
 
 
-# Chemin vers le graphe juridique
+# Chemins des données juridiques
 ROOT = Path(__file__).resolve().parents[2]
 GRAPH_PATH = ROOT / "data" / "graph" / "graphe.json"
+VERSIONS_PATH = ROOT / "data" / "processed" / "versions.json"
 
 
 def charger_graphe():
@@ -26,6 +27,12 @@ def charger_graphe():
     return noeuds, relations
 
 
+def charger_versions():
+    """Charge les versions juridiques depuis versions.json."""
+    with VERSIONS_PATH.open("r", encoding="utf-8") as fichier:
+        return json.load(fichier)
+
+
 def convertir_date(valeur):
     """Convertit une date ISO (YYYY-MM-DD) en objet date."""
     if isinstance(valeur, date):
@@ -34,12 +41,15 @@ def convertir_date(valeur):
     return date.fromisoformat(str(valeur))
 
 
-def version_en_vigueur(article_id, date_reference):
+def version_en_vigueur(article_id, date_reference, langue="fr"):
     """
-    Recherche la version disponible d'un article à une date donnée.
+    Recherche la version d'un article applicable à une date donnée.
 
-    Les modifications partielles sont signalées séparément :
-    elles ne sont pas présentées comme un texte consolidé.
+    Une version est applicable si :
+    date_debut <= date_reference < date_fin
+
+    Si date_fin est None, la version reste applicable.
+    Les modifications partielles sont signalées séparément.
     """
     noeuds, relations = charger_graphe()
     date_reference = convertir_date(date_reference)
@@ -52,41 +62,43 @@ def version_en_vigueur(article_id, date_reference):
             "article": article_id
         }
 
+    toutes_versions = charger_versions()
     versions = []
 
-    for relation in relations:
+    for version in toutes_versions:
         if (
-            relation.get("relation") == "a_version"
-            and relation.get("source") == article_id
+            version.get("article") != article_id
+            or version.get("langue") != langue
+            or version.get("statut") != "disponible"
         ):
-            version = noeuds.get(relation.get("cible"))
+            continue
 
-            if not version:
-                continue
+        date_debut = convertir_date(version["date_debut"])
 
-            edition = version.get("edition")
+        date_fin = (
+            convertir_date(version["date_fin"])
+            if version.get("date_fin")
+            else None
+        )
 
-            try:
-                date_edition = date(int(edition), 1, 1)
-            except (ValueError, TypeError):
-                continue
-
-            if date_edition <= date_reference:
-                versions.append(version)
+        if (
+            date_debut <= date_reference
+            and (date_fin is None or date_reference < date_fin)
+        ):
+            versions.append(version)
 
     if not versions:
         return {
             "statut": "version_non_disponible",
             "article": article_id,
-            "date": date_reference.isoformat()
+            "date": date_reference.isoformat(),
+            "langue": langue
         }
 
-    versions.sort(
-        key=lambda v: int(v.get("edition", 0)),
-        reverse=True
+    version = max(
+        versions,
+        key=lambda v: convertir_date(v["date_debut"])
     )
-
-    version = versions[0]
 
     modifications = []
 
@@ -112,10 +124,14 @@ def version_en_vigueur(article_id, date_reference):
     resultat = {
         "statut": "version_disponible",
         "article": article_id,
-        "edition": version.get("edition"),
         "langue": version.get("langue"),
         "contenu": version.get("contenu"),
         "date_reference": date_reference.isoformat(),
+        "date_debut": version.get("date_debut"),
+        "date_fin": version.get("date_fin"),
+        "texte_source": version.get("texte_source"),
+        "jo": version.get("jo"),
+        "page": version.get("page"),
         "nature": "version_disponible"
     }
 
