@@ -91,5 +91,11 @@ Vérifié le 27/11/2026 par Nada, dans les deux PDF du JO n° 17 du 25/04/1990 (
 ## Dates des versions (`data/processed/versions.json`)
 
 - `date_texte` : date de signature du texte (ex. 21/04/1990 pour la loi 90-11).
-- `date_debut` : date de **publication au JO**, à partir de laquelle la version s'applique (ex. 25/04/1990 pour la loi 90-11). Exception : la loi de finances pour 2015 s'applique à partir du **01/01/2015**.
-- `date_fin` : `date_debut` du texte qui modifie ou abroge l'article (ex. 12/01/1997, publication de l'ordonnance 97-03 qui abroge l'art. 22) ; `null` si la version est encore en vigueur.
+- `date_debut` : date d'entrée en vigueur de la version. En règle générale, il s'agit de la date de publication au Journal officiel (ex. 25/04/1990 pour la loi 90-11), sauf disposition contraire du texte.
+- `date_fin` : date d'entrée en vigueur du texte qui modifie ou abroge l'article ; elle marque la fin d'application de la version précédente. En règle générale, cette date correspond à la publication au JO, sauf disposition contraire du texte. Elle vaut `null` si aucune date de fin n'est définie.
+
+Exemples de dispositions contraires :
+- Loi de finances pour 2015 : entrée en vigueur le 01/01/2015.
+- Ordonnance n° 97-03 : publiée le 12/01/1997, mais son article 9 reporte son entrée en vigueur de deux mois, soit le 12/03/1997. La version de 1990 de l'article 22 prend donc fin à cette date.
+
+Dans le graphe juridique (`data/graph/graphe.json`), le champ `date` des relations conserve la date du texte (date de signature). Il sert à identifier et dater le texte source de la relation ; il ne représente pas nécessairement sa date d'entrée en vigueur.

@@ -82,3 +82,4 @@ Ce resultat constitue un audit sur un echantillon limite de 20 relations. Il ne 
 - Certaines modifications sont confirmees par OCR et doivent etre interpretees selon leur portee exacte.
 - La relation relative a l'article 87 bis est une observation supplementaire hors echantillon.
 - Aucun changement n'a ete apporte au graphe durant cette verification.
+- Cas de l'article 22 de la loi 90-11 : `est_abroge()` s'appuie actuellement sur la date de la relation du graphe (11/01/1997, date de signature de l'ordonnance 97-03). Or, l'article 9 de cette ordonnance reporte son entrée en vigueur de deux mois après sa publication au JO du 12/01/1997, soit le 12/03/1997. La fonction peut donc considérer l'article comme abrogé avant sa date effective d'abrogation. Cette limite est identifiée et la correction de la logique est reportée à la semaine 5. Le graphe n'est pas modifié dans le cadre de cette correction.

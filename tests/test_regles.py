@@ -60,6 +60,16 @@ class TestVersionEnVigueur(unittest.TestCase):
         self.assertEqual(resultat["statut"], "version_disponible")
         self.assertEqual(resultat["langue"], "ar")
 
+    def test_article_22_avant_entree_en_vigueur_abrogation(self):
+        resultat = version_en_vigueur(
+            "loi:90-11/art:22",
+            "1997-02-01"
+        )
+
+        self.assertEqual(resultat["statut"], "version_disponible")
+        self.assertEqual(resultat["texte_source"], "loi:90-11")
+        self.assertEqual(resultat["date_fin"], "1997-03-12")
+
     def test_article_inexistant(self):
         resultat = version_en_vigueur(
             "article:inexistant",
