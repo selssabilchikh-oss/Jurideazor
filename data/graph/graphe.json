@@ -1,13 +1,13 @@
 {
   "ontologie_version": "1.1",
   "statistiques": {
-    "noeuds": 624,
-    "relations": 835,
+    "noeuds": 636,
+    "relations": 847,
     "classes": {
       "Texte": 14,
       "Notion": 24,
       "Article": 211,
-      "Version": 375
+      "Version": 387
     },
     "types_relations": {
       "contient": 211,
@@ -15,7 +15,7 @@
       "ajoute": 21,
       "abroge": 7,
       "applique": 4,
-      "a_version": 375,
+      "a_version": 387,
       "concerne": 136,
       "renvoie_a": 46
     }
@@ -5752,6 +5752,186 @@
       "contenu": "ينشر هذا الأمر فى الجريدة الرسمية للجمهورية الجزائرية الديمقراطية الشعبية.",
       "relu": true,
       "source": "JO n° 43/1996, édition arabe (OCR : ordonnance_96_21_ar_v2_400dpi.txt)"
+    },
+    {
+      "id": "loi:90-11/art:12/v:1990-04-21/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:12",
+      "langue": "fr",
+      "date_debut": "1990-04-21",
+      "date_fin": "1996-07-09",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "489",
+      "statut": "disponible",
+      "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:12/v:1990-04-21/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:12",
+      "langue": "ar",
+      "date_debut": "1990-04-21",
+      "date_fin": "1996-07-09",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "564",
+      "statut": "disponible",
+      "contenu": "يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:12/v:1996-07-09/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:12",
+      "langue": "fr",
+      "date_debut": "1996-07-09",
+      "date_fin": "",
+      "date_texte": "",
+      "texte_source": "ord:96-21/art:2",
+      "jo": "JO n° 43 du 10/07/1996",
+      "page": "6",
+      "statut": "disponible",
+      "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient, — lorsqu'il s'agit d'activités ou d'emplois à durée limitée ou qui sont par nature temporaires. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:12/v:1996-07-09/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:12",
+      "langue": "ar",
+      "date_debut": "1996-07-09",
+      "date_fin": "",
+      "date_texte": "",
+      "texte_source": "ord:96-21/art:2",
+      "jo": "JO n° 43 du 10/07/1996",
+      "page": "7",
+      "statut": "disponible",
+      "contenu": "يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية، - عندما يتعلّق الأمر بنشاطات أو أشغال ذات مدة محدودة أو مؤقتة بحكم طبيعتها. ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:22/v:1990-04-21/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:22",
+      "langue": "fr",
+      "date_debut": "1990-04-21",
+      "date_fin": "1997-01-11",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "490",
+      "statut": "disponible",
+      "contenu": "La durée légale de travail est fixée à quarante quatre (44) heures par semaine dans les conditions normales de travail. Elle est répartie au minimum sur cinq (5) jours ouvrables.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:22/v:1990-04-21/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:22",
+      "langue": "ar",
+      "date_debut": "1990-04-21",
+      "date_fin": "1997-01-11",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "565",
+      "statut": "disponible",
+      "contenu": "المدة القانونية للعمل أربع وأربعون (44) ساعة في الاسبوع أثناء ظروف العمل العادية. وتتوزع هذه الساعات على خمسة أيام كاملة على الاقل.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87/v:1990-04-21/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:87",
+      "langue": "fr",
+      "date_debut": "1990-04-21",
+      "date_fin": "2014-12-30",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "495",
+      "statut": "disponible",
+      "contenu": "Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé par décret, après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée, — de l'indice des prix à la consommation, — de la conjonction économique générale.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87/v:1990-04-21/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:87",
+      "langue": "ar",
+      "date_debut": "1990-04-21",
+      "date_fin": "2014-12-30",
+      "date_texte": "",
+      "texte_source": "loi:90-11",
+      "jo": "JO n° 17 du 25/04/1990",
+      "page": "570",
+      "statut": "disponible",
+      "contenu": "يحدد الاجر الوطني الادنى المضمون المطبق في قطاعات النشاط بموجب مرسوم بعد استشارة نقابات العمل والمستخدمين والتنظيمات النقابية الاكثر تمثيلا. ويراعى عند تحديد الأجر الوطني الادنى المضمون تطور ما يأتي : - متوسط الانتاجية الوطنية المسجلة، - الارقام الاستدلالية لأسعار الاستهلاك، - الظروف الاقتصادية العامة.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87/v:2014-12-30/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:87",
+      "langue": "fr",
+      "date_debut": "2014-12-30",
+      "date_fin": "",
+      "date_texte": "",
+      "texte_source": "lf:2015/art:89",
+      "jo": "JO n° 78 du 31/12/2014",
+      "page": "32",
+      "statut": "disponible",
+      "contenu": "Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG, il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée ; — de l'indice des prix à la consommation ; — de la conjonction économique générale. Les éléments constitutifs du SNMG et son montant sont fixés par décret.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87/v:2014-12-30/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:87",
+      "langue": "ar",
+      "date_debut": "2014-12-30",
+      "date_fin": "",
+      "date_texte": "",
+      "texte_source": "lf:2015/art:89",
+      "jo": "JO n° 78 du 31/12/2014",
+      "page": "32",
+      "statut": "disponible",
+      "contenu": "يحدد الأجر الوطني الأدنى المضمون المطبق على قطاعات النشاط، بعد أخذ رأي نقابات العمال وأرباب العمل الأكثر تمثيلا. لتحديد الأجر الوطني الأدنى المضمون، يؤخذ تطور ما يأتي بعين الاعتبار : - معدل الإنتاجية الوطنية المسجلة، - مؤشر الأسعار عند الاستهلاك، - الوضع الاقتصادي العام. تحدد العناصر المشكلة للأجر الوطني الأدنى المضمون ومبلغه بموجب مرسوم.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87 bis/v:1994-04-11/fr",
+      "classe": "Version",
+      "article": "loi:90-11/art:87 bis",
+      "langue": "fr",
+      "date_debut": "1994-04-11",
+      "date_fin": "2014-12-30",
+      "date_texte": "",
+      "texte_source": "dl:94-03/art:1",
+      "jo": "JO n° 20 du 13/04/1994",
+      "page": "5",
+      "statut": "disponible",
+      "contenu": "Le salaire national minimum garanti, prévu à l'article 87 ci-dessus, comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur.",
+      "origine": "versions.json"
+    },
+    {
+      "id": "loi:90-11/art:87 bis/v:1994-04-11/ar",
+      "classe": "Version",
+      "article": "loi:90-11/art:87 bis",
+      "langue": "ar",
+      "date_debut": "1994-04-11",
+      "date_fin": "2014-12-30",
+      "date_texte": "",
+      "texte_source": "dl:94-03/art:1",
+      "jo": "JO n° 20 du 13/04/1994",
+      "page": "5",
+      "statut": "disponible",
+      "contenu": "يشمل الأجر الوطني الأدنى المضمون، المذكور في المادة 87 أعلاه، الأجر القاعدي والعلاوات والتعويضات مهما كانت طبيعتها، باستثناء التعويضات المدفوعة لتسديد المصاريف التي دفعها العامل.",
+      "origine": "versions.json"
     }
   ],
   "relations": [
@@ -7195,30 +7375,6 @@
     },
     {
       "source": "ord:96-21",
-      "cible": "loi:90-11/art:93 bis",
-      "key": "0",
-      "relation": "ajoute",
-      "date": "1996-07-09",
-      "jo": "JO n° 43/1996"
-    },
-    {
-      "source": "ord:96-21",
-      "cible": "loi:90-11/art:143 bis",
-      "key": "0",
-      "relation": "ajoute",
-      "date": "1996-07-09",
-      "jo": "JO n° 43/1996"
-    },
-    {
-      "source": "ord:96-21",
-      "cible": "loi:90-11/art:146 bis",
-      "key": "0",
-      "relation": "ajoute",
-      "date": "1996-07-09",
-      "jo": "JO n° 43/1996"
-    },
-    {
-      "source": "ord:96-21",
       "cible": "loi:90-11/art:115",
       "key": "0",
       "relation": "modifie",
@@ -7630,6 +7786,30 @@
       "relation": "a_version"
     },
     {
+      "source": "loi:90-11/art:12",
+      "cible": "loi:90-11/art:12/v:1990-04-21/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:12",
+      "cible": "loi:90-11/art:12/v:1990-04-21/ar",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:12",
+      "cible": "loi:90-11/art:12/v:1996-07-09/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:12",
+      "cible": "loi:90-11/art:12/v:1996-07-09/ar",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
       "source": "loi:90-11/art:12 bis",
       "cible": "loi:90-11/art:12 bis/v:1997/fr",
       "key": "0",
@@ -7788,6 +7968,18 @@
     {
       "source": "loi:90-11/art:22",
       "cible": "loi:90-11/art:22/v:1990/ar",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:22",
+      "cible": "loi:90-11/art:22/v:1990-04-21/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:22",
+      "cible": "loi:90-11/art:22/v:1990-04-21/ar",
       "key": "0",
       "relation": "a_version"
     },
@@ -9101,6 +9293,30 @@
     },
     {
       "source": "loi:90-11/art:87",
+      "cible": "loi:90-11/art:87/v:1990-04-21/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87",
+      "cible": "loi:90-11/art:87/v:1990-04-21/ar",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87",
+      "cible": "loi:90-11/art:87/v:2014-12-30/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87",
+      "cible": "loi:90-11/art:87/v:2014-12-30/ar",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87",
       "cible": "notion:snmg",
       "key": "0",
       "relation": "concerne"
@@ -9114,6 +9330,18 @@
     {
       "source": "loi:90-11/art:87 bis",
       "cible": "loi:90-11/art:87 bis/v:1997/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87 bis",
+      "cible": "loi:90-11/art:87 bis/v:1994-04-11/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "loi:90-11/art:87 bis",
+      "cible": "loi:90-11/art:87 bis/v:1994-04-11/ar",
       "key": "0",
       "relation": "a_version"
     },
@@ -10840,6 +11068,14 @@
       "relation": "a_version"
     },
     {
+      "source": "ord:96-21/art:12",
+      "cible": "loi:90-11/art:93 bis",
+      "key": "0",
+      "relation": "ajoute",
+      "date": "1996-07-09",
+      "jo": "JO n° 43/1996"
+    },
+    {
       "source": "ord:96-21/art:13",
       "cible": "ord:96-21/art:13/v:1996/ar",
       "key": "0",
@@ -10888,10 +11124,26 @@
       "relation": "a_version"
     },
     {
+      "source": "ord:96-21/art:20",
+      "cible": "loi:90-11/art:143 bis",
+      "key": "0",
+      "relation": "ajoute",
+      "date": "1996-07-09",
+      "jo": "JO n° 43/1996"
+    },
+    {
       "source": "ord:96-21/art:21",
       "cible": "ord:96-21/art:21/v:1996/ar",
       "key": "0",
       "relation": "a_version"
+    },
+    {
+      "source": "ord:96-21/art:21",
+      "cible": "loi:90-11/art:146 bis",
+      "key": "0",
+      "relation": "ajoute",
+      "date": "1996-07-09",
+      "jo": "JO n° 43/1996"
     },
     {
       "source": "ord:96-21/art:22",

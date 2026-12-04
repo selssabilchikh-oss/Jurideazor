@@ -1,3 +1,4 @@
+
 # Graphe juridique — Jurideazor
 
 ## 1. Présentation
@@ -44,7 +45,7 @@ Les fichiers générés sont :
 python src/graph/verifier_graphe.py
 ```
 
-Ce script vérifie la structure du graphe et sa conformité aux contrôles de l'ontologie.
+Ce script vérifie la structure du graphe et sa conformité aux contrôles de l'ontologie. Il prend en charge les anciennes versions et les nouvelles versions temporelles.
 
 ### Vérification complémentaire des relations juridiques
 
@@ -56,40 +57,65 @@ Ce script vérifie les relations contenues dans `data/processed/relations.json`,
 
 ## 3. Statistiques du graphe
 
-Résultats obtenus lors de la dernière exécution de `build_graph.py` et confirmés par `verifier_graphe.py`, après la fusion finale sur `main` (PR #72).
+Résultats obtenus lors de la dernière exécution de `build_graph.py`, après l'intégration des 12 versions temporelles provenant de `data/processed/versions.json`.
 
 ### Nœuds par classe
 
 | Classe | Nombre |
 |---|---:|
-| Texte | 13 |
+| Texte | 14 |
 | Article | 211 |
-| Version | 375 |
+| Version | 387 |
 | Notion | 24 |
-| **Total** | **623** |
+| **Total** | **636** |
 
 ### Relations par type
 
 | Type de relation | Nombre |
 |---|---:|
 | contient | 211 |
-| a_version | 375 |
+| a_version | 387 |
 | modifie | 35 |
 | ajoute | 21 |
 | abroge | 7 |
-| applique | 3 |
+| applique | 4 |
 | renvoie_a | 46 |
 | concerne | 136 |
-| **Total** | **834** |
+| **Total** | **847** |
+
+### Versions temporelles
+
+Le fichier `data/processed/versions.json` contient 12 enregistrements de versions temporelles concernant 4 articles, en français et en arabe.
+
+Chaque version temporelle possède :
+- Un identifiant basé sur l'article, la date de début et la langue.
+- Une date de début (`date_debut`) et une date de fin (`date_fin`).
+- La langue (`fr` ou `ar`).
+- La référence du texte source (`texte_source`).
+- Les informations du Journal officiel (`jo`, `page`).
+- Le contenu et le statut de la version.
+- Une origine identifiée par `versions.json`.
+
+Exemple d'identifiant :
+
+`loi:90-11/art:12/v:1996-07-09/fr`
+
+Les anciennes versions sont conservées. Les 12 nouvelles versions sont ajoutées sans remplacer les versions existantes.
 
 ### Résultat de la vérification
 
-- Nombre de nœuds : 623
-- Nombre de relations : 834
-- Avertissements : 0
-- Vérification structurelle de l'ontologie : OK
+- Nombre de nœuds : 636
+- Nombre de relations : 847
+- Versions temporelles ajoutées : 12
+- Anciennes versions conservées : 375
+- Versions temporelles reliées à un article existant : 12/12
+- Identifiants des versions temporelles uniques : Oui
+- Avertissements lors de la construction : 0
+- Vérification structurelle : 0 erreur
+- Vérification de l'ontologie : OK
+- Tests des règles juridiques : 13/13 OK
 
-Ces statistiques correspondent à la dernière génération du graphe sur la branche créée à partir de `main` après la fusion finale (PR #72).
+Ces statistiques correspondent à la génération actuelle du graphe après l'intégration des versions temporelles.
 
 ## 4. Fichiers d'export
 
