@@ -29,6 +29,13 @@ REGLES = ONTO["relations"]
 RE_TEXTE = re.compile(CLASSES["Texte"]["id"])
 RE_ARTICLE = re.compile(CLASSES["Article"]["id"])
 RE_VERSION = re.compile(CLASSES["Version"]["id"])
+
+# Format des nouvelles versions temporelles :
+# article/v:YYYY-MM-DD/langue
+RE_VERSION_TEMPORELLE = re.compile(
+    r"^.+/art:.+/v:[0-9]{4}-[0-9]{2}-[0-9]{2}/(fr|ar)$"
+)
+
 RE_NOTION = re.compile(CLASSES["Notion"]["id"])
 
 erreurs = []
@@ -43,10 +50,12 @@ def classe_noeud(noeud):
 
     if RE_TEXTE.fullmatch(identifiant):
         return "Texte"
-    if RE_ARTICLE.fullmatch(identifiant):
-        return "Article"
     if RE_VERSION.fullmatch(identifiant):
         return "Version"
+    if RE_VERSION_TEMPORELLE.fullmatch(identifiant):
+        return "Version"
+    if RE_ARTICLE.fullmatch(identifiant):
+        return "Article"
     if RE_NOTION.fullmatch(identifiant):
         return "Notion"
 
@@ -81,19 +90,43 @@ for i, noeud in enumerate(NOEUDS, 1):
     noeuds_ids[identifiant] = classe
     compteur_classes[classe] += 1
 
-    regex = {
-        "Texte": RE_TEXTE,
-        "Article": RE_ARTICLE,
-        "Version": RE_VERSION,
-        "Notion": RE_NOTION,
-    }[classe]
+    # Les versions temporelles ont leur propre format
+    # et leurs propres champs obligatoires.
+    version_temporelle = (
+        classe == "Version"
+        and noeud.get("origine") == "versions.json"
+    )
+
+    if version_temporelle:
+        regex = RE_VERSION_TEMPORELLE
+
+        champs_obligatoires = [
+            "id",
+            "article",
+            "langue",
+            "date_debut",
+            "contenu",
+            "texte_source",
+            "origine",
+        ]
+    else:
+        regex = {
+            "Texte": RE_TEXTE,
+            "Article": RE_ARTICLE,
+            "Version": RE_VERSION,
+            "Notion": RE_NOTION,
+        }[classe]
+
+        champs_obligatoires = CLASSES[classe].get(
+            "obligatoires", []
+        )
 
     if not regex.fullmatch(identifiant):
         erreurs.append(
             f"{identifiant} : identifiant invalide pour {classe}"
         )
 
-    for champ in CLASSES[classe].get("obligatoires", []):
+    for champ in champs_obligatoires:
         if noeud.get(champ) is None or noeud.get(champ) == "":
             erreurs.append(
                 f"{identifiant} : champ obligatoire manquant : {champ}"
@@ -148,7 +181,8 @@ for i, relation in enumerate(RELATIONS, 1):
 
     if source == cible:
         erreurs.append(
-            f"Relation réflexive interdite : {source} —{type_relation}→ {cible}"
+            f"Relation réflexive interdite : "
+            f"{source} —{type_relation}→ {cible}"
         )
 
     for champ in regle.get("attributs", []):
@@ -157,9 +191,8 @@ for i, relation in enumerate(RELATIONS, 1):
                 f"Relation {i} : attribut obligatoire manquant : {champ}"
             )
 
-    cles_relations[
-        (source, type_relation, cible)
-    ] += 1
+    cles_relations[(source, type_relation, cible)] += 1
+
 
 # 2 bis. Vérifier les règles spécifiques de l'ontologie
 
@@ -174,9 +207,9 @@ for noeud in NOEUDS:
     texte_parent = noeud.get("texte", "")
 
     if re.search(
-      r"\b(bis|ter|quater|quinquies)\b|\d+-\d+",
-      numero,
-      re.IGNORECASE
+        r"\b(bis|ter|quater|quinquies)\b|\d+-\d+",
+        numero,
+        re.IGNORECASE
     ):
         if not article_id.startswith(f"{texte_parent}/art:"):
             erreurs.append(
@@ -244,6 +277,8 @@ for relation in RELATIONS:
                 f"{relation.get('cible')} "
                 f"(rang {rang_cible})"
             )
+
+
 # Règle 2 : tout article abrogé doit recevoir une relation
 # "abroge", directement sur lui ou sur son texte parent.
 
@@ -266,6 +301,8 @@ for noeud in NOEUDS:
                 f"Article abrogé sans relation 'abroge' "
                 f"sur lui ou sur son texte parent : {article_id}"
             )
+
+
 # 3. Détecter les doublons
 for cle, nombre in cles_relations.items():
     if nombre > 1:

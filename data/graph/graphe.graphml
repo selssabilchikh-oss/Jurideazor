@@ -1,8 +1,14 @@
 <?xml version='1.0' encoding='utf-8'?>
 <graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
-  <key id="d20" for="edge" attr.name="jo" attr.type="string" />
-  <key id="d19" for="edge" attr.name="date" attr.type="string" />
-  <key id="d18" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d26" for="edge" attr.name="jo" attr.type="string" />
+  <key id="d25" for="edge" attr.name="date" attr.type="string" />
+  <key id="d24" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d23" for="node" attr.name="origine" attr.type="string" />
+  <key id="d22" for="node" attr.name="page" attr.type="string" />
+  <key id="d21" for="node" attr.name="texte_source" attr.type="string" />
+  <key id="d20" for="node" attr.name="date_texte" attr.type="string" />
+  <key id="d19" for="node" attr.name="date_fin" attr.type="string" />
+  <key id="d18" for="node" attr.name="date_debut" attr.type="string" />
   <key id="d17" for="node" attr.name="source" attr.type="string" />
   <key id="d16" for="node" attr.name="relu" attr.type="boolean" />
   <key id="d15" for="node" attr.name="contenu" attr.type="string" />
@@ -5212,2644 +5218,2848 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d16">True</data>
       <data key="d17">JO n° 43/1996, édition arabe (OCR : ordonnance_96_21_ar_v2_400dpi.txt)</data>
     </node>
+    <node id="loi:90-11/art:12/v:1990-04-21/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:12</data>
+      <data key="d13">fr</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">1996-07-09</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">489</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:12/v:1990-04-21/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:12</data>
+      <data key="d13">ar</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">1996-07-09</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">564</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:12/v:1996-07-09/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:12</data>
+      <data key="d13">fr</data>
+      <data key="d18">1996-07-09</data>
+      <data key="d19" />
+      <data key="d20" />
+      <data key="d21">ord:96-21/art:2</data>
+      <data key="d5">JO n° 43 du 10/07/1996</data>
+      <data key="d22">6</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient, — lorsqu'il s'agit d'activités ou d'emplois à durée limitée ou qui sont par nature temporaires. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:12/v:1996-07-09/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:12</data>
+      <data key="d13">ar</data>
+      <data key="d18">1996-07-09</data>
+      <data key="d19" />
+      <data key="d20" />
+      <data key="d21">ord:96-21/art:2</data>
+      <data key="d5">JO n° 43 du 10/07/1996</data>
+      <data key="d22">7</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية، - عندما يتعلّق الأمر بنشاطات أو أشغال ذات مدة محدودة أو مؤقتة بحكم طبيعتها. ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:22/v:1990-04-21/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:22</data>
+      <data key="d13">fr</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">1997-01-11</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">490</data>
+      <data key="d10">disponible</data>
+      <data key="d15">La durée légale de travail est fixée à quarante quatre (44) heures par semaine dans les conditions normales de travail. Elle est répartie au minimum sur cinq (5) jours ouvrables.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:22/v:1990-04-21/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:22</data>
+      <data key="d13">ar</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">1997-01-11</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">565</data>
+      <data key="d10">disponible</data>
+      <data key="d15">المدة القانونية للعمل أربع وأربعون (44) ساعة في الاسبوع أثناء ظروف العمل العادية. وتتوزع هذه الساعات على خمسة أيام كاملة على الاقل.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87/v:1990-04-21/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87</data>
+      <data key="d13">fr</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">2014-12-30</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">495</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé par décret, après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée, — de l'indice des prix à la consommation, — de la conjonction économique générale.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87/v:1990-04-21/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87</data>
+      <data key="d13">ar</data>
+      <data key="d18">1990-04-21</data>
+      <data key="d19">2014-12-30</data>
+      <data key="d20" />
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">570</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يحدد الاجر الوطني الادنى المضمون المطبق في قطاعات النشاط بموجب مرسوم بعد استشارة نقابات العمل والمستخدمين والتنظيمات النقابية الاكثر تمثيلا. ويراعى عند تحديد الأجر الوطني الادنى المضمون تطور ما يأتي : - متوسط الانتاجية الوطنية المسجلة، - الارقام الاستدلالية لأسعار الاستهلاك، - الظروف الاقتصادية العامة.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87/v:2014-12-30/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87</data>
+      <data key="d13">fr</data>
+      <data key="d18">2014-12-30</data>
+      <data key="d19" />
+      <data key="d20" />
+      <data key="d21">lf:2015/art:89</data>
+      <data key="d5">JO n° 78 du 31/12/2014</data>
+      <data key="d22">32</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG, il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée ; — de l'indice des prix à la consommation ; — de la conjonction économique générale. Les éléments constitutifs du SNMG et son montant sont fixés par décret.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87/v:2014-12-30/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87</data>
+      <data key="d13">ar</data>
+      <data key="d18">2014-12-30</data>
+      <data key="d19" />
+      <data key="d20" />
+      <data key="d21">lf:2015/art:89</data>
+      <data key="d5">JO n° 78 du 31/12/2014</data>
+      <data key="d22">32</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يحدد الأجر الوطني الأدنى المضمون المطبق على قطاعات النشاط، بعد أخذ رأي نقابات العمال وأرباب العمل الأكثر تمثيلا. لتحديد الأجر الوطني الأدنى المضمون، يؤخذ تطور ما يأتي بعين الاعتبار : - معدل الإنتاجية الوطنية المسجلة، - مؤشر الأسعار عند الاستهلاك، - الوضع الاقتصادي العام. تحدد العناصر المشكلة للأجر الوطني الأدنى المضمون ومبلغه بموجب مرسوم.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87 bis/v:1994-04-11/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87 bis</data>
+      <data key="d13">fr</data>
+      <data key="d18">1994-04-11</data>
+      <data key="d19">2014-12-30</data>
+      <data key="d20" />
+      <data key="d21">dl:94-03/art:1</data>
+      <data key="d5">JO n° 20 du 13/04/1994</data>
+      <data key="d22">5</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le salaire national minimum garanti, prévu à l'article 87 ci-dessus, comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:87 bis/v:1994-04-11/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:87 bis</data>
+      <data key="d13">ar</data>
+      <data key="d18">1994-04-11</data>
+      <data key="d19">2014-12-30</data>
+      <data key="d20" />
+      <data key="d21">dl:94-03/art:1</data>
+      <data key="d5">JO n° 20 du 13/04/1994</data>
+      <data key="d22">5</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يشمل الأجر الوطني الأدنى المضمون، المذكور في المادة 87 أعلاه، الأجر القاعدي والعلاوات والتعويضات مهما كانت طبيعتها، باستثناء التعويضات المدفوعة لتسديد المصاريف التي دفعها العامل.</data>
+      <data key="d23">versions.json</data>
+    </node>
     <edge source="const:2020" target="const:2020/art:66" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="const:2020" target="const:2020/art:67" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="const:2020" target="const:2020/art:68" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="const:2020" target="const:2020/art:69" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="const:2020" target="const:2020/art:70" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="const:2020" target="const:2020/art:139" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:1" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:2" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:3" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:4" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:5" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:6" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:7" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:8" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:9" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:10" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:11" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:12" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:12 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:13" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:14" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:15" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:16" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:17" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:18" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:19" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:20" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:21" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:22" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:23" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:24" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:25" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:26" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:27" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:28" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:29" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:30" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:31" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:32" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:33" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:34" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:35" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:36" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:37" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:38" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:39" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:40" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:41" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:42" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:43" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:44" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:45" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:46" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:47" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:48" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:49" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:50" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:51" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:52" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:52 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:52 ter" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:52 quater" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:53" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:54" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:55" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:57" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:58" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:59" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:60" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:61" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:62" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:63" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:64" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:65" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:66" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:67" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:68" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:69" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:70" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:71" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:72" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-1" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-2" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-3" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-4" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-5" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:73-6" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:74" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:75" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:76" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:77" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:78" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:79" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:80" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:81" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:82" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:83" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:84" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:85" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:86" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:87" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:87 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:88" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:89" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:90" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:91" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:92" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:93" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:93 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:94" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:95" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:96" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:97" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:98" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:99" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:100" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:101" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:102" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:103" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:104" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:105" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:106" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:107" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:108" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:109" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:110" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:111" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:112" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:113" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:114" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:115" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:116" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:117" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:118" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:119" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:120" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:121" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:122" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:123" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:124" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:125" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:126" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:127" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:128" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:129" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:130" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:131" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:132" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:133" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:134" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:135" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:136" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:137" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:138" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:139" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:140" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:141" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:142" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:143" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:143 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:144" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:145" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:146" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:146 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:147" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:148" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:149" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:150" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:151" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:152" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:153" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:154" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:155" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:156" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:157" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:158" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 1" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 2" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 3" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 4" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 5" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:90-11" target="loi:90-11/art:56 bis 6" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:22-16" target="loi:22-16/art:2" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="loi:22-16" target="loi:90-11/art:64" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">modifie</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-1" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-2" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-3" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-4" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-5" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="loi:91-29" target="loi:90-11/art:73-6" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1991-12-21</data>
-      <data key="d20">JO n° 68/1991</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1991-12-21</data>
+      <data key="d26">JO n° 68/1991</data>
     </edge>
     <edge source="dl:94-03" target="loi:90-11/art:87 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1994-04-11</data>
-      <data key="d20">JO n° 20/1994</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1994-04-11</data>
+      <data key="d26">JO n° 20/1994</data>
     </edge>
     <edge source="dl:94-09" target="dl:94-09/art:35" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:1" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:2" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:3" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:4" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:5" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:6" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:7" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:8" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:9" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:10" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:11" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:12" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:13" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:14" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:15" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:16" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:17" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:18" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:19" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:20" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:21" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="ord:96-21/art:22" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:13" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:31" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:42" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:44" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:54" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:73-4" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:91" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:93" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:97" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:98" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:100" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:102" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:114" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:134" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
-    </edge>
-    <edge source="ord:96-21" target="loi:90-11/art:93 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
-    </edge>
-    <edge source="ord:96-21" target="loi:90-11/art:143 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
-    </edge>
-    <edge source="ord:96-21" target="loi:90-11/art:146 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:115" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:116" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:117" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:118" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:119" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:121" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:122" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:123" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:124" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:126" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:127" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:128" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:129" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:130" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:131" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:132" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21" target="loi:90-11/art:133" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:97-02" target="loi:90-11/art:52 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-02" target="loi:90-11/art:52 ter" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-02" target="loi:90-11/art:52 quater" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-03" target="loi:90-11/art:22" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-03" target="loi:90-11/art:23" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-03" target="loi:90-11/art:24" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-03" target="loi:90-11/art:25" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="ord:97-03" target="loi:90-11/art:26" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20">JO n° 3/1997</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1997-01-11</data>
+      <data key="d26">JO n° 3/1997</data>
     </edge>
     <edge source="lf:2015" target="lf:2015/art:89" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="lf:2015" target="lf:2015/art:90" id="0">
-      <data key="d18">contient</data>
+      <data key="d24">contient</data>
     </edge>
     <edge source="de:90-290" target="loi:90-11/art:4" id="0">
-      <data key="d18">applique</data>
-      <data key="d19">1990-09-29</data>
-      <data key="d20">JO n° 42/1990</data>
+      <data key="d24">applique</data>
+      <data key="d25">1990-09-29</data>
+      <data key="d26">JO n° 42/1990</data>
     </edge>
     <edge source="de:96-98" target="loi:90-11/art:156" id="0">
-      <data key="d18">applique</data>
-      <data key="d19">1996-03-06</data>
-      <data key="d20">JO n° 17/1996</data>
+      <data key="d24">applique</data>
+      <data key="d25">1996-03-06</data>
+      <data key="d26">JO n° 17/1996</data>
     </edge>
     <edge source="de:97-473" target="loi:90-11/art:13" id="0">
-      <data key="d18">applique</data>
-      <data key="d19">1997-12-08</data>
-      <data key="d20">JO n° 82/1997</data>
+      <data key="d24">applique</data>
+      <data key="d25">1997-12-08</data>
+      <data key="d26">JO n° 82/1997</data>
     </edge>
     <edge source="de:97-474" target="loi:90-11/art:4" id="0">
-      <data key="d18">applique</data>
-      <data key="d19">1997-12-08</data>
-      <data key="d20">JO n° 82/1997</data>
+      <data key="d24">applique</data>
+      <data key="d25">1997-12-08</data>
+      <data key="d26">JO n° 82/1997</data>
     </edge>
     <edge source="loi:90-11/art:1" target="loi:90-11/art:1/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:1" target="loi:90-11/art:1/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:2" target="loi:90-11/art:2/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:2" target="loi:90-11/art:2/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:2" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:3" target="loi:90-11/art:3/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:3" target="loi:90-11/art:3/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:4" target="loi:90-11/art:4/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:4" target="loi:90-11/art:4/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:5" target="loi:90-11/art:5/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:5" target="loi:90-11/art:5/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:5" target="notion:droit_syndical" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:5" target="notion:greve" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:6" target="loi:90-11/art:6/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:6" target="loi:90-11/art:6/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:6" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:7" target="loi:90-11/art:7/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:7" target="loi:90-11/art:7/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:8" target="loi:90-11/art:8/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:8" target="loi:90-11/art:8/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:9" target="loi:90-11/art:9/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:9" target="loi:90-11/art:9/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:10" target="loi:90-11/art:10/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:10" target="loi:90-11/art:10/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:11" target="loi:90-11/art:11/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:11" target="loi:90-11/art:11/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-21/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-21/ar" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-09/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-09/ar" id="0">
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:12 bis" target="loi:90-11/art:12 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:12 bis" target="loi:90-11/art:12" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:14" target="loi:90-11/art:14/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:14" target="loi:90-11/art:14/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:15" target="loi:90-11/art:15/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:15" target="loi:90-11/art:15/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:16" target="loi:90-11/art:16/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:16" target="loi:90-11/art:16/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:17" target="loi:90-11/art:17/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:17" target="loi:90-11/art:17/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:17" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:18" target="loi:90-11/art:18/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:18" target="loi:90-11/art:18/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:18" target="notion:periode_essai" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:19" target="loi:90-11/art:19/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:19" target="loi:90-11/art:19/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:19" target="notion:periode_essai" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:20" target="loi:90-11/art:20/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:20" target="loi:90-11/art:20/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:20" target="notion:periode_essai" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:20" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:21" target="loi:90-11/art:21/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:21" target="loi:90-11/art:21/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-21/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-21/ar" id="0">
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:23" target="loi:90-11/art:23/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:23" target="loi:90-11/art:23/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:23" target="loi:90-11/art:22" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:23" target="notion:duree_travail" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:24" target="loi:90-11/art:24/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:24" target="loi:90-11/art:24/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:25" target="loi:90-11/art:25/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:25" target="loi:90-11/art:25/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:26" target="loi:90-11/art:26/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:26" target="loi:90-11/art:26/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:27" target="loi:90-11/art:27/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:27" target="loi:90-11/art:27/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:27" target="notion:travail_nuit" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:28" target="loi:90-11/art:28/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:28" target="loi:90-11/art:28/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:28" target="notion:travail_nuit" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:29" target="loi:90-11/art:29/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:29" target="loi:90-11/art:29/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:30" target="loi:90-11/art:30/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:30" target="loi:90-11/art:30/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:31" target="loi:90-11/art:31/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:31" target="loi:90-11/art:31/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:31" target="loi:90-11/art:26" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:31" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:32" target="loi:90-11/art:32/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:32" target="loi:90-11/art:32/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:32" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:32" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:33" target="loi:90-11/art:33/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:33" target="loi:90-11/art:33/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:33" target="notion:repos_hebdomadaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:34" target="loi:90-11/art:34/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:34" target="loi:90-11/art:34/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:35" target="loi:90-11/art:35/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:35" target="loi:90-11/art:35/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:35" target="notion:repos_hebdomadaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:36" target="loi:90-11/art:36/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:36" target="loi:90-11/art:36/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:36" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:37" target="loi:90-11/art:37/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:37" target="loi:90-11/art:37/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:37" target="notion:repos_hebdomadaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:38" target="loi:90-11/art:38/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:38" target="loi:90-11/art:38/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:38" target="notion:repos_hebdomadaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:39" target="loi:90-11/art:39/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:39" target="loi:90-11/art:39/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:39" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:40" target="loi:90-11/art:40/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:40" target="loi:90-11/art:40/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:40" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:41" target="loi:90-11/art:41/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:41" target="loi:90-11/art:41/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:42" target="loi:90-11/art:42/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:42" target="loi:90-11/art:42/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:43" target="loi:90-11/art:43/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:43" target="loi:90-11/art:43/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:43" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:44" target="loi:90-11/art:44/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:44" target="loi:90-11/art:44/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:44" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:45" target="loi:90-11/art:45/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:45" target="loi:90-11/art:45/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:46" target="loi:90-11/art:46/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:46" target="loi:90-11/art:46/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:46" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:46" target="notion:absence" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:47" target="loi:90-11/art:47/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:47" target="loi:90-11/art:47/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:47" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:48" target="loi:90-11/art:48/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:48" target="loi:90-11/art:48/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:49" target="loi:90-11/art:49/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:49" target="loi:90-11/art:49/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:49" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:50" target="loi:90-11/art:50/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:50" target="loi:90-11/art:50/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:50" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:51" target="loi:90-11/art:51/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:51" target="loi:90-11/art:51/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:51" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:51" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:52" target="loi:90-11/art:52/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:52" target="loi:90-11/art:52/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:52" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:52" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:52 bis" target="loi:90-11/art:52 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:52 bis" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:52 ter" target="loi:90-11/art:52 ter/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:52 ter" target="loi:90-11/art:52 bis" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:52 quater" target="loi:90-11/art:52 quater/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:53" target="loi:90-11/art:53/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:53" target="loi:90-11/art:53/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:53" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:54" target="loi:90-11/art:54/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:54" target="loi:90-11/art:54/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:54" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:54" target="notion:absence" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:55" target="loi:90-11/art:55/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:55" target="loi:90-11/art:55/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:55" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:56" target="loi:90-11/art:56/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56" target="loi:90-11/art:56/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:56" target="notion:absence" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:57" target="loi:90-11/art:57/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:57" target="loi:90-11/art:57/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:57" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:58" target="loi:90-11/art:58/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:58" target="loi:90-11/art:58/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:59" target="loi:90-11/art:59/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:59" target="loi:90-11/art:59/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:60" target="loi:90-11/art:60/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:60" target="loi:90-11/art:60/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:61" target="loi:90-11/art:61/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:61" target="loi:90-11/art:61/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:62" target="loi:90-11/art:62/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:62" target="loi:90-11/art:62/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:63" target="loi:90-11/art:63/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:63" target="loi:90-11/art:63/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:64" target="loi:90-11/art:64/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:64" target="loi:90-11/art:64/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:64" target="notion:greve" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:65" target="loi:90-11/art:65/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:65" target="loi:90-11/art:65/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:65" target="loi:90-11/art:64" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:65" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:66" target="loi:90-11/art:66/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:66" target="loi:90-11/art:66/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:66" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:66" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:66" target="notion:demission" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:67" target="loi:90-11/art:67/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:67" target="loi:90-11/art:67/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:68" target="loi:90-11/art:68/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:68" target="loi:90-11/art:68/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:68" target="notion:demission" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:68" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:69" target="loi:90-11/art:69/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:69" target="loi:90-11/art:69/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:69" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:69" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:70" target="loi:90-11/art:70/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:70" target="loi:90-11/art:70/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:70" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:70" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:71" target="loi:90-11/art:71/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:71" target="loi:90-11/art:71/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:71" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:72" target="loi:90-11/art:72/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:72" target="loi:90-11/art:72/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:72" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:72" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73" target="loi:90-11/art:73/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73" target="loi:90-11/art:73/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-1" target="loi:90-11/art:73-1/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-1" target="notion:faute_grave" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-2" target="loi:90-11/art:73-2/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-2" target="loi:90-11/art:73" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:73-2" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-2" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-3" target="loi:90-11/art:73-3/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-3" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-4" target="loi:90-11/art:73-4/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-4" target="loi:90-11/art:73" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:73-4" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-4" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-5" target="loi:90-11/art:73-5/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-5" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-5" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-5" target="notion:faute_grave" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-6" target="loi:90-11/art:73-6/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:73-6" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:73-6" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:74" target="loi:90-11/art:74/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:74" target="loi:90-11/art:74/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:75" target="loi:90-11/art:75/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:75" target="loi:90-11/art:75/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:75" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:76" target="loi:90-11/art:76/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:76" target="loi:90-11/art:76/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:76" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:77" target="loi:90-11/art:77/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:77" target="loi:90-11/art:77/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:77" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:78" target="loi:90-11/art:78/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:78" target="loi:90-11/art:78/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:78" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:79" target="loi:90-11/art:79/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:79" target="loi:90-11/art:79/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:79" target="loi:90-11/art:75" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:79" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:80" target="loi:90-11/art:80/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:80" target="loi:90-11/art:80/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:80" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:81" target="loi:90-11/art:81/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:81" target="loi:90-11/art:81/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:81" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:81" target="notion:travail_nuit" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:81" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:82" target="loi:90-11/art:82/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:82" target="loi:90-11/art:82/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:82" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:83" target="loi:90-11/art:83/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:83" target="loi:90-11/art:83/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:84" target="loi:90-11/art:84/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:84" target="loi:90-11/art:84/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:84" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:85" target="loi:90-11/art:85/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:85" target="loi:90-11/art:85/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:85" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:86" target="loi:90-11/art:86/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:86" target="loi:90-11/art:86/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:86" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-21/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-21/ar" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2014-12-30/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2014-12-30/ar" id="0">
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:87" target="notion:snmg" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:87" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-11/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-11/ar" id="0">
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:87 bis" target="notion:snmg" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:87 bis" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:88" target="loi:90-11/art:88/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:88" target="loi:90-11/art:88/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:88" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:89" target="loi:90-11/art:89/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:89" target="loi:90-11/art:89/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:90" target="loi:90-11/art:90/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:90" target="loi:90-11/art:90/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:91" target="loi:90-11/art:91/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:91" target="loi:90-11/art:91/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:91" target="loi:90-11/art:93" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:91" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:92" target="loi:90-11/art:92/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:92" target="loi:90-11/art:92/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:92" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:93" target="loi:90-11/art:93/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:93" target="loi:90-11/art:93/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:93" target="loi:90-11/art:91" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:93" target="loi:90-11/art:92" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:93" target="loi:90-11/art:99" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:93" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:93 bis" target="loi:90-11/art:93 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:93 bis" target="loi:90-11/art:91" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:93 bis" target="loi:90-11/art:94" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:93 bis" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:94" target="loi:90-11/art:94/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:94" target="loi:90-11/art:94/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:94" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:94" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:94" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:95" target="loi:90-11/art:95/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:95" target="loi:90-11/art:95/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:95" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:96" target="loi:90-11/art:96/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:96" target="loi:90-11/art:96/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:96" target="loi:90-11/art:94" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:96" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:97" target="loi:90-11/art:97/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:97" target="loi:90-11/art:97/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:97" target="loi:90-11/art:91" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:97" target="loi:90-11/art:92" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:97" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:98" target="loi:90-11/art:98/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:98" target="loi:90-11/art:98/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:98" target="loi:90-11/art:97" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:98" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:99" target="loi:90-11/art:99/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:99" target="loi:90-11/art:99/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:99" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:100" target="loi:90-11/art:100/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:100" target="loi:90-11/art:100/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:100" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:101" target="loi:90-11/art:101/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:101" target="loi:90-11/art:101/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:101" target="loi:90-11/art:102" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:101" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:102" target="loi:90-11/art:102/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:102" target="loi:90-11/art:102/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:102" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:102" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:103" target="loi:90-11/art:103/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:103" target="loi:90-11/art:103/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:103" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:104" target="loi:90-11/art:104/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:104" target="loi:90-11/art:104/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:104" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:105" target="loi:90-11/art:105/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:105" target="loi:90-11/art:105/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:105" target="loi:90-11/art:96" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:105" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:106" target="loi:90-11/art:106/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:106" target="loi:90-11/art:106/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:106" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:106" target="notion:conge_annuel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:107" target="loi:90-11/art:107/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:107" target="loi:90-11/art:107/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:107" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:108" target="loi:90-11/art:108/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:108" target="loi:90-11/art:108/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:108" target="loi:90-11/art:106" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:108" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:109" target="loi:90-11/art:109/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:109" target="loi:90-11/art:109/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:109" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:110" target="loi:90-11/art:110/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:110" target="loi:90-11/art:110/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:110" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:110" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:111" target="loi:90-11/art:111/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:111" target="loi:90-11/art:111/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:111" target="loi:90-11/art:110" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:112" target="loi:90-11/art:112/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:112" target="loi:90-11/art:112/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:112" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:113" target="loi:90-11/art:113/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:113" target="loi:90-11/art:113/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:113" target="notion:licenciement" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:114" target="loi:90-11/art:114/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:114" target="loi:90-11/art:114/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:115" target="loi:90-11/art:115/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:115" target="loi:90-11/art:115/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:116" target="loi:90-11/art:116/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:116" target="loi:90-11/art:116/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:117" target="loi:90-11/art:117/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:117" target="loi:90-11/art:117/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:118" target="loi:90-11/art:118/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:118" target="loi:90-11/art:118/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:119" target="loi:90-11/art:119/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:119" target="loi:90-11/art:119/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:120" target="loi:90-11/art:120/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:120" target="loi:90-11/art:120/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:periode_essai" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:droit_syndical" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:absence" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:preavis" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:120" target="notion:greve" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:121" target="loi:90-11/art:121/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:121" target="loi:90-11/art:121/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:122" target="loi:90-11/art:122/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:122" target="loi:90-11/art:122/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:123" target="loi:90-11/art:123/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:123" target="loi:90-11/art:123/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:123" target="loi:90-11/art:114" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:124" target="loi:90-11/art:124/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:124" target="loi:90-11/art:124/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:125" target="loi:90-11/art:125/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:125" target="loi:90-11/art:125/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:126" target="loi:90-11/art:126/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:126" target="loi:90-11/art:126/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:127" target="loi:90-11/art:127/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:127" target="loi:90-11/art:127/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:128" target="loi:90-11/art:128/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:128" target="loi:90-11/art:128/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:129" target="loi:90-11/art:129/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:129" target="loi:90-11/art:129/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:130" target="loi:90-11/art:130/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:130" target="loi:90-11/art:130/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:131" target="loi:90-11/art:131/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:131" target="loi:90-11/art:131/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:132" target="loi:90-11/art:132/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:132" target="loi:90-11/art:132/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:133" target="loi:90-11/art:133/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:133" target="loi:90-11/art:133/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:134" target="loi:90-11/art:134/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:134" target="loi:90-11/art:134/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:135" target="loi:90-11/art:135/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:135" target="loi:90-11/art:135/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:135" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:136" target="loi:90-11/art:136/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:136" target="loi:90-11/art:136/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:137" target="loi:90-11/art:137/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:137" target="loi:90-11/art:137/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:138" target="loi:90-11/art:138/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:138" target="loi:90-11/art:138/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:139" target="loi:90-11/art:139/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:139" target="loi:90-11/art:139/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:140" target="loi:90-11/art:140/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:140" target="loi:90-11/art:140/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:141" target="loi:90-11/art:141/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:141" target="loi:90-11/art:141/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:142" target="loi:90-11/art:142/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:142" target="loi:90-11/art:142/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:142" target="loi:90-11/art:17" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:142" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:143" target="loi:90-11/art:143/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:143" target="loi:90-11/art:143/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:143" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:143" target="notion:travail_nuit" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:143 bis" target="loi:90-11/art:143 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:143 bis" target="loi:90-11/art:31" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:143 bis" target="notion:heures_supplementaires" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:144" target="loi:90-11/art:144/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:144" target="loi:90-11/art:144/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:145/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:145/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:38" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:39" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:40" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:41" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:42" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:43" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:44" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:45" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:46" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:47" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:48" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:49" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:50" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:51" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:145" target="loi:90-11/art:52" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:146" target="loi:90-11/art:146/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:146" target="loi:90-11/art:146/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:146" target="notion:compression_effectifs" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:146 bis" target="loi:90-11/art:146 bis/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:146 bis" target="loi:90-11/art:12" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:146 bis" target="loi:90-11/art:12 bis" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:146 bis" target="notion:cdd" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:147" target="loi:90-11/art:147/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:147" target="loi:90-11/art:147/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:147" target="notion:reglement_interieur" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:148" target="loi:90-11/art:148/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:148" target="loi:90-11/art:148/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:148" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:149" target="loi:90-11/art:149/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:149" target="loi:90-11/art:149/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:149" target="notion:snmg" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:149" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:150" target="loi:90-11/art:150/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:150" target="loi:90-11/art:150/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:150" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:151" target="loi:90-11/art:151/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:151" target="loi:90-11/art:151/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:151" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:152" target="loi:90-11/art:152/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:152" target="loi:90-11/art:152/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:153" target="loi:90-11/art:153/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:153" target="loi:90-11/art:153/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:154" target="loi:90-11/art:154/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:154" target="loi:90-11/art:154/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:154" target="loi:90-11/art:156" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:155" target="loi:90-11/art:155/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:155" target="loi:90-11/art:155/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:156" target="loi:90-11/art:156/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:156" target="loi:90-11/art:156/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:157" target="loi:90-11/art:157/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:157" target="loi:90-11/art:157/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:157" target="loi:90-11/art:3" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:158" target="loi:90-11/art:158/v:1997/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:158" target="loi:90-11/art:158/v:1990/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis" target="loi:90-11/art:56 bis/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 1" target="loi:90-11/art:56 bis 1/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 2" target="loi:90-11/art:56 bis 2/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 2" target="notion:delegue_personnel" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 3" target="loi:90-11/art:56 bis 3/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 3" target="notion:salaire" id="0">
-      <data key="d18">concerne</data>
+      <data key="d24">concerne</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 4" target="loi:90-11/art:56 bis 4/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 5" target="loi:90-11/art:56 bis 5/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 5" target="loi:90-11/art:56 bis 4" id="0">
-      <data key="d18">renvoie_a</data>
+      <data key="d24">renvoie_a</data>
     </edge>
     <edge source="loi:90-11/art:56 bis 6" target="loi:90-11/art:56 bis 6/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="dl:94-09/art:35" target="dl:94-09/art:35/v:1994/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="dl:94-09/art:35" target="loi:90-11/art:72" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">1994-05-26</data>
-      <data key="d20">JO n° 34/1994</data>
+      <data key="d24">abroge</data>
+      <data key="d25">1994-05-26</data>
+      <data key="d26">JO n° 34/1994</data>
     </edge>
     <edge source="lf:2015/art:89" target="lf:2015/art:89/v:2015/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="lf:2015/art:89" target="loi:90-11/art:87" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20">JO n° 78/2014</data>
+      <data key="d24">modifie</data>
+      <data key="d25">2014-12-30</data>
+      <data key="d26">JO n° 78/2014</data>
     </edge>
     <edge source="lf:2015/art:90" target="lf:2015/art:90/v:2015/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="lf:2015/art:90" target="loi:90-11/art:87 bis" id="0">
-      <data key="d18">abroge</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20">JO n° 78/2014</data>
+      <data key="d24">abroge</data>
+      <data key="d25">2014-12-30</data>
+      <data key="d26">JO n° 78/2014</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:22-16/art:2/v:2022/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 1" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 2" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 3" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 4" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 5" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="loi:22-16/art:2" target="loi:90-11/art:56 bis 6" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">2022-07-20</data>
-      <data key="d20">JO n° 49/2022</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">2022-07-20</data>
+      <data key="d26">JO n° 49/2022</data>
     </edge>
     <edge source="const:2020/art:66" target="const:2020/art:66/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:66" target="const:2020/art:66/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:67" target="const:2020/art:67/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:67" target="const:2020/art:67/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:68" target="const:2020/art:68/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:68" target="const:2020/art:68/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:69" target="const:2020/art:69/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:69" target="const:2020/art:69/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:70" target="const:2020/art:70/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:70" target="const:2020/art:70/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:139" target="const:2020/art:139/v:2020/fr" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="const:2020/art:139" target="const:2020/art:139/v:2020/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:1" target="ord:96-21/art:1/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:2" target="ord:96-21/art:2/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:2" target="loi:90-11/art:12" id="0">
-      <data key="d18">modifie</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">modifie</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21/art:3" target="ord:96-21/art:3/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:3" target="loi:90-11/art:12 bis" id="0">
-      <data key="d18">ajoute</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20">JO n° 43/1996</data>
+      <data key="d24">ajoute</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21/art:4" target="ord:96-21/art:4/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:5" target="ord:96-21/art:5/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:6" target="ord:96-21/art:6/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:7" target="ord:96-21/art:7/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:8" target="ord:96-21/art:8/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:9" target="ord:96-21/art:9/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:10" target="ord:96-21/art:10/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:11" target="ord:96-21/art:11/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:12" target="ord:96-21/art:12/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="ord:96-21/art:12" target="loi:90-11/art:93 bis" id="0">
+      <data key="d24">ajoute</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21/art:13" target="ord:96-21/art:13/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:14" target="ord:96-21/art:14/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:15" target="ord:96-21/art:15/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:16" target="ord:96-21/art:16/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:17" target="ord:96-21/art:17/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:18" target="ord:96-21/art:18/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:19" target="ord:96-21/art:19/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
     <edge source="ord:96-21/art:20" target="ord:96-21/art:20/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="ord:96-21/art:20" target="loi:90-11/art:143 bis" id="0">
+      <data key="d24">ajoute</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21/art:21" target="ord:96-21/art:21/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="ord:96-21/art:21" target="loi:90-11/art:146 bis" id="0">
+      <data key="d24">ajoute</data>
+      <data key="d25">1996-07-09</data>
+      <data key="d26">JO n° 43/1996</data>
     </edge>
     <edge source="ord:96-21/art:22" target="ord:96-21/art:22/v:1996/ar" id="0">
-      <data key="d18">a_version</data>
+      <data key="d24">a_version</data>
     </edge>
   </graph>
 </graphml>
