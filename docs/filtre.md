@@ -98,6 +98,17 @@ Le filtre ne détecte pas ce titre car il ne contient aucun des mots-clés posit
 
 Le détail des prédictions est enregistré dans `eval/filtre_test_evaluation.json`.
 
+
+### 3.3 Texte pertinent manqué — faux négatif `jo77_20`
+
+Le test externe contient un faux négatif : `jo77_20` est annoté « oui » (texte pertinent pour le droit du travail), mais le filtre prédit « non ».
+
+Le titre concerne la fixation du nombre de postes supérieurs des ouvriers professionnels, des conducteurs d'automobiles et des appariteurs au sein de l'administration centrale. Or, le filtre examine uniquement le titre et ne recherche que les expressions de `MOTS_CLES_TRAVAIL` définies dans `src/filter/filtre_travail.py`. Le titre ne contient aucun des mots-clés positifs reconnus par ces règles (notamment « travail », « travailleur », « salarié », « emploi », « formation professionnelle », « apprentissage », « chômage » ou « effectifs par emploi »). Les expressions « postes supérieurs », « ouvriers professionnels », « conducteurs d'automobiles » et « appariteurs » ne sont pas couvertes par le vocabulaire actuel.
+
+Le filtre ne lit donc pas le corps de l'arrêté et ne peut pas déduire, à partir du seul titre, le lien professionnel de ces catégories de postes. C'est une limite du choix d'une présélection lexicale fondée sur le titre, et non une preuve que le texte est juridiquement hors sujet.
+
+**Décision méthodologique :** le mot-clé n'a pas été ajouté à partir de ce seul cas de test. `jo77_20` reste documenté comme faux négatif afin d'éviter d'ajuster les règles sur le jeu de test puis de mesurer la performance sur ce même jeu (fuite de données).
+
 ## 4. Périmètre retenu et cas limites
 
 Le périmètre appliqué est celui retenu pour ce filtre lexical, à partir du titre :
