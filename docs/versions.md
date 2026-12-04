@@ -86,3 +86,10 @@ finances de 1991 à 2022 (prévu pour le suivi des versions, semaine 5).
 Vérifié le 27/11/2026 par Nada, dans les deux PDF du JO n° 17 du 25/04/1990 (`A1990017.pdf` et `F1990017.pdf`).
 
 **Conclusion :** l'édition arabe fait foi, la valeur légale est six (6) mois. Aucun rectificatif connu pour l'instant : nous n'avons pas encore fait de recherche systématique (le lien du ministère, qui mentionne un « rectificatif », est à vérifier). Le système doit citer l'édition arabe pour cet article, ou signaler l'écart.
+
+
+## Dates des versions (`data/processed/versions.json`)
+
+- `date_texte` : date de signature du texte (ex. 21/04/1990 pour la loi 90-11).
+- `date_debut` : date de **publication au JO**, à partir de laquelle la version s'applique (ex. 25/04/1990 pour la loi 90-11). Exception : la loi de finances pour 2015 s'applique à partir du **01/01/2015**.
+- `date_fin` : `date_debut` du texte qui modifie ou abroge l'article (ex. 12/01/1997, publication de l'ordonnance 97-03 qui abroge l'art. 22) ; `null` si la version est encore en vigueur.
