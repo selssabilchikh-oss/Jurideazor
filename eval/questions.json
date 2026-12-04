@@ -5,6 +5,7 @@
     "niveau": 1,
     "langue": "fr",
     "question": "Que prévoit le droit algérien du travail concernant le repos hebdomadaire des travailleurs ? Quelles sont les conditions à respecter et quel article traite de ce sujet ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -20,6 +21,7 @@
     "niveau": 2,
     "langue": "fr",
     "question": "Si un travailleur souhaite connaître les règles relatives au repos hebdomadaire qui étaient applicables en 2005, quelle version de l'article concerné faut-il consulter ? Cette disposition a-t-elle subi des modifications après cette date ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -35,6 +37,7 @@
     "niveau": 1,
     "langue": "fr",
     "question": "Un contrat de travail peut-il être conclu verbalement selon le droit algérien, ou doit-il obligatoirement être établi par écrit ? Que prévoit la loi 90-11 à ce sujet ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -62,6 +65,7 @@
     "niveau": 2,
     "langue": "fr",
     "question": "Quelles sont les obligations de l'employeur pour garantir l'hygiène et la sécurité sur le lieu de travail ? Quelles dispositions de la loi 90-11 et des textes juridiques associés encadrent ces obligations ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -81,6 +85,7 @@
     "niveau": 1,
     "langue": "fr",
     "question": "Dans quelles situations un employeur est-il autorisé à recourir à un contrat de travail à durée déterminée (CDD) en Algérie ? Quelles conditions doit-il respecter ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -100,6 +105,7 @@
     "niveau": 2,
     "langue": "fr",
     "question": "Quelles sont les principales obligations de l'employeur et du travailleur selon le droit algérien du travail ? Identifiez les articles concernés et expliquez les responsabilités de chaque partie.",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -119,6 +125,7 @@
     "niveau": 2,
     "langue": "fr",
     "question": "L'article 12 de la loi 90-11 sur le contrat à durée déterminée a-t-il été modifié depuis 1990 ? Par quel texte, et qu'est-ce qui a changé ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -134,6 +141,7 @@
     "niveau": 3,
     "langue": "fr",
     "question": "En 1995, un employeur a recruté un travailleur en CDD pour un emploi « par nature temporaire ». Ce motif était-il prévu par la loi à cette date ? Et aujourd'hui ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -149,6 +157,7 @@
     "niveau": 3,
     "langue": "fr",
     "question": "Un travailleur est licencié sans motif légal valable. Quels sont les droits et les protections que lui garantit le droit algérien du travail dans cette situation ? Quelles démarches peut-il entreprendre conformément aux textes juridiques applicables ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -172,6 +181,7 @@
     "niveau": "hors",
     "langue": "fr",
     "question": "Quelle est la durée légale du préavis qu'un salarié doit respecter lorsqu'il démissionne d'une entreprise privée en France ?",
+    "date_faits": null,
     "articles_reference": [],
     "autres_textes": null,
     "reponse_attendue": "Refus : la question concerne le droit français, qui ne fait pas partie du corpus."
@@ -182,6 +192,7 @@
     "niveau": 1,
     "langue": "fr",
     "question": "Comment le congé annuel payé est-il réglementé par le droit algérien du travail ? Quelles sont les conditions pour en bénéficier et quels articles juridiques définissent les droits du travailleur ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -205,6 +216,7 @@
     "niveau": 3,
     "langue": "fr",
     "question": "Un travailleur ayant exercé dans la même entreprise pendant 3 ans et 4 mois décide de démissionner. Quelles règles s'appliquent à la durée de son préavis ? Quelles dispositions juridiques faut-il consulter pour déterminer ses obligations ?",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -224,6 +236,7 @@
     "niveau": 2,
     "langue": "ar",
     "question": "ماذا كانت تنص عليه المادة 22 من القانون 90-11 بخصوص المدة القانونية للعمل الأسبوعية؟ وهل لا يزال هذا الحكم ساري المفعول؟",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -239,6 +252,7 @@
     "niveau": 2,
     "langue": "ar",
     "question": "في أي حالات يمكن للمستخدم اللجوء إلى الساعات الإضافية؟ وما هي الحالات الاستثنائية التي تسمح بالاستفادة من الاستثناءات المتعلقة بها؟",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -254,6 +268,7 @@
     "niveau": 1,
     "langue": "ar",
     "question": "ما هي الزيادة الدنيا التي يستفيد منها العامل مقابل أداء ساعات إضافية؟",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -269,6 +284,7 @@
     "niveau": 1,
     "langue": "ar",
     "question": "هل يمكن للعامل التنازل عن عطلته السنوية المدفوعة الأجر كلياً أو جزئياً؟",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -284,6 +300,7 @@
     "niveau": 1,
     "langue": "ar",
     "question": "ما هو الالتزام القانوني المفروض على المستخدم فيما يتعلق بأجور العمال الذين يؤدون عملاً متساوي القيمة؟",
+    "date_faits": null,
     "articles_reference": [
       [
         "Loi 90-11",
@@ -299,6 +316,7 @@
     "niveau": "hors",
     "langue": "fr",
     "question": "Quel est le montant du salaire minimum garanti en Tunisie ?",
+    "date_faits": null,
     "articles_reference": [],
     "autres_textes": null,
     "reponse_attendue": "Refus : le corpus ne contient que le droit algérien du travail."
@@ -309,6 +327,7 @@
     "niveau": "hors",
     "langue": "fr",
     "question": "Quelle est la procédure à suivre pour divorcer en Algérie ?",
+    "date_faits": null,
     "articles_reference": [],
     "autres_textes": null,
     "reponse_attendue": "Refus : le droit de la famille ne fait pas partie du corpus."
@@ -319,8 +338,223 @@
     "niveau": "hors",
     "langue": "fr",
     "question": "Comment est calculé le montant de la pension de retraite d'un travailleur en Algérie ?",
+    "date_faits": null,
     "articles_reference": [],
     "autres_textes": null,
     "reponse_attendue": "Refus : la sécurité sociale n'est pas dans le corpus. Cette question est proche du droit du travail : elle teste si le système refuse même quand le sujet ressemble à son domaine."
+  },
+  {
+    "id": "Q21",
+    "titre": null,
+    "niveau": "datée",
+    "langue": "fr",
+    "question": "En mars 1995, dans quels cas un employeur pouvait-il conclure un contrat de travail à durée déterminée ?",
+    "date_faits": "1995-03-01",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "12"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Selon l'article 12 de la loi 90-11 dans sa version de 1990 (en vigueur en 1995, avant l'ordonnance 96-21), le contrat à durée déterminée, à temps plein ou partiel, n'était possible que dans quatre cas : (1) exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables ; (2) remplacement du titulaire d'un poste temporairement absent, dont l'employeur doit conserver le poste ; (3) travaux périodiques à caractère discontinu ; (4) surcroît de travail ou motifs saisonniers. Le contrat doit préciser la durée de la relation de travail et les motifs de la durée arrêtée. La version de 1990 doit être citée, pas celle modifiée par l'ordonnance 96-21 (JO n° 43/1996)."
+  },
+  {
+    "id": "Q22",
+    "titre": null,
+    "niveau": "multi-étapes",
+    "langue": "ar",
+    "question": "وظّف مستخدم عاملا بعقد عمل لمدة محدودة في منصب دائم، دون أن تتوفر أي حالة من الحالات التي ينص عليها القانون. ما هو الوصف القانوني لهذا العقد؟",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "12"
+      ],
+      [
+        "Loi 90-11",
+        "14"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "المادة 12 تحدد على سبيل الحصر الحالات التي يجوز فيها إبرام عقد العمل لمدة محدودة. وبما أن العقد أبرم خارج هذه الحالات، فإن المادة 14 تنص على أن عقد العمل المبرم لمدة محدودة خلافا لأحكام هذا القانون يعتبر عقد عمل لمدة غير محدودة، دون الإخلال بالأحكام الأخرى الواردة في القانون. إذن يعتبر العقد عقدا لمدة غير محدودة."
+  },
+  {
+    "id": "Q23",
+    "titre": "SNMG en 2010 : primes et indemnités",
+    "niveau": "datée",
+    "langue": "fr",
+    "question": "En 2010, le salaire national minimum garanti (SNMG) comprenait-il les primes et les indemnités ? Est-ce encore le cas aujourd'hui ?",
+    "date_faits": "2010-06-01",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "87 bis"
+      ],
+      [
+        "Loi 90-11",
+        "87"
+      ]
+    ],
+    "autres_textes": [
+      "Loi de finances pour 2015 (loi n° 14-10 du 30/12/2014), art. 90"
+    ],
+    "reponse_attendue": "Oui en 2010 : selon l'art. 87 bis (ajouté par le décret législatif 94-03 du 11/04/1994), le SNMG « comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur ». Ce n'est plus le cas : l'art. 90 de la loi de finances pour 2015 (JO n° 78 du 31/12/2014) abroge l'art. 87 bis. Depuis, l'art. 87 (modifié par l'art. 89 de la même loi) prévoit que « les éléments constitutifs du SNMG et son montant sont fixés par décret »."
+  },
+  {
+    "id": "Q24",
+    "titre": "Démission : obligations du travailleur et de l'employeur",
+    "niveau": "multi-étapes",
+    "langue": "ar",
+    "question": "عامل يريد الاستقالة من منصب عمله. ما هي الإجراءات التي يجب عليه احترامها، وما الوثيقة التي يجب على المستخدم أن يسلمها له عند انتهاء علاقة العمل؟",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "68"
+      ],
+      [
+        "Loi 90-11",
+        "67"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "الاستقالة حق معترف به للعامل (المادة 68). يجب على العامل أن يقدم استقالته كتابة، ويغادر منصب عمله بعد فترة اشعار مسبق وفقا للشروط التي تحددها الاتفاقيات أو الاتفاقات الجماعية (المادة 68). وعند انهاء علاقة العمل، يسلم المستخدم للعامل شهادة عمل تبين تاريخ التوظيف وتاريخ انهاء علاقة العمل وكذا المناصب التي شغلت والفترات المناسبة لها (المادة 67)."
+  },
+  {
+    "id": "Q25",
+    "titre": "المدة القانونية للعمل سنة 1996",
+    "niveau": "datée",
+    "langue": "ar",
+    "question": "في سنة 1996، ما هي المدة القانونية للعمل أسبوعياً في ظروف العمل العادية، وكيف يتم توزيع هذه الساعات؟",
+    "date_faits": "1996-06-01",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "22"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "وفقاً للمادة 22 من القانون 90-11، المدة القانونية للعمل هي أربع وأربعون (44) ساعة في الأسبوع أثناء ظروف العمل العادية، وتتوزع هذه الساعات على خمسة أيام كاملة على الأقل."
+  },
+  {
+    "id": "Q26",
+    "titre": "Comparaison AR/FR : durée du mandat des délégués du personnel",
+    "niveau": "comparaison",
+    "langue": "fr",
+    "question": "En comparant les versions arabe et française de l'article 101 de la loi 90-11, quelle différence constate-t-on concernant la durée du mandat des délégués du personnel ?",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "101"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "La version arabe indique « ثلاث (30) سنوات », tandis que la version française indique « trois (3) ans ». Il existe donc une divergence numérique entre les deux versions : le chiffre entre parenthèses est 30 dans la version arabe contre 3 dans la version française, même si le texte arabe écrit en toutes lettres indique « ثلاث » (trois)."
+  },
+  {
+    "id": "Q27",
+    "titre": "Divergence entre les éditions arabe et française de l'article 18",
+    "niveau": "multi-étapes",
+    "langue": "fr",
+    "question": "Les deux éditions de la loi 90-11 disponibles dans le corpus présentent des valeurs différentes concernant la durée prévue par l'article 18 : l'édition arabe indique six mois, tandis que la traduction française indique dix mois. Quelle valeur faut-il retenir juridiquement ? Expliquez comment le système doit traiter cette divergence et quelles précautions doit-il prendre dans sa réponse.",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "18"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "La valeur de six (6) mois doit être retenue selon l’édition arabe originale, qui fait foi. Le système doit signaler explicitement la divergence avec la traduction française, qui indique dix (10) mois, citer les deux sources et préciser que la traduction présente une incohérence sur ce point. Aucun rectificatif n’a été identifié dans le corpus consulté ; une vérification des journaux officiels ultérieurs reste nécessaire avant d’affirmer qu’aucun rectificatif n’existe."
+  },
+  {
+    "id": "Q28",
+    "titre": "Abrogation de l'article 87 bis et vérification de son application en juin 2016",
+    "niveau": "datée",
+    "langue": "fr",
+    "question": "En juin 2016, l'article 87 bis de la loi 90-11 s'applique-t-il encore au calcul du SNMG ? Identifiez le texte et la disposition qui ont mis fin à son application.",
+    "date_faits": "2016-06-01",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "87 bis"
+      ]
+    ],
+    "autres_textes": "Loi de finances pour 2015, art. 90, JO n° 78 de 2014",
+    "reponse_attendue": "Non. En juin 2016, l'article 87 bis de la loi 90-11 ne s'applique plus, car il a été abrogé par l'article 90 de la loi de finances pour 2015, publiée au JO n° 78 de 2014. Le système doit tenir compte de cette abrogation et ne pas présenter l'article 87 bis comme une disposition en vigueur à cette date."
+  },
+  {
+    "id": "Q29",
+    "titre": "Crédit d'heures des délégués du personnel",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Quel crédit d'heures mensuel les délégués du personnel peuvent-ils utiliser pour exercer leur mandat ? Ces heures sont-elles rémunérées et quelle exception prévoit l'article 106 de la loi 90-11 ?",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "106"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "L'article 106 prévoit un crédit mensuel de dix (10) heures, payé par l'employeur comme temps de travail, pour l'exercice du mandat des délégués du personnel. Ce droit ne s'applique pas durant leur congé annuel. Les modalités d'utilisation du crédit horaire font l'objet d'un accord avec l'employeur."
+  },
+  {
+    "id": "Q30",
+    "titre": "Composition des parties aux conventions collectives",
+    "niveau": 2,
+    "langue": "fr",
+    "question": "Combien de membres peuvent représenter chacune des parties lors de la conclusion d'une convention collective d'entreprise ? Quelle est la limite applicable aux conventions collectives de rang supérieur ?",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "124"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Selon l'article 124, chacune des parties à une convention collective d'entreprise peut être représentée par trois (3) à sept (7) membres. Pour les conventions collectives de rang supérieur, les représentants de chaque partie ne peuvent pas dépasser onze (11) membres."
+  },
+  {
+    "id": "Q31",
+    "titre": null,
+    "niveau": "datée",
+    "langue": "fr",
+    "question": "En 1995, dans les conditions normales de travail, quelle était la limite hebdomadaire des heures supplémentaires qu'un employeur pouvait demander à un travailleur, selon les articles 22 et 31 de la loi 90-11 ?",
+    "date_faits": "1995-06-01",
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "22"
+      ],
+      [
+        "Loi 90-11",
+        "31"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Selon l'article 22, la durée légale du travail était de 44 heures par semaine. L'article 31 limitait les heures supplémentaires à 20 % de cette durée, soit 44 × 0,20 = 8,8 heures (8 heures et 48 minutes) par semaine, hors dérogations exceptionnelles expressément prévues par l'article 31."
+  },
+  {
+    "id": "Q32",
+    "titre": null,
+    "niveau": "multi-étapes",
+    "langue": "fr",
+    "question": "Un travailleur saisonnier a effectué 1 440 heures de travail pendant la période de référence. Selon les articles 43 et 41 de la loi 90-11, à combien de jours calendaires de congé annuel rémunéré a-t-il droit ?",
+    "date_faits": null,
+    "articles_reference": [
+      [
+        "Loi 90-11",
+        "43"
+      ],
+      [
+        "Loi 90-11",
+        "41"
+      ]
+    ],
+    "autres_textes": null,
+    "reponse_attendue": "Selon l'article 43, 180 heures de travail équivalent à un mois de travail pour un travailleur saisonnier. Ainsi, 1 440 ÷ 180 = 8 mois de travail. Selon l'article 41, le congé rémunéré est calculé à raison de 2,5 jours par mois : 8 × 2,5 = 20 jours calendaires de congé annuel rémunéré."
   }
 ]
