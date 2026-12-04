@@ -1,4 +1,4 @@
-
+﻿
 import unittest
 
 from src.reasoning.regles import (
@@ -7,6 +7,7 @@ from src.reasoning.regles import (
     texte_prevaut,
     anciennete
 )
+
 
 
 class TestVersionEnVigueur(unittest.TestCase):
@@ -18,7 +19,9 @@ class TestVersionEnVigueur(unittest.TestCase):
         )
 
         self.assertEqual(resultat["statut"], "version_disponible")
-        self.assertEqual(resultat["edition"], "1990")
+        self.assertEqual(resultat["langue"], "fr")
+        self.assertEqual(resultat["texte_source"], "loi:90-11")
+        self.assertIsNotNone(resultat["contenu"])
 
     def test_article_12_apres_modification(self):
         resultat = version_en_vigueur(
@@ -26,11 +29,25 @@ class TestVersionEnVigueur(unittest.TestCase):
             "1998-07-01"
         )
 
-        self.assertEqual(resultat["edition"], "1997")
+        self.assertEqual(resultat["statut"], "version_disponible")
+        self.assertEqual(
+            resultat["texte_source"],
+            "ord:96-21/art:2"
+        )
         self.assertEqual(
             resultat["derniere_modification"]["date"],
             "1996-07-09"
         )
+
+    def test_article_12_version_arabe(self):
+        resultat = version_en_vigueur(
+            "loi:90-11/art:12",
+            "1995-03-01",
+            langue="ar"
+        )
+
+        self.assertEqual(resultat["statut"], "version_disponible")
+        self.assertEqual(resultat["langue"], "ar")
 
     def test_article_inexistant(self):
         resultat = version_en_vigueur(
@@ -39,7 +56,6 @@ class TestVersionEnVigueur(unittest.TestCase):
         )
 
         self.assertEqual(resultat["statut"], "article_introuvable")
-
 
 class TestEstAbroge(unittest.TestCase):
 
@@ -72,6 +88,16 @@ class TestEstAbroge(unittest.TestCase):
         self.assertTrue(resultat["abroge"])
 
 
+    def test_article_22_abroge_en_1998(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1998-07-01"
+        )
+
+        self.assertTrue(resultat["abroge"])
+
+
+
 class TestTextePrevaut(unittest.TestCase):
 
     def test_constitution_prevaut_sur_loi(self):
@@ -97,6 +123,7 @@ class TestTextePrevaut(unittest.TestCase):
         )
 
         self.assertEqual(resultat["statut"], "indetermine")
+
 
 
 class TestAnciennete(unittest.TestCase):
