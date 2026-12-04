@@ -103,7 +103,7 @@
 | Hadil | Calibration du seuil BM25 | PR #68, #69 ✅ |
 | Oum Keltoum | Échantillon annoté pour le filtre (20 textes) | ✅ PR #45 |
 | Oum Keltoum | Calibration du seuil sémantique + relecture lot 6 (art. 132 à 158) | ✅ PR #55 |
-| Oum Keltoum | Recalcul des embeddings (337 articles) et de la calibration après la fusion | ✅ PR #74, #NUMERO |
+| Oum Keltoum | Recalcul des embeddings (337 articles) et de la calibration après la fusion | ✅ PR #74 |
 
 ### Résultats
 - **Ontologie 1.1** : 4 classes (Texte, Article, Version, Notion), 8 relations, 24 notions, 9 questions de compétence. Testée sur `articles.json` (334 articles, aucun identifiant en double).
@@ -133,3 +133,68 @@
 - Suivi des versions : au moins trois articles réellement modifiés (par ex. art. 12, 87, 22) avec toutes leurs versions et leur date de début de validité, pour répondre à « que disait l'article en [année] ? » ; un article abrogé n'est jamais présenté comme actuel.
 - Réponse par le modèle commun (`openai/gpt-oss-120b`) à partir des articles retrouvés, au format imposé : réponse courte, explication simple, articles cités avec leur version, niveau de confiance et limites ; refus « je ne trouve pas de règle dans le corpus » hors périmètre ; cache des appels.
 - Jeu de test porté à 30 questions (réponse attendue + article de référence).
+
+## Semaine 4 — du 28/11 au 04/12/2026
+
+Brique visée : **Raisonnement (difficulté 7)** — règles explicites + raisonnement du LLM, chaînes multi-étapes sur le graphe.
+
+### Organisation
+- Tâches réparties entre les 6 membres avec une chaîne de dépendances : `versions.json` (Nada) → règles (Ikram) → chaînes (Hadil) → réponse LLM (Oum Keltoum) → intégration et tests (Selssabil) ; graphe (Rihab) en parallèle.
+- Chaque PR qui touche les données ou le code est testée **fusionnée avec `main`** (branche temporaire) avant d'être acceptée, pour vérifier que les tests des autres membres passent encore.
+- Corrections demandées par l'enseignant : « erreur de traduction » remplacé par « écart constaté » (journal, `corriger_fr.py`).
+
+### Travail réalisé
+| Membre | Tâche | État |
+|---|---|---|
+| Selssabil | Comparaison AR/FR lot 1 (art. 1 à 26) : écart de l'art. 18 ; tableau final `docs/ecarts_ar_fr.md` (6 lots) | ✅ |
+| Selssabil | Questions Q21 (datée, art. 12) et Q22 (arabe, art. 12 et 14) ; fusion des 32 questions (`eval/fusionner_questions.py`) | ✅ PR #107 |
+| Selssabil | Revue et tests de toutes les PR ; graphe reconstruit avec les dates finales ; corrections de l'enseignant | ✅ |
+| Nada | `data/processed/versions.json` : 12 versions (art. 12, 22, 87, 87 bis) | ✅ PR #86 |
+| Nada | Dates d'entrée en vigueur (publication au JO) + `date_texte` (signature), règle dans `docs/versions.md` | ✅ PR #98 |
+| Nada | Lot 3 (art. 54 à 79), questions Q23 (datée) et Q24 (arabe) | ✅ PR #87 |
+| Ikram | Règles explicites `src/reasoning/regles.py` (`version_en_vigueur`, `est_abroge`, `texte_prevaut`, `anciennete`) + tests | ✅ PR #82, #94, #101 |
+| Ikram | Report d'effet de l'ord. 97-03 (art. 9) : fin de l'art. 22 au 12/03/1997 ; limite d'`est_abroge` documentée | ✅ PR #102 |
+| Ikram | Justesse du graphe (20 relations), lot 4 (écarts art. 99 et 101), questions Q27/Q28 | ✅ PR #78, #81, #84, #89 |
+| Hadil | Chaînes multi-étapes `src/reasoning/chaines.py` (Q4 à Q9 + Karim) + 10 tests | ✅ PR #97 |
+| Hadil | Lot 5 (art. 106 à 131), questions Q29/Q30, mise à jour du filtre | ✅ PR #97 |
+| Oum Keltoum | Réponse LLM `src/rag/repondre.py` (format a/b/c/d, cache, 1 appel) + `docs/reponse_karim.md` | ✅ PR #104 |
+| Oum Keltoum | Lot 6 (écarts art. 150 et 157), questions Q31/Q32, comparaison des seuils sur C01–C10 | ✅ PR #79, #80 |
+| Rihab | Versions temporelles de `versions.json` intégrées au graphe (`build_graph.py`, `verifier_graphe.py`, `docs/graphe.md`) | ✅ PR #103 |
+| Rihab | Décret 96-98 (art. 156) intégré au graphe ; lot 2 (art. 27 à 53) ; questions Q25/Q26 | ✅ PR #90, #95, #106 |
+
+### Résultats
+- **Versions datées** : 12 versions pour 4 articles. `date_debut`/`date_fin` = date d'entrée en vigueur (publication au JO, sauf disposition contraire : LF 2015 → 01/01/2015 ; ord. 97-03, art. 9 → 12/03/1997) ; `date_texte` = date de signature. Dans le graphe, la date des relations reste la date du texte.
+- **Règles explicites** : `version_en_vigueur(article, date)` choisit la version telle que `date_debut ≤ date < date_fin`. Art. 12 : version de 1990 en mars 1995, version de l'ord. 96-21 au 01/08/1996 et en 1998 ; art. 22 : version de 1990 au 01/02/1997 (abrogation pas encore en vigueur).
+- **Chaînes multi-étapes** : Q4 à Q9 répondues à partir des relations du graphe ; une relation absente est signalée comme lacune du graphe, sans conclure que la règle n'existe pas. Cas Karim en 8 étapes : faits, versions de l'art. 12 à l'embauche (1995) et à la rupture (1998), art. 14, ancienneté, délai-congé (art. 73-5), limites.
+- **Réponse au cas Karim** (`openai/gpt-oss-120b`, 1 appel, cache) : format a/b/c/d ; cite l'art. 12 dans sa version 25/04/1990 → 10/07/1996 et la modification par l'ord. 96-21 ; présente l'art. 14 comme disposition candidate sans conclure automatiquement à la requalification ; ne chiffre pas le délai-congé, renvoyé aux conventions collectives absentes du corpus.
+- **Tests** : 27 tests (`tests.test_regles`, `tests.test_chaines`) passent ; ontologie : « Tout est correct ».
+- **Graphe** : 636 nœuds (14 textes, 211 articles, 387 versions, 24 notions) et 847 relations ; 12 versions temporelles ajoutées sans supprimer les éditions existantes.
+- **Écarts arabe / français** (loi 90-11, JO n° 17/1990) : 54 articles contenant des nombres vérifiés sur l'image des deux PDF, **5 écarts constatés** :
+  - art. 18 : période d'essai 6 mois (AR) / 10 mois (FR) ;
+  - art. 99 : « de 161 à 400 travailleurs » (AR) / « de 151 à 400 » (FR) ; la tranche précédente s'arrête à 150 dans les deux éditions ;
+  - art. 101 : « ثلاث (30) سنوات » (AR, mot et chiffre contradictoires) / « trois (3) ans » (FR) ;
+  - art. 150 : emprisonnement « de trois mois » (AR) / « d'un (1) mois à trois (3) mois » (FR) ;
+  - art. 157 : ordonnance 71-74 « du 16 novembre 1971 » (AR) / « du 8 novembre 1971 » (FR), alors que les visas en français citent le 16 novembre.
+- **Jeu d'évaluation** : 32 questions dans `eval/questions.json` (Q21 à Q32 ajoutées : questions datées, multi-étapes, en arabe, comparaison AR/FR).
+
+### Constats
+- La date de publication n'est pas toujours la date d'entrée en vigueur : l'ord. 97-03 (JO du 12/01/1997) ne s'applique que deux mois plus tard (art. 9). Il faut lire la disposition finale de chaque texte modificatif.
+- Une partie des écarts AR/FR ne vient pas de la traduction : l'art. 101 est une contradiction interne à l'édition arabe, l'art. 157 une incohérence interne à l'édition française.
+- Donner au LLM une chaîne de preuves structurée (articles, versions, dates, limites) permet de vérifier chaque élément de sa réponse ; la comparaison avec des passages bruts n'a pas encore été mesurée.
+
+### Difficultés
+- Un changement de données (`versions.json`) a cassé deux tests d'un autre membre qui contenaient l'ancienne date en dur : corrigé, et chaque PR de données est désormais testée avec tout `main`.
+- Le graphe a été construit sur une branche en retard de 29 commits (anciennes dates) : reconstruit après la fusion.
+- Coupures de connexion avec GitHub pendant les revues.
+
+### Limites
+- `repondre.py` ne traite pour l'instant que le cas Karim (prompt spécifique).
+- `est_abroge` lit la date du graphe (signature) et non la date d'entrée en vigueur.
+- L'indicateur `divergence_ar_fr` n'est pas encore dans le graphe : les écarts sont signalés au moment de la réponse (`repondre.py` lit `docs/ecarts_ar_fr.md`).
+- Seuls les nombres ont été comparés entre les éditions AR et FR ; seuls 4 articles ont des versions datées.
+
+### Prévu semaine 5
+- Généraliser `repondre.py` aux 32 questions et lancer l'évaluation complète (justesse, citation de la bonne version, refus hors corpus).
+- Corriger `est_abroge` avec les dates d'entrée en vigueur.
+- Ajouter l'indicateur `divergence_ar_fr` au graphe (art. 18, 99, 101, 150, 157).
+- Étendre `versions.json` aux autres articles modifiés (ord. 96-21, ord. 97-03, loi 91-29…).
