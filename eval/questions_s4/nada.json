@@ -1,0 +1,23 @@
+[
+  {
+    "id": "Q23",
+    "titre": "SNMG en 2010 : primes et indemnités",
+    "niveau": "datée",
+    "langue": "fr",
+    "date_faits": "2010-06-01",
+    "question": "En 2010, le salaire national minimum garanti (SNMG) comprenait-il les primes et les indemnités ? Est-ce encore le cas aujourd'hui ?",
+    "articles_reference": [["Loi 90-11", "87 bis"], ["Loi 90-11", "87"]],
+    "autres_textes": ["Loi de finances pour 2015 (loi n° 14-10 du 30/12/2014), art. 90"],
+    "reponse_attendue": "Oui en 2010 : selon l'art. 87 bis (ajouté par le décret législatif 94-03 du 11/04/1994), le SNMG « comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur ». Ce n'est plus le cas : l'art. 90 de la loi de finances pour 2015 (JO n° 78 du 31/12/2014) abroge l'art. 87 bis. Depuis, l'art. 87 (modifié par l'art. 89 de la même loi) prévoit que « les éléments constitutifs du SNMG et son montant sont fixés par décret »."
+  },
+  {
+    "id": "Q24",
+    "titre": "Démission : obligations du travailleur et de l'employeur",
+    "niveau": "multi-étapes",
+    "langue": "ar",
+    "question": "عامل يريد الاستقالة من منصب عمله. ما هي الإجراءات التي يجب عليه احترامها، وما الوثيقة التي يجب على المستخدم أن يسلمها له عند انتهاء علاقة العمل؟",
+    "articles_reference": [["Loi 90-11", "68"], ["Loi 90-11", "67"]],
+    "autres_textes": null,
+    "reponse_attendue": "الاستقالة حق معترف به للعامل (المادة 68). يجب على العامل أن يقدم استقالته كتابة، ويغادر منصب عمله بعد فترة اشعار مسبق وفقا للشروط التي تحددها الاتفاقيات أو الاتفاقات الجماعية (المادة 68). وعند انهاء علاقة العمل، يسلم المستخدم للعامل شهادة عمل تبين تاريخ التوظيف وتاريخ انهاء علاقة العمل وكذا المناصب التي شغلت والفترات المناسبة لها (المادة 67)."
+  }
+]
