@@ -9,7 +9,6 @@ from src.reasoning.regles import (
 )
 
 
-
 class TestVersionEnVigueur(unittest.TestCase):
 
     def test_article_12_avant_modification(self):
@@ -39,6 +38,18 @@ class TestVersionEnVigueur(unittest.TestCase):
             "1996-07-09"
         )
 
+    def test_article_12_au_01_aout_1996(self):
+        resultat = version_en_vigueur(
+            "loi:90-11/art:12",
+            "1996-08-01"
+        )
+
+        self.assertEqual(resultat["statut"], "version_disponible")
+        self.assertEqual(
+            resultat["texte_source"],
+            "ord:96-21/art:2"
+        )
+
     def test_article_12_version_arabe(self):
         resultat = version_en_vigueur(
             "loi:90-11/art:12",
@@ -56,6 +67,7 @@ class TestVersionEnVigueur(unittest.TestCase):
         )
 
         self.assertEqual(resultat["statut"], "article_introuvable")
+
 
 class TestEstAbroge(unittest.TestCase):
 
@@ -87,7 +99,6 @@ class TestEstAbroge(unittest.TestCase):
 
         self.assertTrue(resultat["abroge"])
 
-
     def test_article_22_abroge_en_1998(self):
         resultat = est_abroge(
             "loi:90-11/art:22",
@@ -95,7 +106,6 @@ class TestEstAbroge(unittest.TestCase):
         )
 
         self.assertTrue(resultat["abroge"])
-
 
 
 class TestTextePrevaut(unittest.TestCase):
@@ -123,7 +133,6 @@ class TestTextePrevaut(unittest.TestCase):
         )
 
         self.assertEqual(resultat["statut"], "indetermine")
-
 
 
 class TestAnciennete(unittest.TestCase):
