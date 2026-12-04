@@ -1,0 +1,24 @@
+[
+  {
+    "id": "Q25",
+    "titre": "المدة القانونية للعمل سنة 1996",
+    "niveau": "datée",
+    "langue": "ar",
+    "date_faits": "1996-06-01",
+    "question": "في سنة 1996، ما هي المدة القانونية للعمل أسبوعياً في ظروف العمل العادية، وكيف يتم توزيع هذه الساعات؟",
+    "articles_reference": [["Loi 90-11", "22"]],
+    "autres_textes": null,
+    "reponse_attendue": "وفقاً للمادة 22 من القانون 90-11، المدة القانونية للعمل هي أربع وأربعون (44) ساعة في الأسبوع أثناء ظروف العمل العادية، وتتوزع هذه الساعات على خمسة أيام كاملة على الأقل."
+  },
+  {
+    "id": "Q26",
+    "titre": "Comparaison AR/FR : durée du mandat des délégués du personnel",
+    "niveau": "comparaison",
+    "langue": "fr",
+    "date_faits": null,
+    "question": "En comparant les versions arabe et française de l'article 101 de la loi 90-11, quelle différence constate-t-on concernant la durée du mandat des délégués du personnel ?",
+    "articles_reference": [["Loi 90-11", "101"]],
+    "autres_textes": null,
+    "reponse_attendue": "La version arabe indique « ثلاث (30) سنوات », tandis que la version française indique « trois (3) ans ». Il existe donc une divergence numérique entre les deux versions : le chiffre entre parenthèses est 30 dans la version arabe contre 3 dans la version française, même si le texte arabe écrit en toutes lettres indique « ثلاث » (trois)."
+  }
+]
