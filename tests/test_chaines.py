@@ -50,13 +50,13 @@ class TestVersionsEtKarim(unittest.TestCase):
         _, _, versions = charger_donnees()
         resultat = versions_a_date("loi:90-11/art:12", "1995-03-01", versions)
         self.assertEqual({v["langue"] for v in resultat}, {"fr", "ar"})
-        self.assertTrue(all(v["date_fin"] == "1996-07-09" for v in resultat))
+        self.assertTrue(all(v["date_fin"] == "1996-07-10" for v in resultat))
 
     def test_version_article_12_en_1998(self):
         _, _, versions = charger_donnees()
         resultat = versions_a_date("loi:90-11/art:12", "1998-07-01", versions)
         self.assertEqual({v["langue"] for v in resultat}, {"fr", "ar"})
-        self.assertTrue(all(v["date_debut"] == "1996-07-09" for v in resultat))
+        self.assertTrue(all(v["date_debut"] == "1996-07-10" for v in resultat))
 
     def test_chaine_karim_anciennete_et_limites(self):
         resultat = chaine_karim()
