@@ -13,11 +13,13 @@ Nous parlons d'**écart constaté** : nous relevons la différence entre les deu
 | Lot | Articles | Relu par | Articles vérifiés | Écarts |
 |---|---|---|---|---|
 | 1 | 1 à 26 | Selssabil | 6 | 1 (art. 18) |
-| 2 | 27 à 53 | Rihab | en cours | — |
+| 2 | 27 à 53 | Rihab | 10 | 0 |
 | 3 | 54 à 79 | Nada | 5 | 0 |
 | 4 | 80 à 105 | Ikram | 11 | 2 (art. 99, 101) |
-| 5 | 106 à 131 | Hadil | en cours | — |
+| 5 | 106 à 131 | Hadil | 4 | 0 |
 | 6 | 132 à 158 | Oum Keltoum | 18 | 2 (art. 150, 157) |
+
+**Bilan : 54 articles vérifiés sur les 158 de la loi (ceux qui contiennent des nombres), 5 écarts constatés.**
 
 ## Écarts constatés
 
@@ -32,11 +34,10 @@ Nous parlons d'**écart constaté** : nous relevons la différence entre les deu
 ## Ce que le système en fait
 
 - Pour ces articles, la réponse cite les **deux éditions** et signale l'écart, au lieu d'en choisir une en silence.
-- L'indicateur `divergence_ar_fr` du graphe marque ces articles (art. 18, 99, 101, 150, 157, puis ceux des lots 2 et 5).
+- L'indicateur `divergence_ar_fr` du graphe marque ces articles (art. 18, 99, 101, 150, 157).
 - L'art. 18 est aussi traité dans `docs/versions.md` et dans la note de `src/parse/corriger_fr.py`.
 
 ## Limites
 
 - Seuls les **nombres** sont comparés. Une différence de sens sans nombre (mot, condition) n'est pas cherchée.
 - Seule la loi 90-11 dans sa version de 1990 est comparée. Les textes modificatifs (ordonnance 96-21, etc.) ne le sont pas encore.
-- Les lots 2 et 5 sont encore en cours de relecture.
