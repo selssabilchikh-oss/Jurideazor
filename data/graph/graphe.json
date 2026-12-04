@@ -5754,13 +5754,13 @@
       "source": "JO n° 43/1996, édition arabe (OCR : ordonnance_96_21_ar_v2_400dpi.txt)"
     },
     {
-      "id": "loi:90-11/art:12/v:1990-04-21/fr",
+      "id": "loi:90-11/art:12/v:1990-04-25/fr",
       "classe": "Version",
       "article": "loi:90-11/art:12",
       "langue": "fr",
-      "date_debut": "1990-04-21",
-      "date_fin": "1996-07-09",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "1996-07-10",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "489",
@@ -5769,13 +5769,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:12/v:1990-04-21/ar",
+      "id": "loi:90-11/art:12/v:1990-04-25/ar",
       "classe": "Version",
       "article": "loi:90-11/art:12",
       "langue": "ar",
-      "date_debut": "1990-04-21",
-      "date_fin": "1996-07-09",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "1996-07-10",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "564",
@@ -5784,13 +5784,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:12/v:1996-07-09/fr",
+      "id": "loi:90-11/art:12/v:1996-07-10/fr",
       "classe": "Version",
       "article": "loi:90-11/art:12",
       "langue": "fr",
-      "date_debut": "1996-07-09",
+      "date_debut": "1996-07-10",
       "date_fin": "",
-      "date_texte": "",
+      "date_texte": "1996-07-09",
       "texte_source": "ord:96-21/art:2",
       "jo": "JO n° 43 du 10/07/1996",
       "page": "6",
@@ -5799,13 +5799,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:12/v:1996-07-09/ar",
+      "id": "loi:90-11/art:12/v:1996-07-10/ar",
       "classe": "Version",
       "article": "loi:90-11/art:12",
       "langue": "ar",
-      "date_debut": "1996-07-09",
+      "date_debut": "1996-07-10",
       "date_fin": "",
-      "date_texte": "",
+      "date_texte": "1996-07-09",
       "texte_source": "ord:96-21/art:2",
       "jo": "JO n° 43 du 10/07/1996",
       "page": "7",
@@ -5814,13 +5814,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:22/v:1990-04-21/fr",
+      "id": "loi:90-11/art:22/v:1990-04-25/fr",
       "classe": "Version",
       "article": "loi:90-11/art:22",
       "langue": "fr",
-      "date_debut": "1990-04-21",
-      "date_fin": "1997-01-11",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "1997-03-12",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "490",
@@ -5829,13 +5829,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:22/v:1990-04-21/ar",
+      "id": "loi:90-11/art:22/v:1990-04-25/ar",
       "classe": "Version",
       "article": "loi:90-11/art:22",
       "langue": "ar",
-      "date_debut": "1990-04-21",
-      "date_fin": "1997-01-11",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "1997-03-12",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "565",
@@ -5844,13 +5844,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87/v:1990-04-21/fr",
+      "id": "loi:90-11/art:87/v:1990-04-25/fr",
       "classe": "Version",
       "article": "loi:90-11/art:87",
       "langue": "fr",
-      "date_debut": "1990-04-21",
-      "date_fin": "2014-12-30",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "2015-01-01",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "495",
@@ -5859,13 +5859,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87/v:1990-04-21/ar",
+      "id": "loi:90-11/art:87/v:1990-04-25/ar",
       "classe": "Version",
       "article": "loi:90-11/art:87",
       "langue": "ar",
-      "date_debut": "1990-04-21",
-      "date_fin": "2014-12-30",
-      "date_texte": "",
+      "date_debut": "1990-04-25",
+      "date_fin": "2015-01-01",
+      "date_texte": "1990-04-21",
       "texte_source": "loi:90-11",
       "jo": "JO n° 17 du 25/04/1990",
       "page": "570",
@@ -5874,13 +5874,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87/v:2014-12-30/fr",
+      "id": "loi:90-11/art:87/v:2015-01-01/fr",
       "classe": "Version",
       "article": "loi:90-11/art:87",
       "langue": "fr",
-      "date_debut": "2014-12-30",
+      "date_debut": "2015-01-01",
       "date_fin": "",
-      "date_texte": "",
+      "date_texte": "2014-12-30",
       "texte_source": "lf:2015/art:89",
       "jo": "JO n° 78 du 31/12/2014",
       "page": "32",
@@ -5889,13 +5889,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87/v:2014-12-30/ar",
+      "id": "loi:90-11/art:87/v:2015-01-01/ar",
       "classe": "Version",
       "article": "loi:90-11/art:87",
       "langue": "ar",
-      "date_debut": "2014-12-30",
+      "date_debut": "2015-01-01",
       "date_fin": "",
-      "date_texte": "",
+      "date_texte": "2014-12-30",
       "texte_source": "lf:2015/art:89",
       "jo": "JO n° 78 du 31/12/2014",
       "page": "32",
@@ -5904,13 +5904,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87 bis/v:1994-04-11/fr",
+      "id": "loi:90-11/art:87 bis/v:1994-04-13/fr",
       "classe": "Version",
       "article": "loi:90-11/art:87 bis",
       "langue": "fr",
-      "date_debut": "1994-04-11",
-      "date_fin": "2014-12-30",
-      "date_texte": "",
+      "date_debut": "1994-04-13",
+      "date_fin": "2015-01-01",
+      "date_texte": "1994-04-11",
       "texte_source": "dl:94-03/art:1",
       "jo": "JO n° 20 du 13/04/1994",
       "page": "5",
@@ -5919,13 +5919,13 @@
       "origine": "versions.json"
     },
     {
-      "id": "loi:90-11/art:87 bis/v:1994-04-11/ar",
+      "id": "loi:90-11/art:87 bis/v:1994-04-13/ar",
       "classe": "Version",
       "article": "loi:90-11/art:87 bis",
       "langue": "ar",
-      "date_debut": "1994-04-11",
-      "date_fin": "2014-12-30",
-      "date_texte": "",
+      "date_debut": "1994-04-13",
+      "date_fin": "2015-01-01",
+      "date_texte": "1994-04-11",
       "texte_source": "dl:94-03/art:1",
       "jo": "JO n° 20 du 13/04/1994",
       "page": "5",
@@ -7787,25 +7787,25 @@
     },
     {
       "source": "loi:90-11/art:12",
-      "cible": "loi:90-11/art:12/v:1990-04-21/fr",
+      "cible": "loi:90-11/art:12/v:1990-04-25/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:12",
-      "cible": "loi:90-11/art:12/v:1990-04-21/ar",
+      "cible": "loi:90-11/art:12/v:1990-04-25/ar",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:12",
-      "cible": "loi:90-11/art:12/v:1996-07-09/fr",
+      "cible": "loi:90-11/art:12/v:1996-07-10/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:12",
-      "cible": "loi:90-11/art:12/v:1996-07-09/ar",
+      "cible": "loi:90-11/art:12/v:1996-07-10/ar",
       "key": "0",
       "relation": "a_version"
     },
@@ -7973,13 +7973,13 @@
     },
     {
       "source": "loi:90-11/art:22",
-      "cible": "loi:90-11/art:22/v:1990-04-21/fr",
+      "cible": "loi:90-11/art:22/v:1990-04-25/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:22",
-      "cible": "loi:90-11/art:22/v:1990-04-21/ar",
+      "cible": "loi:90-11/art:22/v:1990-04-25/ar",
       "key": "0",
       "relation": "a_version"
     },
@@ -9293,25 +9293,25 @@
     },
     {
       "source": "loi:90-11/art:87",
-      "cible": "loi:90-11/art:87/v:1990-04-21/fr",
+      "cible": "loi:90-11/art:87/v:1990-04-25/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:87",
-      "cible": "loi:90-11/art:87/v:1990-04-21/ar",
+      "cible": "loi:90-11/art:87/v:1990-04-25/ar",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:87",
-      "cible": "loi:90-11/art:87/v:2014-12-30/fr",
+      "cible": "loi:90-11/art:87/v:2015-01-01/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:87",
-      "cible": "loi:90-11/art:87/v:2014-12-30/ar",
+      "cible": "loi:90-11/art:87/v:2015-01-01/ar",
       "key": "0",
       "relation": "a_version"
     },
@@ -9335,13 +9335,13 @@
     },
     {
       "source": "loi:90-11/art:87 bis",
-      "cible": "loi:90-11/art:87 bis/v:1994-04-11/fr",
+      "cible": "loi:90-11/art:87 bis/v:1994-04-13/fr",
       "key": "0",
       "relation": "a_version"
     },
     {
       "source": "loi:90-11/art:87 bis",
-      "cible": "loi:90-11/art:87 bis/v:1994-04-11/ar",
+      "cible": "loi:90-11/art:87 bis/v:1994-04-13/ar",
       "key": "0",
       "relation": "a_version"
     },
