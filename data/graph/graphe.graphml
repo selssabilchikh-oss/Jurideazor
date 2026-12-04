@@ -5218,13 +5218,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d16">True</data>
       <data key="d17">JO n° 43/1996, édition arabe (OCR : ordonnance_96_21_ar_v2_400dpi.txt)</data>
     </node>
-    <node id="loi:90-11/art:12/v:1990-04-21/fr">
+    <node id="loi:90-11/art:12/v:1990-04-25/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:12</data>
       <data key="d13">fr</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1996-07-10</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">489</data>
@@ -5232,13 +5232,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:12/v:1990-04-21/ar">
+    <node id="loi:90-11/art:12/v:1990-04-25/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:12</data>
       <data key="d13">ar</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">1996-07-09</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1996-07-10</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">564</data>
@@ -5246,13 +5246,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:12/v:1996-07-09/fr">
+    <node id="loi:90-11/art:12/v:1996-07-10/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:12</data>
       <data key="d13">fr</data>
-      <data key="d18">1996-07-09</data>
+      <data key="d18">1996-07-10</data>
       <data key="d19" />
-      <data key="d20" />
+      <data key="d20">1996-07-09</data>
       <data key="d21">ord:96-21/art:2</data>
       <data key="d5">JO n° 43 du 10/07/1996</data>
       <data key="d22">6</data>
@@ -5260,13 +5260,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient, — lorsqu'il s'agit d'activités ou d'emplois à durée limitée ou qui sont par nature temporaires. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:12/v:1996-07-09/ar">
+    <node id="loi:90-11/art:12/v:1996-07-10/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:12</data>
       <data key="d13">ar</data>
-      <data key="d18">1996-07-09</data>
+      <data key="d18">1996-07-10</data>
       <data key="d19" />
-      <data key="d20" />
+      <data key="d20">1996-07-09</data>
       <data key="d21">ord:96-21/art:2</data>
       <data key="d5">JO n° 43 du 10/07/1996</data>
       <data key="d22">7</data>
@@ -5274,13 +5274,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية، - عندما يتعلّق الأمر بنشاطات أو أشغال ذات مدة محدودة أو مؤقتة بحكم طبيعتها. ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:22/v:1990-04-21/fr">
+    <node id="loi:90-11/art:22/v:1990-04-25/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:22</data>
       <data key="d13">fr</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1997-03-12</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">490</data>
@@ -5288,13 +5288,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">La durée légale de travail est fixée à quarante quatre (44) heures par semaine dans les conditions normales de travail. Elle est répartie au minimum sur cinq (5) jours ouvrables.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:22/v:1990-04-21/ar">
+    <node id="loi:90-11/art:22/v:1990-04-25/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:22</data>
       <data key="d13">ar</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">1997-01-11</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1997-03-12</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">565</data>
@@ -5302,13 +5302,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">المدة القانونية للعمل أربع وأربعون (44) ساعة في الاسبوع أثناء ظروف العمل العادية. وتتوزع هذه الساعات على خمسة أيام كاملة على الاقل.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87/v:1990-04-21/fr">
+    <node id="loi:90-11/art:87/v:1990-04-25/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87</data>
       <data key="d13">fr</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">2015-01-01</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">495</data>
@@ -5316,13 +5316,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé par décret, après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée, — de l'indice des prix à la consommation, — de la conjonction économique générale.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87/v:1990-04-21/ar">
+    <node id="loi:90-11/art:87/v:1990-04-25/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87</data>
       <data key="d13">ar</data>
-      <data key="d18">1990-04-21</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20" />
+      <data key="d18">1990-04-25</data>
+      <data key="d19">2015-01-01</data>
+      <data key="d20">1990-04-21</data>
       <data key="d21">loi:90-11</data>
       <data key="d5">JO n° 17 du 25/04/1990</data>
       <data key="d22">570</data>
@@ -5330,13 +5330,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">يحدد الاجر الوطني الادنى المضمون المطبق في قطاعات النشاط بموجب مرسوم بعد استشارة نقابات العمل والمستخدمين والتنظيمات النقابية الاكثر تمثيلا. ويراعى عند تحديد الأجر الوطني الادنى المضمون تطور ما يأتي : - متوسط الانتاجية الوطنية المسجلة، - الارقام الاستدلالية لأسعار الاستهلاك، - الظروف الاقتصادية العامة.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87/v:2014-12-30/fr">
+    <node id="loi:90-11/art:87/v:2015-01-01/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87</data>
       <data key="d13">fr</data>
-      <data key="d18">2014-12-30</data>
+      <data key="d18">2015-01-01</data>
       <data key="d19" />
-      <data key="d20" />
+      <data key="d20">2014-12-30</data>
       <data key="d21">lf:2015/art:89</data>
       <data key="d5">JO n° 78 du 31/12/2014</data>
       <data key="d22">32</data>
@@ -5344,13 +5344,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">Le salaire national minimum garanti (SNMG) applicable dans les secteurs d'activité est fixé après consultation des associations syndicales de travailleurs et d'employeurs les plus représentatives. Pour la détermination du SNMG, il est tenu compte de l'évolution : — de la productivité moyenne nationale enregistrée ; — de l'indice des prix à la consommation ; — de la conjonction économique générale. Les éléments constitutifs du SNMG et son montant sont fixés par décret.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87/v:2014-12-30/ar">
+    <node id="loi:90-11/art:87/v:2015-01-01/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87</data>
       <data key="d13">ar</data>
-      <data key="d18">2014-12-30</data>
+      <data key="d18">2015-01-01</data>
       <data key="d19" />
-      <data key="d20" />
+      <data key="d20">2014-12-30</data>
       <data key="d21">lf:2015/art:89</data>
       <data key="d5">JO n° 78 du 31/12/2014</data>
       <data key="d22">32</data>
@@ -5358,13 +5358,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">يحدد الأجر الوطني الأدنى المضمون المطبق على قطاعات النشاط، بعد أخذ رأي نقابات العمال وأرباب العمل الأكثر تمثيلا. لتحديد الأجر الوطني الأدنى المضمون، يؤخذ تطور ما يأتي بعين الاعتبار : - معدل الإنتاجية الوطنية المسجلة، - مؤشر الأسعار عند الاستهلاك، - الوضع الاقتصادي العام. تحدد العناصر المشكلة للأجر الوطني الأدنى المضمون ومبلغه بموجب مرسوم.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87 bis/v:1994-04-11/fr">
+    <node id="loi:90-11/art:87 bis/v:1994-04-13/fr">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87 bis</data>
       <data key="d13">fr</data>
-      <data key="d18">1994-04-11</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20" />
+      <data key="d18">1994-04-13</data>
+      <data key="d19">2015-01-01</data>
+      <data key="d20">1994-04-11</data>
       <data key="d21">dl:94-03/art:1</data>
       <data key="d5">JO n° 20 du 13/04/1994</data>
       <data key="d22">5</data>
@@ -5372,13 +5372,13 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">Le salaire national minimum garanti, prévu à l'article 87 ci-dessus, comprend le salaire de base, les indemnités et primes de toute nature à l'exclusion des indemnités versées au titre de remboursement de frais engagés par le travailleur.</data>
       <data key="d23">versions.json</data>
     </node>
-    <node id="loi:90-11/art:87 bis/v:1994-04-11/ar">
+    <node id="loi:90-11/art:87 bis/v:1994-04-13/ar">
       <data key="d0">Version</data>
       <data key="d12">loi:90-11/art:87 bis</data>
       <data key="d13">ar</data>
-      <data key="d18">1994-04-11</data>
-      <data key="d19">2014-12-30</data>
-      <data key="d20" />
+      <data key="d18">1994-04-13</data>
+      <data key="d19">2015-01-01</data>
+      <data key="d20">1994-04-11</data>
       <data key="d21">dl:94-03/art:1</data>
       <data key="d5">JO n° 20 du 13/04/1994</data>
       <data key="d22">5</data>
@@ -6363,16 +6363,16 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
     <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-21/fr" id="0">
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-25/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-21/ar" id="0">
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1990-04-25/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-09/fr" id="0">
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-10/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-09/ar" id="0">
+    <edge source="loi:90-11/art:12" target="loi:90-11/art:12/v:1996-07-10/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:12 bis" target="loi:90-11/art:12 bis/v:1997/fr" id="0">
@@ -6456,10 +6456,10 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
     <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-21/fr" id="0">
+    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-25/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-21/ar" id="0">
+    <edge source="loi:90-11/art:22" target="loi:90-11/art:22/v:1990-04-25/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:23" target="loi:90-11/art:23/v:1997/fr" id="0">
@@ -7116,16 +7116,16 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
     <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-21/fr" id="0">
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-25/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-21/ar" id="0">
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:1990-04-25/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2014-12-30/fr" id="0">
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2015-01-01/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2014-12-30/ar" id="0">
+    <edge source="loi:90-11/art:87" target="loi:90-11/art:87/v:2015-01-01/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:87" target="notion:snmg" id="0">
@@ -7137,10 +7137,10 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
     <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1997/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-11/fr" id="0">
+    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-13/fr" id="0">
       <data key="d24">a_version</data>
     </edge>
-    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-11/ar" id="0">
+    <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87 bis/v:1994-04-13/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:87 bis" target="loi:90-11/art:87" id="0">
