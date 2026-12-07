@@ -79,32 +79,57 @@ class TestVersionEnVigueur(unittest.TestCase):
         self.assertEqual(resultat["statut"], "article_introuvable")
 
 
+
 class TestEstAbroge(unittest.TestCase):
 
-    def test_article_22_avant_abrogation(self):
-        resultat = est_abroge(
-            "loi:90-11/art:22",
-            "1997-01-10"
-        )
-
-        self.assertFalse(resultat["abroge"])
-
-    def test_article_22_apres_abrogation(self):
+    def test_article_22_avant_date_signature(self):
         resultat = est_abroge(
             "loi:90-11/art:22",
             "1997-01-11"
         )
 
+        self.assertFalse(resultat["abroge"])
+
+    def test_article_22_avant_abrogation_fevrier(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1997-02-01"
+        )
+
+        self.assertFalse(resultat["abroge"])
+        self.assertEqual(
+            resultat["date_abrogation"],
+            "1997-03-12"
+        )
+
+    def test_article_22_veille_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1997-03-11"
+        )
+
+        self.assertFalse(resultat["abroge"])
+
+    def test_article_22_date_entree_en_vigueur_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:22",
+            "1997-03-12"
+        )
+
         self.assertTrue(resultat["abroge"])
+        self.assertEqual(
+            resultat["date_abrogation"],
+            "1997-03-12"
+        )
         self.assertEqual(
             resultat["source_abrogation"],
             "ord:97-03"
         )
 
-    def test_article_72_abroge(self):
+    def test_article_22_apres_abrogation(self):
         resultat = est_abroge(
-            "loi:90-11/art:72",
-            "1994-05-26"
+            "loi:90-11/art:22",
+            "1997-04-01"
         )
 
         self.assertTrue(resultat["abroge"])
@@ -116,6 +141,38 @@ class TestEstAbroge(unittest.TestCase):
         )
 
         self.assertTrue(resultat["abroge"])
+
+    def test_article_87_bis_avant_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:87 bis",
+            "2014-12-31"
+        )
+
+        self.assertFalse(resultat["abroge"])
+        self.assertEqual(
+            resultat["date_abrogation"],
+            "2015-01-01"
+        )
+
+    def test_article_87_bis_apres_abrogation(self):
+        resultat = est_abroge(
+            "loi:90-11/art:87 bis",
+            "2015-01-01"
+        )
+
+        self.assertTrue(resultat["abroge"])
+
+    def test_article_72_date_abrogation_indisponible(self):
+        resultat = est_abroge(
+            "loi:90-11/art:72",
+            "1994-05-26"
+        )
+
+        self.assertIsNone(resultat["abroge"])
+        self.assertEqual(
+            resultat["statut"],
+            "date_abrogation_indisponible"
+        )
 
 
 class TestTextePrevaut(unittest.TestCase):
