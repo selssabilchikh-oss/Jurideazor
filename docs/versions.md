@@ -90,6 +90,8 @@ Vérifié le 27/11/2026 par Nada, dans les deux PDF du JO n° 17 du 25/04/1990 (
 
 ## Dates des versions (`data/processed/versions.json`)
 
+**Convention (validée par l'enseignant) :** la date d'entrée en vigueur est la date de publication au JO, sauf disposition contraire du texte ; la date de signature est gardée à part (`date_texte`).
+
 - `date_texte` : date de signature du texte (ex. 21/04/1990 pour la loi 90-11).
 - `date_debut` : date d'entrée en vigueur de la version. En règle générale, il s'agit de la date de publication au Journal officiel (ex. 25/04/1990 pour la loi 90-11), sauf disposition contraire du texte.
 - `date_fin` : date d'entrée en vigueur du texte qui modifie ou abroge l'article ; elle marque la fin d'application de la version précédente. En règle générale, cette date correspond à la publication au JO, sauf disposition contraire du texte. Elle vaut `null` si aucune date de fin n'est définie.
@@ -99,3 +101,19 @@ Exemples de dispositions contraires :
 - Ordonnance n° 97-03 : publiée le 12/01/1997, mais son article 9 reporte son entrée en vigueur de deux mois, soit le 12/03/1997. La version de 1990 de l'article 22 prend donc fin à cette date.
 
 Dans le graphe juridique (`data/graph/graphe.json`), le champ `date` des relations conserve la date du texte (date de signature). Il sert à identifier et dater le texte source de la relation ; il ne représente pas nécessairement sa date d'entrée en vigueur.
+
+
+## Versions suivies, article par article
+
+| Article | Version | Début | Fin | Signature | Texte source | JO | Page FR / AR | Disposition particulière |
+|---|---|---|---|---|---|---|---|---|
+| 12 | 1990 | 25/04/1990 | 10/07/1996 | 21/04/1990 | Loi 90-11 | n° 17 du 25/04/1990 | 489 / 564 | — |
+| 12 | 1996 | 10/07/1996 | en vigueur | 09/07/1996 | Ord. 96-21, art. 2 | n° 43 du 10/07/1996 | 6 / 7 | Texte reconstitué : version 1990 + 5ᵉ paragraphe ajouté par l'ord. 96-21 |
+| 13 | 1990 | 25/04/1990 | 10/07/1996 | 21/04/1990 | Loi 90-11 | n° 17 du 25/04/1990 | 489 / 564 | — |
+| 13 | 1996 | 10/07/1996 | en vigueur | 09/07/1996 | Ord. 96-21, art. 4 | n° 43 du 10/07/1996 | 6 / 8 | Texte reconstitué : version 1990 + alinéa 2 ajouté par l'ord. 96-21 |
+| 22 | 1990 | 25/04/1990 | 12/03/1997 (abrogé) | 21/04/1990 | Loi 90-11 ; abrogé par l'ord. 97-03 | n° 17 du 25/04/1990 | 490 / 565 | Fin : ord. 97-03, art. 9 (effet deux mois après la publication du 12/01/1997) |
+| 87 | 1990 | 25/04/1990 | 01/01/2015 | 21/04/1990 | Loi 90-11 | n° 17 du 25/04/1990 | 495 / 570 | Fin : loi de finances pour 2015, applicable au 01/01/2015 |
+| 87 | 2015 | 01/01/2015 | en vigueur | 30/12/2014 | Loi de finances pour 2015, art. 89 | n° 78 du 31/12/2014 | 32 / 32 | Début : loi de finances pour 2015, applicable au 01/01/2015 |
+| 87 bis | 1994 | 13/04/1994 | 01/01/2015 (abrogé) | 11/04/1994 | Décret législatif 94-03, art. 1er ; abrogé par la LF 2015, art. 90 | n° 20 du 13/04/1994 | 5 / 5 | Fin : loi de finances pour 2015, applicable au 01/01/2015 |
+
+Articles réellement modifiés (plusieurs versions) : **12, 13 et 87**. Articles suivis jusqu'à leur abrogation : **22 et 87 bis**.
