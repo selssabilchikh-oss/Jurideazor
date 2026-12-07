@@ -117,3 +117,15 @@ Dans le graphe juridique (`data/graph/graphe.json`), le champ `date` des relatio
 | 87 bis | 1994 | 13/04/1994 | 01/01/2015 (abrogé) | 11/04/1994 | Décret législatif 94-03, art. 1er ; abrogé par la LF 2015, art. 90 | n° 20 du 13/04/1994 | 5 / 5 | Fin : loi de finances pour 2015, applicable au 01/01/2015 |
 
 Articles réellement modifiés (plusieurs versions) : **12, 13 et 87**. Articles suivis jusqu'à leur abrogation : **22 et 87 bis**.
+
+**Vérification :** 16 / 16 entrées de `versions.json` (8 versions × FR et AR) comparées à la main aux PDF du JO (texte et page imprimée).
+
+### Sources des versions (PDF du JORADP)
+
+| Version(s) | Texte | JO | Français | Arabe |
+|---|---|---|---|---|
+| Art. 12, 13, 22, 87 — version 1990 | Loi 90-11 | n° 17 du 25/04/1990 | [F1990017.pdf](https://www.joradp.dz/FTP/jo-francais/1990/F1990017.pdf) | [A1990017.pdf](https://www.joradp.dz/FTP/jo-arabe/1990/A1990017.pdf) |
+| Art. 87 bis — version 1994 | Décret législatif 94-03 | n° 20 du 13/04/1994 | [F1994020.pdf](https://www.joradp.dz/FTP/jo-francais/1994/F1994020.pdf) | [A1994020.pdf](https://www.joradp.dz/FTP/jo-arabe/1994/A1994020.pdf) |
+| Art. 12 et 13 — version 1996 | Ordonnance 96-21 | n° 43 du 10/07/1996 | [F1996043.pdf](https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf) | [A1996043.pdf](https://www.joradp.dz/FTP/jo-arabe/1996/A1996043.pdf) |
+| Art. 22 — fin de la version 1990 (abrogation, art. 9 sur l'entrée en vigueur) | Ordonnance 97-03 | n° 3 du 12/01/1997 | [F1997003.pdf](https://www.joradp.dz/FTP/jo-francais/1997/F1997003.pdf) | — |
+| Art. 87 — version 2015 ; fin de l'art. 87 bis | Loi de finances pour 2015, art. 89 et 90 | n° 78 du 31/12/2014 | [F2014078.pdf](https://www.joradp.dz/FTP/jo-francais/2014/F2014078.pdf) | [A2014078.pdf](https://www.joradp.dz/FTP/jo-arabe/2014/A2014078.pdf) |
