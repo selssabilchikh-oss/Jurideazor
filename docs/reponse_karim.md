@@ -80,3 +80,13 @@ En résumé, le corpus fournit les bases légales pertinentes mais, en raison d�
 ## Conclusion issue de la chaîne de raisonnement
 
 Le corpus permet d'identifier les dispositions candidates et de calculer l'anciennete, mais ne permet pas de fixer un delai-conge chiffre ni de conclure seul sur toutes les consequences de la rupture. Aucune reponse juridique non etayee n'est produite.
+
+### Limite supplémentaire — Couverture historique des articles 14 et 73
+
+Une vérification de `data/processed/versions.json` montre qu'aucune entrée historique structurée n'est disponible pour les articles 14, 73, 73-2, 73-3, 73-4 et 73-5.
+
+Ces articles sont néanmoins présents dans le texte de base `data/processed/loi_90_11.txt`. Le système RAG peut donc retrouver leur contenu, mais le corpus ne fournit pas, via `versions.json`, les métadonnées nécessaires pour établir précisément leurs périodes de validité et vérifier leurs éventuelles modifications.
+
+Cette limite est particulièrement importante pour le cas Karim, qui concerne les années 1995–1998. Il convient donc de distinguer la disponibilité du texte d'un article de la vérification historique de sa version applicable.
+
+**Amélioration proposée :** compléter les métadonnées historiques de ces articles après vérification des textes officiels modificatifs, sans présumer qu'ils ont été modifiés.
