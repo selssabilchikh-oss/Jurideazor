@@ -27,6 +27,7 @@
   <key id="d2" for="node" attr.name="numero" attr.type="string" />
   <key id="d1" for="node" attr.name="type" attr.type="string" />
   <key id="d0" for="node" attr.name="classe" attr.type="string" />
+  <key id="d27" for="node" attr.name="divergence_ar_fr" attr.type="string" />
   <graph edgedefault="directed">
     <node id="const:2020">
       <data key="d0">Texte</data>
@@ -559,6 +560,7 @@
       <data key="d10">en vigueur</data>
       <data key="d6">TITRE III - Relations individuelles de travail</data>
       <data key="d11">Chapitre II - Conditions et modalités de recrutement</data>
+      <data key="d27">6 mois contre 10 mois. Même valeur pour la haute qualification (12 mois). Aucun texte modificatif ne vise l'art. 18 : l'écart existe dès 1990.</data>
     </node>
     <node id="loi:90-11/art:18/v:1997/fr">
       <data key="d0">Version</data>
@@ -2031,6 +2033,7 @@
       <data key="d10">en vigueur</data>
       <data key="d6">TITRE V - Participation des travailleurs</data>
       <data key="d11">Chapitre III - Mode d'élection et composition des organes de participation</data>
+      <data key="d27">La tranche précédente s'arrête à 150 dans les deux éditions. La version arabe laisse donc sans règle les organismes de 151 à 160 travailleurs ; la version française est continue. Vérifié sur l'image (Selssabil).</data>
     </node>
     <node id="loi:90-11/art:99/v:1997/fr">
       <data key="d0">Version</data>
@@ -2063,6 +2066,7 @@
       <data key="d10">en vigueur</data>
       <data key="d6">TITRE V - Participation des travailleurs</data>
       <data key="d11">Chapitre III - Mode d'élection et composition des organes de participation</data>
+      <data key="d27">Dans l'édition arabe, le mot « ثلاث » (3) et le chiffre « (30) » se contredisent. Le mot arabe et le français disent 3 ans : coquille d'impression probable « (30) » pour « (03) ». Vérifié sur l'image (Ikram).</data>
     </node>
     <node id="loi:90-11/art:101/v:1997/fr">
       <data key="d0">Version</data>
@@ -2879,6 +2883,7 @@
       <data key="d10">en vigueur</data>
       <data key="d6">TITRE VIII - Dispositions pénales</data>
       <data key="d11" />
+      <data key="d27">Le français donne une fourchette (1 à 3 mois). L'arabe ne donne qu'une durée (3 mois), sans borne inférieure. Vérifié sur l'image p. 575 (Oum Keltoum).</data>
     </node>
     <node id="loi:90-11/art:150/v:1997/fr">
       <data key="d0">Version</data>
@@ -2991,6 +2996,7 @@
       <data key="d10">en vigueur</data>
       <data key="d6">TITRE IX - Dispositions finales</data>
       <data key="d11" />
+      <data key="d27">16 contre 8 novembre. Les visas de la loi en français (p. 488) citent eux aussi le « 16 novembre 1971 » : le « 8 novembre » de l'art. 157 est une incohérence interne à l'édition française.</data>
     </node>
     <node id="loi:90-11/art:157/v:1997/fr">
       <data key="d0">Version</data>
@@ -5386,6 +5392,62 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d15">يشمل الأجر الوطني الأدنى المضمون، المذكور في المادة 87 أعلاه، الأجر القاعدي والعلاوات والتعويضات مهما كانت طبيعتها، باستثناء التعويضات المدفوعة لتسديد المصاريف التي دفعها العامل.</data>
       <data key="d23">versions.json</data>
     </node>
+    <node id="loi:90-11/art:13/v:1990-04-25/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:13</data>
+      <data key="d13">fr</data>
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1996-07-10</data>
+      <data key="d20">1990-04-21</data>
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">489</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le contrat de travail peut être conclu également pour une durée indéterminée mais pour un temps partiel, c'est-à-dire pour un volume horaire moyen inférieur à la durée légale de travail et ce lorsque : — le volume de travail disponible ne permet pas de recourir aux services à plein temps d'un travailleur, — le travailleur en activité en fait la demande pour des raisons familiales ou convenances personnelles et que l'employeur accepte. En aucun cas le temps partiel de travail ne peut être inférieur à la moitié de la durée légale de travail.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:13/v:1990-04-25/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:13</data>
+      <data key="d13">ar</data>
+      <data key="d18">1990-04-25</data>
+      <data key="d19">1996-07-10</data>
+      <data key="d20">1990-04-21</data>
+      <data key="d21">loi:90-11</data>
+      <data key="d5">JO n° 17 du 25/04/1990</data>
+      <data key="d22">564</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يجوز كذلك ابرام عقد العمل لمدة غير محدودة ولكن بالتوقيت الجزئي أي بحجم ساعات متوسط يقل عن المدة القانونية للعمل ويكون ذلك في الحالتين التاليتين : -اذا كان حجم العمل المتوفر لا يسمح باستخدام العامل كامل الوقت، - اذا طلب العامل الممارس ذلك، لاسباب عائلية أو لاعتبارات شخصية، و وافق المستخدم. ولايمكن أن يقل، في أي حال من الاحوال، الوقت الجزئى في العمل عن نصف المدة القانونية للعمل.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:13/v:1996-07-10/fr">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:13</data>
+      <data key="d13">fr</data>
+      <data key="d18">1996-07-10</data>
+      <data key="d19" />
+      <data key="d20">1996-07-09</data>
+      <data key="d21">ord:96-21/art:4</data>
+      <data key="d5">JO n° 43 du 10/07/1996</data>
+      <data key="d22">6</data>
+      <data key="d10">disponible</data>
+      <data key="d15">Le contrat de travail peut être conclu également pour une durée indéterminée mais pour un temps partiel, c'est-à-dire pour un volume horaire moyen inférieur à la durée légale de travail et ce lorsque : — le volume de travail disponible ne permet pas de recourir aux services à plein temps d'un travailleur, — le travailleur en activité en fait la demande pour des raisons familiales ou convenances personnelles et que l'employeur accepte. En aucun cas le temps partiel de travail ne peut être inférieur à la moitié de la durée légale de travail. Les modalités d'application du présent article sont fixées par voie réglementaire.</data>
+      <data key="d23">versions.json</data>
+    </node>
+    <node id="loi:90-11/art:13/v:1996-07-10/ar">
+      <data key="d0">Version</data>
+      <data key="d12">loi:90-11/art:13</data>
+      <data key="d13">ar</data>
+      <data key="d18">1996-07-10</data>
+      <data key="d19" />
+      <data key="d20">1996-07-09</data>
+      <data key="d21">ord:96-21/art:4</data>
+      <data key="d5">JO n° 43 du 10/07/1996</data>
+      <data key="d22">8</data>
+      <data key="d10">disponible</data>
+      <data key="d15">يجوز كذلك ابرام عقد العمل لمدة غير محدودة ولكن بالتوقيت الجزئي أي بحجم ساعات متوسط يقل عن المدة القانونية للعمل ويكون ذلك في الحالتين التاليتين : -اذا كان حجم العمل المتوفر لا يسمح باستخدام العامل كامل الوقت، - اذا طلب العامل الممارس ذلك، لاسباب عائلية أو لاعتبارات شخصية، و وافق المستخدم. ولايمكن أن يقل، في أي حال من الاحوال، الوقت الجزئى في العمل عن نصف المدة القانونية للعمل. تحدد كيفيات تطبيق هذه المادة عن طريق التنظيم.</data>
+      <data key="d23">versions.json</data>
+    </node>
     <edge source="const:2020" target="const:2020/art:66" id="0">
       <data key="d24">contient</data>
     </edge>
@@ -6385,6 +6447,18 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1990/ar" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1990-04-25/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1990-04-25/ar" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1996-07-10/fr" id="0">
+      <data key="d24">a_version</data>
+    </edge>
+    <edge source="loi:90-11/art:13" target="loi:90-11/art:13/v:1996-07-10/ar" id="0">
       <data key="d24">a_version</data>
     </edge>
     <edge source="loi:90-11/art:14" target="loi:90-11/art:14/v:1997/fr" id="0">
