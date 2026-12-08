@@ -30,7 +30,10 @@ MD_OUT = ROOT / "eval" / "resultats_raisonnement.md"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 PROMPT_VERSION = "eval-raisonnement-v1"
 
-TARGET_IDS = ["Q4", "Q5", "Q6", "Q7", "Q8", "Q9", "Q21", "Q25", "Q28"]
+TARGET_IDS = [
+    "Q04", "Q05", "Q06", "Q07", "Q08", "Q09",
+    "Q21", "Q25", "Q28"
+]
 
 
 def load_questions() -> dict[str, dict]:
