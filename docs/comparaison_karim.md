@@ -117,12 +117,10 @@ Enfin, le texte consolidé ne suffit pas, à lui seul, à établir la version hi
 ### Limites
 
 - Métadonnées historiques insuffisantes pour confirmer certaines versions, notamment celles des articles 14 et 73.
-
 - Absence de convention collective permettant de calculer le préavis.
 - Informations factuelles insuffisantes pour établir définitivement tous les motifs du CDD et la nature du licenciement.
 - Analyse trop limitée des articles 73-2 à 73-4 dans la réponse produite.
 - Le RAG reste dépendant de la qualité, de la couverture et de la datation du corpus.
-
 
 #### Limite supplémentaire — Couverture historique des articles 14 et 73
 

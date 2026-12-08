@@ -142,5 +142,53 @@
     "page": 5,
     "contenu": "يشمل الأجر الوطني الأدنى المضمون، المذكور في المادة 87 أعلاه، الأجر القاعدي والعلاوات والتعويضات مهما كانت طبيعتها، باستثناء التعويضات المدفوعة لتسديد المصاريف التي دفعها العامل.",
     "statut": "disponible"
+  },
+  {
+    "article": "loi:90-11/art:13",
+    "langue": "fr",
+    "date_debut": "1990-04-25",
+    "date_fin": "1996-07-10",
+    "date_texte": "1990-04-21",
+    "texte_source": "loi:90-11",
+    "jo": "JO n° 17 du 25/04/1990",
+    "page": 489,
+    "contenu": "Le contrat de travail peut être conclu également pour une durée indéterminée mais pour un temps partiel, c'est-à-dire pour un volume horaire moyen inférieur à la durée légale de travail et ce lorsque : — le volume de travail disponible ne permet pas de recourir aux services à plein temps d'un travailleur, — le travailleur en activité en fait la demande pour des raisons familiales ou convenances personnelles et que l'employeur accepte. En aucun cas le temps partiel de travail ne peut être inférieur à la moitié de la durée légale de travail.",
+    "statut": "disponible"
+  },
+  {
+    "article": "loi:90-11/art:13",
+    "langue": "ar",
+    "date_debut": "1990-04-25",
+    "date_fin": "1996-07-10",
+    "date_texte": "1990-04-21",
+    "texte_source": "loi:90-11",
+    "jo": "JO n° 17 du 25/04/1990",
+    "page": 564,
+    "contenu": "يجوز كذلك ابرام عقد العمل لمدة غير محدودة ولكن بالتوقيت الجزئي أي بحجم ساعات متوسط يقل عن المدة القانونية للعمل ويكون ذلك في الحالتين التاليتين : -اذا كان حجم العمل المتوفر لا يسمح باستخدام العامل كامل الوقت، - اذا طلب العامل الممارس ذلك، لاسباب عائلية أو لاعتبارات شخصية، و وافق المستخدم. ولايمكن أن يقل، في أي حال من الاحوال، الوقت الجزئى في العمل عن نصف المدة القانونية للعمل.",
+    "statut": "disponible"
+  },
+  {
+    "article": "loi:90-11/art:13",
+    "langue": "fr",
+    "date_debut": "1996-07-10",
+    "date_fin": null,
+    "date_texte": "1996-07-09",
+    "texte_source": "ord:96-21/art:4",
+    "jo": "JO n° 43 du 10/07/1996",
+    "page": 6,
+    "contenu": "Le contrat de travail peut être conclu également pour une durée indéterminée mais pour un temps partiel, c'est-à-dire pour un volume horaire moyen inférieur à la durée légale de travail et ce lorsque : — le volume de travail disponible ne permet pas de recourir aux services à plein temps d'un travailleur, — le travailleur en activité en fait la demande pour des raisons familiales ou convenances personnelles et que l'employeur accepte. En aucun cas le temps partiel de travail ne peut être inférieur à la moitié de la durée légale de travail. Les modalités d'application du présent article sont fixées par voie réglementaire.",
+    "statut": "disponible"
+  },
+  {
+    "article": "loi:90-11/art:13",
+    "langue": "ar",
+    "date_debut": "1996-07-10",
+    "date_fin": null,
+    "date_texte": "1996-07-09",
+    "texte_source": "ord:96-21/art:4",
+    "jo": "JO n° 43 du 10/07/1996",
+    "page": 8,
+    "contenu": "يجوز كذلك ابرام عقد العمل لمدة غير محدودة ولكن بالتوقيت الجزئي أي بحجم ساعات متوسط يقل عن المدة القانونية للعمل ويكون ذلك في الحالتين التاليتين : -اذا كان حجم العمل المتوفر لا يسمح باستخدام العامل كامل الوقت، - اذا طلب العامل الممارس ذلك، لاسباب عائلية أو لاعتبارات شخصية، و وافق المستخدم. ولايمكن أن يقل، في أي حال من الاحوال، الوقت الجزئى في العمل عن نصف المدة القانونية للعمل. تحدد كيفيات تطبيق هذه المادة عن طريق التنظيم.",
+    "statut": "disponible"
   }
 ]
