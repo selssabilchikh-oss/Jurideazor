@@ -162,17 +162,41 @@ class TestEstAbroge(unittest.TestCase):
 
         self.assertTrue(resultat["abroge"])
 
-    def test_article_72_date_abrogation_indisponible(self):
+    def test_article_72_abroge_depuis_date_graph(self):
         resultat = est_abroge(
             "loi:90-11/art:72",
             "1994-05-26"
         )
 
-        self.assertIsNone(resultat["abroge"])
+        self.assertTrue(resultat["abroge"])
         self.assertEqual(
-            resultat["statut"],
-            "date_abrogation_indisponible"
+            resultat["date_abrogation"],
+            "1994-05-26"
         )
+        self.assertEqual(
+            resultat["origine_date"],
+            "graphe (date de signature)"
+
+        )
+
+    def test_articles_23_a_26_fallback_date_graph(self):
+        for numero in range(23, 27):
+            with self.subTest(article=numero):
+                resultat = est_abroge(
+                    f"loi:90-11/art:{numero}",
+                    "1997-01-11"
+                )
+
+                self.assertTrue(resultat["abroge"])
+                self.assertEqual(
+                    resultat["date_abrogation"],
+                    "1997-01-11"
+                )
+                self.assertEqual(
+                    resultat["origine_date"],
+                    "graphe (date de signature)"
+                )
+
 
 
 class TestTextePrevaut(unittest.TestCase):

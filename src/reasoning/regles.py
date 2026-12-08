@@ -148,11 +148,12 @@ def version_en_vigueur(article_id, date_reference, langue="fr"):
 
 
 
+
 def est_abroge(article_id, date_reference):
     """
     Vérifie si un article est abrogé à une date donnée.
-    Utilise date_fin dans versions.json au lieu de la date
-    de signature enregistrée dans le graphe.
+    Priorité à date_fin dans versions.json.
+    En absence de date_fin, utilise la date de la relation du graphe.
     """
     noeuds, relations = charger_graphe()
     versions = charger_versions()
@@ -165,7 +166,6 @@ def est_abroge(article_id, date_reference):
             "article": article_id
         }
 
-    # Vérifier l'existence d'une relation d'abrogation
     abrogations = [
         relation for relation in relations
         if relation.get("relation") == "abroge"
@@ -179,7 +179,8 @@ def est_abroge(article_id, date_reference):
             "date_reference": date_reference.isoformat()
         }
 
-    # Récupérer les dates de fin des versions disponibles
+    relation_abrogation = abrogations[0]
+
     versions_article = [
         version for version in versions
         if version.get("article") == article_id
@@ -187,23 +188,28 @@ def est_abroge(article_id, date_reference):
         and version.get("date_fin")
     ]
 
-    if not versions_article:
-        return {
-            "abroge": None,
-            "statut": "date_abrogation_indisponible",
-            "article": article_id,
-            "date_reference": date_reference.isoformat()
-        }
-
-    # La date d'abrogation correspond à la date de fin
     dates_fin = [
         convertir_date(version["date_fin"])
         for version in versions_article
     ]
 
-    date_abrogation = min(dates_fin)
+    origine_date = None
 
-    relation_abrogation = abrogations[0]
+    if dates_fin:
+        date_abrogation = max(dates_fin)
+    else:
+        date_graph = relation_abrogation.get("date")
+
+        if not date_graph:
+            return {
+                "abroge": None,
+                "statut": "date_abrogation_indisponible",
+                "article": article_id,
+                "date_reference": date_reference.isoformat()
+            }
+
+        date_abrogation = convertir_date(date_graph)
+        origine_date = "graphe (date de signature)"
 
     resultat = {
         "abroge": date_reference >= date_abrogation,
@@ -214,7 +220,11 @@ def est_abroge(article_id, date_reference):
         "jo": relation_abrogation.get("jo")
     }
 
+    if origine_date:
+        resultat["origine_date"] = origine_date
+
     return resultat
+
 
 
 def texte_prevaut(texte_a, texte_b):
