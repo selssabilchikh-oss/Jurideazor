@@ -123,15 +123,21 @@ Statut : **limites_documentees**
 
 ## Écarts arabe / français pris en compte
 
-Articles cités dans la chaîne : 2, 12, 14, 73.
+Articles cités dans la chaîne : 12, 14, 73-2, 73-3, 73-4, 73-5, 73-6.
 
-| 2 | 27 à 53 | Rihab | 10 | 0 |
+Aucun écart AR/FR documenté dans le tableau « Écarts constatés » ne concerne les articles cités.
 
 ## Appel au LLM
 
 La chaîne ci-dessus (faits, versions, limites) et les écarts AR/FR sont envoyés au LLM dans un seul prompt ; le LLM rédige la réponse au format a/b/c/d sans ajouter de règle.
 
-Aucune réponse en cache : lancer `python -m src.rag.repondre` pour générer la réponse (1 appel au LLM).
+| Fichier de cache | Modèle | Version du prompt | Créé le | Appels pour générer |
+|---|---|---|---|---|
+| `karim_61c5a16db64fcb…` | openai/gpt-oss-120b | karim-v3 | 2026-12-04T20:55:44.450389+01:00 | 1 |
+| `karim_a290494815d114…` | openai/gpt-oss-120b | karim-v1 | 2026-12-04T20:41:44.181517+01:00 | 1 |
+| `karim_bed6b4b28a0052…` | openai/gpt-oss-120b | karim-v5 | 2026-12-04T21:00:50.859510+01:00 | 1 |
+| `karim_da476829d8ab24…` | openai/gpt-oss-120b | karim-v2 | 2026-12-04T20:52:29.931428+01:00 | 1 |
+| `karim_e2e3ab80f0b797…` | openai/gpt-oss-120b | karim-v4 | 2026-12-04T20:58:14.031455+01:00 | 1 |
 
 ## Conclusion de la chaîne
 
