@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 from collections import Counter
 
+
 import networkx as nx
 
 
@@ -21,7 +22,7 @@ GRAPH_DIR.mkdir(parents=True, exist_ok=True)
 
 
 def lire_json(path: Path):
-    with path.open("r", encoding="utf-8") as f:
+    with path.open("r", encoding="utf-8-sig") as f:
         return json.load(f)
 
 
@@ -102,6 +103,147 @@ def creer_id_article(texte, numero):
     return f"{texte_id}/art:{str(numero).strip()}"
 
 
+# --------------------------------------------------
+# 2.1. LECTURE DES DIVERGENCES ARABE / FRANCAIS
+# --------------------------------------------------
+
+ECARTS_PATH = ROOT / "docs" / "ecarts_ar_fr.md"
+
+
+def nettoyer_cellule_markdown(texte):
+    """Nettoie une cellule d'un tableau Markdown."""
+
+    texte = texte.strip()
+
+    texte = re.sub(r"<br\s*/?>", " ", texte, flags=re.IGNORECASE)
+    texte = re.sub(r"\*\*(.*?)\*\*", r"\1", texte)
+    texte = re.sub(r"\*(.*?)\*", r"\1", texte)
+    texte = texte.replace("`", "")
+
+    texte = re.sub(r"\s+", " ", texte).strip()
+
+    return texte
+
+
+def lire_divergences_ar_fr():
+    """
+    Lit les divergences depuis docs/ecarts_ar_fr.md.
+    Les numeros et descriptions sont lus depuis le tableau Markdown.
+    """
+
+    if not ECARTS_PATH.exists():
+        warnings.append(
+            f"Fichier des divergences introuvable : {ECARTS_PATH}"
+        )
+        return {}
+
+    contenu = ECARTS_PATH.read_text(encoding="utf-8")
+
+    divergences = {}
+
+    index_article = None
+    index_lecture = None
+
+    for ligne in contenu.splitlines():
+
+        ligne = ligne.strip()
+
+        if not ligne.startswith("|"):
+            continue
+
+        cellules = [
+            cellule.strip()
+            for cellule in ligne.strip("|").split("|")
+        ]
+
+        if index_article is None:
+
+            entetes = [
+                nettoyer_cellule_markdown(cellule).lower()
+                for cellule in cellules
+            ]
+
+            if "art." in entetes and "lecture" in entetes:
+                index_article = entetes.index("art.")
+                index_lecture = entetes.index("lecture")
+
+            continue
+
+        if all(
+            re.fullmatch(
+                r":?-{3,}:?",
+                cellule.replace(" ", "")
+            )
+            for cellule in cellules
+        ):
+            continue
+
+        if len(cellules) <= max(index_article, index_lecture):
+            continue
+
+        numero = nettoyer_cellule_markdown(
+            cellules[index_article]
+        )
+
+        description = nettoyer_cellule_markdown(
+            cellules[index_lecture]
+        )
+
+        if not numero or not description:
+            continue
+
+        if not re.fullmatch(
+            r"\d+(?:\s+(?:bis|ter|quater)(?:\s+\d+)?)?",
+            numero,
+            flags=re.IGNORECASE
+        ):
+            continue
+
+        divergences[numero] = description
+
+    if index_article is None:
+        warnings.append(
+            "Tableau des divergences introuvable "
+            "ou colonnes Art. / Lecture absentes"
+        )
+
+    return divergences
+
+
+def ajouter_divergences_ar_fr():
+    """
+    Ajoute divergence_ar_fr aux noeuds Article concernes.
+    """
+
+    divergences = lire_divergences_ar_fr()
+
+    nombre_ajoute = 0
+
+    for numero, description in divergences.items():
+
+        article_id = creer_id_article("Loi 90-11", numero)
+
+        if not article_id:
+            continue
+
+        if not G.has_node(article_id):
+            warnings.append(
+                f"Article absent pour la divergence AR/FR : {article_id}"
+            )
+            continue
+
+        if G.nodes[article_id].get("classe") != "Article":
+            warnings.append(
+                f"Le noeud n'est pas un Article : {article_id}"
+            )
+            continue
+
+        G.nodes[article_id]["divergence_ar_fr"] = description
+        nombre_ajoute += 1
+
+    return nombre_ajoute
+
+
 def edition_valide(edition):
     return bool(re.fullmatch(r"\d{4}", str(edition)))
 
@@ -180,7 +322,6 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
         )
         return
 
-    # Edition de l'article
     edition = str(
         enregistrement.get("version") or ""
     ).strip()
@@ -194,7 +335,6 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
 
     statut = enregistrement.get("statut") or "en vigueur"
 
-    # Creer ou mettre a jour l'identite Article
     if not G.has_node(article_id):
 
         ajouter_noeud(
@@ -220,7 +360,6 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
             "_edition_max": edition
         })
 
-    # Relation Texte -> Article
     if not relation_contient_existe(texte_id, article_id):
         ajouter_relation(
             texte_id,
@@ -228,7 +367,6 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
             "contient"
         )
 
-    # Ancienne Version
     langue = str(
         enregistrement.get("langue") or ""
     ).lower()
@@ -264,7 +402,6 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
         )
 
     else:
-        # Ne pas ecraser un contenu existant sans signaler le conflit
         ancien = G.nodes[version_id].get("contenu", "")
         nouveau = version_attrs["contenu"]
 
@@ -284,12 +421,10 @@ def traiter_article(enregistrement, texte_id=None, id_explicite=None):
 # 6. ARTICLES EXISTANTS
 # --------------------------------------------------
 
-# Articles de la loi 90-11 et loi 22-16
 for article in ARTICLES:
     traiter_article(article)
 
 
-# Articles de sources complementaires
 for article in ARTICLES_SOURCES:
     traiter_article(
         article,
@@ -297,14 +432,24 @@ for article in ARTICLES_SOURCES:
     )
 
 
-# Articles de la Constitution
 for article in CONSTITUTION:
     traiter_article(article)
 
 
-# Articles de l'ordonnance 96-21 (arabe)
 for article in ORDONNANCE_96:
     traiter_article(article)
+
+
+# --------------------------------------------------
+# 6.1. DIVERGENCES ARABE / FRANCAIS
+# --------------------------------------------------
+
+nombre_divergences = ajouter_divergences_ar_fr()
+
+print(
+    "\nArticles avec divergence AR/FR :",
+    nombre_divergences
+)
 
 
 # --------------------------------------------------
@@ -325,21 +470,18 @@ def traiter_version_temporelle(enregistrement):
         enregistrement.get("date_debut") or ""
     ).strip()
 
-    # Verifier l'identifiant de l'article
     if not article_id or "/art:" not in article_id:
         warnings.append(
             f"Identifiant Article invalide : {article_id}"
         )
         return
 
-    # Verifier la langue
     if langue not in ("fr", "ar"):
         warnings.append(
             f"Langue invalide pour {article_id} : {langue}"
         )
         return
 
-    # Verifier la date de debut
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_debut):
         warnings.append(
             f"Date de debut invalide pour {article_id} : {date_debut}"
@@ -348,21 +490,18 @@ def traiter_version_temporelle(enregistrement):
 
     texte_id = parent_article(article_id)
 
-    # Verifier l'existence du texte parent
     if not G.has_node(texte_id):
         warnings.append(
             f"Texte parent absent pour la version temporelle : {texte_id}"
         )
         return
 
-    # Verifier l'existence de l'article
     if not G.has_node(article_id):
         warnings.append(
             f"Article absent pour la version temporelle : {article_id}"
         )
         return
 
-    # Relation Texte -> Article si elle n'existe pas
     if not relation_contient_existe(texte_id, article_id):
         ajouter_relation(
             texte_id,
@@ -370,7 +509,6 @@ def traiter_version_temporelle(enregistrement):
             "contient"
         )
 
-    # Identifiant unique de la version temporelle
     version_id = f"{article_id}/v:{date_debut}/{langue}"
 
     version_attrs = {
@@ -387,7 +525,6 @@ def traiter_version_temporelle(enregistrement):
         "origine": "versions.json"
     }
 
-    # Ne pas remplacer une version existante
     if not G.has_node(version_id):
 
         ajouter_noeud(
@@ -397,7 +534,6 @@ def traiter_version_temporelle(enregistrement):
         )
 
     else:
-        # Signaler un conflit de contenu sans ecraser l'ancien
         ancien = G.nodes[version_id].get("contenu", "")
         nouveau = version_attrs["contenu"]
 
@@ -406,7 +542,6 @@ def traiter_version_temporelle(enregistrement):
                 f"Conflit de contenu pour la version temporelle : {version_id}"
             )
 
-    # Relation Article -> Version
     ajouter_relation(
         article_id,
         version_id,
@@ -414,7 +549,6 @@ def traiter_version_temporelle(enregistrement):
     )
 
 
-# Ajouter les versions temporelles
 for version in VERSIONS:
     traiter_version_temporelle(version)
 
@@ -512,7 +646,17 @@ resultat = {
 
     "statistiques": {
         "noeuds": G.number_of_nodes(),
+
         "relations": G.number_of_edges(),
+
+        "articles_avec_divergence_ar_fr": sum(
+            1
+            for _, attrs in G.nodes(data=True)
+            if (
+                attrs.get("classe") == "Article"
+                and attrs.get("divergence_ar_fr")
+            )
+        ),
 
         "classes": dict(Counter(
             attrs.get("classe")
@@ -546,13 +690,14 @@ with json_path.open("w", encoding="utf-8") as f:
 # 12. EXPORT GRAPHML
 # --------------------------------------------------
 
-# GraphML accepte les attributs simples uniquement.
-# On convertit les valeurs complexes en chaines.
 
 G_GRAPHML = nx.MultiDiGraph()
 
 
+
 for node_id, attrs in G.nodes(data=True):
+
+
 
     clean_attrs = {
         key: (
@@ -595,6 +740,7 @@ for source, cible, key, attrs in G.edges(
 
 graphml_path = GRAPH_DIR / "graphe.graphml"
 
+
 nx.write_graphml(
     G_GRAPHML,
     graphml_path
@@ -631,7 +777,6 @@ for relation, nombre in Counter(
     print(f"  {relation}: {nombre}")
 
 
-# Nombre de versions temporelles ajoutees
 versions_temporelles = [
     (node_id, attrs)
     for node_id, attrs in G.nodes(data=True)

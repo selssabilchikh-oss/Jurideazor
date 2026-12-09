@@ -1,10 +1,8 @@
 # Ontologie minimale du graphe de connaissances — Jurideazor
 
-**Semaine 3** · version 1.1 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
+**Semaine 3** · version 1.2 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
 
-L'ontologie décrit **ce que contient le graphe** : les types de nœuds (classes), les liens entre eux
-(relations) et les identifiants communs. Elle est volontairement **minimale** : chaque classe et chaque
-relation sert au moins une des questions de compétence (section 5).
+L'ontologie décrit **ce que contient le graphe** : les types de nœuds (classes), les liens entre eux (relations) et les identifiants communs. Elle est volontairement **minimale** : chaque classe et chaque relation sert au moins une des questions de compétence (section 5).
 
 ## 1. Schéma
 
@@ -23,6 +21,7 @@ classDiagram
         numero : « 12 », « 12 bis »
         titre, chapitre
         statut : en vigueur, abrogé
+        divergence_ar_fr : description de l'écart AR/FR (facultatif)
     }
     class Version {
         id : « loi:90-11/art:12/v:1997/fr »
@@ -45,17 +44,18 @@ classDiagram
     Article --> Notion : concerne
 ```
 
-Une relation `modifie`, `abroge` ou `ajoute` part de l'**article** du texte modificatif quand on le
-connaît (ex. ordonnance 96-21, art. 2), sinon du **texte** entier (ex. ordonnance 97-03).
+Une relation `modifie`, `abroge` ou `ajoute` part de l'**article** du texte modificatif quand on le connaît (ex. ordonnance 96-21, art. 2), sinon du **texte** entier (ex. ordonnance 97-03).
 
 ## 2. Classes
 
-| Classe | Ce que c'est | Attributs obligatoires | Construit depuis |
-|---|---|---|---|
-| **Texte** | Un texte publié au JO (ou la Constitution) | `id`, `type`, `numero`, `date`, `rang` | `data/processed/textes.json` (Ikram) |
-| **Article** | L'unité que l'on cite (« article 12 de la loi 90-11 ») | `id`, `texte`, `numero`, `statut` | `articles.json`, `constitution.json`, `ordonnance_96_21_ar.json` |
-| **Version** | Le contenu d'un article dans une langue et une édition donnée | `id`, `article`, `langue`, `edition`, `contenu`, `relu` | idem |
-| **Notion** | Un concept juridique de la question de l'utilisateur | `id`, `libelle_fr` | liste fermée (section 4) |
+| Classe | Ce que c'est | Attributs obligatoires | Attributs facultatifs | Construit depuis |
+|---|---|---|---|---|
+| **Texte** | Un texte publié au JO (ou la Constitution) | `id`, `type`, `numero`, `date`, `rang` | `jo`, `lien_source`, `titre` | `data/processed/textes.json` (Ikram) |
+| **Article** | L'unité que l'on cite (« article 12 de la loi 90-11 ») | `id`, `texte`, `numero`, `statut` | `titre`, `chapitre`, `divergence_ar_fr` | `articles.json`, `constitution.json`, `ordonnance_96_21_ar.json` |
+| **Version** | Le contenu d'un article dans une langue et une édition donnée | `id`, `article`, `langue`, `edition`, `contenu`, `relu` | `source` | idem |
+| **Notion** | Un concept juridique de la question de l'utilisateur | `id`, `libelle_fr` | `libelle_ar` | liste fermée (section 4) |
+
+**Attribut facultatif de l'Article — `divergence_ar_fr`** : contient une courte description d'un écart documenté entre les éditions arabe et française. Les descriptions sont extraites de `docs/ecarts_ar_fr.md` et associées automatiquement aux articles concernés dans le graphe. Cet attribut est renseigné uniquement lorsqu'un écart documenté existe.
 
 **Rang** (règle d'or du cahier des charges : en cas de contradiction, le rang supérieur l'emporte) :
 
@@ -69,10 +69,7 @@ connaît (ex. ordonnance 96-21, art. 2), sinon du **texte** entier (ex. ordonnan
 
 **Statut d'un article** : `en vigueur` ou `abrogé`. Un article `abrogé` n'est jamais présenté comme actuel.
 
-**Version** : aujourd'hui, une version = une langue + une édition (`fr` / 1997 consolidée WIPO, `ar` / 1990
-d'origine, `fr` / 2022 pour la loi 22-16…). Une version arabe avec `relu: false` ne doit pas être citée
-(remarque de l'enseignant). Les dates de début et de fin de validité de chaque version seront ajoutées en
-semaine 5 (suivi des versions).
+**Version** : aujourd'hui, une version = une langue + une édition (`fr` / 1997 consolidée WIPO, `ar` / 1990 d'origine, `fr` / 2022 pour la loi 22-16…). Une version arabe avec `relu: false` ne doit pas être citée (remarque de l'enseignant). Les dates de début et de fin de validité de chaque version sont gérées dans le cadre du suivi des versions.
 
 ## 3. Relations
 
@@ -103,35 +100,19 @@ Règles de cohérence (vérifiées par `src/graph/verifier_graphe.py`, Ikram) :
 | Version | `<id article>/v:<édition>/<langue>` | `loi:90-11/art:12/v:1997/fr`, `loi:90-11/art:12/v:1990/ar` |
 | Notion | `notion:<mot>` | `notion:cdd`, `notion:preavis` |
 
-Préfixes de type : `const` Constitution · `loi` loi · `ord` ordonnance · `dl` décret législatif ·
-`lf` loi de finances (numéro = année) · `dp` décret présidentiel · `de` décret exécutif · `arr` arrêté ·
-`circ` circulaire.
+Préfixes de type : `const` Constitution · `loi` loi · `ord` ordonnance · `dl` décret législatif · `lf` loi de finances (numéro = année) · `dp` décret présidentiel · `de` décret exécutif · `arr` arrêté · `circ` circulaire.
 
-Correspondance avec le champ `texte` des fichiers d'articles : `"Loi 90-11"` → `loi:90-11` ·
-`"Ordonnance 96-21"` → `ord:96-21` · `"Constitution"` → `const:2020` ·
-`"Loi 22-16"` → **`loi:90-11`** (voir la règle ci-dessous).
-Le numéro d'article est recopié **tel quel** (`"12 bis"`, `"73-4"`, `"1"` pour « Article 1er »).
+Correspondance avec le champ `texte` des fichiers d'articles : `"Loi 90-11"` → `loi:90-11` · `"Ordonnance 96-21"` → `ord:96-21` · `"Constitution"` → `const:2020` · `"Loi 22-16"` → **`loi:90-11`** (voir la règle ci-dessous). Le numéro d'article est recopié **tel quel** (`"12 bis"`, `"73-4"`, `"1"` pour « Article 1er »).
 
-**Règle des articles insérés.** Un article ajouté dans un texte (« 12 bis », « 56 bis »…) appartient au
-texte **modifié**, pas au texte qui l'ajoute. Les articles 56 bis à 56 bis 6, rangés sous
-`"Loi 22-16"` dans `articles.json`, sont donc `loi:90-11/art:56 bis` … `loi:90-11/art:56 bis 6`, avec une
-version d'édition 2022 et la relation `loi:22-16/art:2` —ajoute→ `loi:90-11/art:56 bis` (idem pour
-12 bis : `ord:96-21/art:3` —ajoute→ `loi:90-11/art:12 bis`).
+**Règle des articles insérés.** Un article ajouté dans un texte (« 12 bis », « 56 bis »…) appartient au texte **modifié**, pas au texte qui l'ajoute. Les articles 56 bis à 56 bis 6, rangés sous `"Loi 22-16"` dans `articles.json`, sont donc `loi:90-11/art:56 bis` … `loi:90-11/art:56 bis 6`, avec une version d'édition 2022 et la relation `loi:22-16/art:2` —ajoute→ `loi:90-11/art:56 bis` (idem pour 12 bis : `ord:96-21/art:3` —ajoute→ `loi:90-11/art:12 bis`).
 
-**Numéro officiel d'une loi de finances.** L'identifiant reste `lf:<année>` (plus lisible), mais le
-champ `numero` de `textes.json` contient le vrai numéro : loi de finances pour 2015 = loi n° 14-10 du
-30 décembre 2014.
+**Numéro officiel d'une loi de finances.** L'identifiant reste `lf:<année>` (plus lisible), mais le champ `numero` de `textes.json` contient le vrai numéro : loi de finances pour 2015 = loi n° 14-10 du 30 décembre 2014.
 
-**Notions** (liste fermée, extensible) : `cdd`, `cdi`, `periode_essai`, `duree_travail`,
-`heures_supplementaires`, `travail_nuit`, `repos_hebdomadaire`, `conge_annuel`, `absence`, `salaire`,
-`snmg`, `preavis`, `demission`, `licenciement`, `compression_effectifs`, `faute_grave`,
-`reglement_interieur`, `delegue_personnel`, `convention_collective`, `droit_syndical`, `greve`,
-`hygiene_securite`, `formation`, `sanction_penale`.
+**Notions** (liste fermée, extensible) : `cdd`, `cdi`, `periode_essai`, `duree_travail`, `heures_supplementaires`, `travail_nuit`, `repos_hebdomadaire`, `conge_annuel`, `absence`, `salaire`, `snmg`, `preavis`, `demission`, `licenciement`, `compression_effectifs`, `faute_grave`, `reglement_interieur`, `delegue_personnel`, `convention_collective`, `droit_syndical`, `greve`, `hygiene_securite`, `formation`, `sanction_penale`.
 
 ## 5. Questions de compétence (validation de l'ontologie)
 
-L'ontologie est validée si le graphe peuplé permet de répondre à ces questions **sans lire le texte**,
-seulement en suivant les relations.
+L'ontologie est validée si le graphe peuplé permet de répondre à ces questions **sans lire le texte**, seulement en suivant les relations.
 
 | # | Question | Chemin dans le graphe |
 |---|---|---|
@@ -176,16 +157,12 @@ Q1 à Q3 sont les 3 requêtes d'exemple demandées par l'enseignant (Hadil).
   "date": "2014-12-30", "jo": "JO n° 78/2014"}
 ]
 ```
-Les articles d'un texte modificatif (ex. `ord:96-21/art:2`) n'ont pas besoin d'exister dans
-`articles.json` : le graphe crée le nœud Article s'il manque, rattaché à son texte par `contient`.
+
+Les articles d'un texte modificatif (ex. `ord:96-21/art:2`) n'ont pas besoin d'exister dans `articles.json` : le graphe crée le nœud Article s'il manque, rattaché à son texte par `contient`.
 
 ## 7. Choix et limites
 
-- **Minimale** : pas de classe pour les alinéas, les titres ou les chapitres (attributs de l'article),
-  ni pour les personnes (employeur, travailleur), qui n'aident aucune question de compétence.
-- **Langues** : une version française et une version arabe d'un même article sont **deux versions du
-  même nœud Article**, ce qui permet de passer d'une langue à l'autre.
-- **Dates de validité** des versions : reportées en semaine 5 ; aujourd'hui, l'édition (1990, 1997…)
-  indique seulement de quand date le texte.
-- **Écart connu** : art. 18 (période d'essai) — « dix (10) mois » en français (WIPO 1997), « ستة (06)
-  أشهر » en arabe (1990), sans texte modificatif connu : à vérifier dans le JO français de 1990.
+- **Minimale** : pas de classe pour les alinéas, les titres ou les chapitres (attributs de l'article), ni pour les personnes (employeur, travailleur), qui n'aident aucune question de compétence.
+- **Langues** : une version française et une version arabe d'un même article sont **deux versions du même nœud Article**, ce qui permet de passer d'une langue à l'autre.
+- **Dates de validité** des versions : gérées dans le cadre du suivi des versions ; l'édition (1990, 1997…) indique de quand date le texte.
+- **Divergences arabe/français** : les écarts documentés entre les éditions arabe et française de la loi 90-11 sont signalés par l'attribut optionnel `divergence_ar_fr`. Les descriptions sont extraites de `docs/ecarts_ar_fr.md` et associées automatiquement aux articles concernés dans le graphe. Ces divergences sont informatives et ne modifient pas le statut juridique de l'article.
