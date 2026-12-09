@@ -561,6 +561,68 @@ async function viewGraphe() {
   $('#g-v').addEventListener('change', (e) => go({ v: e.target.checked ? 1 : 0 }));
 }
 
+/* ---------------------------------------------------------------- qualité du système */
+const LIB_Q = { KARIM: 'Cas Karim', CQ4: 'Décrets d’application', CQ5: 'Articles sur le préavis', CQ6: 'Renvois à l’art. 73', CQ7: 'Art. 87 bis en vigueur ?', CQ8: 'Version arabe relue (art. 22)', CQ9: 'Constitution : droit de grève', Q21: 'CDD en mars 1995', Q25: 'Durée du travail en 1996 (AR)', Q28: 'Art. 87 bis en juin 2016' };
+const pc = (x) => (x === undefined || x === null ? '—' : `${Math.round(x * 100)} %`);
+const juge = (v) => v === true ? '<span class="badge ok">✓ correcte</span>' : v === false ? '<span class="badge bad">✗ non</span>' : '<span class="badge warn">—</span>';
+
+async function viewQualite() {
+  markActive('qualite'); setCrumb('Qualité du système');
+  const d = await api('/api/qualite');
+  const R = d.raisonnement;
+
+  const score = (titre, { k, n }, cls, note) => `<div class="score ${cls}">
+    <div class="label">${titre}</div><b>${k}<small> / ${n}</small></b>
+    <div class="score-bar"><i style="width:${n ? k / n * 100 : 0}%"></i></div><div class="meta">${note}</div></div>`;
+
+  const raisonnement = R.disponible ? `
+    <div class="scores">
+      ${score('Système (graphe + règles + LLM)', R.systeme, 'sys', 'réponses jugées correctes')}
+      ${score('LLM seul, sans documents', R.llm_seul, 'llm', 'CQ8 non posée (propriété du corpus)')}
+      ${score('Accord des deux correctrices', R.accord, 'acc', 'jugements identiques avant discussion')}
+    </div>
+    <div class="table-card card"><table class="qtable">
+      <tr><th>Question</th><th>Système</th><th>LLM seul</th><th>Commentaire</th></tr>
+      ${R.questions.map((q) => `<tr>
+        <td><b>${esc(q.id)}</b><div class="meta">${esc(LIB_Q[q.id] || '')}</div>${q.version_retenue ? `<div class="meta">Version : ${esc(q.version_retenue)}</div>` : ''}</td>
+        <td>${juge(q.systeme?.correcte)}${(q.desaccords || []).includes('systeme') ? '<div class="meta">désaccord discuté</div>' : ''}</td>
+        <td>${q.llm_seul ? juge(q.llm_seul.correcte) : '<span class="meta">non posée</span>'}${(q.desaccords || []).includes('llm_seul') ? '<div class="meta">désaccord discuté</div>' : ''}</td>
+        <td class="hint">${esc([q.systeme?.commentaire, q.llm_seul?.commentaire && 'LLM seul : ' + q.llm_seul.commentaire].filter(Boolean).join(' · '))}</td></tr>`).join('')}
+    </table></div>
+    <p class="meta">Correctrices : ${esc((R.correctrices || []).join(', ') || '—')} · modèle ${esc(R.modele || '—')} · prompt ${esc(R.prompt_version || '—')} · ${esc(R.date || '')}</p>`
+  : `<div class="card attente">
+      <p><strong>Correction en cours.</strong> Les 10 questions sont corrigées avec la grille (<code>docs/grille_evaluation.md</code>) par deux correctrices indépendantes. Les résultats s’afficheront ici dès que <code>eval/resultats/correction_raisonnement.json</code> sera dans le dépôt.</p>
+      <div class="attente-q">${R.questions.map((q) => `<span class="chip"><span class="tag">${esc(q)}</span>${esc(LIB_Q[q] || '')}</span>`).join('')}</div>
+    </div>`;
+
+  const meth = Object.keys(d.recherche);
+  const NOMS_M = { bm25: 'BM25 (mots)', semantic: 'Sémantique (embeddings)' };
+  const lignesM = [['hit', `Hit@${d.k}`, 'la bonne référence est dans les 5 premiers'], ['recall', `Recall@${d.k}`, 'part des références retrouvées'], ['mrr', 'MRR', 'rang moyen de la première bonne référence'], ['vrais_refus', 'Refus hors corpus', 'questions hors sujet correctement refusées'], ['faux_refus', 'Refus à tort', 'questions du corpus refusées (plus bas = mieux)']];
+  const barre = (v, cle) => `<div class="mbar ${cle === 'faux_refus' ? 'inv' : ''}"><i style="width:${(v ?? 0) * 100}%"></i><span>${v === undefined ? '—' : cle === 'mrr' ? v.toFixed(2) : pc(v)}</span></div>`;
+  const recherche = meth.length ? `
+    <div class="table-card card"><table class="qtable mtable">
+      <tr><th>Mesure</th>${meth.map((m) => `<th>${NOMS_M[m] || m}</th>`).join('')}</tr>
+      ${lignesM.map(([cle, nom, aide]) => `<tr><td><b>${nom}</b><div class="meta">${aide}</div></td>${meth.map((m) => `<td>${barre(d.recherche[m].global[cle], cle)}</td>`).join('')}</tr>`).join('')}
+      ${['ar', 'fr'].filter((lg) => meth.some((m) => d.recherche[m].par_langue[lg])).map((lg) => `<tr><td><b>Hit@${d.k} · questions ${lg === 'ar' ? 'en arabe' : 'en français'}</b><div class="meta">n = ${d.recherche[meth[0]].par_langue[lg]?.n ?? '—'}</div></td>${meth.map((m) => `<td>${barre(d.recherche[m].par_langue[lg]?.hit, 'hit')}</td>`).join('')}</tr>`).join('')}
+    </table></div>
+    <p class="meta">${meth.map((m) => `${NOMS_M[m] || m} : ${d.recherche[m].global.n} questions du corpus + ${d.recherche[m].global.n_hors} hors corpus, calculé le ${frDate(d.recherche[m].date)}${d.recherche[m].rates.length ? ` · non trouvées : ${d.recherche[m].rates.join(', ')}` : ''}`).join('<br>')}</p>`
+    : '<p class="hint">Aucun résultat de recherche (<code>eval/resultats/bm25.json</code>, <code>semantic.json</code>). Lancer <code>python eval/run_eval.py</code>.</p>';
+
+  $('#view').innerHTML = `
+  <div class="eyebrow">Évaluation · mesurer ce que le système donne</div>
+  <h1 class="hero-title" style="font-size:30px">Est-ce que les réponses sont justes ?</h1>
+  <p class="hero-sub" style="margin-bottom:18px">Chaque chiffre vient d’un fichier de résultats du dépôt. Rien n’est saisi à la main dans l’interface.</p>
+  <section class="q-section"><div class="q-head"><span class="q-num">1</span><div><h2>Raisonnement : système contre LLM seul</h2><p class="hint">Même modèle, même question, même grille. Une réponse est correcte si tous les éléments obligatoires sont présents et sans erreur grave (mauvaise version, article abrogé présenté comme en vigueur, chiffre inventé, droit d’un autre pays).</p></div></div>${raisonnement}</section>
+  <section class="q-section"><div class="q-head"><span class="q-num">2</span><div><h2>Recherche des articles</h2><p class="hint">Sur <code>eval/questions.json</code> : retrouver les articles de référence et refuser les questions hors corpus.</p></div></div>${recherche}</section>
+  <section class="q-section"><div class="q-head"><span class="q-num">3</span><div><h2>Ce que ces chiffres ne disent pas</h2></div></div>
+    <ul class="hint limites">
+      <li>n = 10 questions pour le raisonnement : un résultat indicatif, pas une précision statistique.</li>
+      <li>Les correctrices voient quelle réponse vient du système (format a/b/c/d) : la correction n’est pas à l’aveugle.</li>
+      <li>Pour les questions datées, l’article et la date des faits viennent de l’annotation de la question, pas d’une recherche automatique.</li>
+      <li>Le système informe ; il ne remplace pas un avocat.</li>
+    </ul></section>`;
+}
+
 /* ---------------------------------------------------------------- routeur */
 async function route() {
   const path = location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -570,6 +632,7 @@ async function route() {
     else if (path === 'code') await viewCode();
     else if (path === 'ecarts') await viewEcarts();
     else if (path === 'graphe') await viewGraphe();
+    else if (path === 'qualite') await viewQualite();
     else viewAccueil();
   } catch (e) {
     $('#view').innerHTML = `<div class="error">${esc(e.message)}</div>`;

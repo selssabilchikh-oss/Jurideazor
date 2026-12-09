@@ -278,6 +278,62 @@ def voisinage(noeud_id: str, profondeur: int = 1, versions: bool = False, limite
     }
 
 
+# ------------------------------------------------------------------ qualité
+RESULTATS = ROOT / "eval" / "resultats"
+CORRECTION = RESULTATS / "correction_raisonnement.json"
+K_RECHERCHE = 5
+
+
+def metriques_recherche(lignes):
+    """Mêmes formules que eval/run_eval.py (Hit@5, Recall@5, MRR, refus)."""
+    dans = [d for d in lignes if not d.get("hors")]
+    hors = [d for d in lignes if d.get("hors")]
+    m = {"n": len(dans), "n_hors": len(hors)}
+    if dans:
+        m["hit"] = sum(d.get("rang") is not None for d in dans) / len(dans)
+        m["recall"] = sum(d["trouves"] / d["n_refs"] for d in dans if d.get("n_refs")) / len(dans)
+        m["mrr"] = sum(1 / d["rang"] for d in dans if d.get("rang")) / len(dans)
+        m["faux_refus"] = sum(bool(d.get("refuse")) for d in dans) / len(dans)
+    if hors:
+        m["vrais_refus"] = sum(bool(d.get("refuse")) for d in hors) / len(hors)
+    return m
+
+
+@app.get("/api/qualite")
+def qualite():
+    recherche = {}
+    for nom in ("bm25", "semantic"):
+        f = RESULTATS / f"{nom}.json"
+        if not f.exists():
+            continue
+        lignes = json.loads(f.read_text(encoding="utf-8-sig"))
+        par_langue = {lg: metriques_recherche([d for d in lignes if d.get("langue") == lg])
+                      for lg in sorted({d.get("langue") for d in lignes if d.get("langue")})}
+        recherche[nom] = {
+            "global": metriques_recherche(lignes), "par_langue": par_langue,
+            "rates": [d["id"] for d in lignes if not d.get("hors") and d.get("rang") is None],
+            "date": Date.fromtimestamp(f.stat().st_mtime).isoformat(),
+        }
+
+    raisonnement = {"disponible": False, "questions": list(moteur.QUESTION_IDS)}
+    if CORRECTION.exists():
+        c = json.loads(CORRECTION.read_text(encoding="utf-8-sig"))
+        qs = c.get("questions", [])
+        sys_ok = [q for q in qs if (q.get("systeme") or {}).get("correcte") is True]
+        llm = [q for q in qs if q.get("llm_seul")]
+        llm_ok = [q for q in llm if q["llm_seul"].get("correcte") is True]
+        jugements = len(qs) + len(llm)
+        desaccords = sum(len(q.get("desaccords", [])) for q in qs)
+        raisonnement = {
+            "disponible": True, **{k: c.get(k) for k in ("date", "modele", "prompt_version", "correctrices")},
+            "questions": qs,
+            "systeme": {"k": len(sys_ok), "n": len(qs)},
+            "llm_seul": {"k": len(llm_ok), "n": len(llm)},
+            "accord": {"k": jugements - desaccords, "n": jugements},
+        }
+    return {"recherche": recherche, "raisonnement": raisonnement, "k": K_RECHERCHE}
+
+
 # ------------------------------------------------------------------ réponse
 class Question(BaseModel):
     question: str | None = None

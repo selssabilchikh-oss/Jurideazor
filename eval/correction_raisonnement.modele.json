@@ -1,0 +1,138 @@
+{
+  "date": "2026-12-11",
+  "modele": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v2",
+  "correctrices": [
+    "Selssabil",
+    "Nada"
+  ],
+  "questions": [
+    {
+      "id": "KARIM",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ4",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ5",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ6",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ7",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ8",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": null,
+      "desaccords": []
+    },
+    {
+      "id": "CQ9",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q21",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q25",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q28",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "llm_seul": {
+        "correcte": null,
+        "commentaire": ""
+      },
+      "desaccords": []
+    }
+  ]
+}
