@@ -126,6 +126,65 @@ def versions(article_id: str, langue: str = "fr"):
     return sorted(vs, key=lambda v: v["date_debut"])
 
 
+# ------------------------------------------------------------------ code (navigation)
+def cle_numero(num):
+    """« 12 bis » -> (12, 'bis') pour trier les articles dans l'ordre du texte."""
+    m = re.match(r"(\d+)(.*)", str(num or ""))
+    return (int(m.group(1)), m.group(2).strip()) if m else (10**6, str(num))
+
+
+@app.get("/api/code")
+def code():
+    """Tous les articles du graphe, avec le dernier contenu FR et AR, pour la page « Code du travail »."""
+    n = noeuds()
+    suivis = {v["article"] for v in versions_datees()}
+    editions = {}
+    for r in lire_json(GRAPHE)["relations"]:
+        if r.get("relation") != "a_version":
+            continue
+        v = n.get(r["cible"], {})
+        if v.get("origine") == "versions.json" or not v.get("contenu"):
+            continue
+        cle = (r["source"], v.get("langue"))
+        if str(v.get("edition", "")) >= str(editions.get(cle, {}).get("edition", "")):
+            editions[cle] = v
+    articles = []
+    for x in n.values():
+        if x.get("classe") != "Article":
+            continue
+        fr, ar = editions.get((x["id"], "fr"), {}), editions.get((x["id"], "ar"), {})
+        articles.append({
+            "id": x["id"], "texte": x["id"].split("/art:")[0], "numero": x.get("numero"),
+            "titre": x.get("titre"), "chapitre": x.get("chapitre"), "statut": x.get("statut"),
+            "divergence_ar_fr": x.get("divergence_ar_fr"), "datee": x["id"] in suivis,
+            "fr": fr.get("contenu"), "fr_edition": fr.get("edition"),
+            "ar": ar.get("contenu"), "ar_edition": ar.get("edition"), "ar_relu": ar.get("relu"),
+        })
+    articles.sort(key=lambda a: (a["texte"], cle_numero(a["numero"])))
+    textes = {x["id"]: x for x in n.values() if x.get("classe") == "Texte"}
+    return {"textes": {t: {"titre": textes.get(t, {}).get("titre"), "jo": textes.get(t, {}).get("jo"),
+                           "rang": textes.get(t, {}).get("rang")}
+                       for t in sorted({a["texte"] for a in articles})},
+            "articles": articles}
+
+
+@app.get("/api/liens/{article_id:path}")
+def liens(article_id: str):
+    """Relations juridiques (modifie, ajoute, abroge, applique, renvoie_a, concerne) d'un article."""
+    n = noeuds()
+    out = []
+    for r in lire_json(GRAPHE)["relations"]:
+        if r.get("relation") == "a_version":
+            continue
+        if article_id in (r.get("source"), r.get("cible")):
+            sortant = r.get("source") == article_id
+            autre = r["cible"] if sortant else r["source"]
+            out.append({"relation": r["relation"], "sens": "sortant" if sortant else "entrant",
+                        "autre": autre, "libelle": n.get(autre, {}).get("libelle_fr"),
+                        "date": r.get("date"), "jo": r.get("jo")})
+    return sorted(out, key=lambda x: (x["date"] or "", x["relation"]))
+
+
 # ------------------------------------------------------------------ réponse
 class Question(BaseModel):
     question: str | None = None

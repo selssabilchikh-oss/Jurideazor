@@ -250,17 +250,141 @@ async function viewVersions() {
   $('#vd').addEventListener('change', (e) => e.target.value && go(article, e.target.value));
 }
 
+/* ---------------------------------------------------------------- code du travail */
+const REL = {
+  modifie: ['Modifié par', 'Modifie'], ajoute: ['Ajouté par', 'Ajoute'], abroge: ['Abrogé par', 'Abroge'],
+  applique: ['Appliqué par', 'Pris en application de'], renvoie_a: ['Cité par', 'Renvoie à'], concerne: ['—', 'Notion'],
+};
+let codeData = null;
+const numero = (id) => String(id).split('/art:')[1] || id;
+
+async function viewCode() {
+  markActive('code'); setCrumb('Code du travail');
+  codeData ??= await api('/api/code');
+  const p = params();
+  const texte = p.get('texte') || 'loi:90-11';
+  const filtre = p.get('f') || 'tous';
+  const recherche = (p.get('q') || '').trim();
+  const go = (changes) => {
+    const n = new URLSearchParams({ texte, f: filtre, q: recherche, ...(p.get('article') ? { article: p.get('article') } : {}), ...changes });
+    [...n.keys()].forEach((k) => !n.get(k) && n.delete(k));
+    location.hash = `#/code?${n}`;
+  };
+
+  const norm = (t) => (t || '').toLowerCase().normalize('NFD').replace(/[̀-ًͯ-ْ]/g, '');
+  const q = norm(recherche);
+  const FILTRES = {
+    tous: ['Tous', () => true],
+    vigueur: ['En vigueur', (a) => a.statut !== 'abrogé'],
+    abroges: ['Abrogés', (a) => a.statut === 'abrogé'],
+    dates: ['Versions datées', (a) => a.datee],
+    ecarts: ['Écart AR/FR', (a) => a.divergence_ar_fr],
+  };
+  const duTexte = codeData.articles.filter((a) => a.texte === texte);
+  const liste = duTexte.filter(FILTRES[filtre]?.[1] || (() => true)).filter((a) => !q
+    || norm(a.numero) === q.replace(/^art\.?\s*/, '') || norm(a.fr).includes(q) || norm(a.ar).includes(q)
+    || norm(a.chapitre).includes(q) || norm(a.titre).includes(q));
+  const choisi = codeData.articles.find((a) => a.id === p.get('article')) || liste[0] || duTexte[0];
+
+  // Regroupement Titre > Chapitre, dans l'ordre du texte.
+  const groupes = [];
+  for (const a of liste) {
+    const t = a.titre || 'Titre non indiqué dans le corpus', c = a.chapitre || '';
+    let g = groupes[groupes.length - 1];
+    if (!g || g.titre !== t) groupes.push(g = { titre: t, chapitres: [] });
+    let ch = g.chapitres[g.chapitres.length - 1];
+    if (!ch || ch.nom !== c) g.chapitres.push(ch = { nom: c, articles: [] });
+    ch.articles.push(a);
+  }
+  const marque = (a) => a.statut === 'abrogé' ? '<span class="mk bad" title="Abrogé"></span>'
+    : a.divergence_ar_fr ? '<span class="mk warn" title="Écart AR/FR">≠</span>'
+    : a.datee ? '<span class="mk ok" title="Versions datées">◷</span>' : '';
+
+  $('#view').innerHTML = `
+  <div class="code-layout">
+    <aside class="code-index">
+      <select id="c-texte" class="c-select">
+        ${Object.entries(codeData.textes).map(([id, t]) => `<option value="${esc(id)}" ${id === texte ? 'selected' : ''}>${esc(joli(id))}${t.titre ? ' — ' + esc(t.titre).slice(0, 50) : ''}</option>`).join('')}
+      </select>
+      <input id="c-q" class="c-search" type="search" placeholder="N° d'article ou mot (FR / عربي)" value="${esc(recherche)}">
+      <div class="c-filtres">${Object.entries(FILTRES).map(([k, [lbl]]) => `<button type="button" class="c-f ${k === filtre ? 'on' : ''}" data-f="${k}">${lbl}</button>`).join('')}</div>
+      <div class="meta">${liste.length} article(s) sur ${duTexte.length}</div>
+      <nav class="c-tree">
+        ${groupes.map((g) => `<details open><summary>${esc(g.titre)}</summary>
+          ${g.chapitres.map((ch) => `${ch.nom ? `<div class="c-chap">${esc(ch.nom)}</div>` : ''}
+            <div class="c-arts">${ch.articles.map((a) => `<a href="#/code?${new URLSearchParams({ texte, f: filtre, q: recherche, article: a.id })}" class="c-art ${a.id === choisi?.id ? 'on' : ''} ${a.statut === 'abrogé' ? 'abroge' : ''}">${esc(a.numero)}${marque(a)}</a>`).join('')}</div>`).join('')}
+        </details>`).join('') || '<p class="hint">Aucun article ne correspond.</p>'}
+      </nav>
+      <div class="c-legende"><span><span class="mk bad"></span> abrogé</span><span>≠ écart AR/FR</span><span>◷ versions datées</span></div>
+    </aside>
+    <section class="code-reader" id="c-reader">${choisi ? '<p class="hint">Chargement…</p>' : '<p class="hint">Aucun article.</p>'}</section>
+  </div>`;
+
+  $('#c-texte').addEventListener('change', (e) => go({ texte: e.target.value, article: '', f: 'tous' }));
+  let timer;
+  $('#c-q').addEventListener('input', (e) => { clearTimeout(timer); timer = setTimeout(() => go({ q: e.target.value, article: '' }), 350); });
+  document.querySelectorAll('.c-f').forEach((b) => b.addEventListener('click', () => go({ f: b.dataset.f, article: '' })));
+  if (recherche) { const i = $('#c-q'); i.focus(); i.setSelectionRange(i.value.length, i.value.length); }
+  document.querySelector('.c-art.on')?.scrollIntoView({ block: 'nearest' });
+  if (choisi) await lecteur(choisi);
+}
+
+async function lecteur(a) {
+  const liens = await api(`/api/liens/${encodeURIComponent(a.id)}`).catch(() => []);
+  const ab = a.statut === 'abrogé';
+  const surligne = (t) => { const q = (params().get('q') || '').trim(); return q.length > 2 && !/^\d/.test(q) ? esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`) : esc(t); };
+  const lien = (l) => {
+    const [entrant, sortant] = REL[l.relation] || [l.relation, l.relation];
+    const autre = l.autre.includes('/art:') && codeData.articles.some((x) => x.id === l.autre)
+      ? `<a href="#/code?${new URLSearchParams({ texte: l.autre.split('/art:')[0], article: l.autre })}">${esc(joli(l.autre))}</a>`
+      : esc(l.libelle || joli(l.autre));
+    return `<li class="rel rel-${esc(l.relation)}"><span class="rel-k">${l.sens === 'entrant' ? entrant : sortant}</span> ${autre}
+      <span class="meta">${l.date ? ' · ' + frDate(l.date) : ''}${l.jo ? ' · ' + esc(l.jo) : ''}</span></li>`;
+  };
+  const prec = codeData.articles.filter((x) => x.texte === a.texte);
+  const i = prec.findIndex((x) => x.id === a.id);
+  const nav = (x, lbl) => x ? `<a class="link-btn" href="#/code?${new URLSearchParams({ texte: a.texte, article: x.id })}">${lbl}</a>` : '';
+
+  $('#c-reader').innerHTML = `
+    <div class="eyebrow">${esc(joli(a.texte))}${a.titre ? ' · ' + esc(a.titre) : ''}</div>
+    <h1 class="hero-title" style="font-size:32px">Article ${esc(a.numero)}</h1>
+    ${a.chapitre ? `<p class="hero-sub" style="margin-bottom:12px">${esc(a.chapitre)}</p>` : ''}
+    <div class="steps" style="margin-bottom:14px">
+      <span class="badge ${ab ? 'bad' : 'ok'}">${ab ? '⛔ abrogé' : 'en vigueur'}</span>
+      <span class="badge ${a.datee ? 'ok' : 'warn'}">${a.datee ? '◷ versions datées' : 'édition non datée'}</span>
+      ${a.divergence_ar_fr ? '<span class="badge warn">≠ écart AR/FR</span>' : ''}
+      ${a.ar && a.ar_relu === false ? '<span class="badge warn">AR non relu</span>' : ''}
+    </div>
+    ${ab ? '<div class="alert bad" style="margin-bottom:14px">Cet article est abrogé : il n’est jamais présenté comme le droit actuel.</div>' : ''}
+    ${a.divergence_ar_fr ? `<div class="alert info" style="margin-bottom:14px"><strong>Écart AR/FR :</strong> ${esc(typeof a.divergence_ar_fr === 'string' ? a.divergence_ar_fr : 'les deux éditions ne disent pas la même chose (voir docs/ecarts_ar_fr.md).')}</div>` : ''}
+    <div class="bilingue">
+      <article class="langue-col"><div class="label">Français${a.fr_edition ? ' · édition ' + esc(a.fr_edition) : ''}</div>
+        <p class="source-text">${a.fr ? surligne(a.fr) : '<span class="hint">Pas de texte français dans le corpus.</span>'}</p></article>
+      <article class="langue-col" dir="rtl"><div class="label">العربية${a.ar_edition ? ' · طبعة ' + esc(a.ar_edition) : ''}</div>
+        <p class="source-text" style="font-family:Amiri,serif;font-size:18px">${a.ar ? surligne(a.ar) : '<span class="hint">لا يوجد نص عربي في المدونة.</span>'}</p></article>
+    </div>
+    <section class="card" style="margin-top:16px"><div class="eyebrow">Liens juridiques (graphe)</div>
+      ${liens.length ? `<ul class="rels">${liens.map(lien).join('')}</ul>` : '<p class="hint">Aucune relation modifie / ajoute / abroge / renvoie_a sur cet article.</p>'}
+    </section>
+    <div class="steps" style="margin-top:16px">
+      ${a.datee ? `<a class="link-btn" href="#/versions?article=${encodeURIComponent(a.id)}">Voir la frise des versions</a>` : ''}
+      <span class="spacer" style="flex:1"></span>
+      ${nav(prec[i - 1], '← Art. ' + esc(prec[i - 1]?.numero))}${nav(prec[i + 1], 'Art. ' + esc(prec[i + 1]?.numero) + ' →')}
+    </div>`;
+}
+
 /* ---------------------------------------------------------------- routeur */
 async function route() {
   const path = location.hash.replace(/^#\/?/, '').split('?')[0];
   try {
     if (path === 'reponse') await viewReponse();
     else if (path === 'versions') await viewVersions();
+    else if (path === 'code') await viewCode();
     else viewAccueil();
   } catch (e) {
     $('#view').innerHTML = `<div class="error">${esc(e.message)}</div>`;
   }
-  window.scrollTo(0, 0);
+  if (path !== 'code') window.scrollTo(0, 0);
 }
 
 async function init() {
