@@ -115,7 +115,7 @@ Chaque version temporelle possède notamment :
 
 Exemple d'identifiant :
 
-`loi:90-11/art:12/v:1996-07-09/fr`
+`loi:90-11/art:12/v:1996-07-10/fr`
 
 ### Divergences arabe/français
 

@@ -1,6 +1,6 @@
 # Ontologie minimale du graphe de connaissances — Jurideazor
 
-**Semaine 3** · version 1.1 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
+**Semaine 3** · version 1.2 · fichier machine : `data/graph/ontologie.json` (mêmes classes et relations)
 
 L'ontologie décrit **ce que contient le graphe** : les types de nœuds (classes), les liens entre eux (relations) et les identifiants communs. Elle est volontairement **minimale** : chaque classe et chaque relation sert au moins une des questions de compétence (section 5).
 

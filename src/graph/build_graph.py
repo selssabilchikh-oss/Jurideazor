@@ -5,7 +5,7 @@ import json
 import re
 from pathlib import Path
 from collections import Counter
-from xml.sax.saxutils import escape
+
 
 import networkx as nx
 
@@ -690,18 +690,14 @@ with json_path.open("w", encoding="utf-8") as f:
 # 12. EXPORT GRAPHML
 # --------------------------------------------------
 
+
 G_GRAPHML = nx.MultiDiGraph()
 
-# Conserver les divergences pour les ajouter manuellement.
-# Cela evite de renumeroter les anciennes cles GraphML.
-divergences_graphml = {}
+
 
 for node_id, attrs in G.nodes(data=True):
 
-    if attrs.get("divergence_ar_fr"):
-        divergences_graphml[node_id] = str(
-            attrs["divergence_ar_fr"]
-        )
+
 
     clean_attrs = {
         key: (
@@ -710,7 +706,7 @@ for node_id, attrs in G.nodes(data=True):
             else json.dumps(value, ensure_ascii=False)
         )
         for key, value in attrs.items()
-        if value is not None and key != "divergence_ar_fr"
+        if value is not None
     }
 
     G_GRAPHML.add_node(
@@ -744,69 +740,11 @@ for source, cible, key, attrs in G.edges(
 
 graphml_path = GRAPH_DIR / "graphe.graphml"
 
-# Exporter les attributs existants sans divergence_ar_fr.
+
 nx.write_graphml(
     G_GRAPHML,
     graphml_path
 )
-
-
-# Ajouter la nouvelle propriete avec la cle d27.
-if divergences_graphml:
-
-    texte_xml = graphml_path.read_text(encoding="utf-8")
-
-    if 'attr.name="divergence_ar_fr"' in texte_xml:
-        raise ValueError(
-            "La propriete divergence_ar_fr existe deja dans GraphML."
-        )
-
-    declaration = (
-        '  <key id="d27" for="node" '
-        'attr.name="divergence_ar_fr" attr.type="string" />\n'
-    )
-
-    texte_xml, nb = re.subn(
-        r'(?=  <graph\b)',
-        declaration,
-        texte_xml,
-        count=1
-    )
-
-    if nb != 1:
-        raise ValueError(
-            "Impossible d'ajouter la declaration de la cle d27."
-        )
-
-    for node_id, description in divergences_graphml.items():
-
-        pattern = re.compile(
-            r'(<node id="' + re.escape(node_id) + r'">.*?)'
-            r'(\s*</node>)',
-            re.DOTALL
-        )
-
-        texte_xml, nb = pattern.subn(
-            lambda match: (
-                match.group(1)
-                + '\n      <data key="d27">'
-                + escape(description)
-                + '</data>'
-                + match.group(2)
-            ),
-            texte_xml,
-            count=1
-        )
-
-        if nb != 1:
-            raise ValueError(
-                f"Noeud GraphML introuvable : {node_id}"
-            )
-
-    graphml_path.write_text(
-        texte_xml,
-        encoding="utf-8"
-    )
 
 
 # --------------------------------------------------
