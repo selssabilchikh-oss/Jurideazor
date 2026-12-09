@@ -23,8 +23,8 @@ cd Jurideazor
 Create and activate a virtual environment:
 
 ```powershell
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
 ```
 
 Install dependencies:
@@ -293,3 +293,13 @@ The collection process was tested with recent 2026 French Journal officiel issue
 - Re-ran the collection script with the same parameters.
 - Both existing files were skipped, confirming that repeated runs do not download duplicate PDFs.
 - The metadata file `data/processed/jo_metadata.json` contains 20 issue entries at the time of the test.
+
+## 16. Limites
+
+- Jurideazor est un outil d'information juridique et ne remplace pas les conseils d'un avocat ou d'un professionnel du droit.
+- Le corpus est limité à la loi 90-11 et à ses textes modificatifs, ainsi qu'à la Constitution de 2020.
+- Certaines versions arabes des textes n'ont pas encore été relues manuellement. Elles sont signalées dans les données du projet.
+
+## 17. Usage de l'IA
+
+L'intelligence artificielle a été utilisée pour assister le développement du projet, notamment pour la génération de réponses, l'aide à la programmation et certaines tâches de rédaction et de documentation.
