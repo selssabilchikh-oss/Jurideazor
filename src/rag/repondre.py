@@ -21,7 +21,7 @@ QUESTIONS_FILE = ROOT / "eval" / "questions.json"
 MISSION_FILE = ROOT / "docs" / "mission.md"
 DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
 
-PROMPT_VERSION = "jurideazor-evaluation-v2"
+PROMPT_VERSION = "jurideazor-evaluation-v3"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 QUESTION_IDS = (
@@ -267,7 +267,6 @@ def build_chain(question_id):
     }
 
 
-
 def build_prompt(
     chain,
     discrepancy_context,
@@ -291,23 +290,33 @@ def build_prompt(
 التنسيق الإجباري:
 
 أ) الإجابة المختصرة
-أجب مباشرة عن السؤال مع التمييز بين العناصر المؤكدة
-والعناصر غير المؤكدة.
+أجب مباشرة عن السؤال، مع التمييز بين العناصر المؤكدة
+والعناصر غير المؤكدة، واحترام تاريخ الوقائع.
 
 ب) الشرح والتعليل
-اشرح الأدلة المتوفرة وكيفية تطبيقها على السؤال.
+اشرح الأدلة القانونية المتوفرة وكيفية تطبيقها على السؤال.
+احترم النسخة القانونية السارية في تاريخ الوقائع.
+لا تخلط بين القانون المطبق وقت الوقائع والتعديلات اللاحقة.
 
 ج) المواد القانونية والنسخ
-لكل مادة قانونية مستشهد بها، اذكر عند توفر المعلومات:
+اعرض كل مادة قانونية في قائمة نقطية مستقلة، واذكر عند توفر المعلومات:
 - رقم المادة ومصدر النص القانوني.
-- رقم الجريدة الرسمية.
-- اللغة والنسخة.
-- تواريخ بداية ونهاية الصلاحية.
-- المحتوى القانوني المفيد.
+- رقم الجريدة الرسمية وتاريخ نشرها.
+- اللغة والنسخة والصفحة.
+- تاريخ بداية الصلاحية وتاريخ نهايتها.
+- المحتوى القانوني المفيد للسؤال.
 - حالة المراجعة وحدود التحقق.
+
+ممنوع استعمال جداول Markdown في هذا القسم.
+لا تدمج معلومات النسخة العربية والفرنسية إذا كانت بياناتهما مختلفة.
+ميّز بين تاريخ نشر النص وتاريخ دخوله حيز التطبيق.
+إذا انتهت صلاحية مادة قانونية، اذكر تاريخ النهاية كما ورد في البيانات.
+لا تصف الإلغاء أو التعديل بأنه محتمل إذا كانت البيانات تثبت طبيعته.
+ولا تستنتج إجراءً تشريعياً غير مثبت في الأدلة.
 
 د) مستوى الثقة والحدود
 اشرح ما تسمح البيانات بإثباته وما لا تسمح بحسمه.
+لا تخترع معلومات غير موجودة في البيانات.
 """
         review_instruction = """
 إذا لم تتضمن البيانات حالة مراجعة صريحة للنسخة القانونية،
@@ -327,19 +336,34 @@ Réponds directement à la question en distinguant les éléments
 
 b) Explication et raisonnement
 Explique les preuves disponibles et leur application à la question.
+Respecte la version juridique applicable à la date des faits.
+Ne confonds pas le droit applicable au moment des faits
+avec les modifications législatives ultérieures.
 
 c) Articles cités et versions
-Pour chaque article cité, indique lorsque disponible :
+Présente chaque article dans une liste à puces distincte.
+Indique lorsque disponible :
 - numéro de l'article et texte source ;
-- numéro du JO ;
-- langue et édition ;
-- dates de validité ;
-- contenu utile ;
+- numéro et date de publication du JO ;
+- langue, édition et page ;
+- dates de début et de fin de validité ;
+- contenu juridique utile ;
 - statut de relecture et limites de vérification.
 
+N'utilise pas de tableaux Markdown dans cette section.
+Ne fusionne pas les informations des éditions arabe et française
+si leurs données sont différentes.
+Distingue la date de publication et la date d'entrée en vigueur.
+Si la validité d'un article est terminée, indique la date
+de fin telle qu'elle figure dans les données.
+Ne qualifie pas une abrogation ou une modification de probable
+si les données en établissent la nature.
+N'invente aucune procédure législative non prouvée.
+
 d) Niveau de confiance et limites
-Explique ce que le corpus permet d'affirmer et ce qu'il ne permet
-pas de trancher.
+Explique ce que les données permettent d'établir
+et ce qu'elles ne permettent pas de trancher.
+N'invente aucune information absente des données.
 """
         review_instruction = """
 Si le statut de relecture n'est pas explicitement présent
@@ -382,7 +406,6 @@ RÈGLES OBLIGATOIRES :
 
 {language_instruction}
 """.strip()
-
 
 def generate_answer(
     model,
@@ -546,10 +569,39 @@ def write_report(output, result, model):
         ensure_ascii=False,
         indent=2,
     )
+
+    is_arabic = result.get("langue") == "ar"
+    question_id = result["question_id"]
+
+    discrepancies_text = result["discrepancies"]
+
+    if is_arabic and discrepancies_text.startswith(
+        "Aucun écart AR/FR documenté"
+    ):
+        discrepancies_text = (
+            "لا توجد اختلافات موثقة بين النسختين العربية والفرنسية "
+            "تتعلق بالمواد القانونية المستشهد بها."
+        )
+
     methodology_note = ""
 
-    if result["question_id"] in {"Q21", "Q25", "Q28"}:
-        methodology_note = """
+    if question_id in {"Q21", "Q25", "Q28"}:
+        if is_arabic:
+            methodology_note = """
+## ملاحظة منهجية
+
+بالنسبة إلى هذا السؤال، فإن المادة القانونية المرجعية
+وتاريخ الوقائع مأخوذان من بيانات `eval/questions.json`:
+- `articles_reference` يحدد المادة القانونية المرجعية.
+- `date_faits` يحدد تاريخ الوقائع.
+
+هذه المعلومات مُدخلة مسبقاً إلى النظام،
+وليست نتيجة بحث آلي مستقل.
+يجب أخذ هذا القيد بعين الاعتبار عند تقييم قدرات
+البحث والاستدلال لدى النظام.
+"""
+        else:
+            methodology_note = """
 ## Limite méthodologique
 
 Pour cette question, l'article de référence et la date des faits
@@ -564,33 +616,59 @@ Cette limite doit être prise en compte lors de l'évaluation
 des capacités de recherche et de raisonnement du système.
 """
 
-    report = f"""# Réponse RAG – {result["question_id"]}
+    if is_arabic:
+        report_title = f"إجابة المساعد القانوني – {question_id}"
+        question_label = "السؤال"
+        model_label = "النموذج"
+        generation_label = "تاريخ الإنشاء"
+        calls_label = "عدد استدعاءات النموذج"
+        cache_label = "استُخدمت الذاكرة المؤقتة"
+        reasoning_title = "بيانات الاستدلال"
+        discrepancies_title = "الاختلافات ذات الصلة بين النسختين العربية والفرنسية"
+        answer_title = "الإجابة"
+        conclusion_title = "الاستنتاج المستخلص من سلسلة الاستدلال"
+        cache_value = "نعم" if result["cache_hit"] else "لا"
+    else:
+        report_title = f"Réponse RAG – {question_id}"
+        question_label = "Question"
+        model_label = "Modèle"
+        generation_label = "Date de génération"
+        calls_label = "Appels LLM durant cette exécution"
+        cache_label = "Cache utilisé"
+        reasoning_title = "Données du raisonnement"
+        discrepancies_title = "Écarts AR/FR pertinents"
+        answer_title = "Réponse"
+        conclusion_title = "Conclusion issue de la chaîne de raisonnement"
+        cache_value = "Oui" if result["cache_hit"] else "Non"
 
-- **Question :** {result["question"]}
-- **Modèle :** {model}
-- **Date de génération :** {datetime.now().astimezone():%Y-%m-%d %H:%M %Z}
-- **Appels LLM durant cette exécution :** {result["llm_calls"]}
-- **Cache utilisé :** {"Oui" if result["cache_hit"] else "Non"}
+    report = f"""# {report_title}
+
+- **{question_label} :** {result["question"]}
+- **{model_label} :** {model}
+- **{generation_label} :** {datetime.now().astimezone():%Y-%m-%d %H:%M %Z}
+- **{calls_label} :** {result["llm_calls"]}
+- **{cache_label} :** {cache_value}
+
 {methodology_note}
 
-## Données du raisonnement
+## {reasoning_title}
 
 ```json
 {chain_json}
 ```
 
-## Écarts AR/FR pertinents
+## {discrepancies_title}
 
-{result["discrepancies"]}
+{discrepancies_text}
 
-## Réponse
+## {answer_title}
 
 {result["answer"]}
 """
 
     if "conclusion" in result["chain"]:
         report += (
-            "\n## Conclusion issue de la chaîne de raisonnement\n\n"
+            f"\n## {conclusion_title}\n\n"
             + str(result["chain"]["conclusion"])
             + "\n"
         )
