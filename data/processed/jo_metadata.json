@@ -232,5 +232,31 @@
     "taille_octets": 222341,
     "sha256": "2e4ad4a944997300c047840ba86c5c061a59feafd5f147b60d47d3b446081e3f",
     "date_collecte": "2026-11-24T20:27:06"
+  },
+  {
+    "id": "JO-2026-082",
+    "annee": 2026,
+    "numero": 82,
+    "date_publication": "2026-11-25",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026082.pdf",
+    "fichier": "data/raw/pdf/F2026082.pdf",
+    "taille_octets": 282421,
+    "sha256": "e77cb94ca09cb2c38ea6f09cc1934656740ea4bd8662b51780cea133ee9bdd62",
+    "date_collecte": "2026-12-09T20:38:17"
+  },
+  {
+    "id": "JO-2026-083",
+    "annee": 2026,
+    "numero": 83,
+    "date_publication": "2026-11-29",
+    "langue": "fr",
+    "source": "JORADP",
+    "url_source": "https://www.joradp.dz/FTP/jo-francais/2026/F2026083.pdf",
+    "fichier": "data/raw/pdf/F2026083.pdf",
+    "taille_octets": 290288,
+    "sha256": "29f61034dc8295331118e7b9245ce93710c4cc3e385bc65fcbc41d08d7bb142e",
+    "date_collecte": "2026-12-09T20:38:12"
   }
 ]
