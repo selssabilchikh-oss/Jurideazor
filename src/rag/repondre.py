@@ -1,4 +1,5 @@
-"""Generate a grounded, cited answer for Karim using the reasoning chain."""
+
+"""Generate grounded answers for the 10 Jurideazor evaluation questions."""
 
 import argparse
 import hashlib
@@ -9,210 +10,359 @@ from datetime import datetime
 from pathlib import Path
 
 from dotenv import load_dotenv
-from src.reasoning.chaines import chaine_karim
+
+from src.reasoning.chaines import chaine_karim, question_competence
+from src.reasoning.regles import version_en_vigueur, est_abroge
 
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache"
-DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
 ECARTS_FILE = ROOT / "docs" / "ecarts_ar_fr.md"
-PROMPT_VERSION = "karim-v5"
+QUESTIONS_FILE = ROOT / "eval" / "questions.json"
+DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
+
+PROMPT_VERSION = "jurideazor-evaluation-v1"
+DEFAULT_MODEL = "openai/gpt-oss-120b"
+
+QUESTION_IDS = (
+    "KARIM",
+    "CQ4", "CQ5", "CQ6", "CQ7", "CQ8", "CQ9",
+    "Q21", "Q25", "Q28",
+)
+
+COMPETENCE_QUESTIONS = {
+    "CQ4": "Quels décrets d'application appliquent un article de la loi 90-11 ?",
+    "CQ5": "Quels articles de la loi 90-11 traitent du préavis (délai-congé) ?",
+    "CQ6": "Quels articles de la loi 90-11 renvoient à l'article 73 ?",
+    "CQ7": "L'article 87 bis de la loi 90-11 est-il en vigueur ? Sinon, quel texte l'a abrogé ?",
+    "CQ8": "Existe-t-il une version arabe relue de l'article 22 de la loi 90-11 ?",
+    "CQ9": "Quels articles de la Constitution algérienne de 2020 parlent du droit de grève ?",
+}
+
+KARIM_QUESTION = (
+    "Cas Karim : CDD du 01/03/1995 à la rupture du 01/07/1998."
+)
+
+
+def load_evaluation_questions():
+    """Load the evaluation questions from eval/questions.json."""
+    with QUESTIONS_FILE.open(encoding="utf-8") as file:
+        questions = json.load(file)
+
+    if not isinstance(questions, list):
+        raise ValueError("eval/questions.json doit contenir une liste.")
+
+    return {
+        item["id"]: item
+        for item in questions
+        if isinstance(item, dict) and item.get("id")
+    }
 
 
 def collect_article_numbers(data):
-    """Collect article numbers referenced in the reasoning chain."""
+    """
+    Collect only article identifiers belonging to law 90-11.
+
+    Examples:
+      loi:90-11/art:12       -> 12
+      loi:90-11/art:87 bis   -> 87 bis
+      loi:90-11/art:73-5     -> 73-5
+
+    References such as ord:96-21/art:2 are ignored.
+    """
     numbers = set()
+
+    pattern = re.compile(
+        r"\bloi:90-11/art:(\d+(?:-\d+)?(?:\s+bis)?)\b",
+        flags=re.IGNORECASE,
+    )
 
     def walk(value):
         if isinstance(value, dict):
             for item in value.values():
                 walk(item)
-        elif isinstance(value, list):
+        elif isinstance(value, (list, tuple)):
             for item in value:
                 walk(item)
         elif isinstance(value, str):
-            for match in re.findall(
-                r"art(?:icle)?\s*[:.]?\s*(\d+)",
-                value,
-                flags=re.IGNORECASE,
-            ):
-                numbers.add(int(match))
+            for match in pattern.findall(value):
+                numbers.add(match.strip().lower())
 
     walk(data)
     return numbers
 
 
 def find_relevant_discrepancies(article_numbers):
-    """Return only discrepancy lines relevant to cited articles."""
+    """Read only table rows under '## Écarts constatés'."""
     if not ECARTS_FILE.exists():
         return "Fichier docs/ecarts_ar_fr.md absent."
 
-    content = ECARTS_FILE.read_text(encoding="utf-8")
+    lines = ECARTS_FILE.read_text(encoding="utf-8").splitlines()
+
+    normalized_numbers = {
+        str(number).strip().lower()
+        for number in article_numbers
+    }
+
+    in_section = False
+    in_table = False
     relevant_lines = []
 
-    for line in content.splitlines():
-        # Markdown table rows: | 18 | ...
-        table_match = re.match(r"^\s*\|\s*(\d+)\s*\|", line)
+    for line in lines:
+        heading = re.match(r"^\s*(#{1,6})\s+(.+?)\s*$", line)
 
-        # Text references: Art. 18, article 18, etc.
-        text_matches = re.findall(
-            r"art(?:icle)?\.?\s*(\d+)",
-            line,
+        if heading:
+            if in_section:
+                break
+
+            in_section = (
+                len(heading.group(1)) == 2
+                and heading.group(2).strip().casefold()
+                == "écarts constatés"
+            )
+            continue
+
+        if not in_section:
+            continue
+
+        if not line.strip().startswith("|"):
+            if in_table:
+                break
+            continue
+
+        in_table = True
+
+        cells = [
+            cell.strip()
+            for cell in line.strip().strip("|").split("|")
+        ]
+
+        if not cells:
+            continue
+
+        # Ignore Markdown separator rows.
+        if all(
+            re.fullmatch(r":?-{2,}:?", cell.replace(" ", ""))
+            for cell in cells
+        ):
+            continue
+
+        article_match = re.fullmatch(
+            r"(?:art\.?\s*)?(\d+(?:-\d+)?(?:\s+bis)?)",
+            cells[0],
             flags=re.IGNORECASE,
         )
 
-        line_numbers = set()
-        if table_match:
-            line_numbers.add(int(table_match.group(1)))
-        line_numbers.update(int(n) for n in text_matches)
+        if not article_match:
+            continue
 
-        if line_numbers.intersection(article_numbers):
+        article_number = article_match.group(1).strip().lower()
+
+        if article_number in normalized_numbers:
             relevant_lines.append(line)
 
     if not relevant_lines:
         return (
-            "Aucun écart AR/FR du fichier ecarts_ar_fr.md "
-            "ne concerne les articles cités dans cette analyse."
+            "Aucun écart AR/FR documenté dans le tableau "
+            "« Écarts constatés » ne concerne les articles cités."
         )
 
     return "\n".join(relevant_lines)
 
 
-def build_prompt(chain, discrepancy_context):
-    evidence = json.dumps(chain, ensure_ascii=False, indent=2)
+def build_chain(question_id):
+    """Build the reasoning chain for one supported evaluation question."""
+    if question_id not in QUESTION_IDS:
+        raise ValueError(
+            f"Question inconnue : {question_id}. "
+            f"Identifiants acceptés : {', '.join(QUESTION_IDS)}"
+        )
+
+    if question_id == "KARIM":
+        return chaine_karim()
+
+    if question_id.startswith("CQ"):
+        # CQ4 -> Q4, CQ5 -> Q5, etc.
+        return question_competence(question_id[1:])
+
+    evaluation_questions = load_evaluation_questions()
+
+    if question_id not in evaluation_questions:
+        raise ValueError(
+            f"La question {question_id} est absente de questions.json."
+        )
+
+    config = evaluation_questions[question_id]
+
+    references = config.get("articles_reference") or []
+
+    article_reference = next(
+        (
+            reference
+            for reference in references
+            if len(reference) >= 2
+            and reference[0].strip().casefold() == "loi 90-11"
+        ),
+        None,
+    )
+
+    if article_reference is None:
+        raise ValueError(
+            f"Aucune référence à la loi 90-11 pour {question_id}."
+        )
+
+    article_number = str(article_reference[1]).strip()
+    article_id = f"loi:90-11/art:{article_number}"
+    date_reference = config.get("date_faits")
+
+    if not date_reference:
+        raise ValueError(
+            f"Date des faits absente pour la question {question_id}."
+        )
+
+    # Retrieve both language editions when available.
+    versions = {
+        "fr": version_en_vigueur(
+            article_id,
+            date_reference,
+            langue="fr",
+        ),
+        "ar": version_en_vigueur(
+            article_id,
+            date_reference,
+            langue="ar",
+        ),
+    }
+
+    # Check the abrogation status at the same reference date.
+    abrogation = est_abroge(article_id, date_reference)
+
+    return {
+        "question_id": question_id,
+        "date_faits": date_reference,
+        "article": article_id,
+        "versions": versions,
+        "abrogation": abrogation,
+        "autres_textes": config.get("autres_textes"),
+    }
+
+
+def build_prompt(
+    chain,
+    discrepancy_context,
+    question_id,
+    question,
+    language="fr",
+):
+    """Build one common prompt for all evaluation questions."""
+    evidence = json.dumps(
+        chain,
+        ensure_ascii=False,
+        indent=2,
+    )
+
+    language_instruction = (
+        "Réponds en arabe clair et accessible."
+        if language == "ar"
+        else "Réponds en français clair et accessible."
+    )
 
     return f"""
-Tu es un assistant qui explique le droit du travail algérien.
-Tu dois répondre au cas Karim uniquement à partir des éléments du corpus
-fournis ci-dessous.
+Tu es un assistant juridique spécialisé dans le droit algérien.
 
-RÈGLES OBLIGATOIRES :
-- N'invente aucune règle, date, version, durée ou conséquence juridique.
-- Distingue les faits déclarés des faits juridiquement établis.
-- Cite chaque article avec son numéro, son texte source, son JO et sa
-  période de validité lorsqu'ils sont disponibles.
-- Si une date de validité est absente, dis explicitement qu'elle est absente.
-- Ne présente pas une version non relue comme une version vérifiée.
-- Pour l'article 14, explique que les métadonnées ne permettent pas
-  d'établir avec certitude sa période de validité.
-- Ne conclus pas automatiquement que le CDD est requalifié en CDI :
-  présente l'article 14 comme disposition candidate et expose la limite
-  des preuves disponibles.
-- Pour l'article 73-5, indique que la durée minimale du délai-congé dépend
-  des accords ou conventions collectives absents du corpus.
-  Ne donne aucun nombre de jours ou de mois.
-- Ne présume pas que la rupture est disciplinaire.
-- Le fait fourni indique seulement qu'aucun préavis n'a été déclaré.
-  Écris "aucun préavis n'a été déclaré" et n'ajoute pas le mot "écrit".
-- Présente l'article 73-5 comme une règle conditionnelle.
-  N'affirme pas que Karim bénéficie automatiquement du délai-congé
-  tant que les conditions d'application ne sont pas établies.
-- Présente les informations du dossier comme des faits rapportés ou déclarés,
-  et non comme des faits indépendamment prouvés.
-- Pour l'article 14, précise que la version arabe édition 1990 est relue
-  (relu=true), tandis que la version française édition 1997 n'est pas relue
-  (relu=false).
-- Ne prétends pas que les versions arabe et française de l'article 14
-  sont identiques ou équivalentes sans comparaison vérifiée.
-- Pour la version arabe de l'article 14, mentionne que la source indique
-  JO n° 17/1990, édition arabe (OCR), même si le champ JO est vide.
-- Pour l'article 12, explique que l'ordonnance 96-21 ajoute un cinquième cas :
-  les activités ou emplois à durée limitée ou temporaires par nature.
-  Ne présente pas le texte modifié comme strictement identique au texte initial.
-- Le contenu consolidé de l'article 12 après modification par l'ordonnance
-  96-21 est disponible dans la chaîne ; ne prétends pas que seul un résumé
-  ou une simple mention de ce contenu est fourni.
-- Distingue le contenu consolidé de l'article 12 du texte autonome
-  de l'ordonnance 96-21, qui n'est pas fourni séparément.
-- Pour l'article 73-5, distingue la condition relative à l'absence
-  de faute grave de la question de la durée minimale fixée par les
-  accords ou conventions collectives.
-- Ne déduis pas que les accords collectifs n'existent pas simplement
-  parce qu'ils sont absents du corpus ; indique seulement que leur
-  contenu n'est pas disponible pour déterminer la durée.
-- Les renouvellements sont déclarés comme "plusieurs, sans interruption" ;
-  leur nombre exact n'est pas connu.
-- Ne qualifie pas les versions de l'article 14 d'écart AR/FR officiel
-  sauf si cet écart est explicitement documenté dans le fichier fourni.
-- Ne présente pas les articles 73-2 à 73-4 comme automatiquement applicables
-  au cas Karim.
-- Ne calcule pas d'indemnité et ne promets pas un résultat judiciaire.
-- Si le corpus ne permet pas de répondre à une question précise, écris :
-  "Je ne trouve pas de règle suffisante dans le corpus pour conclure."
-- Si un écart AR/FR pertinent est fourni, signale-le explicitement
-  sans choisir arbitrairement une version.
-- Réponds en français clair et accessible.
+QUESTION ({question_id}) :
+{question}
 
-RÈGLES DE PRÉCISION V5 :
-
-- Article 73-5 :
-  Distingue la condition relative à l'absence de faute grave
-  de la fixation de la durée minimale par les accords ou conventions
-  collectives. Ne présente pas l'existence d'un accord collectif
-  comme une condition juridique supplémentaire.
-  Si leur contenu est absent du corpus, indique seulement que la durée
-  ne peut pas être déterminée à partir du corpus.
-
-- Article 14 :
-  Présente séparément les deux éditions.
-  La version arabe édition 1990 est relue (relu=true).
-  La version française édition 1997 n'est pas relue (relu=false).
-  Attribue le contenu juridique à la version concernée et précise
-  la limite de vérification de la version française.
-  Ne confirme aucune identité ou équivalence entre les deux textes.
-
-- Article 12 :
-  Le contenu consolidé de l'article 12 après la modification de 1996
-  est disponible dans la chaîne de raisonnement.
-  Distingue ce contenu consolidé du texte autonome de l'ordonnance 96-21,
-  qui n'est pas fourni séparément.
-  Ne dis jamais que le contenu consolidé est disponible uniquement
-  dans des versions de l'ordonnance.
-
-FORMAT OBLIGATOIRE :
-
-a) Réponse courte
-Donne une réponse synthétique, en séparant ce qui est établi de ce qui
-reste incertain.
-
-b) Explication simple
-Explique les faits, les règles candidates et leur application prudente
-au cas Karim.
-
-c) Articles cités et versions
-Pour chaque article cité, indique :
-- numéro de l'article ;
-- texte source et numéro du JO si disponibles ;
-- langue/édition ;
-- dates de validité si disponibles ;
-- contenu utile, résumé fidèlement ;
-- limites de vérification éventuelles.
-
-d) Niveau de confiance et limites
-Explique ce que le corpus permet d'affirmer et ce qu'il ne permet pas
-de trancher.
+DONNÉES STRUCTURÉES DU CORPUS :
+{evidence}
 
 CONTEXTE DES ÉCARTS AR/FR :
 {discrepancy_context}
 
-DONNÉES STRUCTURÉES DE LA CHAÎNE KARIM :
-{evidence}
+RÈGLES OBLIGATOIRES :
+- Utilise uniquement les preuves et données fournies.
+- N'invente aucun article, texte juridique, date, durée ou conséquence.
+- Distingue les faits établis, les faits déclarés et les hypothèses.
+- Cite les articles, textes sources, numéros de JO et dates disponibles.
+- Respecte la date des faits et la version applicable à cette date.
+- Ne présente jamais une version indisponible comme disponible.
+- Ne présente jamais une version non relue comme vérifiée.
+- Signale explicitement les preuves manquantes et les limites du corpus.
+- Une absence de relation dans le graphe ne prouve pas qu'un droit
+  ou un article n'existe pas.
+- Distingue la date de signature d'un texte et sa date d'effet
+  lorsque les données permettent cette distinction.
+- Si un écart AR/FR pertinent est fourni, signale-le sans choisir
+  arbitrairement une version.
+- N'extrapole pas au-delà des données disponibles.
+- Ne transforme pas une hypothèse en conclusion juridique certaine.
+- Ne calcule aucune indemnité et ne promets aucun résultat judiciaire.
+
+FORMAT OBLIGATOIRE :
+
+a) Réponse courte
+Réponds directement à la question en distinguant les éléments établis
+de ceux qui restent incertains.
+
+b) Explication simple
+Explique les preuves disponibles et leur application à la question.
+
+c) Articles cités et versions
+Pour chaque article cité, indique lorsque disponible :
+- numéro de l'article et texte source ;
+- numéro du JO ;
+- langue et édition ;
+- dates de validité ;
+- contenu utile ;
+- statut de relecture et limites de vérification.
+
+d) Niveau de confiance et limites
+Explique ce que le corpus permet d'affirmer et ce qu'il ne permet
+pas de trancher.
+
+{language_instruction}
 """.strip()
 
 
-def generate_answer(model, prompt, force=False):
-    """Use cache when possible; otherwise make exactly one LLM call."""
+def generate_answer(
+    model,
+    prompt,
+    force=False,
+    question_id="KARIM",
+):
+    """Use the question-specific cache or make one LLM call."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
     cache_key = hashlib.sha256(
-        f"{PROMPT_VERSION}\n{model}\n{prompt}".encode("utf-8")
+        (
+            f"{PROMPT_VERSION}\n"
+            f"{question_id}\n"
+            f"{model}\n"
+            f"{prompt}"
+        ).encode("utf-8")
     ).hexdigest()
 
-    cache_file = CACHE_DIR / f"karim_{cache_key}.json"
+    safe_question_id = re.sub(
+        r"[^a-zA-Z0-9_-]",
+        "_",
+        question_id.lower(),
+    )
+
+    cache_file = (
+        CACHE_DIR
+        / f"reponse_{safe_question_id}_{cache_key}.json"
+    )
 
     if cache_file.exists() and not force:
-        cached = json.loads(cache_file.read_text(encoding="utf-8"))
-        return cached["answer"], 0, True, cache_file
+        try:
+            cached = json.loads(
+                cache_file.read_text(encoding="utf-8")
+            )
+            if cached.get("answer"):
+                return cached["answer"], 0, True, cache_file
+        except (json.JSONDecodeError, OSError):
+            # Invalid cache: regenerate the answer.
+            pass
 
     load_dotenv(ROOT / ".env")
     api_key = os.getenv("GROQ_API_KEY")
@@ -238,7 +388,10 @@ def generate_answer(model, prompt, force=False):
                     "et tu n'inventes jamais de règle."
                 ),
             },
-            {"role": "user", "content": prompt},
+            {
+                "role": "user",
+                "content": prompt,
+            },
         ],
         temperature=0,
     )
@@ -248,7 +401,10 @@ def generate_answer(model, prompt, force=False):
     if not answer or not answer.strip():
         raise RuntimeError("Le modèle a retourné une réponse vide.")
 
+    answer = answer.strip()
+
     cache_data = {
+        "question_id": question_id,
         "model": model,
         "prompt_version": PROMPT_VERSION,
         "answer": answer,
@@ -261,86 +417,169 @@ def generate_answer(model, prompt, force=False):
         encoding="utf-8",
     )
 
-    return answer.strip(), 1, False, cache_file
+    return answer, 1, False, cache_file
 
 
-def write_report(output, model, chain, answer, calls, cache_hit):
+def repondre(
+    question_id,
+    model=DEFAULT_MODEL,
+    force=False,
+):
+    """Generate an answer for one of the 10 evaluation questions."""
+    question_id = question_id.strip().upper()
+
+    if question_id not in QUESTION_IDS:
+        raise ValueError(
+            f"Question inconnue : {question_id}. "
+            f"Identifiants acceptés : {', '.join(QUESTION_IDS)}"
+        )
+
+    if question_id == "KARIM":
+        question = KARIM_QUESTION
+        language = "fr"
+    elif question_id.startswith("CQ"):
+        question = COMPETENCE_QUESTIONS[question_id]
+        language = "fr"
+    else:
+        config = load_evaluation_questions()[question_id]
+        question = config["question"]
+        language = config["langue"]
+
+    chain = build_chain(question_id)
+
+    article_numbers = collect_article_numbers(chain)
+    discrepancies = find_relevant_discrepancies(article_numbers)
+
+    prompt = build_prompt(
+        chain=chain,
+        discrepancy_context=discrepancies,
+        question_id=question_id,
+        question=question,
+        language=language,
+    )
+
+    answer, calls, cache_hit, cache_file = generate_answer(
+        model=model,
+        prompt=prompt,
+        force=force,
+        question_id=question_id,
+    )
+
+    return {
+        "question_id": question_id,
+        "question": question,
+        "langue": language,
+        "chain": chain,
+        "answer": answer,
+        "llm_calls": calls,
+        "cache_hit": cache_hit,
+        "cache_file": str(cache_file),
+        "discrepancies": discrepancies,
+    }
+
+
+def write_report(output, result, model):
+    """Write a report for any supported evaluation question."""
     output.parent.mkdir(parents=True, exist_ok=True)
 
-    facts = json.dumps(
-        chain["faits_extraits"],
+    chain_json = json.dumps(
+        result["chain"],
         ensure_ascii=False,
         indent=2,
     )
 
-    report = f"""# Réponse RAG – Cas Karim
+    report = f"""# Réponse RAG – {result["question_id"]}
 
+- **Question :** {result["question"]}
 - **Modèle :** {model}
 - **Date de génération :** {datetime.now().astimezone():%Y-%m-%d %H:%M %Z}
-- **Source du raisonnement :** `chaine_karim()`
-- **Appels LLM durant cette exécution :** {calls}
-- **Cache utilisé :** {"Oui" if cache_hit else "Non"}
+- **Appels LLM durant cette exécution :** {result["llm_calls"]}
+- **Cache utilisé :** {"Oui" if result["cache_hit"] else "Non"}
 
-## Faits extraits
+## Données du raisonnement
 
 ```json
-{facts}
+{chain_json}
 ```
+
+## Écarts AR/FR pertinents
+
+{result["discrepancies"]}
 
 ## Réponse
 
-{answer}
-
-## Conclusion issue de la chaîne de raisonnement
-
-{chain["conclusion"]}
+{result["answer"]}
 """
 
+    if "conclusion" in result["chain"]:
+        report += (
+            "\n## Conclusion issue de la chaîne de raisonnement\n\n"
+            + str(result["chain"]["conclusion"])
+            + "\n"
+        )
+
     output.write_text(report, encoding="utf-8")
+
     print(f"Rapport enregistré : {output}")
-    print(f"Appels LLM durant cette exécution : {calls}")
-    print(f"Cache utilisé : {'Oui' if cache_hit else 'Non'}")
+    print(
+        "Appels LLM durant cette exécution : "
+        f"{result['llm_calls']}"
+    )
+    print(
+        "Cache utilisé : "
+        f"{'Oui' if result['cache_hit'] else 'Non'}"
+    )
 
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Générer une réponse RAG pour le cas Karim."
+        description="Générer une réponse RAG pour les questions d'évaluation."
     )
+
+    parser.add_argument(
+        "question_id",
+        nargs="?",
+        default="KARIM",
+        choices=QUESTION_IDS,
+        help="Identifiant : KARIM, CQ4-CQ9, Q21, Q25 ou Q28.",
+    )
+
     parser.add_argument(
         "--model",
-        default="openai/gpt-oss-120b",
+        default=DEFAULT_MODEL,
     )
+
     parser.add_argument(
         "--out",
-        default=str(DEFAULT_OUTPUT),
+        default=None,
+        help="Chemin du rapport de sortie.",
     )
+
     parser.add_argument(
         "--force",
         action="store_true",
         help="Ignorer le cache et appeler le modèle.",
     )
+
     args = parser.parse_args()
 
-    chain = chaine_karim()
-
-    article_numbers = collect_article_numbers(chain)
-    discrepancies = find_relevant_discrepancies(article_numbers)
-
-    prompt = build_prompt(chain, discrepancies)
-
-    answer, calls, cache_hit, _ = generate_answer(
-        args.model,
-        prompt,
+    result = repondre(
+        question_id=args.question_id,
+        model=args.model,
         force=args.force,
     )
 
+    if args.out:
+        output = Path(args.out)
+    elif args.question_id == "KARIM":
+        output = DEFAULT_OUTPUT
+    else:
+        output = ROOT / "docs" / f"reponse_{args.question_id.lower()}.md"
+
     write_report(
-        Path(args.out),
+        output,
+        result,
         args.model,
-        chain,
-        answer,
-        calls,
-        cache_hit,
     )
 
 
