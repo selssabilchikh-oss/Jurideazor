@@ -373,6 +373,194 @@ async function lecteur(a) {
     </div>`;
 }
 
+/* ---------------------------------------------------------------- comparaison AR / FR */
+const nombres = (t) => (String(t).match(/\d+/g) || []).map((n) => String(Number(n)));
+const surligneNombres = (t, diff) => String(t).split(/(\d+)/).map((x, i) => i % 2 ? `<mark class="${diff.has(String(Number(x))) ? 'num diff' : 'num'}">${x}</mark>` : esc(x)).join('');
+
+async function viewEcarts() {
+  markActive('ecarts'); setCrumb('Comparaison AR / FR');
+  const d = await api('/api/ecarts');
+  const choisi = params().get('article');
+  const total = 158;
+  const maxLot = Math.max(...d.lots.map((l) => Number(l['Articles vérifiés']) || 0), 1);
+
+  const carte = (e) => {
+    const na = nombres(e.ar), nf = nombres(e.fr);
+    const seulAr = [...new Set(na.filter((n) => !nf.includes(n)))], seulFr = [...new Set(nf.filter((n) => !na.includes(n)))];
+    const diff = new Set([...seulAr, ...seulFr]);
+    return `<article class="ecart ${e.article === choisi ? 'focus' : ''}" id="e-${esc(e.numero)}">
+      <header class="ecart-head">
+        <div><span class="ecart-num">Art. ${esc(e.numero)}</span><span class="ecart-objet">${esc(e.objet)}</span></div>
+        <div class="ecart-delta">
+          <span title="Nombres propres à l'édition arabe">AR : <b>${seulAr.join(' · ') || '—'}</b></span>
+          <span class="neq">≠</span>
+          <span title="Nombres propres à l'édition française">FR : <b>${seulFr.join(' · ') || '—'}</b></span>
+        </div>
+      </header>
+      <div class="bilingue ecart-body">
+        <div class="langue-col"><div class="label">Français · JO p. ${esc(e.page_fr)}</div>
+          <p class="source-text">« ${surligneNombres(e.fr, diff)} »</p></div>
+        <div class="langue-col" dir="rtl"><div class="label">العربية · ص. ${esc(e.page_ar)}</div>
+          <p class="source-text" style="font-family:Amiri,serif;font-size:18px">« ${surligneNombres(e.ar, diff)} »</p></div>
+      </div>
+      <div class="ecart-lecture"><span class="label">Lecture</span><p>${esc(e.lecture)}</p></div>
+      <footer class="steps"><a class="link-btn" href="#/code?${new URLSearchParams({ texte: 'loi:90-11', article: e.article })}">Ouvrir l’article dans le Code</a></footer>
+    </article>`;
+  };
+
+  $('#view').innerHTML = `
+  <div class="eyebrow">Loi 90-11 · ${esc(d.jo)}</div>
+  <h1 class="hero-title" style="font-size:32px">Deux éditions, un même Journal officiel</h1>
+  <p class="hero-sub" style="margin-bottom:18px">Là où l’arabe et le français ne donnent pas le même nombre, le système cite les deux et le signale, sans choisir en silence.</p>
+  <section class="kpis">
+    <div class="kpi"><b>${d.verifies}</b><span>articles vérifiés sur ${total}<br>(ceux qui contiennent des nombres)</span></div>
+    <div class="kpi bad"><b>${d.ecarts.length}</b><span>écarts constatés<br>relus sur l’image des deux PDF</span></div>
+    <div class="kpi"><b>${d.lots.length}</b><span>lots, un par membre<br>de l’équipe</span></div>
+    <div class="kpi-links"><a class="link-btn" href="${esc(d.pdf_fr)}" target="_blank" rel="noopener">PDF français</a><a class="link-btn" href="${esc(d.pdf_ar)}" target="_blank" rel="noopener">PDF arabe</a></div>
+  </section>
+  <div class="ecarts-layout">
+    <div class="ecarts-list">
+      <nav class="ecart-nav">${d.ecarts.map((e) => `<a href="#/ecarts?article=${encodeURIComponent(e.article)}" class="c-art ${e.article === choisi ? 'on' : ''}">Art. ${esc(e.numero)}</a>`).join('')}</nav>
+      ${d.ecarts.map(carte).join('')}
+    </div>
+    <aside class="ecarts-side">
+      <section class="card"><div class="eyebrow">Avancement par lot</div>
+        ${d.lots.map((l) => `<div class="lot">
+          <div class="lot-top"><span>Lot ${esc(l.Lot)} · art. ${esc(l.Articles)}</span><span class="meta">${esc(l['Relu par'])}</span></div>
+          <div class="lot-bar"><i style="width:${(Number(l['Articles vérifiés']) || 0) / maxLot * 100}%"></i></div>
+          <div class="meta">${esc(l['Articles vérifiés'])} vérifiés · écarts : ${esc(l['Écarts'])}</div></div>`).join('')}
+      </section>
+      <section class="card"><div class="eyebrow">Méthode</div>
+        <p class="hint" style="margin:6px 0 0">Un script repère les articles qui contiennent des nombres (délais, durées, seuils, dates), puis chaque article est relu à l’œil sur les deux PDF. On parle d’<strong>écart constaté</strong> : on ne juge pas quelle édition est fautive, sauf quand le texte le montre.</p>
+      </section>
+      ${d.limites.length ? `<section class="card"><div class="eyebrow">Limites</div><ul class="hint" style="margin:6px 0 0;padding-inline-start:18px">${d.limites.map((l) => `<li>${esc(l.replace(/\*\*/g, ''))}</li>`).join('')}</ul></section>` : ''}
+    </aside>
+  </div>`;
+  if (choisi) document.getElementById(`e-${choisi.split('/art:')[1]}`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+
+/* ---------------------------------------------------------------- graphe juridique */
+const COUL_CLASSE = { Texte: '#0B1222', Article: '#E2B44C', Notion: '#2E7D5B', Version: '#9AA3B2' };
+const COUL_REL = { modifie: '#B8860B', ajoute: '#2E7D5B', abroge: '#B03A2E', applique: '#3A5F8F', renvoie_a: '#6B6F78', concerne: '#2E7D5B', contient: '#C9CFDB', a_version: '#C9CFDB' };
+const etiquette = (x) => x.classe === 'Article' ? `${x.id.split('/art:')[0].replace(/^loi:/, '').replace(/^ord:/, 'Ord. ').replace(/^const:/, 'Const. ')} · ${x.numero}`
+  : x.classe === 'Notion' ? (x.libelle_fr || x.id.replace('notion:', ''))
+  : x.classe === 'Version' ? `${x.langue || ''} ${x.edition || ''}` : joli(x.id);
+let grapheStats = null;
+
+function disposer(noeuds, relations, centre, L, H) {
+  const pos = new Map(noeuds.map((x, i) => {
+    const a = (i / noeuds.length) * Math.PI * 2;
+    return [x.id, x.id === centre ? { x: L / 2, y: H / 2 } : { x: L / 2 + Math.cos(a) * 200, y: H / 2 + Math.sin(a) * 160 }];
+  }));
+  const liens = relations.filter((r) => pos.has(r.source) && pos.has(r.cible));
+  for (let it = 0; it < 320; it++) {
+    const f = new Map(noeuds.map((x) => [x.id, { x: 0, y: 0 }]));
+    for (let i = 0; i < noeuds.length; i++) for (let j = i + 1; j < noeuds.length; j++) {
+      const a = pos.get(noeuds[i].id), b = pos.get(noeuds[j].id);
+      let dx = a.x - b.x, dy = a.y - b.y; const d2 = Math.max(dx * dx + dy * dy, 25), k = 5200 / d2, d = Math.sqrt(d2);
+      dx /= d; dy /= d;
+      f.get(noeuds[i].id).x += dx * k; f.get(noeuds[i].id).y += dy * k; f.get(noeuds[j].id).x -= dx * k; f.get(noeuds[j].id).y -= dy * k;
+    }
+    for (const r of liens) {
+      const a = pos.get(r.source), b = pos.get(r.cible), dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, k = (d - 130) * 0.04;
+      f.get(r.source).x += dx / d * k; f.get(r.source).y += dy / d * k; f.get(r.cible).x -= dx / d * k; f.get(r.cible).y -= dy / d * k;
+    }
+    const t = 1 - it / 320;
+    for (const x of noeuds) {
+      if (x.id === centre) continue;
+      const p = pos.get(x.id), v = f.get(x.id);
+      v.x += (L / 2 - p.x) * 0.004; v.y += (H / 2 - p.y) * 0.006;
+      p.x = Math.min(L - 40, Math.max(40, p.x + Math.max(-12, Math.min(12, v.x)) * t));
+      p.y = Math.min(H - 30, Math.max(30, p.y + Math.max(-12, Math.min(12, v.y)) * t));
+    }
+  }
+  // Remplir le cadre : on étire la disposition sur toute la surface disponible.
+  const xs = [...pos.values()].map((q) => q.x), ys = [...pos.values()].map((q) => q.y);
+  const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const sx = Math.min(3, (L - 160) / Math.max(x1 - x0, 1)), sy = Math.min(3, (H - 120) / Math.max(y1 - y0, 1));
+  for (const q of pos.values()) { q.x = L / 2 + (q.x - (x0 + x1) / 2) * sx; q.y = H / 2 + (q.y - (y0 + y1) / 2) * sy; }
+  return pos;
+}
+
+async function viewGraphe() {
+  markActive('graphe'); setCrumb('Graphe juridique');
+  grapheStats ??= await api('/api/graphe/stats');
+  const p = params();
+  const centre = p.get('id') || (grapheStats.articles.includes('loi:90-11/art:12') ? 'loi:90-11/art:12' : grapheStats.articles[0]);
+  const prof = Number(p.get('p') || 1), avecV = p.get('v') === '1';
+  const go = (ch) => { const n = new URLSearchParams({ id: centre, p: prof, v: avecV ? 1 : 0, ...ch }); location.hash = `#/graphe?${n}`; };
+  const g = await api(`/api/graphe/voisinage/${encodeURIComponent(centre)}?profondeur=${prof}&versions=${avecV}`);
+  const L = 900, H = 600, pos = disposer(g.noeuds, g.relations, centre, L, H);
+  const parId = new Map(g.noeuds.map((x) => [x.id, x]));
+  const c = parId.get(centre);
+
+  const forme = (x) => {
+    const { x: X, y: Y } = pos.get(x.id), col = COUL_CLASSE[x.classe] || '#888', on = x.id === centre;
+    const ab = x.statut === 'abrogé' ? ' stroke-dasharray="3 2"' : '', st = on ? 'stroke="#0B1222" stroke-width="3"' : 'stroke="#FFFDF8" stroke-width="2"';
+    const shape = x.classe === 'Texte' ? `<rect x="${X - 16}" y="${Y - 11}" width="32" height="22" rx="4" fill="${col}" ${st}${ab}/>`
+      : x.classe === 'Notion' ? `<path d="M${X} ${Y - 13}L${X + 13} ${Y}L${X} ${Y + 13}L${X - 13} ${Y}Z" fill="${col}" ${st}/>`
+      : `<circle cx="${X}" cy="${Y}" r="${x.classe === 'Version' ? 7 : on ? 15 : 11}" fill="${x.statut === 'abrogé' ? '#E9C3BD' : col}" ${st}${ab}/>`;
+    return `<g class="g-noeud" data-id="${esc(x.id)}" tabindex="0"><title>${esc(x.id)}${x.statut ? ' — ' + esc(x.statut) : ''}</title>${shape}
+      <text x="${X}" y="${Y + (x.classe === 'Version' ? 18 : 27)}" text-anchor="middle" class="g-lbl ${on ? 'on' : ''}">${esc(etiquette(x))}</text></g>`;
+  };
+  const arete = (r) => {
+    const a = pos.get(r.source), b = pos.get(r.cible), col = COUL_REL[r.relation] || '#999';
+    const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ex = b.x - dx / d * 16, ey = b.y - dy / d * 16;
+    const lbl = g.relations.length <= 45 && !['a_version', 'contient'].includes(r.relation)
+      ? `<text x="${(a.x + b.x) / 2}" y="${(a.y + b.y) / 2 - 4}" text-anchor="middle" class="g-rel" fill="${col}">${esc(r.relation)}</text>` : '';
+    return `<line x1="${a.x}" y1="${a.y}" x2="${ex}" y2="${ey}" stroke="${col}" stroke-width="${r.relation === 'abroge' ? 2.4 : 1.6}" ${r.relation === 'renvoie_a' ? 'stroke-dasharray="5 4"' : ''} marker-end="url(#fl-${esc(r.relation)})"><title>${esc(joli(r.source))} —${esc(r.relation)}→ ${esc(joli(r.cible))}${r.date ? ' · ' + frDate(r.date) : ''}</title></line>${lbl}`;
+  };
+  const relsCentre = g.relations.filter((r) => r.source === centre || r.cible === centre);
+
+  $('#view').innerHTML = `
+  <div class="eyebrow">Graphe de connaissances · ontologie 1.2</div>
+  <h1 class="hero-title" style="font-size:30px">Comment les textes se répondent</h1>
+  <p class="hero-sub" style="margin-bottom:16px">Chaque flèche est une relation du graphe : un texte qui modifie, ajoute, abroge ou applique un article.</p>
+  <div class="kpis compact">${Object.entries(grapheStats.classes).map(([k, v]) => `<div class="kpi"><b>${v}</b><span>${esc(k)}</span></div>`).join('')}
+    <div class="kpi"><b>${Object.values(grapheStats.relations).reduce((a, b) => a + b, 0)}</b><span>relations</span></div></div>
+  <div class="toolbar">
+    <input id="g-q" list="g-list" class="c-search" style="max-width:320px" placeholder="Aller à un article (ex. loi:90-11/art:73-4)" value="${esc(centre)}">
+    <datalist id="g-list">${grapheStats.articles.map((a) => `<option value="${esc(a)}">`).join('')}</datalist>
+    <span class="label">Profondeur</span>${[1, 2].map((k) => `<button class="c-f ${k === prof ? 'on' : ''}" data-p="${k}" type="button">${k}</button>`).join('')}
+    <label class="hint" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="g-v" ${avecV ? 'checked' : ''}> montrer les versions</label>
+  </div>
+  <div class="graphe-layout">
+    <section class="graphe-canvas card">
+      <svg viewBox="0 0 ${L} ${H}" role="img" aria-label="Voisinage de ${esc(centre)} dans le graphe">
+        <defs>${Object.entries(COUL_REL).map(([k, col]) => `<marker id="fl-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker>`).join('')}</defs>
+        ${g.relations.map(arete).join('')}${g.noeuds.map(forme).join('')}
+      </svg>
+      <div class="g-legende">
+        ${Object.entries(COUL_CLASSE).map(([k, col]) => `<span><i style="background:${col}"></i>${k}</span>`).join('')}
+        <span class="sep"></span>${['modifie', 'ajoute', 'abroge', 'applique', 'renvoie_a'].map((k) => `<span><i class="trait" style="background:${COUL_REL[k]}"></i>${k}</span>`).join('')}
+      </div>
+      ${g.tronque ? '<p class="hint">Affichage limité à 90 nœuds.</p>' : ''}
+    </section>
+    <aside class="card graphe-side">
+      <div class="eyebrow">${esc(c?.classe || '')}</div>
+      <h2 style="font:700 20px var(--display);margin:4px 0 6px">${esc(c ? (c.classe === 'Article' ? joli(c.id) : etiquette(c)) : centre)}</h2>
+      ${c?.chapitre ? `<p class="hint" style="margin:0 0 8px">${esc(c.chapitre)}</p>` : ''}
+      <div class="steps">${c?.statut ? `<span class="badge ${c.statut === 'abrogé' ? 'bad' : 'ok'}">${esc(c.statut)}</span>` : ''}${c?.divergence_ar_fr ? '<span class="badge warn">≠ écart AR/FR</span>' : ''}</div>
+      <div class="label" style="margin-top:14px">Relations (${relsCentre.length})</div>
+      <ul class="rels">${relsCentre.map((r) => { const autre = r.source === centre ? r.cible : r.source; return `<li class="rel rel-${esc(r.relation)}">
+        <span class="rel-k">${r.source === centre ? esc(r.relation) + ' →' : '← ' + esc(r.relation)}</span>
+        <a href="#/graphe?${new URLSearchParams({ id: autre, p: prof, v: avecV ? 1 : 0 })}">${esc(parId.get(autre)?.classe === 'Version' ? etiquette(parId.get(autre)) : joli(autre))}</a>
+        ${r.date ? `<span class="meta"> · ${frDate(r.date)}</span>` : ''}</li>`; }).join('') || '<li class="hint">Aucune relation.</li>'}</ul>
+      ${c?.classe === 'Article' ? `<div class="steps" style="margin-top:12px"><a class="link-btn" href="#/code?${new URLSearchParams({ texte: centre.split('/art:')[0], article: centre })}">Lire l’article</a></div>` : ''}
+      <p class="meta" style="margin-top:14px">Cliquez sur un nœud pour le placer au centre.</p>
+    </aside>
+  </div>`;
+
+  document.querySelectorAll('.g-noeud').forEach((el) => {
+    const ouvrir = () => go({ id: el.dataset.id });
+    el.addEventListener('click', ouvrir);
+    el.addEventListener('keydown', (e) => e.key === 'Enter' && ouvrir());
+  });
+  $('#g-q').addEventListener('change', (e) => grapheStats.articles.includes(e.target.value.trim()) && go({ id: e.target.value.trim() }));
+  document.querySelectorAll('[data-p]').forEach((b) => b.addEventListener('click', () => go({ p: b.dataset.p })));
+  $('#g-v').addEventListener('change', (e) => go({ v: e.target.checked ? 1 : 0 }));
+}
+
 /* ---------------------------------------------------------------- routeur */
 async function route() {
   const path = location.hash.replace(/^#\/?/, '').split('?')[0];
@@ -380,11 +568,13 @@ async function route() {
     if (path === 'reponse') await viewReponse();
     else if (path === 'versions') await viewVersions();
     else if (path === 'code') await viewCode();
+    else if (path === 'ecarts') await viewEcarts();
+    else if (path === 'graphe') await viewGraphe();
     else viewAccueil();
   } catch (e) {
     $('#view').innerHTML = `<div class="error">${esc(e.message)}</div>`;
   }
-  if (path !== 'code') window.scrollTo(0, 0);
+  if (path !== 'code' && !(path === 'ecarts' && params().get('article'))) window.scrollTo(0, 0);
 }
 
 async function init() {

@@ -185,6 +185,99 @@ def liens(article_id: str):
     return sorted(out, key=lambda x: (x["date"] or "", x["relation"]))
 
 
+# ------------------------------------------------------------------ écarts AR / FR
+ECARTS = ROOT / "docs" / "ecarts_ar_fr.md"
+
+
+def tableau_md(texte, entete):
+    """Lit le tableau Markdown qui commence par la ligne d'en-tête donnée."""
+    lignes = texte.splitlines()
+    debut = next((i for i, l in enumerate(lignes) if l.strip().startswith(entete)), None)
+    if debut is None:
+        return []
+    cles = [c.strip() for c in lignes[debut].strip().strip("|").split("|")]
+    out = []
+    for l in lignes[debut + 2:]:
+        if not l.strip().startswith("|"):
+            break
+        cellules = [c.strip() for c in l.strip().strip("|").split("|")]
+        out.append(dict(zip(cles, cellules)))
+    return out
+
+
+@app.get("/api/ecarts")
+def ecarts():
+    """Écarts AR/FR lus dans docs/ecarts_ar_fr.md (une seule source de vérité, pas de copie)."""
+    if not ECARTS.exists():
+        raise HTTPException(404, "docs/ecarts_ar_fr.md introuvable.")
+    texte = ECARTS.read_text(encoding="utf-8-sig")
+    lots = tableau_md(texte, "| Lot")
+    liste = []
+    for e in tableau_md(texte, "| Art."):
+        num = e.get("Art.", "")
+        liste.append({
+            "article": f"loi:90-11/art:{num}", "numero": num, "objet": e.get("Objet"),
+            "page_ar": e.get("Arabe (p.)"), "page_fr": e.get("Français (p.)"),
+            "ar": e.get("Arabe", "").strip("« »"), "fr": e.get("Français", "").strip("« »"),
+            "lecture": e.get("Lecture"),
+        })
+    m = re.search(r"\*\*Bilan : (.+?)\*\*", texte)
+    limites = re.findall(r"^- (.+)$", texte.split("## Limites")[-1], re.M) if "## Limites" in texte else []
+    return {"jo": "JO n° 17 du 25/04/1990", "pdf_ar": lien_jo("JO n° 17 du 25/04/1990", "ar"),
+            "pdf_fr": lien_jo("JO n° 17 du 25/04/1990", "fr"), "bilan": m.group(1) if m else None,
+            "lots": lots, "ecarts": liste, "limites": limites,
+            "verifies": sum(int(l.get("Articles vérifiés") or 0) for l in lots)}
+
+
+# ------------------------------------------------------------------ graphe
+@app.get("/api/graphe/stats")
+def graphe_stats():
+    n = noeuds()
+    classes, relations = {}, {}
+    for x in n.values():
+        classes[x.get("classe")] = classes.get(x.get("classe"), 0) + 1
+    for r in lire_json(GRAPHE)["relations"]:
+        relations[r.get("relation")] = relations.get(r.get("relation"), 0) + 1
+    articles = sorted((x["id"] for x in n.values() if x.get("classe") == "Article"),
+                      key=lambda i: (i.split("/art:")[0], cle_numero(i.split("/art:")[-1])))
+    return {"classes": classes, "relations": relations, "articles": articles}
+
+
+@app.get("/api/graphe/voisinage/{noeud_id:path}")
+def voisinage(noeud_id: str, profondeur: int = 1, versions: bool = False, limite: int = 90):
+    """Sous-graphe autour d'un nœud (sans les nœuds Version, sauf versions=true)."""
+    n = noeuds()
+    if noeud_id not in n:
+        raise HTTPException(404, f"Nœud introuvable : {noeud_id}")
+    rels = [r for r in lire_json(GRAPHE)["relations"]
+            if versions or r.get("relation") != "a_version"]
+    garde, frontiere = {noeud_id}, {noeud_id}
+    for _ in range(max(1, min(profondeur, 3))):
+        suivante = set()
+        for r in rels:
+            for a, b in ((r["source"], r["cible"]), (r["cible"], r["source"])):
+                # « contient » relie un texte à tous ses articles : on ne le suit
+                # qu'à partir du nœud central, sinon tout le texte entre au niveau 2.
+                if r.get("relation") == "contient" and a != noeud_id:
+                    continue
+                if a in frontiere and b not in garde and b in n:
+                    suivante.add(b)
+        for x in sorted(suivante):
+            if len(garde) >= limite:
+                break
+            garde.add(x)
+        frontiere = suivante
+    champs = ("classe", "numero", "statut", "titre", "chapitre", "libelle_fr", "libelle_ar",
+              "langue", "edition", "type", "date", "jo", "rang", "divergence_ar_fr")
+    return {
+        "centre": noeud_id,
+        "noeuds": [{"id": i, **{k: n[i][k] for k in champs if k in n[i]}} for i in sorted(garde)],
+        "relations": [{k: r.get(k) for k in ("source", "relation", "cible", "date", "jo")}
+                      for r in rels if r["source"] in garde and r["cible"] in garde],
+        "tronque": len(garde) >= limite,
+    }
+
+
 # ------------------------------------------------------------------ réponse
 class Question(BaseModel):
     question: str | None = None

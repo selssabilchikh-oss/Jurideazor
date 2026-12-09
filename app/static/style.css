@@ -130,6 +130,50 @@ button { font: inherit; cursor: pointer; }
 .rel-abroge { border-color: var(--bad); } .rel-modifie, .rel-ajoute { border-color: var(--gold); }
 .rel-k { font-weight: 600; }
 mark { background: var(--gold-soft); color: inherit; padding: 0 2px; border-radius: 3px; }
+/* Comparaison AR / FR */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: stretch; margin-bottom: 22px; }
+.kpi { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 12px; background: var(--navy); color: #C9CFDB; font-size: 12px; }
+.kpi b { font: 700 30px var(--display); color: var(--gold); }
+.kpis.compact .kpi { padding: 8px 14px; } .kpis.compact .kpi b { font-size: 24px; }
+.kpi.bad b { color: #F2A08F; }
+.kpi-links { display: flex; flex-direction: column; gap: 6px; justify-content: center; }
+.ecarts-layout { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; }
+.ecarts-list { flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px; }
+.ecarts-side { flex: 1 1 280px; display: flex; flex-direction: column; gap: 12px; position: sticky; top: 80px; }
+.ecart-nav { display: flex; gap: 6px; flex-wrap: wrap; }
+.ecart { background: var(--paper); border: 1px solid var(--line-2); border-radius: 12px; overflow: hidden; scroll-margin-top: 80px; }
+.ecart.focus { box-shadow: 0 0 0 2px var(--gold); }
+.ecart-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 18px; background: var(--navy); color: #F3EAD3; }
+.ecart-num { font: 700 18px var(--display); color: var(--gold); margin-inline-end: 10px; }
+.ecart-objet { font: 16px var(--serif); }
+.ecart-delta { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.ecart-delta b { color: #F3D58E; }
+.neq { color: #F2A08F; font-weight: 700; }
+.ecart-body { padding: 14px 18px 0; }
+.ecart-lecture { margin: 12px 18px 0; padding: 10px 14px; border-inline-start: 3px solid var(--gold); background: #FBF8F1; border-radius: 0 8px 8px 0; }
+.ecart-lecture p { margin: 4px 0 0; font: 15px/1.6 var(--serif); }
+.ecart > footer { padding: 12px 18px 16px; }
+mark.num { background: #E6EDF6; color: #1F3A5C; }
+mark.num.diff { background: var(--bad-bg); color: var(--bad); font-weight: 700; }
+.lot { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.lot-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; }
+.lot-bar { height: 6px; border-radius: 3px; background: var(--ivory); margin: 6px 0 4px; overflow: hidden; }
+.lot-bar i { display: block; height: 100%; background: var(--gold); }
+/* Graphe */
+.graphe-layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
+.graphe-canvas { flex: 999 1 560px; min-width: 0; padding: 8px; }
+.graphe-canvas svg { width: 100%; height: auto; display: block; background: radial-gradient(circle at 50% 50%, #FFFDF8, #F7F3EA); border-radius: 8px; }
+.graphe-side { flex: 1 1 280px; position: sticky; top: 80px; max-height: calc(100vh - 100px); overflow-y: auto; }
+.g-noeud { cursor: pointer; } .g-noeud:hover circle, .g-noeud:hover rect, .g-noeud:hover path { stroke: var(--gold-text); stroke-width: 3; }
+.g-noeud:focus { outline: none; } .g-noeud:focus-visible circle { stroke: var(--navy); stroke-width: 3; }
+.g-lbl { font: 600 11px Inter, sans-serif; fill: var(--ink); paint-order: stroke; stroke: #FFFDF8; stroke-width: 3px; }
+.g-lbl.on { font-size: 13px; }
+.g-rel { font: 10px Inter, sans-serif; paint-order: stroke; stroke: #FFFDF8; stroke-width: 3px; }
+.g-legende { display: flex; flex-wrap: wrap; gap: 12px; padding: 8px 6px 2px; font-size: 12px; color: var(--muted); }
+.g-legende span { display: inline-flex; align-items: center; gap: 5px; }
+.g-legende i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.g-legende i.trait { width: 16px; height: 3px; border-radius: 2px; }
+.g-legende .sep { width: 1px; background: var(--line); }
 @media (max-width: 860px) {
   .shell { flex-direction: column; }
   .sidebar { width: auto; flex: none; height: auto; position: static; }
@@ -138,4 +182,6 @@ mark { background: var(--gold-soft); color: inherit; padding: 0 2px; border-radi
   .code-layout { flex-direction: column; }
   .code-index { position: static; height: auto; flex-basis: auto; border-right: 0; border-bottom: 1px solid var(--line); }
   .bilingue { grid-template-columns: 1fr; }
+  .ecarts-side { position: static; }
+  .graphe-side { position: static; max-height: none; }
 }
