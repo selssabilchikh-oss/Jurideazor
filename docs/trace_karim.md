@@ -123,9 +123,9 @@ Statut : **limites_documentees**
 
 ## Écarts arabe / français pris en compte
 
-Articles cités dans la chaîne : 2, 12, 14, 73.
+Articles cités dans la chaîne : 12, 14, 73-2, 73-3, 73-4, 73-5, 73-6.
 
-| 2 | 27 à 53 | Rihab | 10 | 0 |
+Aucun écart AR/FR documenté dans le tableau « Écarts constatés » ne concerne les articles cités.
 
 ## Appel au LLM
 
