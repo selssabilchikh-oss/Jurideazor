@@ -22,7 +22,6 @@ groq
 python-dotenv
 
 # Interface
-streamlit
 
 # Graphe juridique
 networkx
