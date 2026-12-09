@@ -122,6 +122,16 @@ Enfin, le texte consolidé ne suffit pas, à lui seul, à établir la version hi
 - Analyse trop limitée des articles 73-2 à 73-4 dans la réponse produite.
 - Le RAG reste dépendant de la qualité, de la couverture et de la datation du corpus.
 
+#### Limite supplémentaire — Couverture historique des articles 14 et 73
+
+Une vérification de `data/processed/versions.json` montre qu'aucune entrée historique structurée n'est disponible pour les articles 14, 73, 73-2, 73-3, 73-4 et 73-5.
+
+Ces articles sont néanmoins présents dans le texte de base `data/processed/loi_90_11.txt`. Le système RAG peut donc retrouver leur contenu, mais le corpus ne fournit pas, via `versions.json`, les métadonnées nécessaires pour établir précisément leurs périodes de validité et vérifier leurs éventuelles modifications.
+
+Cette limite est particulièrement importante pour le cas Karim, qui concerne les années 1995–1998. Il convient donc de distinguer la disponibilité du texte d'un article de la vérification historique de sa version applicable.
+
+**Amélioration proposée :** compléter les métadonnées historiques de ces articles après vérification des textes officiels modificatifs, sans présumer qu'ils ont été modifiés.
+
 ## 7. Conclusion
 
 Sur le cas Karim, le RAG apporte une amélioration qualitative par rapport au LLM seul : il oriente la réponse vers le droit algérien, mobilise des articles présents dans le corpus, tient compte de l'évolution de l'article 12 et signale certaines informations manquantes.
