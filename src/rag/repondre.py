@@ -14,14 +14,14 @@ from dotenv import load_dotenv
 from src.reasoning.chaines import chaine_karim, question_competence
 from src.reasoning.regles import version_en_vigueur, est_abroge
 
-
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache"
 ECARTS_FILE = ROOT / "docs" / "ecarts_ar_fr.md"
 QUESTIONS_FILE = ROOT / "eval" / "questions.json"
+MISSION_FILE = ROOT / "docs" / "mission.md"
 DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
 
-PROMPT_VERSION = "jurideazor-evaluation-v1"
+PROMPT_VERSION = "jurideazor-evaluation-v2"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 QUESTION_IDS = (
@@ -38,11 +38,31 @@ COMPETENCE_QUESTIONS = {
     "CQ8": "Existe-t-il une version arabe relue de l'article 22 de la loi 90-11 ?",
     "CQ9": "Quels articles de la Constitution algérienne de 2020 parlent du droit de grève ?",
 }
+def load_karim_question():
+    """Load the complete Karim case from docs/mission.md."""
+    if not MISSION_FILE.exists():
+        raise FileNotFoundError(
+            f"Fichier introuvable : {MISSION_FILE}"
+        )
 
-KARIM_QUESTION = (
-    "Cas Karim : CDD du 01/03/1995 à la rupture du 01/07/1998."
-)
+    content = MISSION_FILE.read_text(encoding="utf-8")
 
+    match = re.search(
+        r"(?ms)^###\s+Énoncé\s*\n(.*?)(?=^#{1,6}\s|\Z)",
+        content,
+    )
+
+    if not match:
+        raise ValueError(
+            "Section 'Énoncé' introuvable dans docs/mission.md."
+        )
+
+    question = match.group(1).strip()
+
+    if not question:
+        raise ValueError("La section 'Énoncé' de Karim est vide.")
+
+    return question
 
 def load_evaluation_questions():
     """Load the evaluation questions from eval/questions.json."""
@@ -247,6 +267,7 @@ def build_chain(question_id):
     }
 
 
+
 def build_prompt(
     chain,
     discrepancy_context,
@@ -261,11 +282,71 @@ def build_prompt(
         indent=2,
     )
 
-    language_instruction = (
-        "Réponds en arabe clair et accessible."
-        if language == "ar"
-        else "Réponds en français clair et accessible."
-    )
+    if language == "ar":
+        language_instruction = """
+يجب أن تكون الإجابة كاملة باللغة العربية فقط.
+استعمل المصطلحات القانونية العربية، ولا تستعمل الفرنسية
+أو الإنجليزية في العناوين أو الشرح.
+
+التنسيق الإجباري:
+
+أ) الإجابة المختصرة
+أجب مباشرة عن السؤال مع التمييز بين العناصر المؤكدة
+والعناصر غير المؤكدة.
+
+ب) الشرح والتعليل
+اشرح الأدلة المتوفرة وكيفية تطبيقها على السؤال.
+
+ج) المواد القانونية والنسخ
+لكل مادة قانونية مستشهد بها، اذكر عند توفر المعلومات:
+- رقم المادة ومصدر النص القانوني.
+- رقم الجريدة الرسمية.
+- اللغة والنسخة.
+- تواريخ بداية ونهاية الصلاحية.
+- المحتوى القانوني المفيد.
+- حالة المراجعة وحدود التحقق.
+
+د) مستوى الثقة والحدود
+اشرح ما تسمح البيانات بإثباته وما لا تسمح بحسمه.
+"""
+        review_instruction = """
+إذا لم تتضمن البيانات حالة مراجعة صريحة للنسخة القانونية،
+اكتب: «غير محدد».
+ممنوع استنتاج أن النسخة تمت مراجعتها أو تأكيد مراجعتها
+دون وجود دليل صريح في البيانات.
+"""
+    else:
+        language_instruction = """
+Réponds entièrement en français clair et accessible.
+
+FORMAT OBLIGATOIRE :
+
+a) Réponse courte
+Réponds directement à la question en distinguant les éléments
+établis de ceux qui restent incertains.
+
+b) Explication et raisonnement
+Explique les preuves disponibles et leur application à la question.
+
+c) Articles cités et versions
+Pour chaque article cité, indique lorsque disponible :
+- numéro de l'article et texte source ;
+- numéro du JO ;
+- langue et édition ;
+- dates de validité ;
+- contenu utile ;
+- statut de relecture et limites de vérification.
+
+d) Niveau de confiance et limites
+Explique ce que le corpus permet d'affirmer et ce qu'il ne permet
+pas de trancher.
+"""
+        review_instruction = """
+Si le statut de relecture n'est pas explicitement présent
+dans les données, écris exactement « non indiqué ».
+N'affirme jamais qu'une relecture est confirmée ou effectuée
+sans preuve explicite dans les données.
+"""
 
     return f"""
 Tu es un assistant juridique spécialisé dans le droit algérien.
@@ -287,6 +368,7 @@ RÈGLES OBLIGATOIRES :
 - Respecte la date des faits et la version applicable à cette date.
 - Ne présente jamais une version indisponible comme disponible.
 - Ne présente jamais une version non relue comme vérifiée.
+- {review_instruction}
 - Signale explicitement les preuves manquantes et les limites du corpus.
 - Une absence de relation dans le graphe ne prouve pas qu'un droit
   ou un article n'existe pas.
@@ -297,28 +379,6 @@ RÈGLES OBLIGATOIRES :
 - N'extrapole pas au-delà des données disponibles.
 - Ne transforme pas une hypothèse en conclusion juridique certaine.
 - Ne calcule aucune indemnité et ne promets aucun résultat judiciaire.
-
-FORMAT OBLIGATOIRE :
-
-a) Réponse courte
-Réponds directement à la question en distinguant les éléments établis
-de ceux qui restent incertains.
-
-b) Explication simple
-Explique les preuves disponibles et leur application à la question.
-
-c) Articles cités et versions
-Pour chaque article cité, indique lorsque disponible :
-- numéro de l'article et texte source ;
-- numéro du JO ;
-- langue et édition ;
-- dates de validité ;
-- contenu utile ;
-- statut de relecture et limites de vérification.
-
-d) Niveau de confiance et limites
-Explique ce que le corpus permet d'affirmer et ce qu'il ne permet
-pas de trancher.
 
 {language_instruction}
 """.strip()
@@ -433,9 +493,8 @@ def repondre(
             f"Question inconnue : {question_id}. "
             f"Identifiants acceptés : {', '.join(QUESTION_IDS)}"
         )
-
     if question_id == "KARIM":
-        question = KARIM_QUESTION
+        question = load_karim_question()
         language = "fr"
     elif question_id.startswith("CQ"):
         question = COMPETENCE_QUESTIONS[question_id]
@@ -487,6 +546,23 @@ def write_report(output, result, model):
         ensure_ascii=False,
         indent=2,
     )
+    methodology_note = ""
+
+    if result["question_id"] in {"Q21", "Q25", "Q28"}:
+        methodology_note = """
+## Limite méthodologique
+
+Pour cette question, l'article de référence et la date des faits
+proviennent des annotations de `eval/questions.json` :
+- `articles_reference` fournit l'article de référence.
+- `date_faits` fournit la date des faits.
+
+Ces informations sont fournies au système comme données d'entrée.
+Elles ne sont pas déterminées par une recherche automatique.
+
+Cette limite doit être prise en compte lors de l'évaluation
+des capacités de recherche et de raisonnement du système.
+"""
 
     report = f"""# Réponse RAG – {result["question_id"]}
 
@@ -495,6 +571,7 @@ def write_report(output, result, model):
 - **Date de génération :** {datetime.now().astimezone():%Y-%m-%d %H:%M %Z}
 - **Appels LLM durant cette exécution :** {result["llm_calls"]}
 - **Cache utilisé :** {"Oui" if result["cache_hit"] else "Non"}
+{methodology_note}
 
 ## Données du raisonnement
 
