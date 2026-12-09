@@ -267,7 +267,6 @@ def build_chain(question_id):
     }
 
 
-
 def build_prompt(
     chain,
     discrepancy_context,
@@ -373,21 +372,6 @@ N'affirme jamais qu'une relecture est confirmée ou effectuée
 sans preuve explicite dans les données.
 """
 
-    if question_id == "Q25":
-        language_instruction += """
-تعليمات خاصة بهذا السؤال:
-- تاريخ الوقائع هو 01/06/1996.
-- المرجع القانوني هو المادة 22 من القانون 90-11.
-- النسخة المطبقة هي نسخة 1990.
-- المدة القانونية للعمل في ظروف العمل العادية هي 44 ساعة أسبوعياً.
-- توزع الساعات على خمسة أيام كاملة على الأقل.
-- لا تذكر 40 ساعة باعتبارها المدة المطبقة سنة 1996.
-- لا تخلط بين انتهاء صلاحية المادة 22 في 12/03/1997
-  وبين الوضع القانوني في تاريخ الوقائع.
-- لا تصف التغيير التشريعي اللاحق بأنه إلغاء محتمل.
-- لا تذكر تفاصيل النص اللاحق إلا إذا كانت مثبتة في الأدلة.
-"""
-
     return f"""
 Tu es un assistant juridique spécialisé dans le droit algérien.
 
@@ -422,7 +406,6 @@ RÈGLES OBLIGATOIRES :
 
 {language_instruction}
 """.strip()
-
 
 def generate_answer(
     model,
