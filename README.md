@@ -250,13 +250,28 @@ python -m unittest tests.test_repondre -v
 
 ## 13. Interface
 
-The application interface is currently under development. Its launch instructions will be added when the interface entry point is integrated into the repository.
+Start the web interface (FastAPI + HTML/JS, no build step):
+
+```powershell
+uvicorn app.api:app --reload
+```
+
+Then open http://127.0.0.1:8000. Six pages:
+
+- **Assistant juridique**: evaluation questions (Karim, CQ4–CQ9, Q21, Q25, Q28) with the reasoning trace and the cited articles in their dated version.
+- **Versions historiques**: timeline of the dated versions and the version in force at a given date.
+- **Code du travail**: browse the law by title and chapter, French and Arabic side by side, with the graph relations of each article.
+- **Comparaison AR / FR**: the 5 documented discrepancies, read from `docs/ecarts_ar_fr.md`.
+- **Graphe juridique**: interactive neighbourhood of any node of `data/graph/graphe.json`.
+- **Qualité du système**: search results (`eval/resultats/`) and the reasoning evaluation (`eval/resultats/correction_raisonnement.json`, filled after grading).
+
+The interface only reads project files and cached answers. A free question is not supported yet: only the evaluation questions can be asked.
 
 ## 14. Project structure
 
 ```text
 Jurideazor/
-├── app/              # User interface (under development)
+├── app/              # Web interface (api.py + static/)
 ├── data/
 │   ├── raw/          # Downloaded PDFs and extracted text
 │   ├── processed/    # Legal articles, versions and metadata
