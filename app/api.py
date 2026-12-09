@@ -1,0 +1,204 @@
+"""API de la plateforme Jurideazor (FastAPI).
+
+Lancer depuis la racine du dépôt :
+    uvicorn app.api:app --reload
+puis ouvrir http://localhost:8000
+
+L'API n'invente rien : elle appelle les modules du projet
+(src/rag/repondre.py, src/reasoning/regles.py) et lit le graphe et versions.json.
+"""
+import json
+import re
+import sys
+from datetime import date as Date
+from pathlib import Path
+
+from fastapi import FastAPI, HTTPException
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from src.reasoning.regles import est_abroge, version_en_vigueur  # noqa: E402
+from src.rag import repondre as moteur  # noqa: E402
+
+STATIC = Path(__file__).resolve().parent / "static"
+GRAPHE = ROOT / "data" / "graph" / "graphe.json"
+VERSIONS = ROOT / "data" / "processed" / "versions.json"
+
+app = FastAPI(title="Jurideazor")
+
+
+# ------------------------------------------------------------------ données
+_cache = {}
+
+
+def lire_json(path):
+    if path not in _cache:
+        _cache[path] = json.loads(path.read_text(encoding="utf-8-sig"))
+    return _cache[path]
+
+
+def noeuds():
+    return {n["id"]: n for n in lire_json(GRAPHE)["noeuds"]}
+
+
+def versions_datees():
+    return lire_json(VERSIONS)
+
+
+def lien_jo(jo, langue="fr"):
+    """« JO n° 17 du 25/04/1990 » -> lien du PDF sur joradp.dz."""
+    m = re.search(r"n°\s*(\d+).*?(\d{4})", jo or "")
+    if not m:
+        return None
+    numero, annee = int(m.group(1)), m.group(2)
+    dossier, lettre = ("jo-arabe", "A") if langue == "ar" else ("jo-francais", "F")
+    return f"https://www.joradp.dz/FTP/{dossier}/{annee}/{lettre}{annee}{numero:03d}.pdf"
+
+
+# ------------------------------------------------------------------ santé
+@app.get("/api/sante")
+def sante():
+    n = noeuds()
+    classes = {}
+    for x in n.values():
+        classes[x.get("classe")] = classes.get(x.get("classe"), 0) + 1
+    return {
+        "noeuds": len(n),
+        "relations": len(lire_json(GRAPHE)["relations"]),
+        "classes": classes,
+        "versions_datees": len(versions_datees()),
+        "moteur_general": hasattr(moteur, "repondre_question"),
+        "questions_evaluation": list(moteur.QUESTION_IDS),
+    }
+
+
+# ------------------------------------------------------------------ article
+@app.get("/api/article/{article_id:path}")
+def article(article_id: str, date: str | None = None, langue: str = "fr"):
+    n = noeuds()
+    if article_id not in n:
+        raise HTTPException(404, f"Article introuvable : {article_id}")
+    d = date or Date.today().isoformat()
+    noeud = n[article_id]
+    v = version_en_vigueur(article_id, d, langue=langue)
+    ab = est_abroge(article_id, d)
+
+    if v.get("statut") != "version_disponible":
+        # Pas de version datée : on montre l'édition du graphe, sans dates.
+        editions = [n[r["cible"]] for r in lire_json(GRAPHE)["relations"]
+                    if r.get("relation") == "a_version" and r.get("source") == article_id
+                    and n.get(r["cible"], {}).get("langue") == langue
+                    and n.get(r["cible"], {}).get("origine") != "versions.json"]
+        ed = max(editions, key=lambda e: str(e.get("edition", "")), default={})
+        v = {"statut": "edition_sans_dates", "contenu": ed.get("contenu"),
+             "edition": ed.get("edition"), "relu": ed.get("relu"), "source": ed.get("source")}
+
+    return {
+        "article": article_id,
+        "numero": noeud.get("numero"),
+        "texte": article_id.split("/art:")[0],
+        "statut_graphe": noeud.get("statut"),
+        "divergence_ar_fr": noeud.get("divergence_ar_fr"),
+        "date": d,
+        "langue": langue,
+        "version": v,
+        "abrogation": ab,
+        "lien_jo": lien_jo(v.get("jo"), langue),
+    }
+
+
+@app.get("/api/versions-suivies")
+def versions_suivies():
+    articles = sorted({v["article"] for v in versions_datees()},
+                      key=lambda a: [int(x) if x.isdigit() else x for x in re.split(r"(\d+)", a)])
+    return articles
+
+
+@app.get("/api/versions/{article_id:path}")
+def versions(article_id: str, langue: str = "fr"):
+    vs = [v for v in versions_datees() if v.get("article") == article_id and v.get("langue") == langue]
+    if not vs:
+        raise HTTPException(404, f"Aucune version datée pour {article_id}")
+    return sorted(vs, key=lambda v: v["date_debut"])
+
+
+# ------------------------------------------------------------------ réponse
+class Question(BaseModel):
+    question: str | None = None
+    question_id: str | None = None
+    date: str | None = None
+    langue: str = "fr"
+
+
+def date_citation(chain, question_id):
+    if question_id == "KARIM":
+        return chain.get("faits_extraits", {}).get("date_debut")
+    return chain.get("date_faits")
+
+
+STATUTS_OK = {"preuve_trouvee", "version_disponible", "limites_documentees"}
+
+
+def trace(chain):
+    """Étapes lisibles, chacune avec ok=True (preuve trouvée) ou False (manque, limite)."""
+    if "etapes" in chain:  # Karim
+        return [{"texte": e["objectif"], "ok": e["statut"] in STATUTS_OK, "detail": e["statut"]}
+                for e in chain["etapes"]]
+    if "chemin" in chain:  # question de compétence
+        out = [{"texte": f"Chemin : {chain['chemin']}", "ok": True, "detail": ""},
+               {"texte": f"{chain.get('nombre_preuves', 0)} preuve(s) dans le graphe",
+                "ok": chain.get("statut") == "preuve_trouvee", "detail": chain.get("statut", "")}]
+        if chain.get("limite"):
+            out.append({"texte": "Limite signalée", "ok": False, "detail": chain["limite"]})
+        return out
+    if "versions" in chain:  # question datée
+        out = [{"texte": f"Date des faits : {chain.get('date_faits')}", "ok": True, "detail": ""},
+               {"texte": f"Article : {chain.get('article')}", "ok": True, "detail": ""}]
+        for lg, v in chain["versions"].items():
+            ok = v.get("statut") == "version_disponible"
+            out.append({"texte": f"Version {lg} : {v.get('date_debut', '?')} → {v.get('date_fin') or 'en vigueur'}" if ok
+                        else f"Version {lg} : indisponible", "ok": ok, "detail": v.get("statut", "")})
+        ab = chain.get("abrogation", {})
+        out.append({"texte": "Abrogé à cette date" if ab.get("abroge") else "Pas abrogé à cette date",
+                    "ok": not ab.get("abroge"), "detail": f"effet : {ab.get('date_abrogation', '—')}"})
+        return out
+    return []
+
+
+@app.post("/api/repondre")
+def repondre(q: Question):
+    qid = (q.question_id or "").strip().upper()
+    if qid:
+        if qid not in moteur.QUESTION_IDS:
+            raise HTTPException(400, f"Identifiant inconnu : {qid}")
+        r = moteur.repondre(qid)
+        d = date_citation(r["chain"], qid)
+        citations = [{"article": f"loi:90-11/art:{num}", "date": d}
+                     for num in sorted(moteur.collect_article_numbers(r["chain"]))]
+        return {
+            "mode": "evaluation", "question_id": qid, "question": r["question"],
+            "langue": r["langue"], "reponse": r["answer"], "citations": citations,
+            "trace": trace(r["chain"]), "ecarts": r["discrepancies"],
+            "appels_llm": r["llm_calls"], "cache": r["cache_hit"],
+        }
+
+    if not q.question or not q.question.strip():
+        raise HTTPException(400, "Question vide.")
+    if not hasattr(moteur, "repondre_question"):
+        raise HTTPException(501, "Le moteur général (question libre) n'est pas encore branché. "
+                                 "Essayez un des exemples.")
+    r = moteur.repondre_question(q.question, date=q.date, langue=q.langue)
+    return {"mode": "general", **r}
+
+
+# ------------------------------------------------------------------ pages
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
+
+
+@app.get("/")
+def index():
+    return FileResponse(STATIC / "index.html")
