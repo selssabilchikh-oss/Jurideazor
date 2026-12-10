@@ -199,73 +199,91 @@ Brique visée : **Raisonnement (difficulté 7)** — règles explicites + raison
 - Ajouter l'indicateur `divergence_ar_fr` au graphe (art. 18, 99, 101, 150, 157).
 - Étendre `versions.json` aux autres articles modifiés (ord. 96-21, ord. 97-03, loi 91-29…).
 
-## Semaines 5 et 6 — du 05/12/2026 au 12/12/2026
+## Semaine 5 — du 05/12 au 11/12/2026
 
-Brique visée : **Généralisation du RAG, évaluation et finalisation du projet** — réponses aux questions de compétence, amélioration des données juridiques, intégration de l'interface et préparation de l'installation.
-
-*Bilan rédigé à partir des travaux et vérifications disponibles jusqu'au 10/12/2026. Les éventuelles activités des 11 et 12 décembre restent à compléter.*
+Brique visée : **Évaluation du raisonnement, question libre et interface** — mesurer ce que donnent les chaînes et les réponses (système contre LLM seul), répondre à une question quelconque avec vérification des citations, et rendre le système utilisable dans une interface web.
 
 ### Organisation
-- Poursuite du travail en branches dédiées et par Pull Requests, avec intégration progressive des développements dans `main`.
-- Travail réparti entre les six membres : interface et intégration, RAG générique, suivi des versions, raisonnement et évaluation, graphe juridique, documentation et installation.
-- Vérification des fonctionnalités et des tests après les intégrations afin de limiter les régressions.
+- Prise en compte des remarques de l'enseignant sur la semaine 4 : justesse du graphe mesurée sur 20 relations, `versions.md` complété, évaluation du raisonnement en k sur n comparée au LLM seul.
+- Réponse de l'enseignant à notre question : la convention des dates (entrée en vigueur à la publication au JO, sauf disposition contraire) est validée et écrite dans `docs/versions.md` ; l'évaluation porte d'abord sur Karim et les questions datées, puis sera étendue aux 32 questions.
+- Nouvelle échéance annoncée par l'enseignant : le code doit être terminé pour le week-end du 12–13/12, le rapport final suit. Les tâches restantes ont été réparties pour avancer en parallèle.
+- Chaque PR est testée fusionnée avec `main` sur une branche temporaire avant d'être acceptée ; une PR basée sur un `main` ancien est mise à jour avant la revue.
 
 ### Travail réalisé
 
 | Membre | Tâche | État |
 |---|---|---|
-| Selssabil | Développement de l'interface web FastAPI : assistant, consultation des versions historiques, page du Code du travail, graphe juridique interactif et page de qualité | ✅ Commits de la période |
-| Selssabil | Corrections de l'interface à la suite de la revue d'Ikram et intégration des améliorations | ✅ |
-| Selssabil | Relance de l'évaluation de la recherche sur 32 questions avec BM25 et BGE-M3 ; mise à jour de `docs/recherche_resultats.md` | ✅ |
-| Selssabil | Mise à jour de la grille d'évaluation du raisonnement pour CQ4 à CQ9 et de la trace du cas Karim | ✅ |
-| Ikram | Généralisation de `src/rag/repondre.py` à plusieurs questions d'évaluation, avec une interface commune `repondre(question_id)` | ✅ |
-| Ikram | Tests du RAG générique sur les questions prises en charge, amélioration des prompts multilingues et correction de la fuite de réponse dans le prompt de Q25 | ✅ |
-| Ikram | Prise en compte des dates effectives d'abrogation dans le raisonnement et audit de cohérence du graphe | ✅ |
-| Nada | Ajout des versions françaises et arabes de l'article 13 dans `data/processed/versions.json` | ✅ |
-| Nada | Mise à jour de `docs/versions.md` : convention des dates et liens vers les sources officielles ; vérification des entrées de versions | ✅ |
-| Hadil | Évaluation du raisonnement et des refus hors corpus (`eval/eval_raisonnement.py`), rapports de résultats et évaluation des questions C01 à C10 | ✅ |
-| Hadil | Correction des identifiants des questions et comparaison avec le LLM seul | ✅ |
-| Rihab | Ajout des divergences arabe/français au graphe juridique | ✅ |
-| Rihab | Correction de l'export GraphML, amélioration du constructeur du graphe, tests et documentation associés | ✅ |
-| Oum Keltoum | Finalisation du README en français : présentation du projet, prérequis, installation, configuration, commandes d'utilisation, tests, interface et limites | ✅ Commit `1944b70` |
-| Oum Keltoum | Vérification des instructions d'installation et des dépendances dans `requirements.txt` | ✅ |
-| Oum Keltoum | Vérification des tests automatisés, du script de validation de l'ontologie et du démarrage de l'interface FastAPI dans un environnement Python séparé | ✅ |
+| Selssabil | Grille d'évaluation du raisonnement : 10 questions, éléments obligatoires, erreurs graves, double correction, LLM seul sur 9 questions (`docs/grille_evaluation.md`) | ✅ PR #114 |
+| Selssabil | Trace de la réponse Karim, régénérée après #122 (`docs/trace_karim.md`) | ✅ PR #115, #123 |
+| Selssabil | Évaluation de la recherche relancée sur les 32 questions | ✅ PR #126 |
+| Selssabil | Interface web FastAPI + HTML/JS, 6 pages (`app/api.py`, `app/static/`) | ⏳ PR #124 (testée par Ikram) |
+| Selssabil | Revue et tests de toutes les PR | ✅ |
+| Ikram | `est_abroge` utilise la date d'entrée en vigueur de l'abrogation | ✅ PR #110 |
+| Ikram | Audit de justesse du graphe sur 20 relations | ✅ PR #111 |
+| Ikram | Comparaison LLM seul / système sur Karim, limites historiques des art. 14 et 73 | ✅ PR #112, #113 |
+| Ikram | `repondre(question_id)` généralisé aux 10 questions, un seul prompt, cache par question | ✅ PR #120 |
+| Ikram | Énoncé complet de Karim, réponses entièrement en arabe, relecture « non indiqué », prompt v2 | ✅ PR #122 |
+| Ikram | Règles générales du prompt v3 et suppression d'une fuite de la réponse attendue pour Q25 | ✅ PR #127 |
+| Ikram | Test complet des 6 pages de l'interface (bug trouvé sur CQ4/CQ5, corrigé) | ✅ review #124 |
+| Nada | `versions.json` complété avec l'article 13 | ✅ PR #109 |
+| Nada | Question libre `repondre_question` (recherche → version à la date → retrait des abrogés → ancienneté en code → hiérarchie des textes → écarts AR/FR → LLM en JSON avec cache) et vérificateur des citations (`src/rag/verifier.py`) + 5 tests | ✅ PR #130 |
+| Rihab | Écarts AR/FR dans le graphe (`divergence_ar_fr`), ontologie 1.2, correction de l'export GraphML | ✅ PR #117 |
+| Rihab | Évaluation du refus hors corpus sur C01–C10 (BM25 et sémantique) | ⏳ PR #118 |
+| Hadil | Script d'évaluation système contre LLM seul sur les 10 questions (`eval/eval_raisonnement.py`) ; chaînes : art. 14 et 73-x marqués « candidats non vérifiés temporellement » | ⏳ PR #129 |
+| Oum Keltoum | README complet, `docs/appels_llm.md`, collecte rejouée sur les JO n° 82 et 83/2026 sans doublon | ✅ PR #125 |
+| Oum Keltoum | README entièrement en français, instructions d'installation et de lancement de l'interface | ✅ PR #128 |
+| Oum Keltoum | Vérification de l'installation dans un environnement Python séparé : tests, `src/graph/test_ontologie.py` (« Tout est correct »), démarrage de l'interface (réponses HTTP 200) | ✅ |
 
 ### Résultats
 
-- **RAG générique** : l'interface `repondre(question_id) -> texte` permet d'appeler une réponse à partir d'un identifiant de question, sans conserver uniquement le traitement spécifique du cas Karim. Les questions de compétence prises en charge comprennent CQ4 à CQ9, en plus des questions d'évaluation intégrées. Les tests couvrent notamment les dix questions prévues par le module générique ; cela ne signifie pas que les 32 questions du jeu de recherche sont toutes traitées par le RAG.
-- **Évaluation de la recherche** : le jeu `eval/questions.json` contient 32 questions. La recherche BM25 et la recherche sémantique BGE-M3 ont été réévaluées et les résultats documentés dans `docs/recherche_resultats.md`. Cette évaluation mesure la récupération des articles pertinents ; elle ne doit pas être confondue avec l'évaluation de la qualité des réponses générées par le LLM.
-- **Évaluation du raisonnement** : les grilles et rapports ont été complétés pour les questions de compétence et les refus hors corpus. La comparaison avec le LLM seul permet de distinguer les réponses produites avec les éléments juridiques du projet des réponses générées sans cette chaîne de preuves.
-- **Suivi des versions** : les versions de l'article 13 ont été ajoutées en français et en arabe. Le suivi des versions documenté dans `docs/versions.md` comporte désormais 16 entrées vérifiées sur 16, selon le bilan de vérification de cette documentation.
-- **Graphe juridique** : les divergences entre les éditions arabe et française ont été ajoutées au modèle du graphe. L'export GraphML et les tests associés ont également été corrigés.
-- **README et installation** : le README a été finalisé en français. Il documente les prérequis, la création de l'environnement virtuel, l'installation des dépendances, la configuration, les commandes de test et le lancement de l'interface.
-- **Tests automatisés** : dans l'environnement Python de vérification, `python -m unittest discover -s tests -v` exécute 38 tests avec le résultat `OK`. La commande `python -m pytest tests -q` donne également 38 tests réussis et 14 sous-tests réussis.
-- **Validation de l'ontologie** : l'exécution directe de `python src/graph/test_ontologie.py` se termine par `Tout est correct`.
-- **Interface web** : l'application FastAPI démarre avec Uvicorn. Les requêtes testées vers `/`, les fichiers statiques et plusieurs endpoints de l'API ont répondu avec les statuts HTTP 200 ou 304 attendus.
-- **Environnement de vérification** : les dépendances FastAPI, Uvicorn, pytest et Streamlit ont été retrouvées dans l'environnement Python séparé utilisé pour les vérifications.
+- **Recherche sur les 32 questions** (28 dans le corpus, 4 hors corpus) :
+
+| Méthode | Hit@5 | MRR | Recall@5 | Hors corpus refusées | Refus à tort |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 82 % | 0,66 | 77 % | 100 % | 14 % |
+| Sémantique (bge-m3) | 96 % | 0,85 | 89 % | 50 % | 0 % |
+
+Les résultats de la recherche sémantique restent stables par rapport au jeu de 20 questions (Hit@5 94 %, MRR 0,86).
+
+- **Questions d'évaluation** : `repondre(question_id)` traite les 10 questions de la grille avec un seul prompt (v3), au format a/b/c/d, 1 appel LLM par question au premier passage puis 0 grâce au cache ; réponses entièrement en arabe pour les questions arabes.
+- **Question libre** : testée sur « Un contrat de travail peut-il être conclu à l'oral ? » (art. 8, 9 et 10), sur « Quel est le jour de repos hebdomadaire légal ? » (vendredi, art. 33), sur une question hors corpus (« préavis en France » : refus « je ne trouve pas de règle dans le corpus », 0 appel LLM) et sur une question en arabe (période d'essai : 6 mois selon l'édition arabe de l'art. 18, écart avec la traduction française signalé).
+- **Exemples, même modèle et même question, avant la correction à la grille** :
+  - Q25 (durée du travail en 1996) : le système retrouve l'art. 22 dans sa version du 25/04/1990 au 12/03/1997, soit 44 heures ; le LLM seul répond 40 heures (valeur postérieure à l'ord. 97-03).
+  - Q21 (cas de CDD en mars 1995) : le système donne les 4 cas de l'art. 12 dans sa version de 1990 ; le LLM seul cite une « ordonnance n° 90-08 » et liste 7 cas, dont l'intérim et l'apprentissage.
+  - Q28 (art. 87 bis en juin 2016) : le système cite la loi de finances 2015, art. 90, avec effet au 01/01/2015 ; le LLM seul invente une « loi n° 15-06 du 30 juin 2015 ».
+- **Graphe** : 640 nœuds, 851 relations ; ontologie 1.2 ; justesse vérifiée sur 20 relations.
+- **Interface web** (6 pages) : assistant (questions d'évaluation et question libre, réponse a/b/c/d, trace, articles cités dans leur version datée, texte historique distingué du texte applicable), versions historiques (frise et différences), code du travail (texte FR et AR côte à côte, recherche, filtres, relations du graphe), comparaison AR/FR (5 écarts), graphe interactif, qualité du système (résultats lus depuis `eval/resultats/`).
+- **Tests** : 43 tests passent.
 
 ### Constats
-- La généralisation du RAG nécessite de distinguer les identifiants des questions d'évaluation des identifiants des questions de compétence de l'ontologie. Une convention commune évite les erreurs d'appel entre les modules.
-- Les questions de compétence du graphe et les questions du jeu de recherche ne mesurent pas la même chose : les premières vérifient le raisonnement sur les relations juridiques, tandis que les secondes évaluent notamment la capacité à retrouver les articles pertinents.
-- Les dates d'entrée en vigueur doivent être distinguées des dates de signature et de publication pour éviter de présenter une version ou une abrogation à une date incorrecte.
-- La documentation d'installation doit correspondre aux dépendances réellement utilisées et aux commandes effectivement vérifiées.
-- Le lancement réussi de l'interface et les réponses HTTP obtenues valident le démarrage et les endpoints testés, mais ne constituent pas à eux seuls une validation exhaustive de toutes les fonctionnalités de l'interface.
+
+- La date du texte n'est pas la date d'effet : l'abrogation de l'art. 87 bis est datée du 30/12/2014 mais prend effet le 01/01/2015. `est_abroge` et l'interface utilisent maintenant la date d'effet.
+- Sans document, le LLM seul invente des textes (lois, décrets, articles de la Constitution) avec des numéros et des dates précis, sans exprimer d'incertitude.
+- La recherche sémantique retrouve mieux les articles, mais BM25 refuse mieux les questions hors corpus : aucune des deux méthodes ne suffit seule pour le refus.
+- Une règle ajoutée dans le prompt pour une seule question (Q25) contenait la réponse attendue : repérée en revue et retirée, car elle aurait faussé l'évaluation. Seules des règles générales sont gardées.
+- Pour les articles sans version datée (art. 14, 73-2 à 73-6), la chaîne les présente maintenant comme candidats non vérifiés temporellement au lieu de preuves.
 
 ### Difficultés
-- La généralisation du RAG a nécessité de corriger les identifiants utilisés pour appeler les différentes questions et de maintenir une interface commune entre les modules.
-- Une fuite de réponse dans le prompt de Q25 a dû être corrigée afin que le modèle ne reçoive pas directement la réponse attendue.
-- Les vérifications de tests ont nécessité de distinguer les vrais modules de tests pytest du script autonome de validation de l'ontologie (`src/graph/test_ontologie.py`), qui doit être lancé directement.
-- Les vérifications de l'installation ont été réalisées dans un environnement Python séparé afin de contrôler la disponibilité des dépendances sans se limiter à l'environnement de développement habituel.
+
+- Une PR contenait le fichier `.env` avec une clé API : la clé a été révoquée, la PR fermée (#116) et refaite proprement (#118). Règle rappelée : ne jamais utiliser « Add files via upload » sur GitHub.
+- Plusieurs branches parties d'un `main` ancien : fonctions introuvables, trace régénérée avec un ancien cache. Solution : fusionner `origin/main` dans sa branche avant la PR.
+- Encodage sous Windows (cp1252) lors de l'affichage des réponses en arabe : résolu avec `PYTHONIOENCODING=utf-8`.
+- Conflits sur le README entre deux PR qui modifiaient la même section : résolus à la fusion.
 
 ### Limites
-- Le RAG générique couvre les questions intégrées et prises en charge par le module ; il ne faut pas assimiler cette couverture à une génération de réponses validée pour les 32 questions du jeu de recherche.
-- Les résultats de recherche, les résultats du raisonnement et les résultats du LLM seul correspondent à des évaluations différentes et doivent rester présentés séparément.
-- Le démarrage de FastAPI et les réponses positives des endpoints testés ne remplacent pas une recette fonctionnelle complète de toutes les pages et interactions.
-- Le bilan de cette section s'arrête aux vérifications disponibles au 10/12/2026 ; les travaux éventuels des 11 et 12 décembre devront être ajoutés avant la clôture définitive de la période.
 
-### Prévu pour la suite
-- Compléter le journal avec les éventuels travaux réalisés les 11 et 12 décembre.
-- Vérifier l'intégration finale des branches et la cohérence de `main`.
-- Effectuer une dernière vérification de la documentation, des dépendances et des commandes d'installation.
-- Consolider les résultats des évaluations de recherche, de raisonnement et de génération de réponses dans les rapports du projet.
-- Préparer la démonstration finale en distinguant clairement les fonctionnalités testées, les résultats mesurés et les limites restantes.
+- La question libre utilise seulement la recherche sémantique pour le refus (2 questions hors corpus sur 4 acceptées sur le jeu de 32).
+- Le vérificateur contrôle la liste des citations, pas encore les numéros d'articles écrits dans le texte de la réponse.
+- Pour les questions datées de l'évaluation, l'article et la date des faits viennent de l'annotation de la question, pas d'une recherche automatique.
+- Seuls quelques articles ont des versions datées ; les autres éditions n'ont pas d'intervalle de validité.
+- La correction à la grille porte sur n = 10 : le résultat est indicatif et la correction n'est pas faite à l'aveugle.
+
+### Prévu semaine 6
+
+- Correction des 10 réponses à la grille par deux correctrices indépendantes (Selssabil, Nada) et résultat k/n du système et du LLM seul.
+- Suivi de la question libre : le vérificateur contrôle aussi le texte de la réponse et compte les citations rejetées ; JSON invalide du LLM géré (Nada).
+- Refus combinant BM25 et sémantique ; date d'effet ajoutée à la chaîne de CQ7 (Ikram).
+- Évaluation en un clic sur les 32 questions, avec la question libre (Hadil) ; LLM seul sur les 32 questions (Rihab).
+- Fusion de l'interface (#124).
+- Test d'installation de zéro sur la version finale (Oum Keltoum).
+- Rapport final.
