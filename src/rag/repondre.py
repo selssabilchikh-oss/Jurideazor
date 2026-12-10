@@ -899,6 +899,13 @@ def lire_json_llm(texte):
         raise ValueError("Le LLM n'a pas renvoyé de JSON.")
     return json.loads(texte[debut:fin + 1])
 
+def nettoyer_limites(limites):
+    """Retire « Aucune limitation particulière » (et variantes) quand d'autres limites existent."""
+    vides = re.compile(r"^\s*(aucune?|pas de|لا توجد)\b.*(limit|particuli|قيود|حدود)", re.IGNORECASE)
+    limites = [l for l in limites if l and l.strip()]
+    autres = [l for l in limites if not vides.search(l)]
+    return autres if autres else limites
+
 def appeler_llm_libre(prompt, gardes, force=False):
     """Étape 5c : appel au LLM (avec le cache de generate_answer) et lecture du JSON.
 
@@ -995,9 +1002,9 @@ def repondre_question(question, date=None, langue="fr", force=False):
     return {
         "reponse_courte": donnees.get("reponse_courte", ""),
         "explication": donnees.get("explication", ""),
-        "citations": [{"article": a, "date": date} for a in verification["citations_gardees"]],
+                "citations": [{"article": a, "date": date_reference} for a in verification["citations_gardees"]],
         "confiance": donnees.get("confiance", ""),
-        "limites": list(donnees.get("limites", [])) + verification["limites"],
+                "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"]),
         "refus": False,
         "trace": trace,
         "appels_llm": appels,
