@@ -902,14 +902,27 @@ def lire_json_llm(texte):
 def appeler_llm_libre(prompt, gardes, force=False):
     """Étape 5c : appel au LLM (avec le cache de generate_answer) et lecture du JSON.
 
-    On ne garde que les citations qui font partie des articles envoyés au LLM.
+    Les citations sont renvoyées telles que le LLM les a écrites : c'est verifier.py
+    qui rejette celles qui n'existent pas ou n'ont pas été envoyées au LLM (on peut
+    ainsi compter les citations inventées).
+    Si le LLM ne renvoie pas un JSON valide, on renvoie une réponse « confiance faible »
+    au lieu de faire échouer toute la requête.
     """
     texte, appels, cache_hit, _ = generate_answer(
         model=DEFAULT_MODEL, prompt=prompt, force=force, question_id="LIBRE"
     )
-    donnees = lire_json_llm(texte)
-    autorises = {a["article"] for a in gardes}
-    donnees["citations"] = [c for c in donnees.get("citations", []) if c in autorises]
+    try:
+        donnees = lire_json_llm(texte)
+    except (ValueError, json.JSONDecodeError):
+        donnees = {
+            "reponse_courte": "La réponse du modèle n'a pas pu être lue ; elle n'est pas affichée.",
+            "explication": "",
+            "citations": [],
+            "confiance": "faible",
+            "limites": ["Réponse du LLM au format JSON invalide."],
+        }
+    if not isinstance(donnees.get("citations"), list):
+        donnees["citations"] = []
     return donnees, appels, cache_hit
 
 def repondre_question(question, date=None, langue="fr", force=False):
