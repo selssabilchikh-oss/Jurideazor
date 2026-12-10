@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 from typing import Any
 
-from src.reasoning.regles import anciennete
+from src.reasoning.regles import anciennete, est_abroge
 
 ROOT = Path(__file__).resolve().parents[2]
 GRAPH_PATH = ROOT / "data" / "graph" / "graphe.json"
@@ -122,18 +122,43 @@ def question_competence(question_id: str,
                     preuves.append({"article": source.get("id"), "numero": source.get("numero")})
         return _resultat_question(qid, preuves, "Article —renvoie_a→ loi:90-11/art:73")
 
+
     if qid == "Q7":
         article_id = "loi:90-11/art:87 bis"
         article = noeuds.get(article_id)
-        if article is None:
-            return {"question": qid, "statut": "donnees_insuffisantes", "preuves": [],
-                    "limite": "L'article 87 bis est absent du graphe."}
-        abrogations = _articles_lies(noeuds, relations, article_id, "abroge", "entrant")
-        return {"question": qid, "statut": "preuve_trouvee" if abrogations else "donnees_insuffisantes",
-                "article": article_id, "statut_article_dans_graphe": article.get("statut"),
-                "abrogations": [{"texte_ou_article": x["id"], "date": x["date"], "jo": x["jo"]} for x in abrogations],
-                "limite": None if abrogations else "Aucune relation d'abrogation entrante n'est enregistree."}
 
+        if article is None:
+            return {
+                "question": qid,
+                "statut": "donnees_insuffisantes",
+                "preuves": [],
+                "limite": "L'article 87 bis est absent du graphe."
+            }
+
+        abrogations = _articles_lies(
+            noeuds, relations, article_id, "abroge", "entrant"
+        )
+
+        verification = est_abroge(article_id, "2015-01-01")
+
+        return {
+            "question": qid,
+            "statut": "preuve_trouvee" if abrogations else "donnees_insuffisantes",
+            "article": article_id,
+            "statut_article_dans_graphe": article.get("statut"),
+            "abrogations": [
+                {
+                    "texte_ou_article": x["id"],
+                    "date": x["date"],
+                    "jo": x["jo"]
+                }
+                for x in abrogations
+            ],
+            "verification_abrogation": verification,
+            "date_effet_abrogation": verification.get("date_abrogation"),
+            "limite": None if abrogations else
+                "Aucune relation d'abrogation entrante n'est enregistree."
+        }
     if qid == "Q8":
         article_id = "loi:90-11/art:22"
         versions = []

@@ -32,24 +32,63 @@ BASE = Path(__file__).resolve().parents[1]
 QUESTIONS = BASE / "eval/questions.json"
 SORTIE_MD = BASE / "docs/recherche_resultats.md"
 SORTIE_JSON = BASE / "eval/resultats"
-METHODES = ["bm25", "semantic"]
+METHODES = ["bm25", "semantic", "combined"]
 K = 5
 
-
 def charger_methode(nom):
+    if nom == "combined":
+        search_semantique = charger_methode("semantic")
+        search_bm25 = charger_methode("bm25")
+
+        if not search_semantique or not search_bm25:
+            return None
+
+        def search_combinee(question, k=5, seuil=True):
+            resultats_sem = search_semantique(
+                question, k=k, seuil=seuil
+            )
+            resultats_bm = search_bm25(
+                question, k=k, seuil=seuil
+            )
+
+            if seuil and not resultats_sem and not resultats_bm:
+                return []
+
+            fusion = []
+            vus = set()
+
+            for resultats in (resultats_sem, resultats_bm):
+                for texte, numero, score in resultats:
+                    cle = (texte, str(numero))
+
+                    if cle in vus:
+                        continue
+
+                    vus.add(cle)
+                    fusion.append((texte, numero, float(score)))
+
+                    if len(fusion) >= k:
+                        return fusion
+
+            return fusion
+
+        return search_combinee
+
     chemin = BASE / "src/search" / f"{nom}.py"
+
     if not chemin.exists():
         print(f"[{nom}] absent : {chemin} — méthode ignorée")
         return None
+
     spec = importlib.util.spec_from_file_location(nom, chemin)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
+
     if not hasattr(module, "search"):
         print(f"[{nom}] pas de fonction search() — méthode ignorée")
         return None
+
     return module.search
-
-
 def chercher(search, question, seuil):
     """Appelle search() et garde les K premiers articles DISTINCTS (FR et AR = même article)."""
     try:

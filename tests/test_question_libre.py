@@ -31,3 +31,52 @@ def test_verification_rejette_article_invente_et_abroge():
                            ["loi:90-11/art:18", "loi:90-11/art:22"], "2020-06-01")
     assert r["citations_gardees"] == ["loi:90-11/art:18"]
     assert set(r["citations_rejetees"]) == {"loi:90-11/art:999", "loi:90-11/art:22"}
+def test_chercher_articles_combine_bm25_semantique(monkeypatch):
+    import sys
+    from types import ModuleType
+    from src.rag.repondre import TEXTES_IDS
+
+    texte = next(iter(TEXTES_IDS))
+    resultats_semantiques = []
+    resultats_bm25 = []
+
+    module_semantique = ModuleType("src.search.semantic")
+    module_bm25 = ModuleType("src.search.bm25")
+
+    module_semantique.search = (
+        lambda question, k, seuil: resultats_semantiques
+    )
+    module_bm25.search = (
+        lambda question, k, seuil: resultats_bm25
+    )
+
+    monkeypatch.setitem(sys.modules, "src.search.semantic", module_semantique)
+    monkeypatch.setitem(sys.modules, "src.search.bm25", module_bm25)
+
+    # Cas 1 : les deux méthodes refusent -> résultat vide
+    assert chercher_articles("question hors corpus") == []
+
+    # Cas 2 : Semantic trouve, BM25 ne trouve rien
+    resultats_semantiques[:] = [(texte, "18", 0.8)]
+    articles = chercher_articles("question test")
+    assert articles[0]["article"] == f"{TEXTES_IDS[texte]}/art:18"
+
+    # Cas 3 : Semantic ne trouve rien, BM25 trouve
+    resultats_semantiques.clear()
+    resultats_bm25[:] = [(texte, "22", 30.0)]
+    articles = chercher_articles("question test")
+    assert articles[0]["article"] == f"{TEXTES_IDS[texte]}/art:22"
+
+    # Cas 4 : les deux trouvent, sans doublon
+    resultats_semantiques[:] = [(texte, "18", 0.8)]
+    resultats_bm25[:] = [
+        (texte, "18", 30.0),
+        (texte, "22", 25.0)
+    ]
+    articles = chercher_articles("question test")
+    ids = [a["article"] for a in articles]
+
+    assert ids == [
+        f"{TEXTES_IDS[texte]}/art:18",
+        f"{TEXTES_IDS[texte]}/art:22"
+    ]
