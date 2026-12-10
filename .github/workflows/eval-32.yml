@@ -2,6 +2,13 @@ name: Evaluation 32 Questions
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/eval-raisonnement-clean
+    paths:
+      - eval/run_all.py
+      - eval/questions.json
+      - .github/workflows/eval-32.yml
 
 jobs:
   evaluation:
