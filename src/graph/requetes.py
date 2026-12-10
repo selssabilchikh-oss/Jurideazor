@@ -45,7 +45,10 @@ def query_articles_abroges(
     for relation in relations:
         if (
             relation.get("relation") == "abroge"
-            and relation.get("source") == texte_abrogeant
+                       and (
+                relation.get("source") == texte_abrogeant
+                or str(relation.get("source", "")).startswith(texte_abrogeant + "/art:")
+            )
         ):
             article = nodes.get(relation.get("cible"))
             if article and article.get("classe") == "Article":

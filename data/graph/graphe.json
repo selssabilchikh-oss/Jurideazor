@@ -1,24 +1,24 @@
 {
   "ontologie_version": "1.2",
   "statistiques": {
-    "noeuds": 640,
-    "relations": 851,
+    "noeuds": 642,
+    "relations": 853,
     "articles_avec_divergence_ar_fr": 5,
     "classes": {
       "Texte": 14,
       "Notion": 24,
-      "Article": 211,
-      "Version": 391
+      "Article": 212,
+      "Version": 392
     },
     "types_relations": {
-      "contient": 211,
+      "contient": 212,
       "modifie": 35,
       "ajoute": 21,
-      "abroge": 7,
       "applique": 4,
-      "a_version": 391,
+      "a_version": 392,
       "concerne": 136,
-      "renvoie_a": 46
+      "renvoie_a": 46,
+      "abroge": 7
     }
   },
   "noeuds": [
@@ -5104,6 +5104,25 @@
       "source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)"
     },
     {
+      "id": "ord:97-03/art:8",
+      "classe": "Article",
+      "texte": "ord:97-03",
+      "numero": "8",
+      "statut": "en vigueur",
+      "titre": "",
+      "chapitre": ""
+    },
+    {
+      "id": "ord:97-03/art:8/v:1997/fr",
+      "classe": "Version",
+      "article": "ord:97-03/art:8",
+      "langue": "fr",
+      "edition": "1997",
+      "contenu": "Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+      "relu": false,
+      "source": "JO n° 3 du 12 janvier 1997"
+    },
+    {
       "id": "dl:94-09/art:35",
       "classe": "Article",
       "texte": "dl:94-09",
@@ -7601,43 +7620,9 @@
     },
     {
       "source": "ord:97-03",
-      "cible": "loi:90-11/art:22",
+      "cible": "ord:97-03/art:8",
       "key": "0",
-      "relation": "abroge",
-      "date": "1997-01-11",
-      "jo": "JO n° 3/1997"
-    },
-    {
-      "source": "ord:97-03",
-      "cible": "loi:90-11/art:23",
-      "key": "0",
-      "relation": "abroge",
-      "date": "1997-01-11",
-      "jo": "JO n° 3/1997"
-    },
-    {
-      "source": "ord:97-03",
-      "cible": "loi:90-11/art:24",
-      "key": "0",
-      "relation": "abroge",
-      "date": "1997-01-11",
-      "jo": "JO n° 3/1997"
-    },
-    {
-      "source": "ord:97-03",
-      "cible": "loi:90-11/art:25",
-      "key": "0",
-      "relation": "abroge",
-      "date": "1997-01-11",
-      "jo": "JO n° 3/1997"
-    },
-    {
-      "source": "ord:97-03",
-      "cible": "loi:90-11/art:26",
-      "key": "0",
-      "relation": "abroge",
-      "date": "1997-01-11",
-      "jo": "JO n° 3/1997"
+      "relation": "contient"
     },
     {
       "source": "lf:2015",
@@ -10892,6 +10877,52 @@
       "cible": "loi:90-11/art:56 bis 6/v:2022/fr",
       "key": "0",
       "relation": "a_version"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "ord:97-03/art:8/v:1997/fr",
+      "key": "0",
+      "relation": "a_version"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "loi:90-11/art:22",
+      "key": "0",
+      "relation": "abroge",
+      "date": "1997-01-11",
+      "jo": "JO n° 3/1997"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "loi:90-11/art:23",
+      "key": "0",
+      "relation": "abroge",
+      "date": "1997-01-11",
+      "jo": "JO n° 3/1997"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "loi:90-11/art:24",
+      "key": "0",
+      "relation": "abroge",
+      "date": "1997-01-11",
+      "jo": "JO n° 3/1997"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "loi:90-11/art:25",
+      "key": "0",
+      "relation": "abroge",
+      "date": "1997-01-11",
+      "jo": "JO n° 3/1997"
+    },
+    {
+      "source": "ord:97-03/art:8",
+      "cible": "loi:90-11/art:26",
+      "key": "0",
+      "relation": "abroge",
+      "date": "1997-01-11",
+      "jo": "JO n° 3/1997"
     },
     {
       "source": "dl:94-09/art:35",
