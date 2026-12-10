@@ -13,6 +13,7 @@ from dotenv import load_dotenv
 
 from src.reasoning.chaines import chaine_karim, question_competence
 from src.reasoning.regles import anciennete, est_abroge, texte_prevaut, version_en_vigueur
+from src.rag.verifier import verifier_citations
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache"
@@ -908,6 +909,84 @@ def appeler_llm_libre(prompt, gardes, force=False):
     autorises = {a["article"] for a in gardes}
     donnees["citations"] = [c for c in donnees.get("citations", []) if c in autorises]
     return donnees, appels, cache_hit
+
+def repondre_question(question, date=None, langue="fr", force=False):
+    """Question libre : recherche → version → abrogation → calcul → LLM → vérification → cache.
+
+    Format de sortie attendu par l'interface (app/api.py), plus 3 champs pour l'évaluation
+    (articles_trouves, versions, verification).
+    """
+    date_reference = date or datetime.now().date().isoformat()
+    trace = []
+
+    # 1. Recherche sémantique + seuil de refus
+    trouves = chercher_articles(question)
+    trace.append({"texte": f"Recherche : {len(trouves)} article(s) au-dessus du seuil",
+                  "ok": bool(trouves), "detail": ", ".join(a["article"] for a in trouves)})
+    if not trouves:
+        message = ("لا أجد قاعدة في المدونة للإجابة عن هذا السؤال." if langue == "ar" else MESSAGE_REFUS)
+        return {
+            "reponse_courte": message, "explication": "", "citations": [],
+            "confiance": "", "limites": ["Aucun article du corpus ne dépasse le seuil de similarité."],
+            "refus": True, "trace": trace, "appels_llm": 0, "cache": False,
+            "articles_trouves": [], "versions": [], "verification": None,
+        }
+
+    # 2-3. Version en vigueur à la date et retrait des articles abrogés
+    gardes, ecartes = preparer_articles(trouves, date_reference, langue)
+    trace.append({"texte": f"Versions à la date du {date_reference}", "ok": bool(gardes),
+                  "detail": f"{len(gardes)} retenu(s), {len(ecartes)} écarté(s)"})
+    for e in ecartes:
+        trace.append({"texte": f"{e['article']} écarté", "ok": False,
+                      "detail": f"{e['raison']} {e.get('date_abrogation') or ''}".strip()})
+    versions = [{k: a[k] for k in ("article", "date_debut", "date_fin", "texte_source", "jo", "page")}
+                | {"langue": langue, "version_datee": a["version_datee"]} for a in gardes]
+
+    if not gardes:
+        return {
+            "reponse_courte": "Les articles du corpus qui traitent de cette question ne sont pas en vigueur à cette date.",
+            "explication": "; ".join(f"{e['article']} : {e['raison']} {e.get('date_abrogation') or ''}" for e in ecartes),
+            "citations": [], "confiance": "faible", "limites": ["Aucun article applicable à la date."],
+            "refus": False, "trace": trace, "appels_llm": 0, "cache": False,
+            "articles_trouves": trouves, "versions": [], "verification": None,
+        }
+
+    # 4. Calcul d'ancienneté en code + hiérarchie + écarts AR/FR
+    duree = calcul_anciennete(question)
+    if duree:
+        trace.append({"texte": "Ancienneté calculée en code", "ok": "erreur" not in duree,
+                      "detail": f"{duree.get('annees')} an(s), {duree.get('mois')} mois, {duree.get('jours')} jour(s)"
+                      if "erreur" not in duree else duree["erreur"]})
+    hierarchie = hierarchie_textes(gardes)
+    ecarts = find_relevant_discrepancies({a["article"].split("/art:")[1] for a in gardes})
+
+    # 5. LLM en JSON (avec cache)
+    prompt = construire_prompt_libre(question, date_reference, langue, gardes, ecartes, duree, hierarchie, ecarts)
+    donnees, appels, cache_hit = appeler_llm_libre(prompt, gardes, force=force)
+    trace.append({"texte": "Réponse du LLM", "ok": True,
+                  "detail": f"{appels} appel(s), cache : {'oui' if cache_hit else 'non'}"})
+
+    # 6. Vérification des citations
+    verification = verifier_citations(donnees.get("citations", []), [a["article"] for a in gardes],
+                                      date_reference, langue)
+    trace.append({"texte": "Vérification des citations", "ok": verification["ok"],
+                  "detail": f"{len(verification['citations_gardees'])} gardée(s), "
+                            f"{len(verification['citations_rejetees'])} rejetée(s)"})
+
+    return {
+        "reponse_courte": donnees.get("reponse_courte", ""),
+        "explication": donnees.get("explication", ""),
+        "citations": [{"article": a, "date": date} for a in verification["citations_gardees"]],
+        "confiance": donnees.get("confiance", ""),
+        "limites": list(donnees.get("limites", [])) + verification["limites"],
+        "refus": False,
+        "trace": trace,
+        "appels_llm": appels,
+        "cache": cache_hit,
+        "articles_trouves": trouves,
+        "versions": versions,
+        "verification": verification,
+    }
 
 def main():
     parser = argparse.ArgumentParser(
