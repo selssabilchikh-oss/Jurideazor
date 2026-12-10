@@ -105,7 +105,7 @@ async function viewReponse() {
     $('#view').innerHTML = `<div class="wrap"><div class="error">${esc(e.message)}</div><p><a href="#/">← Revenir aux exemples</a></p></div>`;
     return;
   }
-  const titre = exemple ? exemple.texte : q;
+  const titre = String(exemple?.texte || r.question || q || id || 'Réponse');
   setCrumb(titre.length > 60 ? titre.slice(0, 60) + '…' : titre);
   addRecent(titre, location.hash);
 
@@ -114,10 +114,13 @@ async function viewReponse() {
     `**a) Réponse courte**\n\n${r.reponse_courte ?? ''}`, `**b) Explication simple**\n\n${r.explication ?? ''}`,
     `**d) Niveau de confiance et limites**\n\n${r.confiance ?? ''}\n\n${(r.limites || []).map((l) => `- ${l}`).join('\n')}`,
   ].join('\n\n');
-  const html = (window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(markdown)) : miniMarkdown(markdown))
+  let rendu;
+  try { rendu = window.marked && window.DOMPurify ? DOMPurify.sanitize(marked.parse(String(markdown))) : miniMarkdown(String(markdown)); }
+  catch (e) { console.error(e); rendu = `<pre style="white-space:pre-wrap">${esc(markdown)}</pre>`; }
+  const html = rendu
     .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
-  const citations = r.citations || [];
-  const trace = r.trace || [];
+  const citations = (r.citations || []).filter((c) => c && c.article);
+  const trace = (r.trace || []).filter(Boolean);
 
   $('#view').innerHTML = `
   <div class="answer-layout">
@@ -148,8 +151,9 @@ async function viewReponse() {
 
 /* Une étape de la trace devient une pastille : ✓ preuve trouvée, ⚠ manque ou limite. */
 function etape(t) {
-  const label = t.texte.length > 44 ? t.texte.slice(0, 44) + '…' : t.texte;
-  return `<span class="step ${t.ok ? '' : 'warn'}" title="${esc(t.texte + (t.detail ? ' — ' + t.detail : ''))}">${t.ok ? '✓' : '⚠'} ${esc(label)}</span>`;
+  const texte = String(t?.texte ?? '');
+  const label = texte.length > 44 ? texte.slice(0, 44) + '…' : texte;
+  return `<span class="step ${t.ok ? '' : 'warn'}" title="${esc(texte + (t.detail ? ' — ' + t.detail : ''))}">${t.ok ? '✓' : '⚠'} ${esc(label)}</span>`;
 }
 
 const cacheArticles = {};
