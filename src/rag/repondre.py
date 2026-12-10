@@ -826,6 +826,89 @@ def calcul_anciennete(question):
         return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
     return {"debut": debut, "fin": fin, **duree}
 
+PROMPT_LIBRE = "jurideazor-question-libre-v1"
+
+
+def hierarchie_textes(gardes):
+    """texte_prevaut : si les articles viennent de textes de rangs différents."""
+    textes = sorted({a["article"].split("/art:")[0] for a in gardes})
+    comparaisons = []
+    for i, a in enumerate(textes):
+        for b in textes[i + 1:]:
+            r = texte_prevaut(a, b)
+            if r.get("statut") in ("texte_a", "texte_b"):
+                gagnant = a if r["statut"] == "texte_a" else b
+                comparaisons.append(f"{gagnant} prévaut (rang {r['rang_a']} pour {a}, rang {r['rang_b']} pour {b})")
+    return comparaisons
+
+
+def construire_prompt_libre(question, date_reference, langue, gardes, ecartes, duree, hierarchie, ecarts_ar_fr=""):
+    """Étape 5a : le prompt, avec uniquement les articles retenus."""
+    preuves = [
+        {
+            "article": a["article"],
+            "texte": a["contenu"],
+            "version": (f"{a['date_debut']} → {a['date_fin'] or 'en vigueur'} ({a['texte_source']}, {a['jo']})"
+                        if a["version_datee"] else "version non datée (texte de articles.json)"),
+        }
+        for a in gardes
+    ]
+    langue_reponse = "en arabe" if langue == "ar" else "en français"
+    return f"""[{PROMPT_LIBRE}]
+Tu es un assistant juridique sur le droit du travail algérien. Tu informes, tu ne remplaces pas un avocat.
+
+QUESTION : {question}
+DATE DE RÉFÉRENCE : {date_reference}
+
+ARTICLES DU CORPUS (seuls articles autorisés) :
+{json.dumps(preuves, ensure_ascii=False, indent=2)}
+
+ARTICLES ÉCARTÉS (abrogés à la date, à ne pas présenter comme applicables) :
+{json.dumps(ecartes, ensure_ascii=False)}
+
+CALCUL FAIT PAR LE CODE (à reprendre tel quel, ne recalcule pas) :
+{json.dumps(duree, ensure_ascii=False)}
+
+HIÉRARCHIE DES TEXTES (en cas de contradiction, le texte de rang supérieur l'emporte) :
+{json.dumps(hierarchie, ensure_ascii=False)}
+
+ÉCARTS CONSTATÉS ENTRE L'ÉDITION ARABE (ORIGINALE) ET LA TRADUCTION FRANÇAISE :
+{ecarts_ar_fr}
+
+RÈGLES :
+- Utilise uniquement les articles ci-dessus. N'invente aucun article, numéro, date, durée ni montant.
+- Chaque affirmation doit pouvoir être rattachée à un article cité.
+- Si les articles ne permettent pas de répondre, dis-le dans la réponse courte et mets "confiance" à "faible".
+- Réponds {langue_reponse}.
+- Si un écart AR/FR concerne un article cité, signale-le : l'édition arabe fait foi.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
+{{"reponse_courte": "...", "explication": "...", "citations": ["loi:90-11/art:18"],
+  "confiance": "élevée | moyenne | faible", "limites": ["..."]}}
+"citations" ne contient que des identifiants pris dans la liste des articles ci-dessus.
+"""
+
+
+def lire_json_llm(texte):
+    """Étape 5b : le LLM renvoie du texte ; on en extrait l'objet JSON."""
+    debut, fin = texte.find("{"), texte.rfind("}")
+    if debut == -1 or fin == -1:
+        raise ValueError("Le LLM n'a pas renvoyé de JSON.")
+    return json.loads(texte[debut:fin + 1])
+
+def appeler_llm_libre(prompt, gardes, force=False):
+    """Étape 5c : appel au LLM (avec le cache de generate_answer) et lecture du JSON.
+
+    On ne garde que les citations qui font partie des articles envoyés au LLM.
+    """
+    texte, appels, cache_hit, _ = generate_answer(
+        model=DEFAULT_MODEL, prompt=prompt, force=force, question_id="LIBRE"
+    )
+    donnees = lire_json_llm(texte)
+    autorises = {a["article"] for a in gardes}
+    donnees["citations"] = [c for c in donnees.get("citations", []) if c in autorises]
+    return donnees, appels, cache_hit
+
 def main():
     parser = argparse.ArgumentParser(
         description="Générer une réponse RAG pour les questions d'évaluation."
