@@ -983,7 +983,10 @@ def repondre_question(question, date=None, langue="fr", force=False):
     ecarts = find_relevant_discrepancies({a["article"].split("/art:")[1] for a in gardes})
 
     # 5. LLM en JSON (avec cache)
-    prompt = construire_prompt_libre(question, date_reference, langue, gardes, ecartes, duree, hierarchie, ecarts)
+       # Dans le prompt : la date seulement si l'utilisateur l'a donnée. Sinon « aujourd'hui »,
+    # pour que la clé de cache ne change pas chaque jour (les versions restent choisies à la date du jour).
+    date_prompt = date or "aujourd'hui (date non précisée)"
+    prompt = construire_prompt_libre(question, date_prompt, langue, gardes, ecartes, duree, hierarchie, ecarts)
     donnees, appels, cache_hit = appeler_llm_libre(prompt, gardes, force=force)
     trace.append({"texte": "Réponse du LLM", "ok": True,
                   "detail": f"{appels} appel(s), cache : {'oui' if cache_hit else 'non'}"})
