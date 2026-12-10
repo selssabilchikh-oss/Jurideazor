@@ -247,10 +247,25 @@ Exécuter uniquement les tests du RAG :
 ```powershell
 python -m unittest tests.test_repondre -v
 ```
+## 13. Interface web
 
-## 13. Interface
+L'interface web est développée avec FastAPI (sans étape de build). Depuis la racine du dépôt :
 
-L'interface web est développée avec FastAPI. Elle permet d'interagir avec les fonctionnalités de Jurideazor depuis un navigateur.
+```powershell
+uvicorn app.api:app --reload
+```
+
+Ouvrir ensuite http://localhost:8000. L'interface comporte six pages :
+
+- **Assistant juridique** : questions d'évaluation (Karim, CQ4–CQ9, Q21, Q25, Q28) avec la trace du raisonnement et les articles cités dans leur version datée.
+- **Versions historiques** : frise des versions datées et version en vigueur à une date donnée.
+- **Code du travail** : navigation par titre et chapitre, texte français et arabe côte à côte, relations du graphe pour chaque article.
+- **Comparaison AR / FR** : les 5 écarts constatés, lus depuis `docs/ecarts_ar_fr.md`.
+- **Graphe juridique** : voisinage interactif de n'importe quel nœud de `data/graph/graphe.json`.
+- **Qualité du système** : résultats de la recherche (`eval/resultats/`) et de l'évaluation du raisonnement (`eval/resultats/correction_raisonnement.json`, rempli après la correction).
+
+L'interface lit uniquement les fichiers du projet et les réponses en cache. Les questions libres ne sont pas encore disponibles : seules les questions d'évaluation peuvent être posées.
+
 
 Pour lancer l'application depuis la racine du dépôt, exécuter :
 
