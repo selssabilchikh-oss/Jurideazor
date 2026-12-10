@@ -123,7 +123,7 @@ class TestEstAbroge(unittest.TestCase):
         )
         self.assertEqual(
             resultat["source_abrogation"],
-            "ord:97-03"
+            "ord:97-03/art:8"
         )
 
     def test_article_22_apres_abrogation(self):
