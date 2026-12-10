@@ -67,3 +67,31 @@ def test_json_invalide_confiance_faible(monkeypatch):
     r = moteur.repondre_question("Quelle est la durée de la période d'essai ?", date="2024-01-01")
     assert r["confiance"] == "faible"                                        # point 3
     assert r["citations"] == []
+
+from src.rag.verifier import articles_mentionnes
+
+
+def test_liste_de_numeros_apres_articles():
+    r = verifier_citations(["loi:90-11/art:8"], ["loi:90-11/art:8"], "2024-01-01",
+                           textes=["Selon les articles 8, 9 et 10, le contrat est écrit."])
+    assert {"9", "10"} <= set(r["mentions_non_citees"])
+    assert "8" not in r["mentions_non_citees"]
+
+
+def test_intervalle_73_2_a_73_4():
+    numeros, _ = articles_mentionnes(["Voir les art. 73-2 à 73-4."])
+    assert {"73-2", "73-3", "73-4"} <= numeros
+
+
+def test_liste_en_arabe():
+    r = verifier_citations(["loi:90-11/art:33"], ["loi:90-11/art:33"], "2024-01-01",
+                           textes=["وفقا للمواد 33 و35 من القانون 90-11"])
+    assert "35" in r["mentions_non_citees"]
+    assert "33" not in r["mentions_non_citees"]
+
+
+def test_article_d_un_autre_texte_ignore():
+    r = verifier_citations([], [], "2024-01-01",
+                           textes=["L'article 90 de la loi de finances 2015 abroge l'article 87 bis."])
+    assert "90" not in r["mentions_non_citees"]       # article de la loi de finances
+    assert "87 bis" in r["mentions_non_citees"]       # article de la loi 90-11, non cité
