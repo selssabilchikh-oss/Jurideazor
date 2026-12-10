@@ -22,7 +22,11 @@ groq
 python-dotenv
 
 # Interface
-streamlit
 
 # Graphe juridique
 networkx
+
+# API et tests
+fastapi
+uvicorn
+pytest

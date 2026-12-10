@@ -9,6 +9,8 @@ Le graphe est construit avec la bibliothèque Python **NetworkX** et exporté au
 
 L'ontologie utilisée est définie dans `data/graph/ontologie.json` (version 1.1).
 
+Le graphe intègre également l'indicateur `divergence_ar_fr`, qui permet de signaler les divergences identifiées entre les éditions arabe et française de certains articles de la loi 90-11.
+
 ## 2. Ordre d'exécution
 
 Depuis la racine du projet, exécuter les commandes suivantes dans l'ordre :
@@ -35,6 +37,8 @@ python src/graph/build_graph.py
 
 Ce script construit le graphe à partir des textes, des articles, des versions, des relations juridiques et des entités extraites.
 
+Il intègre également les divergences arabe/français extraites de `docs/ecarts_ar_fr.md`.
+
 Les fichiers générés sont :
 - `data/graph/graphe.json`
 - `data/graph/graphe.graphml`
@@ -55,9 +59,18 @@ python src/graph/verifier_relations.py
 
 Ce script vérifie les relations contenues dans `data/processed/relations.json`, notamment les types de relations, les nœuds, les attributs obligatoires, les doublons et la cohérence des rangs juridiques.
 
+### Tests de l'ontologie et des règles juridiques
+
+```bash
+python src/graph/test_ontologie.py
+python -m unittest tests.test_regles tests.test_chaines
+```
+
+Ces tests vérifient notamment la cohérence entre l'ontologie JSON et sa documentation, la validité des identifiants des articles et le comportement des règles et des chaînes juridiques.
+
 ## 3. Statistiques du graphe
 
-Résultats obtenus lors de la dernière exécution de `build_graph.py`, après l'intégration des 12 versions temporelles provenant de `data/processed/versions.json`.
+Résultats obtenus lors de la dernière exécution de `build_graph.py`, après l'intégration des versions temporelles provenant de `data/processed/versions.json` et des divergences arabe/français.
 
 ### Nœuds par classe
 
@@ -65,57 +78,76 @@ Résultats obtenus lors de la dernière exécution de `build_graph.py`, après l
 |---|---:|
 | Texte | 14 |
 | Article | 211 |
-| Version | 387 |
+| Version | 391 |
 | Notion | 24 |
-| **Total** | **636** |
+| **Total** | **640** |
 
 ### Relations par type
 
 | Type de relation | Nombre |
 |---|---:|
 | contient | 211 |
-| a_version | 387 |
+| a_version | 391 |
 | modifie | 35 |
 | ajoute | 21 |
 | abroge | 7 |
 | applique | 4 |
 | renvoie_a | 46 |
 | concerne | 136 |
-| **Total** | **847** |
+| **Total** | **851** |
 
 ### Versions temporelles
 
-Le fichier `data/processed/versions.json` contient 12 enregistrements de versions temporelles concernant 4 articles, en français et en arabe.
+Le fichier `data/processed/versions.json` contient les informations utilisées pour construire les versions temporelles des articles.
 
-Chaque version temporelle possède :
+Lors de la dernière exécution :
+- 16 versions temporelles ont été ajoutées.
+- Le graphe contient 391 nœuds de classe `Version`.
+- Les anciennes versions sont conservées.
+
+Chaque version temporelle possède notamment :
 - Un identifiant basé sur l'article, la date de début et la langue.
 - Une date de début (`date_debut`) et une date de fin (`date_fin`).
 - La langue (`fr` ou `ar`).
-- La référence du texte source (`texte_source`).
+- La référence du texte source.
 - Les informations du Journal officiel (`jo`, `page`).
 - Le contenu et le statut de la version.
-- Une origine identifiée par `versions.json`.
 
 Exemple d'identifiant :
 
-`loi:90-11/art:12/v:1996-07-09/fr`
+`loi:90-11/art:12/v:1996-07-10/fr`
 
-Les anciennes versions sont conservées. Les 12 nouvelles versions sont ajoutées sans remplacer les versions existantes.
+### Divergences arabe/français
 
-### Résultat de la vérification
+L'attribut facultatif `divergence_ar_fr` permet d'associer à un article une description de l'écart constaté entre les éditions arabe et française.
 
-- Nombre de nœuds : 636
-- Nombre de relations : 847
-- Versions temporelles ajoutées : 12
-- Anciennes versions conservées : 375
-- Versions temporelles reliées à un article existant : 12/12
-- Identifiants des versions temporelles uniques : Oui
+Les divergences sont extraites automatiquement du fichier :
+
+`docs/ecarts_ar_fr.md`
+
+Elles ne sont donc pas définies sous forme de liste codée en dur dans le script Python.
+
+Cinq articles de la loi 90-11 possèdent actuellement cet attribut :
+
+| Article | Objet de la divergence |
+|---|---|
+| Article 18 | Durée de la période d'essai : 6 mois en arabe contre 10 mois en français. |
+| Article 99 | Différence dans la tranche des organismes employant entre 151 et 160 travailleurs. |
+| Article 101 | Incohérence entre le mot arabe « ثلاث » (3) et le chiffre « (30) ». |
+| Article 150 | Durée de la sanction : fourchette de 1 à 3 mois en français contre 3 mois en arabe. |
+| Article 157 | Différence de date concernant l'ordonnance 71-74 : 16 novembre contre 8 novembre 1971. |
+
+Ces descriptions permettent de consulter les divergences directement depuis les nœuds Article du graphe JSON.
+
+### Résultat des vérifications effectuées
+
+- Nombre de nœuds : 640
+- Nombre de relations : 851
+- Versions temporelles ajoutées : 16
+- Articles comportant `divergence_ar_fr` : 5
 - Avertissements lors de la construction : 0
-- Vérification structurelle : 0 erreur
-- Vérification de l'ontologie : OK
-- Tests des règles juridiques : 13/13 OK
-
-Ces statistiques correspondent à la génération actuelle du graphe après l'intégration des versions temporelles.
+- Test de l'ontologie : OK
+- Tests des règles et des chaînes juridiques : 27/27 OK
 
 ## 4. Fichiers d'export
 

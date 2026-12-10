@@ -1,0 +1,125 @@
+"""Tests de la question libre (sans appel au LLM)."""
+from src.rag.repondre import calcul_anciennete, chercher_articles, preparer_articles
+from src.rag.verifier import verifier_citations
+
+
+def test_refus_hors_corpus():
+    assert chercher_articles("Quelle est la durée du préavis en France ?") == []
+
+
+def test_recherche_periode_essai():
+    articles = [a["article"] for a in chercher_articles("Quelle est la durée de la période d'essai ?")]
+    assert articles[0] == "loi:90-11/art:18"
+    assert len(articles) == len(set(articles))  # pas de doublon FR/AR
+
+
+def test_article_abroge_ecarte_selon_la_date():
+    gardes, _ = preparer_articles([{"article": "loi:90-11/art:22"}], "1995-06-01")
+    assert [a["article"] for a in gardes] == ["loi:90-11/art:22"]
+    gardes, ecartes = preparer_articles([{"article": "loi:90-11/art:22"}], "2020-06-01")
+    assert gardes == [] and ecartes[0]["date_abrogation"] == "1997-03-12"
+
+
+def test_anciennete_calculee_en_code():
+    duree = calcul_anciennete("J'ai travaillé du 01/03/2018 au 15/07/2021.")
+    assert (duree["annees"], duree["mois"], duree["jours"]) == (3, 4, 14)
+    assert calcul_anciennete("Quelle est la durée légale du travail ?") is None
+
+
+def test_verification_rejette_article_invente_et_abroge():
+    r = verifier_citations(["loi:90-11/art:18", "loi:90-11/art:999", "loi:90-11/art:22"],
+                           ["loi:90-11/art:18", "loi:90-11/art:22"], "2020-06-01")
+    assert r["citations_gardees"] == ["loi:90-11/art:18"]
+    assert set(r["citations_rejetees"]) == {"loi:90-11/art:999", "loi:90-11/art:22"}
+
+import json
+
+import src.rag.repondre as moteur
+
+
+def faux_llm(reponse):
+    """Remplace l'appel au LLM par une réponse fixe (aucun appel réel)."""
+    def generate_answer(model, prompt, force=False, question_id="LIBRE"):
+        return reponse, 0, True, None
+    return generate_answer
+
+
+def test_citation_inventee_et_mention_non_citee(monkeypatch):
+    reponse = json.dumps({
+        "reponse_courte": "Six (6) mois.",
+        "explication": "Selon l'article 18, et aussi l'article 36.",
+        "citations": ["loi:90-11/art:18", "loi:90-11/art:999"],
+        "confiance": "élevée",
+        "limites": ["Aucune limitation particulière."],
+    })
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm(reponse))
+    r = moteur.repondre_question("Quelle est la durée de la période d'essai ?", date="2024-01-01")
+
+    assert "loi:90-11/art:999" in r["verification"]["citations_rejetees"]   # point 1
+    assert "36" in r["verification"]["mentions_non_citees"]                  # point 2
+    assert r["verification"]["ok"] is False
+    assert r["citations"] == [{"article": "loi:90-11/art:18", "date": "2024-01-01"}]  # point 4
+    assert "Aucune limitation particulière." not in r["limites"]            # point 4
+
+
+def test_json_invalide_confiance_faible(monkeypatch):
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm("Désolé, je ne peux pas répondre."))
+    r = moteur.repondre_question("Quelle est la durée de la période d'essai ?", date="2024-01-01")
+    assert r["confiance"] == "faible"                                        # point 3
+    assert r["citations"] == []
+
+from src.rag.verifier import articles_mentionnes
+
+
+def test_liste_de_numeros_apres_articles():
+    r = verifier_citations(["loi:90-11/art:8"], ["loi:90-11/art:8"], "2024-01-01",
+                           textes=["Selon les articles 8, 9 et 10, le contrat est écrit."])
+    assert {"9", "10"} <= set(r["mentions_non_citees"])
+    assert "8" not in r["mentions_non_citees"]
+
+
+def test_intervalle_73_2_a_73_4():
+    numeros, _ = articles_mentionnes(["Voir les art. 73-2 à 73-4."])
+    assert {"73-2", "73-3", "73-4"} <= numeros
+
+
+def test_liste_en_arabe():
+    r = verifier_citations(["loi:90-11/art:33"], ["loi:90-11/art:33"], "2024-01-01",
+                           textes=["وفقا للمواد 33 و35 من القانون 90-11"])
+    assert "35" in r["mentions_non_citees"]
+    assert "33" not in r["mentions_non_citees"]
+
+
+def test_article_d_un_autre_texte_ignore():
+    r = verifier_citations([], [], "2024-01-01",
+                           textes=["L'article 90 de la loi de finances 2015 abroge l'article 87 bis."])
+    assert "90" not in r["mentions_non_citees"]       # article de la loi de finances
+    assert "87 bis" in r["mentions_non_citees"]       # article de la loi 90-11, non cité
+
+from datetime import datetime
+
+
+def test_meme_question_sans_date_meme_cle_de_cache(monkeypatch):
+    """Deux jours différents, même question sans date -> même prompt, donc même clé de cache."""
+    prompts = []
+
+    def generate_answer(model, prompt, force=False, question_id="LIBRE"):
+        prompts.append(prompt)
+        return '{"reponse_courte": "", "explication": "", "citations": [], "confiance": "faible", "limites": []}', 0, True, None
+
+    class FauxDatetime(datetime):
+        jour = "2026-12-10"
+
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.fromisoformat(cls.jour + "T12:00:00")
+
+    monkeypatch.setattr(moteur, "generate_answer", generate_answer)
+    monkeypatch.setattr(moteur, "datetime", FauxDatetime)
+
+    moteur.repondre_question("Quelle est la durée de la période d'essai ?")
+    FauxDatetime.jour = "2026-12-11"
+    moteur.repondre_question("Quelle est la durée de la période d'essai ?")
+
+    assert len(prompts) == 2 and prompts[0] == prompts[1]
+    assert "aujourd'hui" in prompts[0]

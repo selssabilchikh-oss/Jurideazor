@@ -1,5 +1,18 @@
 
 [
+    {
+    "id": "ord:97-03/art:8",
+    "texte": "Ordonnance 97-03",
+    "numero": "8",
+    "titre": null,
+    "chapitre": null,
+    "contenu": "Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.",
+    "version": "1997",
+    "langue": "fr",
+    "statut": "en vigueur",
+    "abroge_par": null,
+    "source": "JO n° 3 du 12 janvier 1997"
+  },
   {
     "id": "dl:94-09/art:35",
     "texte": "Décret législatif 94-09",

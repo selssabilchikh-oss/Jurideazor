@@ -129,3 +129,10 @@ Articles réellement modifiés (plusieurs versions) : **12, 13 et 87**. Articles
 | Art. 12 et 13 — version 1996 | Ordonnance 96-21 | n° 43 du 10/07/1996 | [F1996043.pdf](https://www.joradp.dz/FTP/jo-francais/1996/F1996043.pdf) | [A1996043.pdf](https://www.joradp.dz/FTP/jo-arabe/1996/A1996043.pdf) |
 | Art. 22 — fin de la version 1990 (abrogation, art. 9 sur l'entrée en vigueur) | Ordonnance 97-03 | n° 3 du 12/01/1997 | [F1997003.pdf](https://www.joradp.dz/FTP/jo-francais/1997/F1997003.pdf) | — |
 | Art. 87 — version 2015 ; fin de l'art. 87 bis | Loi de finances pour 2015, art. 89 et 90 | n° 78 du 31/12/2014 | [F2014078.pdf](https://www.joradp.dz/FTP/jo-francais/2014/F2014078.pdf) | [A2014078.pdf](https://www.joradp.dz/FTP/jo-arabe/2014/A2014078.pdf) |
+
+
+## Article 157, alinéa 2 et ordonnance 97-03
+
+Les « Vu » de l'ordonnance 97-03 (JO n° 3 du 12/01/1997) citent la loi n° 90-11, « notamment ses articles 22 à 26 et 157, alinéa 2 ». Le dispositif de l'ordonnance (art. 1er à 10, p. 7 du PDF) ne modifie ni n'abroge l'art. 157 : seul l'art. 8 abroge, et il ne vise que « les articles 22 à 26 de la loi n° 90-11 ». L'art. 157, alinéa 2 est donc seulement cité, sans relation `modifie` ni `abroge`.
+
+Depuis cette vérification, la source des 5 abrogations (art. 22 à 26) est `ord:97-03/art:8` dans `relations.json` (comme `dl:94-09/art:35` pour l'art. 72).

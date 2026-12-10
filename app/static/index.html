@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jurideazor — droit du travail algérien</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Crect width=%2240%22 height=%2240%22 rx=%228%22 fill=%22%230B1222%22/%3E%3Cpath d=%22M20 8v22M12 13h16M12 13l-5 9h10zM28 13l-5 9h10zM14 31h12%22 fill=%22none%22 stroke=%22%23E2B44C%22 stroke-width=%222.4%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+</head>
+<body>
+<div class="shell">
+  <nav class="sidebar" aria-label="Espace de travail">
+    <a class="brand" href="#/">
+      <span class="brand-mark"><svg width="24" height="24" viewBox="0 0 40 40" fill="none" stroke="#E2B44C" stroke-width="2.4" aria-hidden="true"><path d="M20 8v22M12 13h16M12 13l-5 9h10zM28 13l-5 9h10zM14 31h12"/></svg></span>
+      <span><span class="brand-name">JURIDEAZOR</span><span class="brand-tag">DZ LEGALTECH</span></span>
+    </a>
+    <a class="new-search" href="#/">+ Nouvelle recherche <kbd>⌘K</kbd></a>
+    <div class="nav-group">
+      <div class="nav-title">Espace de travail</div>
+      <a class="nav-item" data-route="" href="#/">Assistant juridique</a>
+      <a class="nav-item" data-route="versions" href="#/versions">Versions historiques</a>
+      <a class="nav-item" data-route="code" href="#/code">Code du travail</a>
+      <a class="nav-item" data-route="ecarts" href="#/ecarts">Comparaison AR / FR</a>
+      <a class="nav-item" data-route="graphe" href="#/graphe">Graphe juridique</a>
+      <a class="nav-item" data-route="qualite" href="#/qualite">Qualité du système</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-title">Récent</div>
+      <div id="recents" class="recents"><span class="muted-dark">Aucune recherche</span></div>
+    </div>
+    <div class="corpus" id="corpus"><span class="dot"></span>Chargement du corpus…</div>
+  </nav>
+
+  <div class="main">
+    <header class="topbar">
+      <span class="crumb"><a href="#/">Jurideazor</a> › <strong id="crumb">Nouvelle recherche</strong></span>
+      <span class="spacer"></span>
+      <button class="btn-ghost" id="btn-lang" type="button">العربية</button>
+    </header>
+    <main id="view" class="view"></main>
+  </div>
+</div>
+<script src="/static/app.js"></script>
+</body>
+</html>

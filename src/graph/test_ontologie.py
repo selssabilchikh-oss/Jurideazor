@@ -14,9 +14,9 @@ except Exception:
     pass
 
 BASE = Path(__file__).resolve().parents[2]
-ONTO = json.loads((BASE / "data/graph/ontologie.json").read_text(encoding="utf-8"))
-DOC = (BASE / "docs/ontologie.md").read_text(encoding="utf-8")
-ARTS = json.loads((BASE / "data/processed/articles.json").read_text(encoding="utf-8"))
+ONTO = json.loads((BASE / "data/graph/ontologie.json").read_text(encoding="utf-8-sig"))
+DOC = (BASE / "docs/ontologie.md").read_text(encoding="utf-8-sig")
+ARTS = json.loads((BASE / "data/processed/articles.json").read_text(encoding="utf-8-sig"))
 erreurs = 0
 
 
