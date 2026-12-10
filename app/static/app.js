@@ -176,7 +176,7 @@ function sourceCard(a) {
     : `Édition ${esc(v.edition || '?')}${v.relu ? ', relue' : ''} · pas de dates de validité dans le corpus`;
   return `
   <div class="source">
-    <div class="source-head"><span>Article ${esc(a.numero)} · ${esc(joli(a.texte))}</span>${badge}</div>
+    <div class="source-head"><span>Article ${esc(a.numero).replace(/-/g, '\u2011')} · ${esc(joli(a.texte)).replace(/-/g, '\u2011')}</span>${badge}</div>
     <div class="source-body">
       <div class="meta">${meta}</div>
       ${a.abrogation?.abroge ? `<div class="alert bad">Abrogé avec effet au ${frDate(a.abrogation.date_abrogation)} par ${esc(joli(a.abrogation.source_abrogation))}${a.abrogation.origine_date ? ` (${esc(a.abrogation.origine_date)})` : ''}. Ne pas l’appliquer comme règle actuelle.</div>` : ''}
