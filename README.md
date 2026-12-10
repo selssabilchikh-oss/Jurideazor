@@ -1,141 +1,141 @@
 # Jurideazor
 
-AI-powered Algerian Labor Law Assistant.
+Assistant juridique algérien basé sur l'intelligence artificielle.
 
-Jurideazor is a RAG-based assistant for Algerian labor law. It uses legal texts, historical versions, a knowledge graph and reasoning rules to provide answers with legal references.
+Jurideazor est un assistant basé sur la génération augmentée par récupération (RAG), consacré au droit du travail algérien. Il utilise des textes juridiques, leurs versions historiques, un graphe de connaissances et des règles de raisonnement pour fournir des réponses accompagnées de références juridiques.
 
-## 1. Requirements
+## 1. Prérequis
 
-- Python 3.10 or newer
+- Python 3.10 ou une version ultérieure
 - Git
-- A Groq API key for LLM-based answers
-- Tesseract OCR for scanned PDF processing
+- Une clé API Groq pour générer des réponses à l'aide d'un LLM
+- Tesseract OCR pour le traitement des PDF numérisés
 
 ## 2. Installation
 
-Clone the repository:
+Cloner le dépôt :
 
 ```powershell
 git clone https://github.com/selssabilchikh-oss/Jurideazor.git
 cd Jurideazor
 ```
 
-Create and activate a virtual environment:
+Créer et activer un environnement virtuel :
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
 
-Install dependencies:
+Installer les dépendances :
 
 ```powershell
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 3. Environment configuration
+## 3. Configuration de l'environnement
 
-Create a `.env` file in the project root:
+Créer un fichier `.env` à la racine du projet :
 
 ```env
 GROQ_API_KEY=your_groq_api_key_here
 ```
 
-Replace the example value with your own Groq API key.
+Remplacer la valeur d'exemple par votre propre clé API Groq.
 
-**Security:** Never commit or share your `.env` file or API key. The `.env` file is excluded through `.gitignore`.
+**Sécurité :** Ne jamais publier ni partager le fichier `.env` ou votre clé API. Le fichier `.env` est exclu du dépôt grâce à `.gitignore`.
 
-## 4. Data collection
+## 4. Collecte des données
 
-Download the latest two French editions of the Journal officiel:
+Télécharger les deux derniers numéros en français du Journal officiel :
 
 ```powershell
 python src/collect/download_jo.py
 ```
 
-Download the latest three editions:
+Télécharger les trois derniers numéros :
 
 ```powershell
 python src/collect/download_jo.py --nombre 3
 ```
 
-Download specific issues:
+Télécharger des numéros spécifiques :
 
 ```powershell
 python src/collect/download_jo.py --annee 2026 --numeros 82 83 --langue fr
 ```
 
-Available languages: `fr` and `ar`.
+Langues disponibles : `fr` et `ar`.
 
-Downloaded PDFs are stored in `data/raw/pdf/`. Collection metadata is stored in `data/processed/jo_metadata.json`.
+Les PDF téléchargés sont enregistrés dans `data/raw/pdf/`. Les métadonnées de collecte sont enregistrées dans `data/processed/jo_metadata.json`.
 
-Already downloaded PDFs are skipped on subsequent runs.
+Les PDF déjà téléchargés sont ignorés lors des exécutions suivantes.
 
-## 5. PDF extraction and OCR
+## 5. Extraction des PDF et OCR
 
-Extract text from collected PDFs:
+Extraire le texte des PDF collectés :
 
 ```powershell
 python src/collect/extract_text.py
 ```
 
-The extracted text files are stored in `data/raw/txt/`, with extraction metadata in `data/processed/jo_extraction.json`.
+Les fichiers texte extraits sont enregistrés dans `data/raw/txt/`. Les métadonnées d'extraction sont enregistrées dans `data/processed/jo_extraction.json`.
 
-For scanned PDF pages, use the OCR script:
+Pour les pages PDF numérisées, utiliser le script OCR :
 
 ```powershell
 python src/collect/ocr.py <pdf> <first_page> <last_page> --lang fra --out <output_file>
 ```
 
-Example:
+Exemple :
 
 ```powershell
 python src/collect/ocr.py data/raw/pdf/F1996043.pdf 1 5 --lang fra --out data/raw/txt/ocr_output.txt
 ```
 
-Tesseract OCR must be installed and configured for OCR processing.
+Tesseract OCR doit être installé et configuré pour effectuer le traitement OCR.
 
-## 6. Legal text preparation
+## 6. Préparation des textes juridiques
 
-The legal text preparation scripts are located in `src/parse/`.
+Les scripts de préparation des textes juridiques se trouvent dans `src/parse/`.
 
-Clean the original Loi 90-11 text:
+Nettoyer le texte original de la loi 90-11 :
 
 ```powershell
 python src/parse/clean_loi.py
 ```
 
-Split the prepared legal texts into articles:
+Découper les textes juridiques préparés en articles :
 
 ```powershell
 python src/parse/split_articles.py
 ```
 
-These scripts generate or update files in `data/processed/`, including `articles.json`.
+Ces scripts génèrent ou mettent à jour des fichiers dans `data/processed/`, notamment `articles.json`.
 
-Run these preparation scripts only when their input files are available and when you intend to rebuild the corresponding processed data.
+Exécuter ces scripts de préparation uniquement lorsque les fichiers d'entrée sont disponibles et lorsque vous souhaitez reconstruire les données traitées correspondantes.
 
-## 7. Knowledge graph
+## 7. Graphe de connaissances
 
-Build the legal knowledge graph:
+Construire le graphe de connaissances juridiques :
 
 ```powershell
 python src/graph/build_graph.py
 ```
 
-Generated files:
+Fichiers générés :
 
 - `data/graph/graphe.json`
 - `data/graph/graphe.graphml`
 
-Run all three graph queries:
+Exécuter les trois requêtes du graphe :
 
 ```powershell
 python src/graph/requetes.py
 ```
 
-Run one query:
+Exécuter une seule requête :
 
 ```powershell
 python src/graph/requetes.py --question q1
@@ -143,45 +143,45 @@ python src/graph/requetes.py --question q2
 python src/graph/requetes.py --question q3
 ```
 
-The graph queries require `data/graph/graphe.json` to exist.
+Les requêtes du graphe nécessitent la présence du fichier `data/graph/graphe.json`.
 
-## 8. Search evaluation
+## 8. Évaluation de la recherche
 
-Run BM25 and semantic search evaluation:
+Évaluer la recherche BM25 et la recherche sémantique :
 
 ```powershell
 python eval/run_eval.py
 ```
 
-Run only BM25:
+Exécuter uniquement BM25 :
 
 ```powershell
 python eval/run_eval.py bm25
 ```
 
-Run only semantic search:
+Exécuter uniquement la recherche sémantique :
 
 ```powershell
 python eval/run_eval.py semantic
 ```
 
-The evaluation uses `eval/questions.json`.
+L'évaluation utilise le fichier `eval/questions.json`.
 
-Results are written to:
+Les résultats sont enregistrés dans :
 
 - `docs/recherche_resultats.md`
 - `eval/resultats/bm25.json`
 - `eval/resultats/semantic.json`
 
-## 9. RAG assistant
+## 9. Assistant RAG
 
-Run the default Karim question:
+Exécuter la question par défaut concernant Karim :
 
 ```powershell
 python -m src.rag.repondre
 ```
 
-Run a specific evaluation question:
+Exécuter une question d'évaluation spécifique :
 
 ```powershell
 python -m src.rag.repondre KARIM
@@ -196,118 +196,133 @@ python -m src.rag.repondre Q25
 python -m src.rag.repondre Q28
 ```
 
-Available identifiers:
+Identifiants disponibles :
 
 `KARIM`, `CQ4`, `CQ5`, `CQ6`, `CQ7`, `CQ8`, `CQ9`, `Q21`, `Q25`, `Q28`.
 
-Force a new generation instead of using the cache:
+Forcer une nouvelle génération au lieu d'utiliser le cache :
 
 ```powershell
 python -m src.rag.repondre KARIM --force
 ```
 
-A cache hit does not call the LLM. A cache miss or forced generation makes one Groq API call.
+Si la réponse est présente dans le cache, aucun appel au LLM n'est effectué. En cas d'absence dans le cache ou de génération forcée, un appel à l'API Groq est effectué.
 
-## 10. LLM-only comparison
+## 10. Comparaison avec le LLM seul
 
-Run the LLM without the RAG pipeline:
+Exécuter le LLM sans utiliser le pipeline RAG :
 
 ```powershell
 python -m src.rag.llm_seul
 ```
 
-Optional arguments:
+Arguments facultatifs :
 
 ```powershell
 python -m src.rag.llm_seul --model MODEL --question-file FILE --out FILE
 ```
 
-This script makes one direct Groq API call per execution.
+Ce script effectue un appel direct à l'API Groq à chaque exécution.
 
-## 11. Reasoning trace
+## 11. Trace de raisonnement
 
-Generate the Karim reasoning trace:
+Générer la trace de raisonnement concernant Karim :
 
 ```powershell
 python -m src.rag.trace
 ```
 
-The trace is written to `docs/trace_karim.md`. This script reads existing reasoning and cache data; it does not call the LLM.
+La trace est enregistrée dans `docs/trace_karim.md`. Ce script lit les données de raisonnement et du cache déjà disponibles ; il ne fait aucun appel au LLM.
 
 ## 12. Tests
 
-Run the complete test suite:
+Exécuter l'ensemble des tests :
 
 ```powershell
 python -m unittest discover -s tests -v
 ```
 
-Run only the RAG tests:
+Exécuter uniquement les tests du RAG :
 
 ```powershell
 python -m unittest tests.test_repondre -v
 ```
+## 13. Interface web
 
-## 13. Interface
-
-Start the web interface (FastAPI + HTML/JS, no build step):
+L'interface web est développée avec FastAPI (sans étape de build). Depuis la racine du dépôt :
 
 ```powershell
 uvicorn app.api:app --reload
 ```
 
-Then open http://127.0.0.1:8000. Six pages:
+Ouvrir ensuite http://localhost:8000. L'interface comporte six pages :
 
-- **Assistant juridique**: evaluation questions (Karim, CQ4–CQ9, Q21, Q25, Q28) with the reasoning trace and the cited articles in their dated version.
-- **Versions historiques**: timeline of the dated versions and the version in force at a given date.
-- **Code du travail**: browse the law by title and chapter, French and Arabic side by side, with the graph relations of each article.
-- **Comparaison AR / FR**: the 5 documented discrepancies, read from `docs/ecarts_ar_fr.md`.
-- **Graphe juridique**: interactive neighbourhood of any node of `data/graph/graphe.json`.
-- **Qualité du système**: search results (`eval/resultats/`) and the reasoning evaluation (`eval/resultats/correction_raisonnement.json`, filled after grading).
+- **Assistant juridique** : questions d'évaluation (Karim, CQ4–CQ9, Q21, Q25, Q28) avec la trace du raisonnement et les articles cités dans leur version datée.
+- **Versions historiques** : frise des versions datées et version en vigueur à une date donnée.
+- **Code du travail** : navigation par titre et chapitre, texte français et arabe côte à côte, relations du graphe pour chaque article.
+- **Comparaison AR / FR** : les 5 écarts constatés, lus depuis `docs/ecarts_ar_fr.md`.
+- **Graphe juridique** : voisinage interactif de n'importe quel nœud de `data/graph/graphe.json`.
+- **Qualité du système** : résultats de la recherche (`eval/resultats/`) et de l'évaluation du raisonnement (`eval/resultats/correction_raisonnement.json`, rempli après la correction).
 
-The interface only reads project files and cached answers. A free question is not supported yet: only the evaluation questions can be asked.
+L'interface lit uniquement les fichiers du projet et les réponses en cache. Les questions libres ne sont pas encore disponibles : seules les questions d'évaluation peuvent être posées.
 
-## 14. Project structure
+
+Pour lancer l'application depuis la racine du dépôt, exécuter :
+
+```powershell
+uvicorn app.api:app --reload
+```
+
+Ouvrir ensuite l'adresse suivante dans le navigateur :
+
+http://localhost:8000
+
+## 14. Structure du projet
 
 ```text
 Jurideazor/
-├── app/              # Web interface (api.py + static/)
+├── app/
+│   ├── api.py
+│   └── static/
+│       ├── app.js
+│       ├── index.html
+│       └── style.css
 ├── data/
-│   ├── raw/          # Downloaded PDFs and extracted text
-│   ├── processed/    # Legal articles, versions and metadata
-│   └── graph/        # Knowledge graph exports
-├── docs/             # Project documentation and reports
-├── eval/             # Evaluation questions and scripts
+│   ├── raw/          # PDF téléchargés et textes extraits
+│   ├── processed/    # Articles juridiques, versions et métadonnées
+│   └── graph/        # Exports du graphe de connaissances
+├── docs/             # Documentation et rapports du projet
+├── eval/             # Questions et scripts d'évaluation
 ├── src/
-│   ├── collect/      # Journal officiel collection and extraction
-│   ├── filter/       # Document filtering
-│   ├── graph/        # Knowledge graph construction and queries
-│   ├── parse/        # Legal text preparation
-│   ├── rag/          # RAG and LLM-only pipelines
-│   ├── reasoning/    # Legal reasoning rules and chains
-│   └── search/       # BM25 and semantic search
-├── tests/            # Automated tests
+│   ├── collect/      # Collecte et extraction du Journal officiel
+│   ├── filter/       # Filtrage des documents
+│   ├── graph/        # Construction et requêtes du graphe de connaissances
+│   ├── parse/        # Préparation des textes juridiques
+│   ├── rag/          # Pipelines RAG et LLM seul
+│   ├── reasoning/    # Règles et chaînes de raisonnement juridique
+│   └── search/       # Recherche BM25 et recherche sémantique
+├── tests/            # Tests automatisés
 ├── requirements.txt
 └── README.md
 ```
 
-## 15. LLM API calls
+## 15. Appels à l'API du LLM
 
-The scripts that directly call Groq are:
+Les scripts qui appellent directement Groq sont :
 
-- `src/rag/repondre.py`: one call per new answer generation; zero calls on cache hits.
-- `src/rag/llm_seul.py`: one call per execution.
+- `src/rag/repondre.py` : un appel pour chaque nouvelle génération de réponse ; aucun appel lorsque la réponse est présente dans le cache.
+- `src/rag/llm_seul.py` : un appel à chaque exécution.
 
-See `docs/appels_llm.md` for details.
+Consulter `docs/appels_llm.md` pour plus de détails.
 
-### Collection verification
+### Vérification de la collecte
 
-The collection process was tested with recent 2026 French Journal officiel issues.
+Le processus de collecte a été testé avec des numéros récents de l'année 2026 du Journal officiel en français.
 
-- Downloaded `F2026082.pdf` and `F2026083.pdf`.
-- Re-ran the collection script with the same parameters.
-- Both existing files were skipped, confirming that repeated runs do not download duplicate PDFs.
-- The metadata file `data/processed/jo_metadata.json` contains 20 issue entries at the time of the test.
+- Les fichiers `F2026082.pdf` et `F2026083.pdf` ont été téléchargés.
+- Le script de collecte a été exécuté une seconde fois avec les mêmes paramètres.
+- Les deux fichiers déjà présents ont été ignorés, ce qui confirme que les exécutions répétées ne téléchargent pas de PDF en double.
+- Au moment du test, le fichier `data/processed/jo_metadata.json` contenait 20 entrées correspondant à des numéros du Journal officiel.
 
 ## 16. Limites
 
