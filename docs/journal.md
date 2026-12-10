@@ -198,3 +198,74 @@ Brique visée : **Raisonnement (difficulté 7)** — règles explicites + raison
 - Corriger `est_abroge` avec les dates d'entrée en vigueur.
 - Ajouter l'indicateur `divergence_ar_fr` au graphe (art. 18, 99, 101, 150, 157).
 - Étendre `versions.json` aux autres articles modifiés (ord. 96-21, ord. 97-03, loi 91-29…).
+
+## Semaines 5 et 6 — du 05/12/2026 au 12/12/2026
+
+Brique visée : **Généralisation du RAG, évaluation et finalisation du projet** — réponses aux questions de compétence, amélioration des données juridiques, intégration de l'interface et préparation de l'installation.
+
+*Bilan rédigé à partir des travaux et vérifications disponibles jusqu'au 10/12/2026. Les éventuelles activités des 11 et 12 décembre restent à compléter.*
+
+### Organisation
+- Poursuite du travail en branches dédiées et par Pull Requests, avec intégration progressive des développements dans `main`.
+- Travail réparti entre les six membres : interface et intégration, RAG générique, suivi des versions, raisonnement et évaluation, graphe juridique, documentation et installation.
+- Vérification des fonctionnalités et des tests après les intégrations afin de limiter les régressions.
+
+### Travail réalisé
+
+| Membre | Tâche | État |
+|---|---|---|
+| Selssabil | Développement de l'interface web FastAPI : assistant, consultation des versions historiques, page du Code du travail, graphe juridique interactif et page de qualité | ✅ Commits de la période |
+| Selssabil | Corrections de l'interface à la suite de la revue d'Ikram et intégration des améliorations | ✅ |
+| Selssabil | Relance de l'évaluation de la recherche sur 32 questions avec BM25 et BGE-M3 ; mise à jour de `docs/recherche_resultats.md` | ✅ |
+| Selssabil | Mise à jour de la grille d'évaluation du raisonnement pour CQ4 à CQ9 et de la trace du cas Karim | ✅ |
+| Ikram | Généralisation de `src/rag/repondre.py` à plusieurs questions d'évaluation, avec une interface commune `repondre(question_id)` | ✅ |
+| Ikram | Tests du RAG générique sur les questions prises en charge, amélioration des prompts multilingues et correction de la fuite de réponse dans le prompt de Q25 | ✅ |
+| Ikram | Prise en compte des dates effectives d'abrogation dans le raisonnement et audit de cohérence du graphe | ✅ |
+| Nada | Ajout des versions françaises et arabes de l'article 13 dans `data/processed/versions.json` | ✅ |
+| Nada | Mise à jour de `docs/versions.md` : convention des dates et liens vers les sources officielles ; vérification des entrées de versions | ✅ |
+| Hadil | Évaluation du raisonnement et des refus hors corpus (`eval/eval_raisonnement.py`), rapports de résultats et évaluation des questions C01 à C10 | ✅ |
+| Hadil | Correction des identifiants des questions et comparaison avec le LLM seul | ✅ |
+| Rihab | Ajout des divergences arabe/français au graphe juridique | ✅ |
+| Rihab | Correction de l'export GraphML, amélioration du constructeur du graphe, tests et documentation associés | ✅ |
+| Oum Keltoum | Finalisation du README en français : présentation du projet, prérequis, installation, configuration, commandes d'utilisation, tests, interface et limites | ✅ Commit `1944b70` |
+| Oum Keltoum | Vérification des instructions d'installation et des dépendances dans `requirements.txt` | ✅ |
+| Oum Keltoum | Vérification des tests automatisés, du script de validation de l'ontologie et du démarrage de l'interface FastAPI dans un environnement Python séparé | ✅ |
+
+### Résultats
+
+- **RAG générique** : l'interface `repondre(question_id) -> texte` permet d'appeler une réponse à partir d'un identifiant de question, sans conserver uniquement le traitement spécifique du cas Karim. Les questions de compétence prises en charge comprennent CQ4 à CQ9, en plus des questions d'évaluation intégrées. Les tests couvrent notamment les dix questions prévues par le module générique ; cela ne signifie pas que les 32 questions du jeu de recherche sont toutes traitées par le RAG.
+- **Évaluation de la recherche** : le jeu `eval/questions.json` contient 32 questions. La recherche BM25 et la recherche sémantique BGE-M3 ont été réévaluées et les résultats documentés dans `docs/recherche_resultats.md`. Cette évaluation mesure la récupération des articles pertinents ; elle ne doit pas être confondue avec l'évaluation de la qualité des réponses générées par le LLM.
+- **Évaluation du raisonnement** : les grilles et rapports ont été complétés pour les questions de compétence et les refus hors corpus. La comparaison avec le LLM seul permet de distinguer les réponses produites avec les éléments juridiques du projet des réponses générées sans cette chaîne de preuves.
+- **Suivi des versions** : les versions de l'article 13 ont été ajoutées en français et en arabe. Le suivi des versions documenté dans `docs/versions.md` comporte désormais 16 entrées vérifiées sur 16, selon le bilan de vérification de cette documentation.
+- **Graphe juridique** : les divergences entre les éditions arabe et française ont été ajoutées au modèle du graphe. L'export GraphML et les tests associés ont également été corrigés.
+- **README et installation** : le README a été finalisé en français. Il documente les prérequis, la création de l'environnement virtuel, l'installation des dépendances, la configuration, les commandes de test et le lancement de l'interface.
+- **Tests automatisés** : dans l'environnement Python de vérification, `python -m unittest discover -s tests -v` exécute 38 tests avec le résultat `OK`. La commande `python -m pytest tests -q` donne également 38 tests réussis et 14 sous-tests réussis.
+- **Validation de l'ontologie** : l'exécution directe de `python src/graph/test_ontologie.py` se termine par `Tout est correct`.
+- **Interface web** : l'application FastAPI démarre avec Uvicorn. Les requêtes testées vers `/`, les fichiers statiques et plusieurs endpoints de l'API ont répondu avec les statuts HTTP 200 ou 304 attendus.
+- **Environnement de vérification** : les dépendances FastAPI, Uvicorn, pytest et Streamlit ont été retrouvées dans l'environnement Python séparé utilisé pour les vérifications.
+
+### Constats
+- La généralisation du RAG nécessite de distinguer les identifiants des questions d'évaluation des identifiants des questions de compétence de l'ontologie. Une convention commune évite les erreurs d'appel entre les modules.
+- Les questions de compétence du graphe et les questions du jeu de recherche ne mesurent pas la même chose : les premières vérifient le raisonnement sur les relations juridiques, tandis que les secondes évaluent notamment la capacité à retrouver les articles pertinents.
+- Les dates d'entrée en vigueur doivent être distinguées des dates de signature et de publication pour éviter de présenter une version ou une abrogation à une date incorrecte.
+- La documentation d'installation doit correspondre aux dépendances réellement utilisées et aux commandes effectivement vérifiées.
+- Le lancement réussi de l'interface et les réponses HTTP obtenues valident le démarrage et les endpoints testés, mais ne constituent pas à eux seuls une validation exhaustive de toutes les fonctionnalités de l'interface.
+
+### Difficultés
+- La généralisation du RAG a nécessité de corriger les identifiants utilisés pour appeler les différentes questions et de maintenir une interface commune entre les modules.
+- Une fuite de réponse dans le prompt de Q25 a dû être corrigée afin que le modèle ne reçoive pas directement la réponse attendue.
+- Les vérifications de tests ont nécessité de distinguer les vrais modules de tests pytest du script autonome de validation de l'ontologie (`src/graph/test_ontologie.py`), qui doit être lancé directement.
+- Les vérifications de l'installation ont été réalisées dans un environnement Python séparé afin de contrôler la disponibilité des dépendances sans se limiter à l'environnement de développement habituel.
+
+### Limites
+- Le RAG générique couvre les questions intégrées et prises en charge par le module ; il ne faut pas assimiler cette couverture à une génération de réponses validée pour les 32 questions du jeu de recherche.
+- Les résultats de recherche, les résultats du raisonnement et les résultats du LLM seul correspondent à des évaluations différentes et doivent rester présentés séparément.
+- Le démarrage de FastAPI et les réponses positives des endpoints testés ne remplacent pas une recette fonctionnelle complète de toutes les pages et interactions.
+- Le bilan de cette section s'arrête aux vérifications disponibles au 10/12/2026 ; les travaux éventuels des 11 et 12 décembre devront être ajoutés avant la clôture définitive de la période.
+
+### Prévu pour la suite
+- Compléter le journal avec les éventuels travaux réalisés les 11 et 12 décembre.
+- Vérifier l'intégration finale des branches et la cohérence de `main`.
+- Effectuer une dernière vérification de la documentation, des dépendances et des commandes d'installation.
+- Consolider les résultats des évaluations de recherche, de raisonnement et de génération de réponses dans les rapports du projet.
+- Préparer la démonstration finale en distinguant clairement les fonctionnalités testées, les résultats mesurés et les limites restantes.
