@@ -12,7 +12,7 @@ Le jeu de test contient 10 questions :
 ## 2. Seuils utilisés
 
 | Méthode | Seuil |
-|---|---:|
+|---|---|---|---:|---|---:|---|
 | Semantic | 0.53 |
 | BM25 français | 20.09 |
 | BM25 arabe | 10.0 (provisoire) |
@@ -22,18 +22,18 @@ hors corpus n'est présent dans le jeu de calibration.
 
 ## 3. Résultats détaillés
 
-| ID | Type | Score Semantic | Décision Semantic | Score BM25 | Décision BM25 |
-|---|---|---:|---|---:|---|
-| C01 | IN | 0.6993 | Acceptée | 21.4701 | Acceptée |
-| C02 | IN | 0.6494 | Acceptée | 21.7511 | Acceptée |
-| C03 | IN | 0.7071 | Acceptée | 16.6639 | Acceptée |
-| C04 | IN | 0.7548 | Acceptée | 20.0931 | Acceptée |
-| C05 | IN | 0.6141 | Acceptée | 21.1108 | Acceptée |
-| C06 | HORS | 0.5267 | Refusée | 18.5084 | Refusée |
-| C07 | HORS | 0.4883 | Refusée | 17.3288 | Refusée |
-| C08 | HORS | 0.5872 | Acceptée | 13.5020 | Refusée |
-| C09 | HORS | 0.5112 | Refusée | 26.1722 | Acceptée |
-| C10 | HORS | 0.5977 | Acceptée | 13.4091 | Refusée |
+| ID | Langue | Type | Score Semantic | Décision Semantic | Score BM25 | Décision BM25 |
+|---|---|---|---:|---|---:|---|
+| C01 | fr | IN | 0.6993 | Acceptée | 21.4701 | Acceptée |
+| C02 | ar | IN | 0.6494 | Acceptée | 21.7511 | Acceptée |
+| C03 | ar | IN | 0.7071 | Acceptée | 16.6639 | Acceptée |
+| C04 | fr | IN | 0.7548 | Acceptée | 20.0931 | Acceptée |
+| C05 | fr | IN | 0.6141 | Acceptée | 21.1108 | Acceptée |
+| C06 | fr | HORS | 0.5267 | Refusée | 18.5084 | Refusée |
+| C07 | fr | HORS | 0.4883 | Refusée | 17.3288 | Refusée |
+| C08 | fr | HORS | 0.5872 | Acceptée | 13.5020 | Refusée |
+| C09 | fr | HORS | 0.5112 | Refusée | 26.1722 | Acceptée |
+| C10 | fr | HORS | 0.5977 | Acceptée | 13.4091 | Refusée |
 
 ## 4. Comparaison globale
 

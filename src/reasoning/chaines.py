@@ -209,9 +209,8 @@ def chaine_karim(graph_path: Path = GRAPH_PATH,
     def resume_versions(article_id: str, date_reference: str) -> dict:
         candidates = versions_a_date(article_id, date_reference, versions)
         methode = "intervalles_de_validite"
-        # Certains articles n'ont pas encore d'entree dans versions.json, mais
-        # possedent des noeuds Version dans le graphe. On les expose alors avec
-        # une precision moindre : l'edition est connue, pas son intervalle exact.
+        # Les versions presentes uniquement dans le graphe sont exposees
+        # comme candidates, sans confirmer leur validite a la date demandee.
         if not candidates:
             methode = "edition_du_graphe_sans_intervalle_de_validite"
             annee = int(date_reference[:4])
@@ -230,8 +229,17 @@ def chaine_karim(graph_path: Path = GRAPH_PATH,
                                        "date_debut": None, "date_fin": None,
                                        "texte_source": version.get("source"),
                                        "jo": None, "contenu": version.get("contenu"),
-                                       "statut": "edition_graphe", "relu": version.get("relu"),
+                                       "statut": "candidat_non_verifie_temporellement",
+                                       "relu": version.get("relu"),
                                        "edition": version.get("edition")})
+
+        if methode == "edition_du_graphe_sans_intervalle_de_validite" and candidates:
+            statut = "candidats_non_verifies_temporellement"
+        elif candidates:
+            statut = "preuve_trouvee"
+        else:
+            statut = "version_absente_du_corpus"
+
         return {"article": article_id,
                 "date_reference": date_reference,
                 "methode": methode,
@@ -240,31 +248,78 @@ def chaine_karim(graph_path: Path = GRAPH_PATH,
                               "date_fin": v.get("date_fin"), "texte_source": v.get("texte_source"),
                               "jo": v.get("jo"), "contenu": v.get("contenu"),
                               "relu": v.get("relu"), "statut": v.get("statut")} for v in candidates],
-                "statut": "preuve_trouvee" if candidates else "version_absente_du_corpus"}
+                "statut": statut}
 
     versions_1995 = [resume_versions(a, debut) for a in articles_cdd]
     versions_1998 = [resume_versions(a, fin) for a in articles_cdd]
+    version_art14_1995 = next(
+        x for x in versions_1995 if x["article"] == "loi:90-11/art:14"
+    )
 
     preuves_rupture = []
     for article_id in articles_rupture:
         article = noeuds.get(article_id)
-        if article:
-            contenu = [noeuds.get(r.get("cible"), {}).get("contenu")
-                       for r in relations
-                       if r.get("relation") == "a_version" and r.get("source") == article_id]
-            preuves_rupture.append({"article": article_id,
-                                    "statut_graphe": article.get("statut"),
-                                    "versions_disponibles": len([x for x in contenu if x]),
-                                    "contenus": [x for x in contenu if x]})
+        if not article:
+            continue
 
-    # L'article 73-5 renvoie explicitement la duree minimale aux accords/conventions collectifs.
-    # Aucun accord collectif n'est fourni dans le corpus : ne pas inventer une duree chiffrée.
-    preavis_minimum = next((x for x in preuves_rupture if x["article"] == "loi:90-11/art:73-5"), None)
+        versions_candidates = []
+        for relation in relations:
+            if relation.get("relation") != "a_version" or relation.get("source") != article_id:
+                continue
+
+            version = noeuds.get(relation.get("cible"))
+            if not version or version.get("classe") != "Version":
+                continue
+
+            versions_candidates.append({
+                "langue": version.get("langue"),
+                "edition": version.get("edition"),
+                "date_debut": None,
+                "date_fin": None,
+                "relu": version.get("relu"),
+                "contenu": version.get("contenu"),
+                "statut": "candidat_non_verifie_temporellement"
+            })
+
+        preuves_rupture.append({
+            "article": article_id,
+            "statut_graphe": article.get("statut"),
+            "statut": (
+                "candidats_non_verifies_temporellement"
+                if versions_candidates else "version_absente_du_graphe"
+            ),
+            "versions_disponibles": len(versions_candidates),
+            "versions_candidates": versions_candidates,
+            "contenus": [
+                v["contenu"] for v in versions_candidates if v.get("contenu")
+            ]
+        })
+
+    # L'article 73-5 est un candidat non verifie temporellement.
+    # Les accords collectifs fixant le delai-conge sont absents du corpus.
+    preavis_minimum = next(
+        (x for x in preuves_rupture if x["article"] == "loi:90-11/art:73-5"),
+        None
+    )
+
     limites = [
         "Le corpus fourni ne contient pas les conventions ou accords collectifs fixant la duree minimale du delai-conge.",
         "Les faits ne precisent pas si la rupture est disciplinaire ni la qualification juridique retenue ; les articles 73-2 a 73-4 ne doivent pas etre appliques automatiquement.",
         "Les relations du graphe et les versions disponibles ne suffisent pas, a elles seules, a etablir toutes les consequences juridiques d'une succession de CDD."
     ]
+
+    if any(
+        x["article"] == "loi:90-11/art:14"
+        and x["statut"] == "candidats_non_verifies_temporellement"
+        for x in versions_1995 + versions_1998
+    ):
+        limites.append(
+            "L'article 14 est conserve comme disposition candidate, mais les versions "
+            "disponibles dans le graphe ne possedent pas d'intervalle de validite. "
+            "La version arabe de 1990 est relue, tandis que la version francaise de "
+            "1997 n'est pas relue. Leur applicabilite exacte aux dates de 1995 et 1998 "
+            "ne peut donc pas etre confirmee par le corpus."
+        )
 
     return {
         "cas": "Karim",
@@ -282,16 +337,16 @@ def chaine_karim(graph_path: Path = GRAPH_PATH,
              "statut": "preuve_trouvee" if any(x["statut"] == "preuve_trouvee" for x in versions_1995) else "donnees_insuffisantes",
              "resultat": versions_1995},
             {"numero": 3, "objectif": "Verifier la disposition relative au CDD irregulier et a la requalification",
-             "statut": "preuve_trouvee" if noeuds.get("loi:90-11/art:14") else "donnees_insuffisantes",
+             "statut": version_art14_1995["statut"],
              "resultat": {"article_candidat": "loi:90-11/art:14",
-                          "versions": resume_versions("loi:90-11/art:14", debut)}},
+                          "versions": version_art14_1995}},
             {"numero": 4, "objectif": "Calculer l'anciennete", "statut": "preuve_trouvee", "resultat": duree},
             {"numero": 5, "objectif": "Identifier la disposition sur le delai-conge",
-             "statut": "preuve_trouvee" if preavis_minimum else "donnees_insuffisantes",
+             "statut": "candidats_non_verifies_temporellement" if preavis_minimum and preavis_minimum["versions_disponibles"] else "donnees_insuffisantes",
              "resultat": preavis_minimum,
              "limite": "La duree chiffree est renvoyee aux accords/conventions collectifs non presents dans le corpus."},
             {"numero": 6, "objectif": "Identifier les garanties procedurales et voies de recours documentees",
-             "statut": "preuve_trouvee" if preuves_rupture else "donnees_insuffisantes",
+             "statut": "candidats_non_verifies_temporellement" if any(x["versions_disponibles"] for x in preuves_rupture) else "donnees_insuffisantes",
              "resultat": preuves_rupture},
             {"numero": 7, "objectif": "Comparer les versions a l'embauche et a la rupture",
              "statut": "preuve_trouvee" if any(x["statut"] == "preuve_trouvee" for x in versions_1998) else "donnees_insuffisantes",
