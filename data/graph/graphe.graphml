@@ -4556,6 +4556,23 @@
       <data key="d16">True</data>
       <data key="d18">JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)</data>
     </node>
+    <node id="ord:97-03/art:8">
+      <data key="d0">Article</data>
+      <data key="d9">ord:97-03</data>
+      <data key="d2">8</data>
+      <data key="d10">en vigueur</data>
+      <data key="d6" />
+      <data key="d11" />
+    </node>
+    <node id="ord:97-03/art:8/v:1997/fr">
+      <data key="d0">Version</data>
+      <data key="d12">ord:97-03/art:8</data>
+      <data key="d13">fr</data>
+      <data key="d14">1997</data>
+      <data key="d15">Toutes dispositions contraires à celles de la présente ordonnance sont abrogées notamment les articles 22 à 26 de la loi n° 90-11 du 21 avril 1990 relative aux relations de travail.</data>
+      <data key="d16">False</data>
+      <data key="d18">JO n° 3 du 12 janvier 1997</data>
+    </node>
     <node id="dl:94-09/art:35">
       <data key="d0">Article</data>
       <data key="d9">dl:94-09</data>
@@ -6290,30 +6307,8 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
       <data key="d26">1997-01-11</data>
       <data key="d27">JO n° 3/1997</data>
     </edge>
-    <edge source="ord:97-03" target="loi:90-11/art:22" id="0">
-      <data key="d25">abroge</data>
-      <data key="d26">1997-01-11</data>
-      <data key="d27">JO n° 3/1997</data>
-    </edge>
-    <edge source="ord:97-03" target="loi:90-11/art:23" id="0">
-      <data key="d25">abroge</data>
-      <data key="d26">1997-01-11</data>
-      <data key="d27">JO n° 3/1997</data>
-    </edge>
-    <edge source="ord:97-03" target="loi:90-11/art:24" id="0">
-      <data key="d25">abroge</data>
-      <data key="d26">1997-01-11</data>
-      <data key="d27">JO n° 3/1997</data>
-    </edge>
-    <edge source="ord:97-03" target="loi:90-11/art:25" id="0">
-      <data key="d25">abroge</data>
-      <data key="d26">1997-01-11</data>
-      <data key="d27">JO n° 3/1997</data>
-    </edge>
-    <edge source="ord:97-03" target="loi:90-11/art:26" id="0">
-      <data key="d25">abroge</data>
-      <data key="d26">1997-01-11</data>
-      <data key="d27">JO n° 3/1997</data>
+    <edge source="ord:97-03" target="ord:97-03/art:8" id="0">
+      <data key="d25">contient</data>
     </edge>
     <edge source="lf:2015" target="lf:2015/art:89" id="0">
       <data key="d25">contient</data>
@@ -7945,6 +7940,34 @@ La loi peut en interdire ou en limiter l'exercice dans les domaines de défense 
     </edge>
     <edge source="loi:90-11/art:56 bis 6" target="loi:90-11/art:56 bis 6/v:2022/fr" id="0">
       <data key="d25">a_version</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="ord:97-03/art:8/v:1997/fr" id="0">
+      <data key="d25">a_version</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="loi:90-11/art:22" id="0">
+      <data key="d25">abroge</data>
+      <data key="d26">1997-01-11</data>
+      <data key="d27">JO n° 3/1997</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="loi:90-11/art:23" id="0">
+      <data key="d25">abroge</data>
+      <data key="d26">1997-01-11</data>
+      <data key="d27">JO n° 3/1997</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="loi:90-11/art:24" id="0">
+      <data key="d25">abroge</data>
+      <data key="d26">1997-01-11</data>
+      <data key="d27">JO n° 3/1997</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="loi:90-11/art:25" id="0">
+      <data key="d25">abroge</data>
+      <data key="d26">1997-01-11</data>
+      <data key="d27">JO n° 3/1997</data>
+    </edge>
+    <edge source="ord:97-03/art:8" target="loi:90-11/art:26" id="0">
+      <data key="d25">abroge</data>
+      <data key="d26">1997-01-11</data>
+      <data key="d27">JO n° 3/1997</data>
     </edge>
     <edge source="dl:94-09/art:35" target="dl:94-09/art:35/v:1994/fr" id="0">
       <data key="d25">a_version</data>
