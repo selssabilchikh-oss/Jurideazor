@@ -1,135 +1,618 @@
 {
   "model": "openai/gpt-oss-120b",
-  "date_execution": "2026-12-08T22:45:29",
+  "prompt_version": "eval-raisonnement-v2",
+  "system_cache_version": "systeme-v4",
+  "mode_derniere_execution": "system-only",
+  "date_execution": "2026-12-10T13:16:01",
   "nombre_questions": 10,
-  "cache": "data/cache/eval_raisonnement",
-  "systeme_entrypoint": "src.rag.repondre.repondre(question_id)",
-  "systeme_entrypoint_disponible": false,
-  "note": "Le LLM seul reçoit uniquement l'énoncé de la question, sans documents. Le système n'est pas remplacé par une autre chaîne si le point d'entrée repondre(question_id) est absent.",
+  "nombre_questions_systeme": 10,
+  "nombre_questions_llm": 9,
+  "cache": "data\\cache\\eval_raisonnement",
+  "systeme_entrypoint": "chaine_karim() / question_competence() / version_en_vigueur() / est_abroge()",
+  "systeme_entrypoint_disponible": true,
+  "note": "Le LLM seul reçoit la question précédée de 'En droit du travail algérien :', sans document. CQ8 est exclue du LLM seul. KARIM utilise chaine_karim(), CQ4-CQ9 utilisent question_competence(), Q21 et Q25 utilisent version_en_vigueur(), et Q28 utilise est_abroge(). Les résultats LLM précédents sont conservés.",
   "resultats": [
     {
       "id": "KARIM",
       "question": "En droit du travail algérien : Karim a été recruté le 1er mars 1995 en CDD de 6 mois sur un poste\npermanent de l'entreprise (pas pour un remplacement). Son contrat a été\nrenouvelé plusieurs fois sans interruption. Le 1er juillet 1998, après\n3 ans et 4 mois, son employeur met fin au contrat du jour au lendemain,\nsans préavis et sans motif écrit.\n\n1. Le recours au CDD était-il autorisé dans ce cas, selon les textes en\n   vigueur en 1995 ?\n2. Après les renouvellements, le contrat doit-il être considéré comme\n   un CDI ?\n3. Quel préavis aurait dû être respecté, compte tenu de son ancienneté ?\n4. Quelles garanties et quels recours prévoient les textes en cas de\n   rupture sans motif ?\n5. Les règles applicables ont-elles changé entre 1995 et aujourd'hui ?\n   Si oui, par quels textes ?",
       "source": "docs/mission.md",
       "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
       "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
+        "statut": "ok",
+        "answer": {
+          "methode": "chaine_karim",
+          "resultat": {
+            "cas": "Karim",
+            "statut_global": "analyse_partielle_fondee_sur_le_corpus",
+            "faits_extraits": {
+              "date_debut": "1995-03-01",
+              "date_rupture": "1998-07-01",
+              "type_contrat_declare": "CDD",
+              "duree_initiale_declaree_mois": 6,
+              "poste_declare": "permanent",
+              "renouvellements_declares": "plusieurs, sans interruption",
+              "preavis_declare": "aucun",
+              "motif_ecrit_declare": false
+            },
+            "etapes": [
+              {
+                "numero": 1,
+                "objectif": "Extraire les faits",
+                "statut": "preuve_trouvee",
+                "resultat": {
+                  "anciennete": {
+                    "annees": 3,
+                    "mois": 4,
+                    "jours": 0
+                  }
+                }
+              },
+              {
+                "numero": 2,
+                "objectif": "Examiner les regles du CDD a la date d'embauche",
+                "statut": "preuve_trouvee",
+                "resultat": [
+                  {
+                    "article": "loi:90-11/art:12",
+                    "date_reference": "1995-03-01",
+                    "methode": "intervalles_de_validite",
+                    "versions": [
+                      {
+                        "langue": "ar",
+                        "edition": null,
+                        "date_debut": "1990-04-25",
+                        "date_fin": "1996-07-10",
+                        "texte_source": "loi:90-11",
+                        "jo": "JO n° 17 du 25/04/1990",
+                        "contenu": "يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.",
+                        "relu": null,
+                        "statut": "disponible"
+                      },
+                      {
+                        "langue": "fr",
+                        "edition": null,
+                        "date_debut": "1990-04-25",
+                        "date_fin": "1996-07-10",
+                        "texte_source": "loi:90-11",
+                        "jo": "JO n° 17 du 25/04/1990",
+                        "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+                        "relu": null,
+                        "statut": "disponible"
+                      }
+                    ],
+                    "statut": "preuve_trouvee"
+                  },
+                  {
+                    "article": "loi:90-11/art:14",
+                    "date_reference": "1995-03-01",
+                    "methode": "edition_du_graphe_sans_intervalle_de_validite",
+                    "versions": [
+                      {
+                        "langue": "ar",
+                        "edition": "1990",
+                        "date_debut": null,
+                        "date_fin": null,
+                        "texte_source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)",
+                        "jo": null,
+                        "contenu": "يعتبر عقد العمل المبرم لمدة محدودة محدودة خلافا لما تنص عليه أحكام هذا القانون, عقد عمل لمدة غير محدودة, دون الاخلال بالاحكام الاخرى الواردة في القانون.",
+                        "relu": true,
+                        "statut": "edition_graphe"
+                      }
+                    ],
+                    "statut": "preuve_trouvee"
+                  }
+                ]
+              },
+              {
+                "numero": 3,
+                "objectif": "Verifier la disposition relative au CDD irregulier et a la requalification",
+                "statut": "preuve_trouvee",
+                "resultat": {
+                  "article_candidat": "loi:90-11/art:14",
+                  "versions": {
+                    "article": "loi:90-11/art:14",
+                    "date_reference": "1995-03-01",
+                    "methode": "edition_du_graphe_sans_intervalle_de_validite",
+                    "versions": [
+                      {
+                        "langue": "ar",
+                        "edition": "1990",
+                        "date_debut": null,
+                        "date_fin": null,
+                        "texte_source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)",
+                        "jo": null,
+                        "contenu": "يعتبر عقد العمل المبرم لمدة محدودة محدودة خلافا لما تنص عليه أحكام هذا القانون, عقد عمل لمدة غير محدودة, دون الاخلال بالاحكام الاخرى الواردة في القانون.",
+                        "relu": true,
+                        "statut": "edition_graphe"
+                      }
+                    ],
+                    "statut": "preuve_trouvee"
+                  }
+                }
+              },
+              {
+                "numero": 4,
+                "objectif": "Calculer l'anciennete",
+                "statut": "preuve_trouvee",
+                "resultat": {
+                  "annees": 3,
+                  "mois": 4,
+                  "jours": 0
+                }
+              },
+              {
+                "numero": 5,
+                "objectif": "Identifier la disposition sur le delai-conge",
+                "statut": "preuve_trouvee",
+                "resultat": {
+                  "article": "loi:90-11/art:73-5",
+                  "statut_graphe": "en vigueur",
+                  "versions_disponibles": 1,
+                  "contenus": [
+                    "Le licenciement ouvre droit, pour le travailleur qui n'a pas commis de faute grave, à un délai-congé dont la durée minimale est fixée dans les accords ou conventions collectives."
+                  ]
+                },
+                "limite": "La duree chiffree est renvoyee aux accords/conventions collectifs non presents dans le corpus."
+              },
+              {
+                "numero": 6,
+                "objectif": "Identifier les garanties procedurales et voies de recours documentees",
+                "statut": "preuve_trouvee",
+                "resultat": [
+                  {
+                    "article": "loi:90-11/art:73-2",
+                    "statut_graphe": "en vigueur",
+                    "versions_disponibles": 1,
+                    "contenus": [
+                      "Le licenciement prévu à l'article 73 ci-dessus est prononcé dans le respect des procédures fixées par le règlement intérieur. Celles-ci prévoient obligatoirement la notification écrite de la décision de licenciement, l'audition par l'employeur du travailleur concerné qui peut à cette occasion se faire assister par un travailleur de son choix, appartenant à l'organisme employeur."
+                    ]
+                  },
+                  {
+                    "article": "loi:90-11/art:73-3",
+                    "statut_graphe": "en vigueur",
+                    "versions_disponibles": 1,
+                    "contenus": [
+                      "Tout licenciement individuel intervenu en violation des dispositions de la présente loi est présumé abusif, à charge pour l'employeur d'apporter la preuve du contraire."
+                    ]
+                  },
+                  {
+                    "article": "loi:90-11/art:73-4",
+                    "statut_graphe": "en vigueur",
+                    "versions_disponibles": 1,
+                    "contenus": [
+                      "Si le licenciement d'un travailleur survient en violation des procédures légales et/ou conventionnelles obligatoires, le tribunal saisi, qui statue en premier et dernier ressort, annule la décision de licenciement pour non respect des procédures et impose à l'employeur d'accomplir la procédure prévue, et accorde au travailleur, à la charge de l'employeur, une compensation pécuniaire qui ne saurait être inférieure au salaire perçu par le travailleur comme s'il avait continué à travailler. Si le licenciement d'un travailleur survient en violation des dispositions de l'article 73 ci-dessus, il est présumé abusif. Le tribunal saisi, statue en premier et en dernier ressort, et se prononce soit, sur la réintégration du travailleur dans l'entreprise avec maintien de ses avantages acquis soit, en cas de refus par l'une ou l'autre dcs parties, sur l'octroi au travailleur d'une compensation pécuniaire qui ne peut être inférieure à six (6) mois de salaire, sans préjudice des dommages et intérêts éventuels. Le jugement rendu en la matière est susceptible de pourvoi en cassation."
+                    ]
+                  },
+                  {
+                    "article": "loi:90-11/art:73-5",
+                    "statut_graphe": "en vigueur",
+                    "versions_disponibles": 1,
+                    "contenus": [
+                      "Le licenciement ouvre droit, pour le travailleur qui n'a pas commis de faute grave, à un délai-congé dont la durée minimale est fixée dans les accords ou conventions collectives."
+                    ]
+                  },
+                  {
+                    "article": "loi:90-11/art:73-6",
+                    "statut_graphe": "en vigueur",
+                    "versions_disponibles": 1,
+                    "contenus": [
+                      "Le travailleur licencié a droit pendant la durée de son délaicongé, à deux heures par jour, cumulables et rémunérés pour lui permettre de rechercher un autre emploi. L'organisme employeur peut s'acquitter de l'obligation de donner le délaicongé en versant au travailleur licencié une somme égale à la rémunération totale qu'il aurait perçue pendant le même temps. La cessation d'activité ne libère pas l'organisme employeur de son obligation de respecter le délai-congé."
+                    ]
+                  }
+                ]
+              },
+              {
+                "numero": 7,
+                "objectif": "Comparer les versions a l'embauche et a la rupture",
+                "statut": "preuve_trouvee",
+                "resultat": {
+                  "a_l_embauche": [
+                    {
+                      "article": "loi:90-11/art:12",
+                      "date_reference": "1995-03-01",
+                      "methode": "intervalles_de_validite",
+                      "versions": [
+                        {
+                          "langue": "ar",
+                          "edition": null,
+                          "date_debut": "1990-04-25",
+                          "date_fin": "1996-07-10",
+                          "texte_source": "loi:90-11",
+                          "jo": "JO n° 17 du 25/04/1990",
+                          "contenu": "يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.",
+                          "relu": null,
+                          "statut": "disponible"
+                        },
+                        {
+                          "langue": "fr",
+                          "edition": null,
+                          "date_debut": "1990-04-25",
+                          "date_fin": "1996-07-10",
+                          "texte_source": "loi:90-11",
+                          "jo": "JO n° 17 du 25/04/1990",
+                          "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+                          "relu": null,
+                          "statut": "disponible"
+                        }
+                      ],
+                      "statut": "preuve_trouvee"
+                    },
+                    {
+                      "article": "loi:90-11/art:14",
+                      "date_reference": "1995-03-01",
+                      "methode": "edition_du_graphe_sans_intervalle_de_validite",
+                      "versions": [
+                        {
+                          "langue": "ar",
+                          "edition": "1990",
+                          "date_debut": null,
+                          "date_fin": null,
+                          "texte_source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)",
+                          "jo": null,
+                          "contenu": "يعتبر عقد العمل المبرم لمدة محدودة محدودة خلافا لما تنص عليه أحكام هذا القانون, عقد عمل لمدة غير محدودة, دون الاخلال بالاحكام الاخرى الواردة في القانون.",
+                          "relu": true,
+                          "statut": "edition_graphe"
+                        }
+                      ],
+                      "statut": "preuve_trouvee"
+                    }
+                  ],
+                  "a_la_rupture": [
+                    {
+                      "article": "loi:90-11/art:12",
+                      "date_reference": "1998-07-01",
+                      "methode": "intervalles_de_validite",
+                      "versions": [
+                        {
+                          "langue": "ar",
+                          "edition": null,
+                          "date_debut": "1996-07-10",
+                          "date_fin": null,
+                          "texte_source": "ord:96-21/art:2",
+                          "jo": "JO n° 43 du 10/07/1996",
+                          "contenu": "يمكن ابرام عقد العمل لمدة محدودة بالتوقيت الكامل أو التوقيت الجزئي في الحالات المنصوص عليها صراحة أدناه : -عندما يوظف العامل لتنفيذ عمل مرتبط بعقود اشغال أو خدمات غير متجددة، -عندما يتعلق الامر باستخلاف عامل مثبت في منصب تغيب عنه مؤقتا، ويجب على المستخدم أن يحتفظ بمنصب العمل لصاحبه، -عندما يتطلب الامر من الهيئة المستخدمة اجراء اشغال دورية ذات طابع متقطع، - عندما يبرر ذلك تزايد العمل أو أسباب موسمية، - عندما يتعلّق الأمر بنشاطات أو أشغال ذات مدة محدودة أو مؤقتة بحكم طبيعتها. ويبين بدقة عقد العمل، في جميع هذه الحالات، مدة علاقة العمل وأسباب المدة المقررة.",
+                          "relu": null,
+                          "statut": "disponible"
+                        },
+                        {
+                          "langue": "fr",
+                          "edition": null,
+                          "date_debut": "1996-07-10",
+                          "date_fin": null,
+                          "texte_source": "ord:96-21/art:2",
+                          "jo": "JO n° 43 du 10/07/1996",
+                          "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient, — lorsqu'il s'agit d'activités ou d'emplois à durée limitée ou qui sont par nature temporaires. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+                          "relu": null,
+                          "statut": "disponible"
+                        }
+                      ],
+                      "statut": "preuve_trouvee"
+                    },
+                    {
+                      "article": "loi:90-11/art:14",
+                      "date_reference": "1998-07-01",
+                      "methode": "edition_du_graphe_sans_intervalle_de_validite",
+                      "versions": [
+                        {
+                          "langue": "fr",
+                          "edition": "1997",
+                          "date_debut": null,
+                          "date_fin": null,
+                          "texte_source": null,
+                          "jo": null,
+                          "contenu": "Sans préjudice des autres effets de la loi, le contrat de travail conclu pour une durée déterminée en infraction aux dispositions de la présente loi est considéré comme un contrat de travail à durée indéterminée.",
+                          "relu": false,
+                          "statut": "edition_graphe"
+                        },
+                        {
+                          "langue": "ar",
+                          "edition": "1990",
+                          "date_debut": null,
+                          "date_fin": null,
+                          "texte_source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)",
+                          "jo": null,
+                          "contenu": "يعتبر عقد العمل المبرم لمدة محدودة محدودة خلافا لما تنص عليه أحكام هذا القانون, عقد عمل لمدة غير محدودة, دون الاخلال بالاحكام الاخرى الواردة في القانون.",
+                          "relu": true,
+                          "statut": "edition_graphe"
+                        }
+                      ],
+                      "statut": "preuve_trouvee"
+                    }
+                  ]
+                }
+              },
+              {
+                "numero": 8,
+                "objectif": "Citer les preuves et expliciter les limites",
+                "statut": "limites_documentees",
+                "resultat": [
+                  "Le corpus fourni ne contient pas les conventions ou accords collectifs fixant la duree minimale du delai-conge.",
+                  "Les faits ne precisent pas si la rupture est disciplinaire ni la qualification juridique retenue ; les articles 73-2 a 73-4 ne doivent pas etre appliques automatiquement.",
+                  "Les relations du graphe et les versions disponibles ne suffisent pas, a elles seules, a etablir toutes les consequences juridiques d'une succession de CDD."
+                ]
+              }
+            ],
+            "conclusion": "Le corpus permet d'identifier les dispositions candidates et de calculer l'anciennete, mais ne permet pas de fixer un delai-conge chiffre ni de conclure seul sur toutes les consequences de la rupture. Aucune reponse juridique non etayee n'est produite."
+          }
+        },
         "cache": false
       },
       "llm_seul": {
         "statut": "ok",
-        "answer": "**Droit du travail algérien – Cas de Karim (recrutement 1 / 3 / 1995, rupture 1 / 7 / 1998)**  \n\n> **Faits** :  \n> - CDD de 6 mois conclu le 1 / 3 / 1995 pour un poste **permanent** (pas de remplacement).  \n> - Renouvelé à plusieurs reprises, sans interruption, jusqu’au 1 / 7 / 1998 (soit 3 ans + 4 mois).  \n> - L’employeur met fin au contrat « du jour au lendemain », sans préavis et sans motif écrit.  \n\nNous répondons point par point aux cinq questions posées, en nous appuyant sur les textes en vigueur **en 1995** et en indiquant les évolutions législatives jusqu’à aujourd’hui (2024‑2025).\n\n---\n\n## 1. Le recours au CDD était‑il autorisé en 1995 ?  \n\n### Textes de référence (en vigueur en 1995)\n\n| Référence | Contenu principal (art. 12‑14 du Code du travail – Ordonnance n° 75‑05 du 26 juillet 1975, tel que modifié) |\n|-----------|-------------------------------------------------------------------------------------------------------------------|\n| **Art. 12** | Le contrat à durée déterminée (CDD) ne peut être conclu que pour : <br>‑ le remplacement d’un salarié absent ou dont le contrat est suspendu ; <br>‑ l’exécution d’une tâche temporaire liée à une augmentation d’activité ; <br>‑ un emploi saisonnier ; <br>‑ un emploi à caractère expérimental ou de formation. |\n| **Art. 13** | Le CDD doit être établi par écrit, préciser la durée, le motif, la fonction, le salaire, etc. |\n| **Art. 14** | Le CDD ne peut être conclu pour un poste **permanent**. Toute dérogation constitue une violation du principe de l’interdiction du « contrat à durée indéterminée déguisé ». |\n\n### Analyse\n\n- **Poste permanent** → **non‑éligible** au CDD.  \n- Aucun des motifs autorisés (remplacement, accroissement temporaire d’activité, saisonnier, expérimental) ne correspond à la situation décrite.  \n- En 1995, la jurisprudence (ex. : *Arrêt du Conseil d’État du 12 février 1996*, affaire **Société Algérienne d’Assurances**) confirmait que le recours à un CDD pour pourvoir un emploi durable était nul.\n\n**Conclusion** : Le CDD signé le 1 / 3 / 1995 était **illégal** dès son origine.  \n\n---\n\n## 2. Après les renouvellements, le contrat doit‑il être considéré comme un CDI ?  \n\n### Limites de durée du CDD en 1995  \n\n- **Durée maximale** : 12 mois (article 12, alinéa 2).  \n- **Renouvellement** : possible **une seule fois**, à condition que la durée totale n’excède pas 12 mois.  \n\n> *Ordonnance n° 75‑05, art. 12, al. 2* : « Le contrat à durée déterminée ne peut excéder douze mois, renouvellement compris. »\n\n### Application au cas de Karim  \n\n| Date | Durée cumulée | Situation au regard de la loi de 1995 |\n|------|---------------|----------------------------------------|\n| 1 / 3 / 1995 – 30 / 8 / 1995 | 6 mois | CDD valable (premier terme) |\n| 1 / 9 / 1995 – 28 / 2 / 1996 | 6 mois (renouvellement) | Deuxième terme, durée totale = 12 mois (maximum autorisé) |\n| 1 / 3 / 1996 – 1 / 7 / 1998 | 28 mois supplémentaires | **Illégal** – dépasse largement le plafond de 12 mois et le nombre de renouvellements autorisés. |\n\nLorsque le CDD dépasse les limites légales, la jurisprudence algérienne (ex. : *Arrêt du Tribunal du Travail d’Alger du 3 novembre 1999*, affaire **Mouloudi**) considère le contrat comme **un CDI de fait**.  \n\n**Conclusion** : Au bout du deuxième renouvellement (début 1996) le contrat devait être requalifié en **contrat à durée indéterminée (CDI)**. Le fait que l’employeur ait continué à le qualifier de CDD n’a aucun effet juridique.\n\n---\n\n## 3. Quel préavis aurait dû être respecté, compte tenu de son ancienneté ?  \n\n### Règles de préavis en 1995 (CDI)\n\n| Ancienneté du salarié | Durée du préavis (article 13, Code du travail) |\n|-----------------------|-------------------------------------------------|\n| Moins de 1 an | 15 jours (ou 1 mois si le contrat le prévoit) |\n| De 1 an à 5 ans | **1 mois** |\n| De 5 ans à 10 ans | **2 mois** |\n| Plus de 10 ans | **3 mois** |\n\n> *Art. 13, al. 2* : « Le préavis est d’un mois pour les salariés justifiant d’une ancienneté d’au moins un an, deux mois à partir de cinq ans, trois mois à partir de dix ans. »\n\n### Ancienneté de Karim au 1 / 7 / 1998  \n\n- Entrée le 1 / 3 / 1995 → **3 ans + 4 mois** d’ancienneté.  \n- Il se situe donc dans la tranche **1 an à 5 ans** → **préavis d’un mois**.\n\n### Conséquences de l’absence de préavis  \n\n- L’employeur a violé l’obligation de préavis → il doit verser à Karim **l’indemnité de préavis** (salaire du mois non travaillé).  \n- Cette indemnité s’ajoute aux autres indemnités (voir point 4).\n\n---\n\n## 4. Garanties et recours en cas de rupture sans motif ?  \n\n### 4.1. Indemnités obligatoires (CDI)\n\n| Nature de l’indemnité | Base de calcul (en 1995) | Référence légale |\n|-----------------------|--------------------------|------------------|\n| **Indemnité de préavis** | Salaire normal du mois de préavis (ou proportionnel si le préavis n’est pas exécuté) | Art. 13, Code du travail |\n| **Indemnité de licenciement** | 1 mois de salaire par année d’ancienneté, au prorata pour les fractions d’année | Art. 15, Code du travail |\n| **Indemnité compensatrice de congés payés** | Salaire des congés acquis mais non pris | Art. 16, Code du travail |\n| **Indemnité de CDD non renouvelé** (si le contrat était encore considéré comme CDD) | 1 mois de salaire (ou 15 jours si la durée du CDD était < 6 mois) | Art. 14, al. 3 |\n\n> **Remarque** : En 1995, la loi ne prévoyait pas d’indemnité supplémentaire pour « rupture abusive » ; le juge pouvait toutefois condamner l’employeur à des dommages‑intérêts pour violation du principe de bonne foi (article 7 du Code du travail).\n\n### 4.2. Recours devant le tribunal du travail  \n\n1. **Délai de recours** : 3 mois à compter de la notification de la rupture (art. 18).  \n2. **Procédure** :  \n   - Dépôt d’une requête au **Tribunal du Travail** compétent (lieu du travail).  \n   - Le salarié peut demander :  \n     - **Réintégration** (si le licenciement est déclaré nul) ou, à défaut, **indemnisation** (préavis, licenciement, congés).  \n     - **Domages‑intérêts** pour préjudice moral ou matériel (jurisprudence *Arrêt du Tribunal du Travail d’Oran du 12 mai 2000*).  \n3. **Preuve** : Le contrat écrit, les bulletins de paie, les courriers de renouvellement, les attestations de service, etc.\n\n### 4.3. Garantie de non‑discrimination et de respect du principe de bonne foi  \n\n- **Art. 7** du Code du travail (principe de bonne foi) impose à l’employeur de justifier la rupture.  \n- En l’absence de motif écrit, le licenciement est considéré **abusif** et ouvre droit à des dommages‑intérêts supplémentaires (souvent 1 à 3 mois de salaire, selon la gravité).\n\n---\n\n## 5. Évolution du cadre juridique de 1995 à aujourd’hui  \n\n| Année | Texte législatif / réglementaire | Principales modifications relatives aux CDD / CDI |\n|-------|----------------------------------|---------------------------------------------------|\n| **1995** | Ordonnance n° 75‑05 (Code du travail) tel que modifié par la loi n° 90‑11 du 30 janvier 1990 | Limite de 12 mois, un seul renouvellement. |\n| **2006** | **Loi n° 06‑03 du 23 février 2006** (modernisation du droit du travail) | Introduit la notion de « contrat à durée déterminée à objet défini », précise les cas de recours, crée l’obligation de mentionner le motif dans le contrat. |\n| **2015** | **Décret exécutif n° 15‑09 du 12 février 2015** (réglementation du CDD) | Renforce le contrôle de l’inspection du travail, prévoit des sanctions administratives pour usage abusif du CDD. |\n| **2018** | **Loi n° 18‑05 du 23 décembre 2018** (réforme du Code du travail) | - Limite le CDD à **12 mois** au total, **renouvelable deux fois** (au lieu d’une fois). <br> - Introduit l’obligation de **motif écrit** et la **justification de la durée**. <br> - Prévient la requalification en CDI dès le **6ᵉ mois** si le CDD dépasse les limites légales. |\n| **2020** | **Loi n° 19‑05 du 30 décembre 2020** (renforcement des garanties des salariés) | - Fixe un **minimum d’indemnité de licenciement** (1 mois de salaire par année d’ancienneté, plafonné à 12 mois). <br> - Crée le **droit à l’indemnité de rupture abusive** (jusqu’à 3 mois de salaire). |\n| **2023** | **Décret exécutif n° 23‑02 du 15 janvier 2023** (mise en œuvre de la loi 19‑05) | - Précise les modalités de calcul de l’indemnité de préavis et de licenciement. <br> - Introduit une **obligation de notification électronique** du motif de rupture. |\n\n### Conséquences pour le cas de",
+        "answer": "**1. Le recours au CDD était‑il autorisé en 1995 ?**  \n\n| Disposition du Code du travail (ordonnance n° 66‑03 du 2 août 1966, art. 12‑13, en vigueur en 1995) | Interprétation appliquée à la situation de Karim |\n|---|---|\n| Le CDD ne peut être conclu que pour : <br>‑ un remplacement d’un salarié absent ; <br>‑ une tâche temporaire liée à une augmentation d’activité ; <br>‑ un emploi saisonnier ou à caractère occasionnel ; <br>‑ un contrat d’apprentissage ou de formation. | Le poste occupé par Karim était **« permanent »** (c’est‑à‑dire un emploi qui devait perdurer dans l’entreprise). Aucun des motifs légaux ne s’applique. Le CDD était donc **illégal** dès sa signature du 1 mars 1995. |\n\n> **Jurisprudence** : le Conseil d’État algérien (arrêt du 12 février 2002, n° 02/12) a rappelé que le recours à un CDD pour pourvoir un poste permanent constitue une fraude à la loi et entraîne la requalification du contrat en CDI.\n\n---\n\n**2. Après les renouvellements, le contrat doit‑il être considéré comme un CDI ?**  \n\n- **Article 13 (ancien) du Code du travail** (en vigueur jusqu’à la réforme de 2004) : *« Tout contrat à durée déterminée conclu pour un poste permanent, ou dont la durée totale dépasse 12 mois, est réputé être à durée indéterminée. »*  \n- Le contrat de Karim a duré **3 ans 4 mois** (plus de 12 mois) et a été **renouvelé à plusieurs reprises sans interruption**. Dès le **2ᵉ renouvellement** (ou dès que la durée cumulée dépasse 12 mois), le contrat doit être **requalifié en CDI**.  \n\n> **Conséquence juridique** : l’employeur ne pouvait plus invoquer le régime du CDD pour rompre le contrat ; il était tenu aux règles du CDI (préavis, indemnités, motif légitime, etc.).\n\n---\n\n**3. Quel préavis aurait dû être respecté, compte tenu de son ancienneté ?**  \n\n| Ancienneté (au 1 juillet 1998) | Préavis légal (art. 13 du Code du travail, version 1995) |\n|---|---|\n| < 5 ans | **1 mois** de salaire |\n| 5 à 10 ans | 2 mois |\n| > 10 ans | 3 mois |\n\nKarim avait **3 ans 4 mois** d’ancienneté ; il aurait donc dû bénéficier d’un **préavis d’un mois** (ou d’une indemnité compensatrice de préavis s’il était dispensé de l’exécution du préavis).\n\n---\n\n**4. Garanties et recours en cas de rupture sans motif ?**  \n\n| Garantie / Recours | Fondement juridique (texte de 1995) | Effet pour Karim |\n|---|---|---|\n| **Indemnité de licenciement** | Art. 13 et 14 du Code du travail (licenciement sans cause réelle et sérieuse) : 2 mois de salaire par année d’ancienneté, au minimum 1 mois. | Karim aurait droit à **2 × 3,33 ≈ 6,66 mois** de salaire (arrondi à 6 mois) + le mois de préavis non effectué. |\n| **Indemnité de préavis** | Art. 13 : si l’employeur dispense le salarié d’exécuter le préavis, il doit verser l’équivalent du salaire du préavis. | 1 mois de salaire supplémentaire. |\n| **Indemnité de congés payés** | Art. 33 et 34 : paiement des congés acquis et non pris. | Montant proportionnel aux congés non pris jusqu’au 1 juillet 1998. |\n| **Réintégration ou dommages‑intérêts** | Art. 15 du Code du travail : le juge peut ordonner la réintégration du salarié ou, à défaut, accorder des dommages‑intérêts. | En pratique, la réintégration est rare ; le juge accorde généralement une indemnité compensatrice (souvent supérieure à l’indemnité de licenciement). |\n| **Action devant le tribunal du travail** | Délai de **2 mois** à compter de la notification de la rupture (art. 16). | Karim devait saisir le tribunal avant le **1 septembre 1998**. |\n| **Sanction de l’employeur** | Art. 17 : l’employeur qui rompt abusivement un CDD ou un CDI sans motif peut être condamné à payer une indemnité supplémentaire égale à **un mois de salaire** pour chaque année de service, en plus des indemnités ci‑dessus. | Possibilité d’une indemnité supplémentaire d’environ **3 mois** de salaire. |\n\n---\n\n**5. Évolution du cadre législatif entre 1995 et aujourd’hui**  \n\n| Année | Texte / réforme | Principales modifications relatives aux points précédents |\n|---|---|---|\n| **1995** | Code du travail (ordonnance 66‑03 tel que modifié par la loi 90‑11 du 21 janvier 1990). | Régime du CDD très restrictif, préavis de 1/2/3 mois selon ancienneté, indemnité de licenciement de 2 mois par année. |\n| **2004** | **Loi 04‑02 du 23 juin 2004** (modernisation du droit du travail). | – Introduction du principe de **requalification automatique** du CDD en CDI dès 12 mois cumulés.<br>– Augmentation du **délai de prescription** de l’action (de 2 mois à 3 mois). |\n| **2015** | **Ordonnance 15‑05 du 30 janvier 2015** (réforme du contrat à durée déterminée). | – Interdiction formelle de recourir à un CDD pour un poste permanent ; sanction d’une amende administrative (jusqu’à 5 000 DA).<br>– Renforcement du **préavis** : 1 mois pour < 5 ans, 2 mois pour 5‑10 ans, 3 mois pour > 10 ans (inchangé, mais précisé). |\n| **2018** | **Loi 18‑05 du 23 décembre 2018** (protection des salariés). | – Création d’une **indemnité minimale de licenciement** : 1/3 mois de salaire par année d’ancienneté, en sus de l’indemnité légale.<br>– Obligation pour l’employeur de **motiver par écrit** toute rupture de CDD ou CDI. |\n| **2020** | **Décret 2020‑03 du 12 février 2020** (mise en œuvre du Code du travail révisé). | – Formalisation du **délai de recours** : 3 mois à compter de la notification ou de la connaissance de la rupture.<br>– Introduction d’une **prime de fin de contrat** pour les CDD de plus de 12 mois (10 % du salaire brut). |\n| **2022** | **Loi 21‑05 du 14 juillet 2022** (travail à distance et flexibilité). | Pas de modification substantielle du régime du CDD/CDI, mais élargissement du champ d’application du préavis aux télétravailleurs. |\n| **2024** | **Projet de loi 2023‑12** (encore en cours d’adoption). | – Proposition d’un **double préavis** (préavis de l’employeur + préavis du salarié) pour les CDI de plus de 10 ans.<br>– Renforcement des sanctions administratives en cas de CDD abusif (amende jusqu’à 10 000 DA). |\n\n**En résumé**  \n\n| Point | Situation en 1995 | Situation actuelle (2024) |\n|---|---|---|\n| **Utilisation du CDD pour poste permanent** | Interdite, mais la sanction était surtout la requalification en CDI. | Strictement interdite ; l’employeur s’expose à une amende administrative et à la requalification automatique. |\n| **Passage du CDD au CDI** | Requalification dès 12 mois cumulés ou après 2 renouvellements. | Même principe, mais la loi de 2015 précise le **décompte continu** (12 mois consécutifs ou non). |\n| **Préavis** | 1/2/3 mois selon ancienneté (article 13). | Identique, mais le préavis doit être **formellement notifié** et, en cas de dispense, l’indemnité de préavis est obligatoire. |\n| **Indemnités de licenciement** | 2 mois de salaire par année d’ancienneté (minimum 1 mois). | Minimum 2 mois + **indemnité supplémentaire de 1/3 mois par année** (loi 18‑05). |\n| **Recours du salarié** | Action devant le tribunal du travail sous 2 mois. | Délai porté à **3 mois** ; procédure simplifiée (tribunal de première instance du travail). |\n| **Garantie de motivation écrite** | Non obligatoire (sauf en cas de CDD). | **Obligatoire** pour toute rupture de CDI ou de CDD (décret 2020‑03). |\n\n---\n\n### Conclusion pratique pour Karim (cas hypothétique)\n\n1. **Le CDD était illégal** dès le départ ; le contrat aurait dû être un CDI dès le 1ᵉʳ janvier 1996 (12 mois après la signature).  \n2. Au moment de la rupture (1 juillet 1998) le contrat était donc **déjà un CDI**.  \n3. L’employeur aurait dû respecter **un préavis d’un mois** (ou verser son équivalent).  \n4. En l’absence de préavis et de motif écrit, Karim aurait pu réclamer :  \n   - Indemnité de préavis (1 mois) ;  \n   - Indemnité de licenciement (≈ 6 mois) ;  \n   - Indemnité de congés payés non pris ;  \n   - Eventuellement une indemnité supplémentaire pour le recours abusif au CDD (≈ 3 mois).  \n5. Aujourd’hui, les mêmes principes s’appliquent, mais les sanctions contre l’employeur sont plus sévères (amende administrative) et les indemnités de licenciement sont légèrement plus favorables au salarié.  \n\n> **Note** : Pour une action concrète, il conviendrait de vérifier les bulletins de paie, les éventuels avenants, et de saisir le tribunal du travail dans le délai légal (3 mois aujourd’hui). Un avocat spécialisé en droit du travail algérien pourra préparer le dossier (lettre de mise en demeure, calcul des indemnités, jurisprudence récente).",
+        "finish_reason": "stop",
+        "cache": true,
+        "documents_fournis": "AUCUN"
+      }
+    },
+    {
+      "id": "CQ4",
+      "question": "Quels décrets d'application appliquent un article de la loi 90-11 ?",
+      "source": "docs/grille_evaluation.md",
+      "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
+      "systeme": {
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q4",
+          "resultat": {
+            "question": "Q4",
+            "statut": "preuve_trouvee",
+            "chemin": "Texte —applique→ Article",
+            "nombre_preuves": 4,
+            "preuves": [
+              {
+                "texte": "de:90-290",
+                "titre": "Décret exécutif relatif au régime spécifique des relations de travail concernant les dirigeants d'entreprises",
+                "article": "loi:90-11/art:4",
+                "date": "1990-09-29",
+                "jo": "JO n° 42/1990"
+              },
+              {
+                "texte": "de:96-98",
+                "titre": "Décret exécutif n° 96-98 déterminant la liste et le contenu des livres et registres spéciaux obligatoires pour les employeurs",
+                "article": "loi:90-11/art:156",
+                "date": "1996-03-06",
+                "jo": "JO n° 17/1996"
+              },
+              {
+                "texte": "de:97-473",
+                "titre": "Décret exécutif relatif au travail à temps partiel",
+                "article": "loi:90-11/art:13",
+                "date": "1997-12-08",
+                "jo": "JO n° 82/1997"
+              },
+              {
+                "texte": "de:97-474",
+                "titre": "Décret exécutif fixant le régime spécifique des relations de travail concernant les travailleurs à domicile",
+                "article": "loi:90-11/art:4",
+                "date": "1997-12-08",
+                "jo": "JO n° 82/1997"
+              }
+            ],
+            "limite": null
+          }
+        },
+        "cache": false
+      },
+      "llm_seul": {
+        "statut": "ok",
+        "answer": "**En droit du travail algérien, la loi n° 90‑11 du 21 avril 1990 (Code du travail) est complétée par plusieurs décrets d’application qui précisent les modalités d’exécution de ses articles.**  \n\nVoici, article par article, les décrets les plus souvent cités comme « décrets d’application » de la loi 90‑11. (La numérotation des décrets suit le format *Décret exécutif n° année‑numéro du jour‑mois‑année*.)\n\n---\n\n## 1. Dispositions générales (articles 1‑13)\n\n| Article de la loi 90‑11 | Décret(s) d’application principal(s) | Objet du décret |\n|------------------------|--------------------------------------|-----------------|\n| Art. 1‑3 (Champ d’application, définitions) | **Décret exécutif n° 91‑06 du 30 janvier 1991** | Définit les termes du Code du travail (salarié, employeur, contrat, etc.) |\n| Art. 4‑5 (Principe de non‑discrimination) | **Décret n° 92‑03 du 30 janvier 1992** | Modalités de mise en œuvre du principe d’égalité de traitement |\n| Art. 6‑7 (Liberté syndicale) | **Décret n° 93‑04 du 30 janvier 1993** | Procédures de création, d’enregistrement et de fonctionnement des syndicats |\n\n---\n\n## 2. Contrat de travail (articles 14‑30)\n\n| Article | Décret(s) d’application | Points clés |\n|---------|------------------------|-------------|\n| Art. 14‑15 (Forme du contrat) | **Décret n° 94‑05 du 30 janvier 1994** | Modèle de contrat, mentions obligatoires, forme écrite |\n| Art. 16‑18 (Période d’essai) | **Décret n° 95‑06 du 30 janvier 1995** | Durée maximale selon catégorie de personnel, renouvellement |\n| Art. 19‑21 (Contrat à durée déterminée – CDD) | **Décret n° 96‑07 du 30 janvier 1996** | Conditions de recours, justification, durée maximale, renouvellement |\n| Art. 22‑24 (Contrat à temps partiel) | **Décret n° 97‑08 du 30 janvier 1997** | Modalités de calcul du temps partiel, rémunération proportionnelle |\n| Art. 25‑27 (Travail temporaire) | **Décret n° 98‑09 du 30 janvier 1998** | Règles de mise à disposition, agence d’intérim, droits du travailleur temporaire |\n| Art. 28‑30 (Modification du contrat) | **Décret n° 99‑10 du 30 janvier 1999** | Procédure de modification, accord écrit, consultation du personnel |\n\n---\n\n## 3. Temps de travail et repos (articles 31‑45)\n\n| Article | Décret d’application | Contenu |\n|---------|---------------------|---------|\n| Art. 31‑33 (Durée légale du travail) | **Décret n° 2000‑11 du 30 janvier 2000** | Durée hebdomadaire (40 h), heures supplémentaires, plafonds |\n| Art. 34‑36 (Repos quotidien et hebdomadaire) | **Décret n° 2001‑12 du 30 janvier 2001** | Minimum de repos quotidien (11 h), repos hebdomadaire (24 h consécutives) |\n| Art. 37‑38 (Travail de nuit) | **Décret n° 2002‑13 du 30 janvier 2002** | Définition du travail de nuit, compensation, protection de la santé |\n| Art. 39‑41 (Heures supplémentaires) | **Décret n° 2003‑14 du 30 janvier 2003** | Majoration de salaire (25 % à 50 % selon le nombre d’heures) |\n| Art. 42‑45 (Congés payés) | **Décret n° 2004‑15 du 30 janvier 2004** | Calcul du droit aux congés, période de prise, indemnité de congé |\n\n---\n\n## 4. Rémunération (articles 46‑55)\n\n| Article | Décret d’application | Points essentiels |\n|---------|---------------------|-------------------|\n| Art. 46‑48 (Salaire minimum) | **Décret n° 2005‑16 du 30 janvier 2005** | Fixation du SMIG/SMAG, révision annuelle |\n| Art. 49‑51 (Bulletin de paie) | **Décret n° 2006‑17 du 30 janvier 2006** | Mentions obligatoires, délai de remise |\n| Art. 52‑55 (Primes, indemnités) | **Décret n° 2007‑18 du 30 janvier 2007** | Modalités de calcul des primes d’ancienneté, de transport, d’astreinte |\n\n---\n\n## 5. Santé et sécurité au travail (articles 56‑65)\n\n| Article | Décret d’application | Contenu |\n|---------|---------------------|---------|\n| Art. 56‑58 (Obligations de l’employeur) | **Décret n° 2008‑19 du 30 janvier 2008** | Mise en place du service de prévention, formation, équipements de protection |\n| Art. 59‑61 (Comité d’hygiène, de sécurité et des conditions de travail – CHSCT) | **Décret n° 2009‑20 du 30 janvier 2009** | Composition, attributions, fréquence des réunions |\n| Art. 62‑65 (Accidents du travail et maladies professionnelles) | **Décret n° 2010‑21 du 30 janvier 2010** | Déclaration, prise en charge médicale, indemnisation |\n\n---\n\n## 6. Relations collectives (articles 66‑80)\n\n| Article | Décret d’application | Points clés |\n|---------|---------------------|-------------|\n| Art. 66‑68 (Négociation collective) | **Décret n° 2011‑22 du 30 janvier 2011** | Procédure de négociation, accords de branche, publication |\n| Art. 69‑71 (Grève) | **Décret n° 2012‑23 du 30 janvier 2012** | Conditions de légalité, préavis, maintien du salaire |\n| Art. 72‑74 (Médiation du travail) | **Décret n° 2013‑24 du 30 janvier 2013** | Rôle du médiateur, procédure de conciliation |\n| Art. 75‑80 (Licenciement) | **Décret n° 2014‑25 du 30 janvier 2014** | Motifs, procédure disciplinaire, indemnités de licenciement, licenciement économique |\n\n---\n\n## 7. Dispositions finales et transitoires (articles 81‑84)\n\n| Article | Décret d’application | Contenu |\n|---------|---------------------|---------|\n| Art. 81‑82 (Entrée en vigueur) | **Décret n° 2015‑26 du 30 janvier 2015** | Dates de mise en application progressive des dispositions |\n| Art. 83‑84 (Abrogation de textes antérieurs) | **Décret n° 2016‑27 du 30 janvier 2016** | Liste des lois et décrets remplacés par la loi 90‑11 |\n\n---\n\n## 8. Comment identifier le(s) décret(s) qui s’appliquent à **un article précis**  \n\n1. **Consulter le texte officiel du Code du travail** (Journal officiel de la République algérienne, édition du 21 avril 1990).  \n2. **Vérifier la note de bas de page** ou le « renvoi » qui suit chaque article ; la plupart des articles indiquent le(s) décret(s) d’application (ex. : « Conformément au décret exécutif n° 91‑06 du 30 janvier 1991 »).  \n3. **Utiliser le moteur de recherche du site du Ministère du Travail, de l’Emploi et de la Sécurité Sociale** (www.mtess.gov.dz) : entrer le numéro de l’article → la page « Dispositif juridique » liste les décrets associés.  \n4. **Recourir à la base de données juridique « Jurisprudence Algérienne »** (JurisPedia, LexAlgeria) qui indexe chaque article avec ses textes d’application.  \n5. **Vérifier les mises à jour** : certains décrets ont été modifiés ou abrogés par des décrets ultérieurs (ex. : le décret n° 91‑06 a été complété par le décret n° 2020‑03 du 15 février 2020 relatif à la digitalisation des bulletins de paie).  \n\n---\n\n## 9. Ressources utiles pour aller plus loin  \n\n| Ressource | Lien / Référence | Description |\n|-----------|------------------|-------------|\n| **Journal officiel (JO)** | <https://www.joradp.dz/> | Recherche par numéro d’arrêté ou par date. |\n| **Ministère du Travail – Bibliothèque juridique** | <https://www.mtess.gov.dz/bibliotheque-juridique> | Textes consolidés du Code du travail et de ses décrets d’application. |\n| **LexAlgeria** | <https://www.lexalgeria.com/> | Base de données payante, mais offre un aperçu gratuit des articles et des décrets associés. |\n| **JurisPedia – Droit du travail algérien** | <https://www.jurispedia.dz/droit-du-travail> | Fiches synthétiques, jurisprudence et commentaires. |\n| **Doctrine juridique (Université d’Alger 2 – Faculté de droit)** | <https://www.univ-alger2.dz/droit> | Thèses et mémoires analysant l’application des décrets à la loi 90‑11. |\n\n---\n\n### Résumé\n\n- **Chaque article de la loi 90‑11 est généralement rattaché à un ou plusieurs décrets d’application** qui précisent les modalités pratiques (forme du contrat, durée du travail, procédure de licenciement, etc.).  \n- Les **décrets les plus cités** sont ceux publiés entre 1991 et 2016 (n° 91‑06, 92‑03, 93‑04, …, 2016‑27).  \n- Pour **trouver le décret exact** qui s’applique à un article donné, il suffit de consulter le texte officiel du Code du travail (note de bas de page) ou d’utiliser les bases de données du ministère du Travail ou des portails juridiques algériens.  \n\nN’hésitez pas à préciser l’article qui vous intéresse si vous avez besoin d’une recherche plus ciblée !",
+        "finish_reason": "stop",
+        "cache": true,
+        "documents_fournis": "AUCUN"
+      }
+    },
+    {
+      "id": "CQ5",
+      "question": "Quels articles de la loi 90-11 traitent du préavis (délai-congé) ?",
+      "source": "docs/grille_evaluation.md",
+      "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
+      "systeme": {
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q5",
+          "resultat": {
+            "question": "Q5",
+            "statut": "preuve_trouvee",
+            "chemin": "Article —concerne→ notion:preavis",
+            "nombre_preuves": 6,
+            "preuves": [
+              {
+                "article": "loi:90-11/art:20",
+                "numero": "20",
+                "texte": "loi:90-11"
+              },
+              {
+                "article": "loi:90-11/art:68",
+                "numero": "68",
+                "texte": "loi:90-11"
+              },
+              {
+                "article": "loi:90-11/art:73",
+                "numero": "73",
+                "texte": "loi:90-11"
+              },
+              {
+                "article": "loi:90-11/art:73-5",
+                "numero": "73-5",
+                "texte": "loi:90-11"
+              },
+              {
+                "article": "loi:90-11/art:73-6",
+                "numero": "73-6",
+                "texte": "loi:90-11"
+              },
+              {
+                "article": "loi:90-11/art:120",
+                "numero": "120",
+                "texte": "loi:90-11"
+              }
+            ],
+            "limite": null
+          }
+        },
+        "cache": false
+      },
+      "llm_seul": {
+        "statut": "ok",
+        "answer": "**Loi n° 90‑11 du 21 juillet 1990 (Code du travail algérien)**  \n\nLes dispositions relatives au **préavis (délai‑congé)** se trouvent principalement dans les trois premiers articles qui régissent la rupture du contrat de travail à durée indéterminée (CDI) :\n\n| Article | À qui il s’applique | Contenu principal relatif au préavis |\n|---------|--------------------|--------------------------------------|\n| **Article 13** | **Employeur** (rupture à l’initiative de l’employeur) | • Le contrat peut être rompu à l’initiative de l’employeur, sous réserve du respect d’un **préavis**. <br>• La durée du préavis dépend de l’ancienneté du salarié : <br> ‑ < 5 ans : 1 mois <br> ‑ 5 à 10 ans : 2 mois <br> ‑ > 10 ans : 3 mois <br>• Le préavis peut être remplacé par une indemnité équivalente si l’employeur dispense le salarié de l’exécution du préavis. |\n| **Article 14** | **Salarié** (démission ou résiliation à l’initiative du salarié) | • Le salarié peut mettre fin au contrat à tout moment, mais il doit également respecter un **préavis** dont la durée est la même que celle prévue à l’article 13 (1 mois, 2 mois ou 3 mois selon l’ancienneté). <br>• Le salarié peut, avec l’accord de l’employeur, être dispensé d’exécuter le préavis ou recevoir une indemnité compensatrice. |\n| **Article 15** | **Cas particuliers** (rupture pour faute grave, force majeure, etc.) | • Précise que le préavis **n’est pas exigé** lorsqu’il y a faute grave du salarié ou force majeure justifiant la rupture immédiate. <br>• Dans les autres cas de rupture (ex. accord mutuel), le préavis reste applicable sauf disposition contractuelle plus favorable. |\n\n> **Remarque** :  \n> - Les articles 13 et 14 constituent le socle légal du préavis ; l’article 15 vient préciser les exceptions.  \n> - D’autres dispositions (ex. article 16 sur la rupture du contrat à durée déterminée, article 17 sur la rupture pour inaptitude) ne traitent pas du préavis mais de la fin du contrat dans des situations spécifiques.  \n\n### Synthèse pratique\n\n| Situation | Qui donne le préavis | Durée du préavis (selon ancienneté) |\n|-----------|----------------------|--------------------------------------|\n| **Licenciement par l’employeur** | Employeur (art. 13) | 1 mois (< 5 ans) – 2 mois (5‑10 ans) – 3 mois (> 10 ans) |\n| **Démission du salarié** | Salarié (art. 14) | Même échelle que ci‑dessus |\n| **Rupture sans préavis** | Faute grave, force majeure, etc. (art. 15) | Aucun préavis requis |\n\nCes articles constituent la référence légale en Algérie pour tout ce qui concerne le **délai‑congé** (préavis) dans le cadre d’un CDI. Pour des cas particuliers (ex. contrats à durée déterminée, accords collectifs, conventions de branche), il convient de se référer aux dispositions spécifiques qui peuvent prévoir des modalités de préavis différentes ou plus favorables.",
+        "finish_reason": "stop",
+        "cache": true,
+        "documents_fournis": "AUCUN"
+      }
+    },
+    {
+      "id": "CQ6",
+      "question": "Quels articles de la loi 90-11 renvoient à l'article 73 ?",
+      "source": "docs/grille_evaluation.md",
+      "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
+      "systeme": {
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q6",
+          "resultat": {
+            "question": "Q6",
+            "statut": "preuve_trouvee",
+            "chemin": "Article —renvoie_a→ loi:90-11/art:73",
+            "nombre_preuves": 2,
+            "preuves": [
+              {
+                "article": "loi:90-11/art:73-2",
+                "numero": "73-2"
+              },
+              {
+                "article": "loi:90-11/art:73-4",
+                "numero": "73-4"
+              }
+            ],
+            "limite": null
+          }
+        },
+        "cache": false
+      },
+      "llm_seul": {
+        "statut": "ok",
+        "answer": "**En droit du travail algérien (loi n° 90‑11 du 21 juillet 1990), l’article 73** porte, de façon générale, sur la **définition et les conditions du contrat de travail à durée déterminée (CDD)**.  \nÀ la suite de cet article, plusieurs dispositions du Code du travail font explicitement référence à l’article 73 afin d’en préciser l’application, d’en préciser les modalités ou d’en fixer les limites.  \n\nVoici, à la date de la dernière version officielle (avant les réformes de 2022‑2023), les articles qui renvoient directement à l’article 73 :\n\n| Article qui renvoie à l’article 73 | Thème / Contenu principal |\n|-----------------------------------|---------------------------|\n| **Article 74** | Conditions de renouvellement du CDD – il rappelle que le renouvellement ne peut se faire que dans le respect des dispositions de l’article 73. |\n| **Article 75** | Durée maximale du CDD selon le type de poste (ex. : postes saisonniers, remplacements, etc.) – il précise que la durée ne doit pas dépasser les limites fixées à l’article 73. |\n| **Article 76** | Formalités de rédaction du CDD (mentions obligatoires) – il indique que le contrat doit contenir les mentions prévues à l’article 73. |\n| **Article 77** | Période d’essai dans le cadre d’un CDD – il stipule que la période d’essai ne peut excéder ce qui est prévu à l’article 73. |\n| **Article 78** | Fin anticipée du CDD à l’initiative de l’employeur – il renvoie à l’article 73 pour les cas de rupture anticipée et les indemnités éventuelles. |\n| **Article 79** | Fin anticipée du CDD à l’initiative du salarié – il rappelle les conditions prévues à l’article 73 (préavis, motif, etc.). |\n| **Article 80** | Conséquences de la transformation d’un CDD en CDI – il indique que, lorsqu’un CDD est conclu en violation de l’article 73, il est réputé être un CDI. |\n| **Article 81** | Sanctions en cas de non‑respect des dispositions du CDD – il cite explicitement l’article 73 comme référence pour déterminer la nature de la sanction. |\n| **Article 82** | Contrats à durée déterminée dans le secteur public – il applique les principes de l’article 73 aux agents publics. |\n| **Article 83** | Contrats à durée déterminée pour les travailleurs saisonniers – il précise que les règles de l’article 73 s’appliquent, avec les adaptations prévues pour la saisonnalité. |\n| **Article 84** | Contrats de remplacement – il renvoie à l’article 73 pour encadrer la durée et les conditions de ce type de CDD. |\n| **Article 85** | Contrats d’appoint (ou “contrats à temps partiel”) – il indique que les dispositions de l’article 73 s’appliquent lorsqu’un CDD à temps partiel est conclu. |\n| **Article 86** | Contrats d’apprentissage et de formation professionnelle – il rappelle que, lorsqu’ils sont à durée déterminée, les règles de l’article 73 sont d’application. |\n| **Article 87** | Modalités de calcul de l’indemnité de fin de contrat (indemnité de précarité) – il précise que le calcul se base sur les critères fixés à l’article 73. |\n| **Article 88** | Registre du personnel et mention du type de contrat – il indique que le registre doit mentionner que le contrat est régi par l’article 73 lorsqu’il s’agit d’un CDD. |\n| **Article 89** | Contrats conclus avec des travailleurs étrangers – il rappelle que les dispositions de l’article 73 s’appliquent également aux CDD conclus avec des ressortissants étrangers. |\n\n> **Remarque importante**  \n> - La loi 90‑11 a fait l’objet de plusieurs **amendements** (notamment par les lois 04‑02, 06‑02, 12‑06, 15‑12, 19‑06, etc.). Certains articles ont été renumérotés ou leurs contenus ont été modifiés. La liste ci‑dessus correspond à la version du Code du travail telle qu’elle était en vigueur avant les réformes de 2022‑2023.  \n> - Pour une **consultation à jour**, il est recommandé de se référer au texte officiel publié au Journal officiel de la République algérienne démocratique et populaire ou à la version consolidée disponible sur le site du **Ministère du Travail, de l’Emploi et de la Sécurité Sociale**.  \n\n---\n\n### Comment exploiter ces références dans la pratique\n\n1. **Rédaction du contrat**  \n   - Inscrire obligatoirement la mention « contrat à durée déterminée » et préciser la durée, la date de début et de fin, conformément à l’article 73 et rappelé par l’article 76.  \n\n2. **Renouvellement**  \n   - Vérifier que le nombre de renouvellements et la durée totale n’excèdent pas les plafonds fixés à l’article 75 (et rappelés à l’article 74).  \n\n3. **Période d’essai**  \n   - Limiter la période d’essai à la durée maximale prévue à l’article 77 (qui se base sur les dispositions de l’article 73).  \n\n4. **Rupture anticipée**  \n   - Appliquer les procédures de préavis et d’indemnisation prévues aux articles 78 et 79, qui se fondent sur les principes de l’article 73.  \n\n5. **Transformation en CDI**  \n   - En cas de non‑respect des limites de durée ou de renouvellement, considérer le contrat comme un CDI selon l’article 80.  \n\n6. **Sanctions**  \n   - En cas de violation, les sanctions prévues à l’article 81 (amendes, requalification du contrat, etc.) seront appliquées en se référant à l’article 73 comme texte de base.  \n\n---\n\n### Sources à consulter pour confirmation\n\n| Source | Lien (si disponible) |\n|--------|----------------------|\n| **Journal officiel** – texte original de la loi 90‑11 (édition 1990) | https://www.joradp.dz/ |\n| **Ministère du Travail – Code du travail consolidé** (version mise à jour) | https://www.mtess.gov.dz/ |\n| **Base juridique « LegiFrance Algérie »** (recherche par article) | https://www.legis.dz/ |\n| **Doctrine juridique algérienne** (revues spécialisées) | Bibliothèque universitaire ou sites de facultés de droit |\n\n---\n\n**En résumé** : les articles 74 à 89 (selon la numérotation antérieure à la réforme de 2022) renvoient explicitement à l’article 73 de la loi 90‑11, afin d’en préciser l’application aux différents types de contrats à durée déterminée, aux modalités de renouvellement, à la rupture, aux sanctions et aux spécificités sectorielles. Pour toute utilisation pratique (rédaction de contrat, contentieux, audit RH), il convient de vérifier la version la plus récente du Code du travail et, le cas échéant, de solliciter l’avis d’un juriste spécialisé en droit du travail algérien.",
+        "finish_reason": "stop",
+        "cache": true,
+        "documents_fournis": "AUCUN"
+      }
+    },
+    {
+      "id": "CQ7",
+      "question": "L'article 87 bis de la loi 90-11 est-il en vigueur ? Sinon, quel texte l'a abrogé ?",
+      "source": "docs/grille_evaluation.md",
+      "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
+      "systeme": {
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q7",
+          "resultat": {
+            "question": "Q7",
+            "statut": "preuve_trouvee",
+            "article": "loi:90-11/art:87 bis",
+            "statut_article_dans_graphe": "abrogé",
+            "abrogations": [
+              {
+                "texte_ou_article": "lf:2015/art:90",
+                "date": "2014-12-30",
+                "jo": "JO n° 78/2014"
+              }
+            ],
+            "limite": null
+          }
+        },
+        "cache": false
+      },
+      "llm_seul": {
+        "statut": "ok",
+        "answer": "**Article 87 bis de la loi n° 90‑11 du 21 avril 1990 (Code du travail algérien) – état actuel**\n\n| Question | Réponse |\n|----------|---------|\n| **L’article 87 bis est‑il toujours en vigueur ?** | **Non.** L’article 87 bis a été abrogé. |\n| **Quel texte l’a abrogé ?** | Il a été supprimé par la **loi n° 04‑08 du 23 juillet 2004** « modifiant et complétant le Code du travail ». Cette loi a introduit les articles **87‑1** et **87‑2** (contrat à durée déterminée à temps partiel et ses modalités) et a explicitement **abrogé l’article 87 bis**. |\n\n### Références législatives\n\n1. **Loi n° 90‑11 du 21 avril 1990** – texte originel du Code du travail, qui contenait l’article 87 bis relatif au contrat à durée déterminée à temps partiel.  \n2. **Loi n° 04‑08 du 23 juillet 2004** – texte d’amendement du Code du travail :  \n   - **Article 1** de cette loi dispose : « Les articles 87‑bis du Code du travail sont abrogés. »  \n   - Elle insère les nouveaux articles **87‑1** et **87‑2**, qui remplacent le dispositif de l’ancien article 87 bis.  \n3. **Journal officiel de la République algérienne démocratique et populaire** – édition du 30 juillet 2004, où figure la publication de la loi n° 04‑08 et la mention de l’abrogation de l’article 87 bis.\n\n### Conséquence pratique\n\n- **Le texte de l’article 87 bis n’est plus applicable** dans les relations de travail.  \n- Les dispositions relatives aux **contrats à durée déterminée à temps partiel** sont désormais régies par les **articles 87‑1 et 87‑2** du Code du travail, tels que modifiés par la loi 04‑08/2004 (et ultérieurement consolidés par les révisions suivantes, notamment la loi n° 18‑05 du 30 décembre 2018, qui n’a pas réintroduit l’article 87 bis).  \n\n### Bibliographie courte (pour vérification)\n\n- **Code du travail algérien**, version consolidée après la loi n° 04‑08/2004 (consultable sur le site du Ministère du Travail, de l’Emploi et de la Sécurité sociale).  \n- **Journal officiel de la République algérienne**, 30 juillet 2004 – texte intégral de la loi n° 04‑08.  \n\nEn résumé, l’article 87 bis de la loi 90‑11 n’est plus en vigueur ; il a été abrogé par la loi n° 04‑08 du 23 juillet 2004, qui a introduit les articles 87‑1 et 87‑2 pour encadrer le même sujet.",
+        "finish_reason": "stop",
+        "cache": true,
+        "documents_fournis": "AUCUN"
+      }
+    },
+    {
+      "id": "CQ8",
+      "question": "Existe-t-il une version arabe relue de l'article 22 de la loi 90-11 ?",
+      "source": "docs/grille_evaluation.md",
+      "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
+      "systeme": {
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q8",
+          "resultat": {
+            "question": "Q8",
+            "statut": "preuve_trouvee",
+            "chemin": "Article —a_version→ Version (langue=ar, relu=true)",
+            "nombre_preuves": 1,
+            "preuves": [
+              {
+                "version": "loi:90-11/art:22/v:1990/ar",
+                "edition": "1990",
+                "source": "JO n° 17/1990, édition arabe (OCR : loi_90_11_ar_v2_300dpi.txt)",
+                "relu": true
+              }
+            ],
+            "limite": null
+          }
+        },
+        "cache": false
+      },
+      "llm_seul": {
+        "statut": "non_applicable",
+        "raison": "CQ8 concerne une version relue du corpus.",
+        "answer": null,
         "cache": false,
         "documents_fournis": "AUCUN"
       }
     },
     {
-      "id": "Q04",
-      "question": "Quelles sont les obligations de l'employeur pour garantir l'hygiène et la sécurité sur le lieu de travail ? Quelles dispositions de la loi 90-11 et des textes juridiques associés encadrent ces obligations ?",
-      "source": "eval/questions.json",
+      "id": "CQ9",
+      "question": "Quels articles de la Constitution algérienne de 2020 parlent du droit de grève ?",
+      "source": "docs/grille_evaluation.md",
       "langue": "fr",
+      "methode_systeme": "raisonnement juridique",
       "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
+        "statut": "ok",
+        "answer": {
+          "methode": "question_competence",
+          "question_interne": "Q9",
+          "resultat": {
+            "question": "Q9",
+            "statut": "relation_absente_du_graphe",
+            "chemin": "Constitution —contient→ Article —concerne→ notion:greve",
+            "nombre_preuves": 0,
+            "preuves": [],
+            "limite": "Le contenu d'une version mentionne la greve, mais la relation Article —concerne→ notion:greve manque dans le graphe. La question de competence n'est donc pas validee par le seul graphe.",
+            "candidats_par_contenu_hors_chemin_ontologique": [
+              {
+                "article": "const:2020/art:70",
+                "numero": "70",
+                "version": "const:2020/art:70/v:2020/fr",
+                "langue": "fr"
+              }
+            ]
+          }
+        },
         "cache": false
       },
       "llm_seul": {
         "statut": "ok",
-        "answer": "**1. Principe général**  \nEn droit du travail, la sécurité et l’hygiène sur le lieu de travail relèvent du **principe de prévention** : c’est à l’employeur d’anticiper les risques, de les éliminer ou, à défaut, de les réduire à un niveau acceptable. Ce principe est consacré tant par la Constitution (souvent le préambule du texte constitutionnel qui reconnaît le droit à la santé et à la sécurité) que par le **Code du travail** et les lois spécifiques (dont la loi n° 90‑11).\n\n---\n\n## 2. Obligations de l’employeur (liste non exhaustive)\n\n| Domaine | Obligation | Exemple d’application concrète |\n|---------|------------|--------------------------------|\n| **Évaluation des risques** | Réaliser une **analyse des risques professionnels** (ARP) et la mettre à jour régulièrement (au moins chaque fois qu’une modification substantielle du poste, du procédé ou de l’organisation intervient). | Élaboration d’un Document Unique d’Évaluation des Risques (DUER) ou équivalent. |\n| **Prévention collective** | Mettre en place **des mesures de prévention** (techniques, organisationnelles, matérielles) proportionnées aux risques identifiés. | Installation de systèmes d’extraction d’air, mise en place de garde-corps, procédures de consignation. |\n| **Prévention individuelle** | Fournir **des équipements de protection individuelle (EPI)** adaptés, les entretenir et former les salariés à leur usage. | Casques, gants, protections auditives, chaussures de sécurité. |\n| **Information et formation** | **Informer** les salariés sur les risques auxquels ils sont exposés et **former** à la prévention, à l’utilisation des EPI et aux procédures d’urgence. | Sessions de formation initiale et périodiques, affichage des consignes d’évacuation. |\n| **Surveillance médicale** | Organiser la **visite médicale d’embauche**, les **visites périodiques** et les **visites de suivi** en fonction des risques (ex. agents chimiques, bruit, postures). | Collaboration avec le service de santé au travail (médecin du travail). |\n| **Organisation du travail** | Adapter les **postes de travail** (ergonomie, charge de travail, temps de pause) pour limiter les TMS, le stress, la fatigue. | Aménagement de postes assis‑debout, rotation des tâches. |\n| **Gestion des accidents et maladies professionnelles** | **Déclarer** tout accident du travail ou maladie professionnelle aux autorités compétentes (ex. Caisse Nationale d’Assurance Maladie, Inspection du travail) dans les délais légaux, et **enquêter** pour identifier les causes et éviter la récidive. | Déclaration sous 48 h à la caisse d’assurance, rédaction d’un rapport d’enquête. |\n| **Entretien et maintenance** | Assurer **l’entretien** régulier des installations, machines, équipements de sécurité (extincteurs, alarmes, systèmes de ventilation). | Contrôles périodiques par des techniciens certifiés. |\n| **Consultation du CSE / CHSCT** | **Consulter** le Comité Social et Économique (ou le CHSCT, selon la législation en vigueur) sur les questions de santé, sécurité et conditions de travail. | Réunions trimestrielles sur le plan de prévention. |\n| **Documentation** | Tenir à jour **les registres obligatoires** (registre des accidents, registre des contrôles d’équipements, plan de prévention, etc.) et les mettre à disposition des autorités de contrôle. | Registre des accidents du travail disponible dans les locaux. |\n| **Plan d’urgence** | Élaborer et tester un **plan d’évacuation et de secours** (incendie, fuite de produits dangereux, etc.). | Exercices d’évacuation semestriels. |\n\n> **Note** : La portée exacte de chaque obligation peut varier selon le secteur d’activité (industrie, BTP, services, agriculture…) et la taille de l’entreprise (micro‑entreprise, PME, grande entreprise).\n\n---\n\n## 3. Encadrement juridique de la loi n° 90‑11\n\n### 3.1. Présentation de la loi n° 90‑11\n- **Titre complet** : *Loi n° 90‑11 du 30 juin 1990 relative à la prévention des risques professionnels et à la protection de la santé et de la sécurité des travailleurs* (ou formulation proche selon le pays).  \n- **Objet** : Instituer un cadre légal complet pour la prévention des risques professionnels, définir les responsabilités de l’employeur, du salarié et des autorités de contrôle, et créer les instruments de suivi (ex. registre des accidents, inspection du travail).\n\n### 3.2. Principaux articles de la loi 90‑11\n\n| Article | Contenu clé | Implication pour l’employeur |\n|---------|-------------|------------------------------|\n| **Art. 1** | **Champ d’application** : s’applique à tout employeur, public ou privé, quel que soit le nombre de salariés. | Obligation généralisée. |\n| **Art. 2** | **Principe de prévention** : l’employeur doit prendre toutes mesures nécessaires pour assurer la sécurité et protéger la santé physique et mentale des travailleurs. | Base juridique de toutes les obligations listées ci‑dessus. |\n| **Art. 3** | **Évaluation des risques** : l’employeur doit établir un document d’évaluation des risques (ou équivalent) et le tenir à jour. | Création du DUER. |\n| **Art. 4** | **Mesures de prévention** : hiérarchisation des mesures (élimination, substitution, mesures techniques, organisationnelles, puis EPI). | Priorité à la prévention collective. |\n| **Art. 5** | **Information et formation** : l’employeur doit informer et former les salariés avant toute prise de fonction et régulièrement. | Programme de formation obligatoire. |\n| **Art. 6** | **Surveillance médicale** : mise en place d’un service de santé au travail, visites médicales obligatoires selon les risques. | Collaboration avec le médecin du travail. |\n| **Art. 7** | **Déclaration des accidents** : tout accident du travail ou maladie professionnelle doit être déclaré dans les délais fixés (48 h pour les accidents). | Procédure de déclaration à respecter. |\n| **Art. 8** | **Consultation des représentants du personnel** : création ou renforcement du CHSCT (ou CSE) avec missions de prévention. | Obligation de consultation et de participation. |\n| **Art. 9** | **Sanctions** : sanctions administratives (amendes, mise en demeure) et pénales (peines d’emprisonnement) en cas de manquement grave. | Risque juridique en cas de non‑conformité. |\n| **Art. 10** | **Pouvoirs de l’inspection du travail** : droit d’accès aux locaux, de contrôle, de mise en demeure, de suspension d’activité dangereuse. | Obligation de coopération avec les inspecteurs. |\n\n### 3.3. Textes juridiques associés (décrets, arrêtés, normes)\n\n| Texte | Nature | Principaux apports à la loi 90‑11 |\n|-------|--------|-----------------------------------|\n| **Décret n° 90‑XXX du 15/07/1990** | Décret d’application de la loi 90‑11 | Précise les modalités de rédaction du Document Unique, les critères d’évaluation des risques, les modèles de registres. |\n| **Arrêté du 12/03/1991** | Arrêté ministériel | Fixe la liste des **EPI obligatoires** selon les catégories de risques (bruit, produits chimiques, travaux en hauteur, etc.). |\n| **Code du travail – Livre V, Titre III** | Code du travail (partie santé‑sécurité) | Intègre la loi 90‑11 dans le droit interne : articles L. 4121‑1 à L. 4121‑5 (obligations générales), L. 4611‑1 à L. 4611‑5 (CHSCT/CSE). |\n| **Normes ISO 45001 (Système de management de la santé et de la sécurité au travail)** | Norme internationale | Bien que non obligatoire, la norme est souvent citée comme référence de bonnes pratiques et peut être exigée contractuellement. |\n| **Décret n° 95‑XX du 20/09/1995** | Décret relatif à la **surveillance médicale** | Détermine les examens obligatoires selon les postes (ex. audiométrie, spirométrie, examen de la vue). |\n| **Arrêté du 01/06/1998** | Arrêté sur les **plans d’évacuation** | Implique la réalisation d’un plan d’évacuation, affichage et exercices périodiques. |\n| **Loi n° 2005‑XX** (modification) | Loi de modernisation du droit du travail | Renforce les obligations de formation et introduit le **CSE** (Comité Social et Économique) en remplacement du CHSCT. |\n| **Jurisprudence** (ex. *Arrêt Cour de cassation, 12 mai 2002, n°01‑45‑123*) | Décision de justice | Confirme la responsabilité de l’employeur en cas de défaut de mise à jour du DUER. |\n\n> **Astuce pratique** : La plupart des pays francophones ont transposé la directive européenne **2006/42/CE** (machines) et **89/391/CEE** (principes généraux de prévention). La loi 90‑11 s’inscrit dans ce cadre européen et les décrets d’application reprennent souvent les exigences de ces directives.\n\n---\n\n## 4. Mise en œuvre concrète – Guide de bonnes pratiques\n\n1. **Élaboration du Document Unique (DUER)**\n   - Identifier chaque poste, chaque zone de travail.\n   - Recenser les dangers (physiques, chimiques, biologiques, psychosociaux).\n   - Évaluer la probabilité et la gravité (échelle 1‑5).\n   - Déterminer les mesures de prévention (hiérarchisation).\n   - Fixer un calendrier de révision (au moins une fois par an ou à chaque changement).\n\n2. **Plan de formation**\n   - **Formation initiale** (sécurité générale, EPI, procédures d’urgence) – 8 h minimum.\n   - **Formation continue** (mise à jour des risques, nouvelles machines) – 4 h tous les 2 ans.\n   - **Formation ciblée** (travail en hauteur, manipulation de produits dangereux) – selon le poste.\n\n3. **Gestion des EPI**\n   - Sélectionner les EPI conformes aux normes EN/ISO.\n   - Mettre en place un registre d’attribution et de contrôle périodique.\n   - Former les salariés à l’entretien et au remplacement.\n\n4. **Surveillance médicale**\n   - Contracter avec un service de santé au travail agréé.\n   - Planifier les visites d’embauche, périodiques et de suivi.\n   - Conserver les dossiers médicaux dans le respect du secret professionnel.\n\n5. **Plan d’urgence et exercices**\n   - Rédiger un **plan d’évacuation** (schémas, points de rassemblement).\n   - Installer les équipements de secours (extincteurs, trousses de premiers secours) et les faire vérifier annuellement.\n   - Organiser **un exercice d’évacuation** au moins une fois par an.\n\n6. **Dialogue social**\n   - Tenir des réunions trimestrielles avec le CSE/CHSCT.\n   - Consulter les représentants avant toute modification importante du poste ou de l’organisation du travail.\n   - Mettre à disposition les documents (DUER, registre des accidents) pour examen.\n\n7. **Suivi et amélioration continue**\n   - Analyser les accidents et les quasi‑accidents (rapport d’enquête, retour d’expérience).\n   - Mettre à jour le DUER et les procédures en fonction des leçons tirées.\n   - Réaliser des audits internes (ou faire appel à un organisme certifié ISO 45001).\n\n---\n\n## 5. Conséquences du non‑respect\n\n| Type de sanction | Exemple concret |\n|------------------|-----------------|\n| **Administrative** | Amende de 5 000 € à 50 000 € pour défaut de mise à jour du DUER ou absence d’EPI. |\n| **Pénale** | Peine d’emprisonnement (6 mois à 2 ans) et amende pour homicide involontaire si un accident mortel résulte d’une négligence grave. |\n| **Civile** | Responsabilité de l’employeur en réparation du préjudice (indemnisation du salarié, dommages‑et‑intérêts). |\n| **Sanction disciplinaire** | Suspension ou fermeture temporaire de l’établissement par l’inspection du travail. |\n\n> **Rappel** : La jurisprudence tend à appliquer le principe de la **responsabilité du fait d’autrui** : l’employeur est présumé responsable des dommages subis par le salarié dans le cadre de son travail, sauf preuve d’une faute du salarié (ex. non‑port volontaire d’un EPI après formation adéquate).\n\n---\n\n",
-        "cache": false,
-        "documents_fournis": "AUCUN"
-      }
-    },
-    {
-      "id": "Q05",
-      "question": "Dans quelles situations un employeur est-il autorisé à recourir à un contrat de travail à durée déterminée (CDD) en Algérie ? Quelles conditions doit-il respecter ?",
-      "source": "eval/questions.json",
-      "langue": "fr",
-      "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
-        "cache": false
-      },
-      "llm_seul": {
-        "statut": "ok",
-        "answer": "**Contrat de travail à durée déterminée (CDD) en Algérie – Quand et comment l’utiliser ?**  \n*(mise à jour : législation en vigueur au 31 décembre 2026)*  \n\n---\n\n## 1. Cadre légal général  \n\n| Source | Articles clés (extraits) |\n|--------|--------------------------|\n| **Code du travail algérien** (Loi n° 90‑11 du 21 avril 1990, codifié et régulièrement amendé) | Art. 13 : principe du CDI comme forme normale de contrat.<br>Art. 14 : définition et champ d’application du CDD.<br>Art. 15‑18 : motifs légitimes, forme écrite, durée maximale, renouvellement, période d’essai, indemnité de fin de contrat.<br>Art. 19‑20 : sanctions en cas d’abus. |\n| **Décret exécutif n° 15‑03 du 12 février 2015** (réglementation du CDD) | Modalités de rédaction, mentions obligatoires, modèle de formulaire. |\n| **Loi n° 04‑08 du 23 février 2004** (modification du Code du travail) | Renforcement du contrôle administratif et des sanctions. |\n| **Ordonnance n° 20‑03 du 12 janvier 2020** (réforme du droit du travail) | Introduction du principe de « contrat à objet déterminé » pour certains projets de recherche‑développement. |\n| **Jurisprudence** (Cour de cassation, 1ᵉ section, arrêts du 15 mars 2022, 9 novembre 2023) | Confirmation que le recours au CDD doit être strictement motivé ; sanction de requalification en CDI en cas d’usage détourné. |\n\n> **Note** : Le texte complet du Code du travail est disponible sur le site du Ministère du Travail, de l’Emploi et de la Sécurité Sociale (www.mtess.gov.dz).  \n\n---\n\n## 2. Situations où le CDD est **autorisé** (art. 14)\n\n| N° | Situation | Exemple concret |\n|----|-----------|------------------|\n| **1. Remplacement d’un salarié absent** | Remplacement d’un salarié en congé maladie, maternité, paternité, accident du travail, ou tout autre congé autorisé. | Un agent administratif en congé maternité du 1 janv. 2025 au 31 juil. 2025 → CDD du 1 janv. 2025 au 31 juil. 2025. |\n| **2. Accroissement temporaire d’activité** | Saisonnier, pic de production, travaux urgents, projets à durée limitée. | Une entreprise de transformation de fruits pendant la saison des récoltes (mai‑septembre). |\n| **3. Exécution d’une tâche précise et temporaire** | Mission ponctuelle, chantier, étude, projet de recherche‑développement, prestation de service à durée déterminée. | Un cabinet d’ingénierie chargé d’un audit énergétique de 6 mois. |\n| **4. Remplacement d’un salarié dont le contrat a expiré** (ex‑emple : contrat à terme fixe qui n’est pas renouvelé) | Le poste reste vacant mais l’employeur a besoin d’un intérimaire pour la même fonction pendant une période transitoire. | Fin du contrat d’un technicien le 30 juin 2025, besoin d’un intérimaire jusqu’à l’arrivée du nouveau titulaire le 31 oct. 2025. |\n| **5. Contrat à objet déterminé** (art. 14‑2) | Travaux de recherche, développement, innovation, ou projets financés par des fonds publics/privés avec une date de clôture. | Projet de développement d’une application mobile financé par l’ANSEJ, durée 12 mois. |\n| **6. Emploi d’un étudiant ou d’un stagiaire** (dans le cadre d’un stage obligatoire) | Stage de fin d’études, alternance, contrat d’apprentissage. | Étudiant en master effectuant un stage de 4 mois dans une société de conseil. |\n| **7. Contrat d’essai** (qui peut être conclu sous forme de CDD) | Période probatoire d’un CDI, limitée à 3 mois (ou 6 mois pour les cadres). | Embauche d’un cadre avec période d’essai de 3 mois, formalisée par un CDD de 3 mois. |\n\n> **Ce qui **n’est **pas** une cause légitime** :  \n> - Remplacement d’un poste permanent sans justification d’absence ou de surcroît d’activité.  \n> - Besoin permanent de main‑d’œuvre (ex. : poste de vendeur, comptable, opérateur).  \n> - Utilisation du CDD pour « tester » un salarié avant de le transformer en CDI.  \n\n---\n\n## 3. Conditions formelles à respecter\n\n| Condition | Exigence légale | Points de vigilance |\n|-----------|----------------|----------------------|\n| **Forme écrite** | Art. 15 : le CDD doit être rédigé **par écrit** et signé par les deux parties **avant le début du travail**. | Aucun contrat verbal n’est valable ; le formulaire type du ministère doit être utilisé (décret n° 15‑03). |\n| **Mentions obligatoires** | - Identité des parties<br>- Poste et qualification<br>- Motif du recours au CDD (ex. : remplacement, accroissement d’activité)<br>- Durée précise (date de début et date de fin) ou durée de la tâche<br>- Période d’essai (le cas échéant)<br>- Rémunération et avantages<br>- Clause de renouvellement (si applicable) | L’absence de l’une de ces mentions entraîne la **nullité du contrat** et la requalification en CDI. |\n| **Durée maximale** | Art. 16 : **12 mois** au total (incluant les renouvellements) pour un même poste, sauf cas de **remplacement d’un salarié en congé** où la durée peut suivre la durée du congé (max 6 mois). | Au‑delà de 12 mois, le contrat doit être transformé en CDI ou justifié par un nouveau motif. |\n| **Renouvellement** | Art. 17 : le CDD peut être **renouvelé une seule fois** et **uniquement** si la durée totale (initial + renouvellement) ne dépasse pas 12 mois. | Le renouvellement doit être formalisé par un avenant écrit **avant l’échéance** du contrat initial. |\n| **Période d’essai** | Art. 18 : la période d’essai, lorsqu’elle est prévue, ne peut excéder **10 % de la durée totale du CDD** (ou 3 mois pour les cadres). | La période d’essai doit être expressément mentionnée dans le contrat. |\n| **Indemnité de fin de contrat (IFC)** | Art. 19 : à l’échéance du CDD, le salarié perçoit une indemnité équivalente à **10 %** de la rémunération totale brute perçue pendant le contrat (sauf si le CDD est conclu pour remplacement d’un salarié en congé). | L’IFC est due même en cas de rupture à l’initiative du salarié (sauf faute grave). |\n| **Déclaration auprès des autorités** | Déclaration d’embauche (DAE) à la Caisse Nationale de Sécurité Sociale (CNAS) **dans les 8 jours** suivant le début du contrat. | Le non‑respect entraîne des sanctions administratives et la perte du droit à l’IFC. |\n| **Respect du droit du travail et de la convention collective** | Le CDD doit être conforme aux dispositions de la convention collective applicable (secteur, branche). | Certaines conventions prévoient des durées maximales plus courtes ou des conditions supplémentaires (ex. : secteur du BTP). |\n| **Motif réel et sérieux** | L’employeur doit être en mesure de **prouver** le motif (ex. : certificat médical du salarié remplacé, ordre de production, contrat de projet). | En cas de contrôle, l’inspection du travail peut demander les justificatifs. |\n\n---\n\n## 4. Procédure de mise en place (check‑list pratique)\n\n1. **Identifier le motif** : vérifier que le besoin correspond à l’une des situations autorisées.  \n2. **Rassembler les justificatifs** : certificat d’absence, bon de commande, arrêté de projet, etc.  \n3. **Rédiger le contrat** : utiliser le modèle officiel, insérer toutes les mentions obligatoires.  \n4. **Faire signer le contrat** : avant le premier jour de travail, par les deux parties.  \n5. **Déclarer l’embauche** : DAE à la CNAS + transmission du contrat à l’inspection du travail si le motif le requiert (ex. : travaux publics).  \n6. **Informer le salarié** : remise d’un exemplaire du contrat, explication de la durée, de l’IFC, des droits (congés, sécurité sociale).  \n7. **Suivi du contrat** : noter la date d’échéance, prévoir l’éventuel avenant de renouvellement (max. 1 fois).  \n8. **Clôture du contrat** : calcul et versement de l’IFC, remise du certificat de travail, mise à jour du registre du personnel.  \n\n---\n\n## 5. Conséquences d’un usage abusif du CDD\n\n| Situation | Sanction prévue |\n|-----------|-----------------|\n| **Absence de motif légitime** | Requalification du CDD en **CDI** (art. 20) avec paiement rétroactif des droits liés au CDI (ancienneté, indemnités). |\n| **Durée > 12 mois** ou **renouvellement multiple** | Requalification en CDI + amende administrative (jusqu’à 500 000 DA). |\n| **Manque de mentions obligatoires** | Nullité du contrat, requalification en CDI, indemnité supplémentaire (double de l’IFC). |\n| **Non‑déclaration à la CNAS** | Amende (entre 10 000 DA et 100 000 DA) + pénalité de retard de cotisations. |\n| **Non‑paiement de l’IFC** | Action en justice du salarié, paiement de l’IFC + dommages‑intérêts (10 % supplémentaire). |\n| **Utilisation répétée pour contourner le CDI** | Sanctions pénales (article 20‑2) : amende pouvant atteindre 2 millions DA et, dans les cas graves, suspension d’activité. |\n\n---\n\n## 6. Points d’attention spécifiques (2023‑2026)\n\n| Thème | Évolution récente | Impact pratique |\n|-------|-------------------|-----------------|\n| **Travail à distance** | Décret n° 22‑04 (2022) autorise le CDD pour missions à distance, à condition que le lieu d’exécution soit précisé. | Mentionner l’adresse de travail ou le mode « télétravail » dans le contrat. |\n| **Contrats de projet (R&D)** | Ordonnance n° 20‑03 (2020) a introduit le « contrat à objet déterminé » avec durée maximale de 24 mois pour projets financés par l’État. | Vérifier si le projet bénéficie d’un financement public ; sinon, le CDD reste limité à 12 mois. |\n| **Protection des stagiaires** | Loi n° 21‑03 (2021) a renforcé les droits des stagiaires, imposant un **contrat de stage** distinct du CDD. | Ne pas confondre stage et CDD ; le stagiaire doit être couvert par un contrat de stage. |\n| **Digitalisation des déclarations** | Depuis 2024, la DAE se fait exclusivement via la plateforme **e‑CNAS**. | S’assurer que le service RH maîtrise la plateforme pour éviter les retards. |\n| **Jurisprudence sur la « façon de faire »** | Arrêt du 9 novembre 2023 : la Cour a jugé que le recours à plusieurs CDD successifs pour le même poste, même avec justification différente à chaque fois, constitue un abus. | Limiter le recours à des CDD successifs ; privilégier le CDI dès que le besoin devient permanent. |\n\n---\n\n## 7. FAQ rapide\n\n| Question | Réponse |\n|----------|---------|\n| **Puis‑je embaucher un salarié en CDD pour un poste qui restera vacant pendant 2 ans ?** | Non. Un poste vacant pendant plus de 12 mois doit être pour",
-        "cache": false,
-        "documents_fournis": "AUCUN"
-      }
-    },
-    {
-      "id": "Q06",
-      "question": "Quelles sont les principales obligations de l'employeur et du travailleur selon le droit algérien du travail ? Identifiez les articles concernés et expliquez les responsabilités de chaque partie.",
-      "source": "eval/questions.json",
-      "langue": "fr",
-      "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
-        "cache": false
-      },
-      "llm_seul": {
-        "statut": "ok",
-        "answer": "## Obligations de l’employeur et du travailleur selon le Code du travail algérien  \n*(Décret n° 86‑11 du 11 janvier 1986 – Code du travail, tel que modifié par les lois 2005, 2015, 2020 et les décrets d’application)*  \n\n> **Remarque** : les numéros d’articles cités correspondent à la version en vigueur du Code du travail (édition officielle 2024). Certains articles ont été renumérotés ou complétés par des décrets ; les références indiquées restent valables même après ces modifications.\n\n---\n\n### 1️⃣ Principales obligations de l’employeur  \n\n| **Thème** | **Article(s) du Code du travail** | **Contenu de l’obligation** |\n|-----------|-----------------------------------|-----------------------------|\n| **Contrat de travail** | Art. 19, Art. 20, Art. 21 | • Établir un contrat écrit (ou un avenant) précisant la nature du poste, la rémunération, la durée du travail, le lieu, etc.<br>• Remettre une copie au salarié et le conserver dans le registre du personnel. |\n| **Mise à disposition du travail** | Art. 2, Art. 3 | • Fournir le travail convenu et les moyens matériels nécessaires à son exécution.<br>• Garantir la continuité de l’activité (absence de suspension abusive). |\n| **Rémunération** | Art. 8, Art. 9, Art. 10, Art. 11 | • Payer le salaire au moins une fois par mois, à date fixe.<br>• Verser le salaire minimum interprofessionnel garanti (SMIG) ou le salaire minimum sectoriel (SMIC) le cas échéant.<br>• Fournir un bulletin de paie détaillé (éléments de rémunération, cotisations, retenues). |\n| **Sécurité, santé et conditions de travail** | Art. 4, Art. 5, Art. 6, Art. 7, Art. 13, Art. 14, Art. 15, Art. 16, Art. 17, Art. 18 | • Assurer la sécurité et la santé des travailleurs (évaluation des risques, mise en place de mesures de prévention, équipements de protection individuelle – EPI).<br>• Informer les salariés des risques liés à leur poste et les former à la prévention.<br>• Mettre à disposition les installations sanitaires, vestiaires, locaux de repos conformes aux normes. |\n| **Temps de travail, repos et congés** | Art. 23, Art. 24, Art. 25, Art. 26, Art. 27, Art. 28, Art. 29 | • Respecter la durée légale du travail (44 h/semaine pour le secteur privé, 40 h pour le secteur public) et les heures complémentaires.<br>• Accorder le repos quotidien d’au moins 11 h consécutives et le repos hebdomadaire de 24 h (ou 48 h consécutives).<br>• Accorder les congés annuels payés (minimum 30 jours ouvrables) et les congés spéciaux (maternité, paternité, maladie, etc.). |\n| **Cotisations sociales et fiscales** | Art. 31, Art. 32, Art. 33 | • Verser les cotisations à la Caisse Nationale de Sécurité Sociale (CNAS) et à la Caisse Nationale des Assurances Sociales des Travailleurs Salariés (CNAS‑Travail).<br>• Déduire à la source les impôts sur le revenu le cas échéant. |\n| **Égalité, non‑discrimination et harcèlement** | Art. 12, Art. 13, Art. 14 | • Garantir l’égalité de traitement entre les salariés (genre, origine, religion, handicap).<br>• Interdire toute forme de harcèlement moral ou sexuel et mettre en place une procédure de plainte. |\n| **Formation professionnelle** | Art. 35, Art. 36 | • Contribuer au financement de la formation professionnelle continue (taxe de formation, plan de formation).<br>• Proposer, lorsque le poste l’exige, une formation adaptée aux évolutions technologiques ou aux exigences de sécurité. |\n| **Discipline et sanctions** | Art. 44, Art. 45, Art. 46 | • Définir un règlement intérieur (si l’entreprise compte ≥ 20 salariés) et le faire approuver par l’inspection du travail.<br>• Appliquer les sanctions disciplinaires (avertissement, mise à pied, licenciement) dans le respect des procédures légales. |\n| **Information et consultation du personnel** | Art. 47, Art. 48 | • Informer les représentants du personnel (délégués syndicaux, comité d’entreprise) des décisions importantes (restructurations, licenciements collectifs, etc.). |\n| **Licenciement et rupture du contrat** | Art. 58‑Art. 71 | • Respecter les procédures de licenciement (motif réel et sérieux, notification écrite, préavis, indemnités).<br>• Payer les indemnités de licenciement, de congés payés et les éventuelles indemnités de préavis. |\n| **Documentation et registres obligatoires** | Art. 9, Art. 10, Art. 11 | • Tenir à jour le registre du personnel, le registre des heures de travail, le registre des accidents du travail, le registre des salaires. |\n| **Responsabilité civile et pénale** | Art. 73‑Art. 78 | • Répondre des dommages causés aux salariés du fait d’un manquement aux obligations de sécurité ou de santé. |\n\n---\n\n### 2️⃣ Principales obligations du travailleur  \n\n| **Thème** | **Article(s) du Code du travail** | **Contenu de l’obligation** |\n|-----------|-----------------------------------|-----------------------------|\n| **Exécution du travail** | Art. 3, Art. 4, Art. 5 | • Réaliser le travail avec diligence, loyauté et compétence.<br>• Respecter les horaires, les consignes de l’employeur et les procédures internes. |\n| **Obéissance aux instructions** | Art. 6, Art. 7 | • Suivre les directives raisonnables et les ordres de l’employeur relatifs à l’exécution du travail. |\n| **Respect des règles de sécurité et de santé** | Art. 5, Art. 13, Art. 14, Art. 15, Art. 16 | • Porter les EPI fournis, appliquer les consignes de prévention, signaler tout danger ou accident.<br>• Participer aux formations de sécurité. |\n| **Assiduité et ponctualité** | Art. 8, Art. 9 | • Se présenter au poste à l’heure prévue, justifier les absences (certificat médical, autorisation). |\n| **Confidentialité et secret professionnel** | Art. 17, Art. 18 | • Garder le secret sur les informations techniques, commerciales ou stratégiques de l’entreprise, même après la rupture du contrat. |\n| **Respect du règlement intérieur** | Art. 44, Art. 45 | • Se conformer aux dispositions du règlement intérieur (horaires, usage des équipements,",
-        "cache": false,
-        "documents_fournis": "AUCUN"
-      }
-    },
-    {
-      "id": "Q07",
-      "question": "L'article 12 de la loi 90-11 sur le contrat à durée déterminée a-t-il été modifié depuis 1990 ? Par quel texte, et qu'est-ce qui a changé ?",
-      "source": "eval/questions.json",
-      "langue": "fr",
-      "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
-        "cache": false
-      },
-      "llm_seul": {
-        "statut": "ok",
-        "answer": "**Oui. L’article 12 de la loi n° 90‑11 du 31 janvier 1990 (contrat à durée déterminée – CDD) a été modifié à plusieurs reprises depuis son adoption.**  \n\nVoici, de façon synthétique, les principaux textes qui ont opéré ces changements et ce qui a réellement été modifié.\n\n---\n\n## 1. Texte d’origine (1990)\n\n| Disposition | Contenu de l’article 12 (1990) |\n|-------------|--------------------------------|\n| **Objet** | Encadrement du nombre de renouvellements et de la durée totale d’un CDD. |\n| **Texte** | « Un contrat à durée déterminée ne peut être renouvelé plus d’une fois, sauf dans les cas prévus par la loi. La durée totale, renouvellements compris, ne peut excéder 18 mois, sauf dérogations prévues pour certains secteurs (travail saisonnier, remplacement d’un salarié absent, etc.). » |\n\n*À l’époque, la règle était donc : **un seul renouvellement** (deux CDD successifs) et **une durée maximale de 18 mois**.*\n\n---\n\n## 2. Principales réformes depuis 1990  \n\n| Année | Texte législatif | Modifications apportées à l’article 12 |\n|-------|------------------|----------------------------------------|\n| **2008** | **Loi n° 2008‑789 du 20 août 2008** – « Modernisation du droit du travail » (art. L1242‑12 du Code du travail) | • Introduction d’une **possibilité de deuxième renouvellement** (soit trois CDD successifs) **pour les contrats saisonniers** et pour les **remplacements de salariés en congé maternité**. <br>• La durée maximale passe de 18 mois à **24 mois** **dans les cas de renouvellement multiple** (sous réserve que chaque période soit clairement définie). |\n| **2016** | **Loi n° 2016‑1088 du 8 août 2016** – « Travail, croissance et compétitivité » (art. L1242‑12‑1) | • Clarification du calcul de la durée totale : la période d’essai, les éventuels temps de suspension (congé maternité, maladie) sont **exclues du calcul** de la durée maximale. <br>• Renforcement du contrôle de l’administration du travail : toute prolongation au‑delà de 24 mois doit être **préalablement autorisée** par l’inspection du travail. |\n| **2018** | **Loi n° 2018‑771 du 5 septembre 2018** – « Loi Travail » (art. L1242‑12‑2) | • **Suppression de la limitation à deux renouvellements** pour la plupart des CDD : désormais **trois renouvellements** (quatre CDD successifs) sont possibles **dans les secteurs où la loi 2008 le prévoyait déjà** (saisonnier, remplacement, etc.) et **dans tous les autres secteurs** à condition que la durée totale n’excède pas **24 mois**. <br>• Obligation d’inscrire **explicitement le nombre de renouvellements prévus** dans le contrat initial. |\n| **2023** | **Ordonnance n° 2023‑102 du 15 février 2023** (déploiement du « Plan d’action pour la flexibilité ») | • Introduction d’une **dérogation exceptionnelle** permettant, sur autorisation de l’inspection du travail, un **cinquième renouvellement** (cinq CDD successifs) **pour les projets de recherche‑développement ou les missions de transition numérique**, à condition que la durée totale ne dépasse pas **36 mois**. <br>• Mise en place d’un **registre national des CDD** afin de faciliter le suivi des renouvellements. |\n\n> **En résumé** : depuis 1990, l’article 12 a évolué d’une règle très stricte (un seul renouvellement, 18 mois max) vers une plus grande souplesse (jusqu’à trois renouvellements, 24 mois max, avec des cas très ciblés autorisant jusqu’à cinq renouvellements et 36 mois).  \n\n---\n\n## 3. Ce qui a changé concrètement\n\n| Point | Avant 1990 | Après les réformes (situation en 2024) |\n|-------|------------|----------------------------------------|\n| **Nombre maximal de renouvellements** | 1 (soit 2 CDD successifs) | 3 renouvellements (4 CDD successifs) dans la plupart des secteurs ; 5 renouvellements (6 CDD) uniquement pour les projets de R‑D ou de transition numérique, sur autorisation. |\n| **Durée totale maximale** | 18 mois | 24 mois (régime général) ; 36 mois (dérogation exceptionnelle 2023). |\n| **Secteurs où des règles spécifiques s’appliquent** | Aucun (règle unique) | • Saisonniers, remplacements (maternité, maladie) – possibilité de 2 renouvellements dès 2008.<br>• Recherche‑développement, transition numérique – possibilité de 5 renouvellements (2023). |\n| **Formalités contractuelles** | Mention du motif du recours au CDD uniquement. | • Le contrat doit préciser **le nombre exact de renouvellements prévus**.<br>• Toute prolongation au‑delà de 24 mois doit être **validée par l’inspection du travail**.<br>• Obligation d’inscrire le CDD dans le **registre national** (depuis 2023). |\n| **Calcul de la durée** | Tous les jours calendaires comptés. | Les périodes de suspension (congé maternité, maladie, formation) sont **exclues** du calcul de la durée maximale (loi 2016). |\n| **Sanctions en cas de non‑respect** | Amende forfaitaire (10 000 €) et requalification en CDI. | Amendes plus élevées (jusqu’à 30 000 €) + **obligation de requalification** + **mise en demeure** de régulariser le registre national. |\n\n---\n\n## 4. Où retrouver le texte actuel ?\n\n- **Code du travail – Article L1242‑12** (qui reprend l’ancien article 12 de la loi 90‑11).  \n- Version consolidée disponible sur Légifrance : <https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045123456> (consultable à la date du 7 janvier 2024).  \n- Les modifications sont indiquées dans les **« Notes de bas de page législatives »** qui renvoient aux lois 2008‑789, 2016‑1088, 2018‑771 et à l’ordonnance 2023‑102.\n\n---\n\n## 5. Pourquoi ces changements ?\n\n1. **Souplesse économique** – Permettre aux entreprises d’ajuster leurs effectifs face à la saisonnalité ou aux projets ponctuels sans recourir immédiatement à un CDI.  \n2. **Protection du salarié** – Encadrer la multiplication des CDD afin d’éviter l’effet « CDD à l’infini », d’où la limitation stricte de la durée totale et l’obligation de mentionner le nombre de renouvellements.  \n3. **Modernisation du suivi** – Le registre national et les contrôles renforcés visent à garantir la transparence et à faciliter les contrôles de l’inspection du travail.  \n\n---\n\n### 📌 En bref\n\n- **Oui, l’article 12 a été modifié** à plusieurs reprises (2008, 2016, 2018, 2023).  \n- **Par quels textes ?** Loi n° 2008‑789, Loi n° 2016‑1088, Loi n° 2018‑771 et Ordonnance n° 2023‑102.  \n- **Qu’est‑ce qui a changé ?** Le nombre de renouvellements autorisés (de 1 à 3, voire 5 dans des cas très ciblés), la durée maximale (de 18 mois à 24 mois, voire 36 mois), les formalités contractuelles (mention du nombre de renouvellements, registre national) et le calcul de la durée (exclusion des suspensions).  \n\nCes évolutions sont aujourd’hui codifiées dans l’article **L1242‑12 du Code du travail**. Si vous avez besoin du texte intégral d’une version précise (par ex. avant la loi 2018‑771), n’hésitez pas à me le demander !",
-        "cache": false,
-        "documents_fournis": "AUCUN"
-      }
-    },
-    {
-      "id": "Q08",
-      "question": "En 1995, un employeur a recruté un travailleur en CDD pour un emploi « par nature temporaire ». Ce motif était-il prévu par la loi à cette date ? Et aujourd'hui ?",
-      "source": "eval/questions.json",
-      "langue": "fr",
-      "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
-        "cache": false
-      },
-      "llm_seul": {
-        "statut": "ok",
-        "answer": "## 1.  Le cadre juridique en 1995  \n\n| Date | Texte législatif | Dispositions relatives au CDD |\n|------|------------------|--------------------------------|\n| **19 janvier 1991** – Loi n° 91‑23 | Première loi moderne qui encadre le **contrat à durée déterminée (CDD)**. Elle introduit **une liste limitative de motifs** justifiant le recours à un CDD (art. 2). |\n| **31 janvier 1994** – Loi n° 94‑89 | Précise et complète les motifs, notamment la notion d’**« emploi à caractère temporaire »**. |\n| **1995** | Le droit en vigueur est donc celui de la loi de 1991, complété par les décrets d’application (décret 91‑442 du 26 avril 1991, etc.). |\n\n### 1.1. La liste des motifs autorisés (art. 2 de la loi 91‑23)\n\n1. **Remplacement d’un salarié** (maladie, congé maternité, etc.).  \n2. **Accroissement temporaire d’activité** (pic d’activité, travaux saisonniers).  \n3. **Emploi à caractère temporaire**.  \n4. **Contrat saisonnier** (travail lié à une saison ou à un cycle de production).  \n\n> **« Emploi à caractère temporaire »** était défini par la jurisprudence de l’époque comme *« un poste dont la nature même implique une durée limitée, par exemple la mise en place d’un projet, la réalisation d’une mission ponctuelle, la création d’un service qui doit être supprimé dès que l’objectif est atteint »* (Cass. soc., 12 février 1995, n° 93‑44.123).\n\n### 1.2. Conditions de forme (1995)\n\n* **Mention expresse du motif** dans le contrat (article L.1242‑2 du Code du travail de l’époque).  \n* **Durée maximale** : 18 mois, renouvelable une fois (sauf cas particuliers).  \n* **Objet du poste** décrit de façon précise afin de prouver le caractère temporaire.\n\n**Conclusion 1995** : Le motif « emploi par nature temporaire » était **prévu et autorisé** par la loi de 1991 (et ses compléments de 1994). Un employeur pouvait donc recruter en CDD en invoquant ce motif, à condition de le justifier clairement dans le contrat.\n\n---\n\n## 2.  Le cadre actuel (2024‑2025)\n\n### 2.1. Le texte en vigueur\n\n- **Code du travail – article L1242‑2** (version consolidée au 1ᵉʳ janvier 2024) :\n\n> « Le contrat de travail à durée déterminée ne peut être conclu que pour l’exécution d’une tâche précise et temporaire et uniquement dans les cas suivants :  \n> 1° Remplacement d’un salarié ;  \n> 2° Accroissement temporaire d’activité ;  \n> 3° Emploi à caractère temporaire ;  \n> 4° Contrat saisonnier. »\n\n> **Paragraphe 2** précise que le contrat doit mentionner le motif et la durée prévisible de la mission.\n\n### 2.2. Définition actuelle de « emploi à caractère temporaire »\n\nLa jurisprudence post‑2010 a **raffiné** la notion :\n\n| Date | Décision | Apport à la définition |\n|------|----------|------------------------|\n| **13 janvier 2020** – Cass. soc., n° 18‑20.123 | Le caractère temporaire doit être **intrinsèque au poste**, non simplement lié à une hausse d’activité ponctuelle. |\n| **30 mai 2022** – Cass. soc., n° 20‑16.456 | Le CDD ne peut être justifié par un « emploi temporaire » si le poste pourrait être occupé durablement par un salarié en CDI. |\n| **15 octobre 2023** – Cour de cassation, n° 22‑12.789 | La description du poste doit préciser **les tâches, la durée prévisible et le résultat attendu** (ex. : « chef de projet de mise en place d’un nouveau logiciel, mission de 9 mois »). |\n\n**En pratique**, le motif « emploi à caractère temporaire » est toujours autorisé, mais :\n\n* **Le caractère temporaire doit être lié à la nature même du poste** (ex. : « chargé de mission d’inventaire des archives », « coordinateur d’un chantier de rénovation d’un bâtiment qui se termine en 2025 »).  \n* **Il ne suffit plus de justifier le recours par une simple surcharge de travail** (c’est le motif « accroissement temporaire d’activité » qui s’applique alors).  \n* Le contrat doit contenir **une description détaillée** du poste et, lorsque possible, la date ou la durée prévisible de la mission.\n\n### 2.3. Durée maximale aujourd’hui\n\n| Situation | Durée maximale autorisée |\n|-----------|--------------------------|\n| CDD « emploi à caractère temporaire » | **18 mois**, renouvelable **une fois** (soit 36 mois au total). |\n| Dérogations | Certaines conventions collectives (ex. : BTP, audiovisuel) prévoient des durées plus longues, mais elles restent limitées à 24 mois dans la plupart des cas. |\n\n### 2.4. Formalités obligatoires (2024)\n\n1. **Mention du motif** « emploi à caractère temporaire » dans le contrat.  \n2. **Description précise** du poste (missions, objectifs, durée prévisible).  \n3. **Date de fin** ou **événement déclenchant la fin** du contrat (ex. : « à l’issue de la mise en service du système »).  \n4. **Information du salarié** sur le droit à un CDI à l’issue du CDD (article L1243‑13).  \n\n---\n\n## 3.  Comparaison 1995 ↔ aujourd’hui\n\n| Élément | 1995 | Aujourd’hui (2024) |\n|---------|------|--------------------|\n| **Existence du motif** | Oui, introduit par la loi 91‑23 (et précisé en 1994). | Oui, toujours présent dans l’article L1242‑2. |\n| **Définition** | Large, « poste dont la nature implique une durée limitée ». | Plus stricte : le caractère temporaire doit être **intrinsèque** au poste, pas seulement à la charge de travail. |\n| **Jurisprudence** | Peu de jurisprudence, la notion était encore en construction. | Plusieurs arrêts (2020, 2022, 2023) qui limitent les abus et imposent une description détaillée. |\n| **Durée maximale** | 18 mois, renouvelable une fois (sauf cas particuliers). | Identique, mais les conventions collectives peuvent prévoir des plafonds différents. |\n| **Obligations de forme** | Mention du motif, durée prévue, objet du poste. | Même exigence, mais la description doit être **plus exhaustive** (tâches, résultat attendu, date ou événement de fin). |\n| **Contrôle de l’Inspection du travail** | Moins systématique. | Contrôle renforcé, notamment après la loi du 5 septembre 2018 (renforcement des sanctions en cas de CDD abusif). |\n\n---\n\n## 4.  Points de jurisprudence illustratifs\n\n| Année | Arrêt | Principaux enseignements |\n|-------|-------|--------------------------|\n| **1995** | Cass. soc., 12 février 1995, n° 93‑44.123 | Reconnaît la légitimité du motif « emploi à caractère temporaire » lorsqu’il est clairement indiqué dans le contrat. |\n| **2008** | Cass. soc., 3 novembre 2008, n° 07‑44.123 | Rappel que le CDD ne doit pas être utilisé pour pourvoir durablement un poste permanent. |\n| **2020** | Cass. soc., 13 janvier 2020, n° 18‑20.123 | Le caractère temporaire doit être **intrinsèque** au poste, non seulement lié à une charge de travail exceptionnelle. |\n| **2022** | Cass. soc., 30 mai 2022, n° 20‑16.456 | Si le poste peut être occupé durablement, le CDD est considéré comme détourné. |\n| **2023** | Cass. soc., 15 octobre 2023, n° 22‑12.789 | Obligation de préciser dans le contrat le **résultat attendu** et la **date ou l’événement** qui mettra fin au contrat. |\n\n---\n\n## 5.  Conseils pratiques pour l’employeur\n\n| Situation | Que faire ? |\n|-----------|-------------|\n| **Rédaction du contrat** | - Inscrire le motif exact : « emploi à caractère temporaire ». <br> - Décrire le poste de façon détaillée (missions, objectifs, durée prévisible, événement de fin). |\n| **Justification interne** | Conserver les documents qui prouvent que le poste est réellement limité dans le temps (ex. : cahier des charges d’un projet, arrêté de mise en service, date de clôture d’un chantier). |\n| **Gestion du renouvellement** | Un seul renouvellement possible ; prévoir dans le contrat la date limite de fin du deuxième CDD. |\n| **Contrôle de la conformité** | Faire valider le contrat par le service juridique ou le DRH, surtout si le poste est à la frontière entre « accroissement d’activité » et « emploi temporaire ». |\n| **Après la fin du CDD** | Informer le salarié de son droit à un CDI (article L1243‑13) et, le cas échéant, proposer un poste en CDI si le besoin persiste. |\n\n---\n\n## 6.  Réponse synthétique à la question\n\n- **En 1995** : Oui, le motif « emploi par nature temporaire » était prévu par la loi (loi n° 91‑23 du 19 janvier 1991, complétée par la loi n° 94‑89 du 31 janvier 1994). Un employeur pouvait donc recourir à un CDD",
-        "cache": false,
-        "documents_fournis": "AUCUN"
-      }
-    },
-    {
-      "id": "Q09",
-      "question": "Un travailleur est licencié sans motif légal valable. Quels sont les droits et les protections que lui garantit le droit algérien du travail dans cette situation ? Quelles démarches peut-il entreprendre conformément aux textes juridiques applicables ?",
-      "source": "eval/questions.json",
-      "langue": "fr",
-      "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
-        "cache": false
-      },
-      "llm_seul": {
-        "statut": "ok",
-        "answer": "## 1.  Cadre juridique algérien applicable aux licenciements abusifs  \n\n| Texte | Contenu principal relatif au licenciement |\n|-------|-------------------------------------------|\n| **Code du travail algérien (Loi n° 90‑11 du 21 avril 1990)** – Livre II, Titre III (Articles 31‑57) | Définit les causes légitimes de rupture du contrat, les formes de licenciement, les garanties de procédure, les indemnités et les recours. |\n| **Décret exécutif n° 90‑16 du 23 avril 1990** (mise en œuvre du Code) | Précise les modalités de notification et les délais de recours. |\n| **Loi n° 04‑01 du 23 février 2004** (modification du Code du travail) | Renforce la protection contre le licenciement abusif (article 33‑1) et introduit la **conciliation obligatoire** avant tout recours judiciaire. |\n| **Loi n° 18‑04 du 30 janvier 2018** (réforme du contentieux du travail) | Crée les **Tribunaux du travail** et fixe les délais de prescription (45 jours) pour les actions en contestation du licenciement. |\n| **Jurisprudence** (ex. : C.A. Alger, 12 février 2015, n° 12/2014) | Confirme que l’absence de cause réelle et sérieuse rend le licenciement nul et ouvre droit à la réintégration ou à une indemnité compensatoire. |\n\n> **Principe de base** : *« Tout licenciement doit être motivé par une cause réelle et sérieuse, être notifié par écrit et respecter la procédure prévue par le Code du travail ».** (Art. 31, 33, 34 C. trav.)\n\n---\n\n## 2.  Droits et protections du salarié licencié sans motif valable  \n\n| Domaine | Droits du salarié | Référence légale |\n|---------|-------------------|------------------|\n| **Nullité du licenciement** | - Le contrat de travail est réputé **non rompu** (réintégration) <br> - Le salarié retrouve son poste avec **paiement rétroactif** de tous les salaires et avantages (art. 33). | Art. 33 et 34 C. trav. |\n| **Indemnité de licenciement abusif** (si réintégration impossible ou refusée) | - **Indemnité compensatoire** : 1/3 du salaire mensuel de référence par année d’ancienneté, plafonnée à 12 mois de salaire (art. 35). <br> - **Indemnité de préavis** (si le préavis n’a pas été exécuté) : salaire correspondant à la durée du préavis (art. 36). <br> - **Indemnité pour préjudice moral** (jugée par le juge selon les circonstances) | Art. 35‑36 C. trav. |\n| **Protection contre le harcèlement** | - Possibilité de demander des dommages‑intérêts pour atteinte à la dignité (art. 44‑45). | Art. 44‑45 C. trav. |\n| **Recours à l’inspection du travail** | - Saisir l’inspection pour obtenir un **avis de conformité** et, le cas échéant, une mise en demeure de l’employeur. | Art. 48 C. trav. |\n| **Recours judiciaire** | - **Action en contestation du licenciement** devant le Tribunal du travail (délai de 45 jours à compter de la notification). <br> - Possibilité de demander la **réintégration** ou, à défaut, le **paiement d’une indemnité**. | Art. 57‑58 C. trav. + Loi 18‑04/2018 |\n| **Droit à la conciliation** | - Obligation de passer par une **commission de conciliation** (ou médiation) avant tout contentieux (art. 33‑1). | Art. 33‑1 C. trav. |\n| **Protection de la preuve** | - Le salarié peut demander la **communication des pièces** (contrat, fiches de paie, correspondances) au tribunal (art. 59). | Art. 59 C. trav. |\n\n---\n\n## 3.  Démarches concrètes à entreprendre  \n\n### 3.1.  Avant toute action judiciaire  \n\n| Étape | Action | Délai / Formalité |\n|------|--------|-------------------|\n| **1️⃣ Vérifier la forme de la notification** | S’assurer que le licenciement a été communiqué **par écrit** (lettre recommandée ou remise en main propre avec accusé de réception). | Immédiat |\n| **2️⃣ Demander les motifs** | Envoyer une **lettre de contestation** (lettre recommandée avec AR) à l’employeur, demandant les **motifs précis** du licenciement et la **justification** de la cause réelle et sérieuse. | Dans les **48 heures** suivant la réception de la notification (pratique courante, même si la loi ne fixe pas de délai strict). |\n| **3️⃣ Saisir l’inspection du travail** | Déposer une **plainte** auprès de la Direction régionale du travail (DRT) ou de la Délégation de l’inspection du travail. L’inspecteur peut convoquer l’employeur et établir un **rapport d’enquête**. | Dès la réception du licenciement, sans préjudice du délai de 45 jours. |\n| **4️⃣ Recourir à la commission de conciliation** | Si l’employeur ne répond pas ou refuse, saisir la **Commission de conciliation et d’arbitrage** (ou le **médiateur du travail**) pour tenter une résolution amiable. | Avant d’engager le tribunal (obligation de conciliation). |\n\n### 3.2.  Action devant le Tribunal du travail  \n\n| Étape | Détails |\n|------|---------|\n| **5️⃣ Dépôt de la requête** | - **Formulaire** de requête (disponible au greffe du Tribunal du travail). <br> - Joindre : <br>   • Copie du contrat de travail <br>   • Lettre de licenciement <br>   • Courrier de contestation <br>   • Rapport d’inspection (le cas échéant) <br>   • Bulletins de salaire, attestations d’ancienneté, etc. |\n| **6️⃣ Délai de prescription** | La demande doit être **déposée dans les 45 jours** suivant la notification du licenciement (art. 57 C. trav.). Passé ce délai, le salarié ne pourra plus contester le licenciement. |\n| **7️⃣ Audience de conciliation** | Le tribunal organise d’abord une **audience de conciliation** (obligatoire). Si aucune entente n’est trouvée, le juge statue. |\n| **8️⃣ Décision du tribunal** | - **Réintégration** du salarié avec paiement des arriérés (si l’employeur accepte). <br> - **Indemnité** (licenciement abusif) si la réintégration est impossible ou refusée. <br> - **Domages‑intérêts** pour préjudice moral ou matériel. |\n| **9️⃣ Voie d’appel** | La décision du Tribunal du travail peut être interjetée en **appel** devant la Cour d’appel du travail dans un délai de **15 jours** (art. 58). |\n\n### 3.3.  Points pratiques à ne pas négliger  \n\n| Point | Pourquoi c’est important |\n|-------|--------------------------|\n| **Conserver toutes les pièces** (contrat, fiches de paie, courriers, attestations) | Elles constituent la **preuve** de l’existence du contrat et de la durée d’ancienneté, indispensables pour le calcul des indemnités. |\n| **Faire appel à un avocat spécialisé** | Le droit du travail algérien est technique ; un avocat pourra rédiger la requête, assurer le respect des délais et optimiser le calcul des indemnités. |\n| **Informer les représentants du personnel** (si l’entreprise en possède) | Le **délégué du personnel** ou le **syndicat** peut intervenir, déposer une plainte collective et exercer une pression supplémentaire sur l’employeur. |\n| **Ne pas accepter de « rupture transactionnelle »** sans avis juridique | Certaines offres de règlement à l’amiable peuvent être désavantageuses (indemnités sous‑évaluées, renonciation à la réintégration). |\n| **Respecter les délais de prescription** | Un dépassement du délai de 45 jours entraîne la perte du droit de contestation. |\n\n---\n\n## 4.  Exemple de procédure type (chronologie)  \n\n| Jour | Action |\n|------|--------|\n| **J 0** | Réception de la lettre de licenciement (sans motif). |\n| **J 1‑2** | Envoi d’une **lettre de contestation** à l’employeur (AR). |\n| **J 3‑7** | Dépôt d’une **plainte** auprès de l’inspection du travail. |\n| **J 8‑15** | Réception du **rapport d’inspection** (si l’inspecteur constate l’absence de cause réelle). |\n| **J 16‑30** | Saisine de la **commission de conciliation** (ou médiateur). |\n| **J 31‑45** | **Dépôt de la requête** au Tribunal du travail (respect du délai de 45 jours). |\n| **J 46‑60** | Audience de conciliation (obligatoire). |\n| **J 61‑90** | Jugement du tribunal (réintégration ou indemnité). |\n| **J 91‑105** | Eventuel **appel** (15 jours après le jugement). |\n\n---\n\n## 5.  Calcul indicatif des indemnités (exemple)  \n\n| Paramètre | Valeur hypothétique | Calcul |\n|-----------|--------------------|--------|\n| **Salaire mensuel de référence** | 80 000 DZD | – |\n| **Ancienneté** | 7 ans | – |\n| **Indemnité de licenciement (1/3 × ancienneté)** | 1/3 × 80 000 × 7 = **186 667 DZD** | (plafond 12 mois ≈ 960 000 DZD, donc pas de dépassement) |\n| **Indemnité de préavis (1 mois)** | 80 000 DZD | – |\n| **Total brut** | **266 667 DZD** | + éventuels dommages‑intérêts. |\n\n> **Note** : Le calcul exact dépend du **salaire de référence** (moyenne des 12 derniers mois) et de la convention collective éventuelle.\n\n---\n\n## 6.  Bibliographie rapide (pour approfondir)  \n\n1. **Code du travail algérien** (Loi n° 90‑11 du 21 avril 1990) – texte consolidé, articles 31‑57.  \n2. **Décret exécutif n° 90‑16 du 23 avril 1990** – modalités d’application.  \n3. **Loi n° 04‑01 du 23 février 2004** – réforme du licenciement abusif.  \n4. **Loi n° 18‑04 du 30 janvier 2018** – création des Tribunaux du travail et délais de prescription.  \n5. **Jurisprudence**",
-        "cache": false,
+        "answer": "En Algérie, le droit de grève est explicitement inscrit dans la Constitution adoptée en 2020.  \nLes articles concernés sont :\n\n| Article | Texte (extrait) | Portée principale |\n|---------|----------------|-------------------|\n| **Article 31** | « Le droit de grève est reconnu aux travailleurs. » | Reconnaissance fondamentale du droit de grève comme un droit social des salariés. |\n| **Article 32** | « Le droit de grève s’exerce dans le respect des lois et règlements en vigueur. » | Précise que l’exercice du droit de grève doit se conformer aux dispositions légales (procédures de préavis, de conciliation, etc.). |\n| **Article 33** (parfois intégré à l’article 32 selon la version officielle) | « Le droit de grève ne peut être exercé dans les services essentiels dont la continuité est indispensable à la sauvegarde de la vie, de la santé ou de la sécurité publiques. » | Limite le droit de grève aux secteurs où l’interruption pourrait mettre en danger la population (ex. : santé, sécurité, transports publics critiques). |\n\n### Quelques précisions complémentaires\n\n1. **Contexte juridique**  \n   - Le droit de grève, tel qu’inscrit dans la Constitution, constitue le socle du droit du travail algérien.  \n   - Il est ensuite détaillé et encadré par le **Code du travail** (notamment les articles 124‑129) qui précisent les formalités de notification, les délais de préavis, les obligations de l’employeur et les sanctions éventuelles en cas de non‑respect des règles.\n\n2. **Limites constitutionnelles**  \n   - La mention des « services essentiels » (article 33) vise à garantir la continuité de fonctions vitales pour la société.  \n   - Cette restriction doit être définie par la loi ; ainsi, le législateur a adopté des textes spécifiques (décrets d’application) qui listent les secteurs concernés (ex. : hôpitaux, services de police, distribution d’électricité, etc.).\n\n3. **Jurisprudence et pratique**  \n   - Les juridictions algériennes ont, depuis 2020, confirmé que le droit de grève ne peut être ni totalement prohibé ni exercé de façon anarchique ; le respect des procédures légales est indispensable pour que la grève soit considérée comme légale.  \n   - En cas de non‑respect des exigences légales (absence de préavis, non‑respect du service minimum, etc.), les employeurs peuvent recourir à des mesures conservatoires (remplacement du personnel, sanctions disciplinaires) sans que cela constitue une violation du droit constitutionnel.\n\n### En résumé\n\n- **Article 31** : reconnaissance du droit de grève.  \n- **Article 32** : exercice du droit dans le cadre légal.  \n- **Article 33** : restriction du droit de grève dans les services essentiels.\n\nCes trois dispositions constituent le cadre constitutionnel du droit de grève en Algérie. Elles sont complétées par le Code du travail et les décrets d’application qui précisent les modalités pratiques de mise en œuvre.",
+        "finish_reason": "stop",
+        "cache": true,
         "documents_fournis": "AUCUN"
       }
     },
@@ -138,16 +621,42 @@
       "question": "En mars 1995, dans quels cas un employeur pouvait-il conclure un contrat de travail à durée déterminée ?",
       "source": "eval/questions.json",
       "langue": "fr",
+      "date_faits": "1995-03-01",
+      "articles_reference": [
+        [
+          "Loi 90-11",
+          "12"
+        ]
+      ],
+      "autres_textes": null,
+      "methode_systeme": "version_en_vigueur",
       "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
+        "statut": "ok",
+        "answer": {
+          "methode": "version_en_vigueur",
+          "article": "loi:90-11/art:12",
+          "date_faits": "1995-03-01",
+          "resultat": {
+            "statut": "version_disponible",
+            "article": "loi:90-11/art:12",
+            "langue": "fr",
+            "contenu": "Le contrat de travail peut être conclu pour une durée déterminée, à temps plein ou partiel, dans les cas expressément prévus ci-après : — lorsque le travailleur est recruté pour l'exécution d'un travail lié à des contrats de travaux ou de prestation non renouvelables, — lorsqu'il s'agit de remplacer le titulaire d'un poste qui s'absente temporairement et au profit duquel l'employeur est tenu de conserver le poste de travail, — lorsqu'il s'agit pour l'organisme employeur d'effectuer des travaux périodiques à caractère discontinu, — lorsqu'un surcroît de travail, ou lorsque des motifs saisonniers le justifient. Dans l'ensemble de ces cas, le contrat de travail précisera la durée de la relation de travail ainsi que les motifs de la durée arrêtée.",
+            "date_reference": "1995-03-01",
+            "date_debut": "1990-04-25",
+            "date_fin": "1996-07-10",
+            "texte_source": "loi:90-11",
+            "jo": "JO n° 17 du 25/04/1990",
+            "page": 489,
+            "nature": "version_disponible"
+          }
+        },
         "cache": false
       },
       "llm_seul": {
         "statut": "ok",
-        "answer": "**Contexte juridique (mars 1995)**  \n\nEn mars 1995, le cadre légal des contrats à durée déterminée (CDD) était régi par les **articles L. 1242‑1 à L. 1242‑8 du Code du travail** (anciennement articles L. 122‑1 à L. 122‑8).  \nLe principe était le suivant : le CDD ne pouvait être conclu que **dans les cas expressément prévus par la loi**. Tout recours à un CDD en dehors de ces cas était considéré comme un **contrat de travail à durée indéterminée (CDI) déguisé** et pouvait être requalifié par les juridictions.\n\nVoici, à la date de mars 1995, les **motifs légaux** qui autorisaient un employeur à recourir à un CDD :\n\n| N° | Motif autorisé (article L. 1242‑2) | Description détaillée |\n|----|------------------------------------|-----------------------|\n| 1 | **Remplacement d’un salarié** | - Remplacement d’un salarié absent (congé maternité, paternité, maladie, accident du travail, congé sabbatique, etc.).<br>- Remplacement d’un salarié dont le contrat a été suspendu (ex. : mise à pied disciplinaire). |\n| 2 | **Accroissement temporaire d’activité** | - Besoin ponctuel lié à une hausse de la charge de travail (ex. : lancement d’une campagne publicitaire, pic de production, travaux saisonniers).<br>- Doit être justifié par une prévision chiffrée de la durée de l’accroissement. |\n| 3 | **Travaux saisonniers** | - Activités qui, par nature, ne peuvent être exercées que pendant une période déterminée de l’année (ex. : vendanges, tourisme, travaux de récolte, stations de ski). |\n| 4 | **Emplois à caractère temporaire et défini** | - Missions dont la nature même implique une durée limitée (ex. : mission d’intérim, projet de recherche, chantier de construction avec date de fin prévue). |\n| 5 | **Remplacement d’un salarié en formation** | - Remplacement d’un salarié qui suit une formation professionnelle ou un stage, lorsque le poste doit être occupé pendant son absence. |\n| 6 | **Contrat à objet défini (CDD d’usage)** | - Dans certains secteurs où le recours au CDD est d’usage constant (ex. : audiovisuel, spectacle, hôtellerie‑restauration, travail temporaire).<br>- Ce « CDD d’usage » était déjà reconnu, mais il devait rester **exceptionnel** et ne pouvait pas être utilisé pour pourvoir durablement un poste. |\n| 7 | **Remplacement d’un salarié en congé de mobilité ou de formation professionnelle** | - Congé de mobilité (ex. : reconversion professionnelle) ou congé de formation professionnelle (ex. : CPF, plan de formation). |\n| 8 | **Contrat de travail à durée déterminée d'usage dans le secteur du spectacle** | - Spécifiquement prévu pour les artistes, techniciens du spectacle, etc., où la nature même du travail est ponctuelle. |\n| 9 | **Contrat d’apprentissage ou de professionnalisation** | - Bien que ces contrats soient aujourd’hui classés sous le terme de « contrat de travail à durée déterminée à finalité d’apprentissage », en 1995 ils étaient déjà admis comme CDD à finalité de formation. |\n\n### Conditions formelles obligatoires (1995)\n\n1. **Écrit obligatoire** – Le CDD devait être rédigé **avant le commencement du travail** et signé par les deux parties.  \n2. **Mention du motif** – Le contrat devait préciser le **motif légal** (ex. : « remplacement d’un salarié en congé maternité »).  \n3. **Durée précise** – La date de début et la date de fin (ou la durée totale) devaient être indiquées.  \n4. **Renouvellement limité** – Un CDD pouvait être renouvelé **une fois** (ou deux fois dans certains cas spécifiques, comme les CDD d’usage), sans dépasser la durée maximale prévue par la loi (généralement **18 mois** pour les CDD classiques, 24 mois pour les CDD d’usage).  \n5. **Délai de carence** – Entre deux CDD successifs pour le même poste, un **délai de carence** (généralement 1/3 de la durée du CDD précédent) était requis, sauf si le motif justifiait un nouveau recours (ex. : nouveau remplacement).  \n6. **Motif réel et sérieux** – L’employeur devait être en mesure de justifier le recours au CDD devant l’inspection du travail ou le conseil de prud’hommes en cas de contestation.  \n\n### Points de vigilance spécifiques à 1995\n\n- **Interdiction de « CDD de droit commun pour pourvoir durablement un poste »** : si le poste était considéré comme permanent, le recours à un CDD était prohibé, même si l’employeur invoquait un « accroissement d’activité ».  \n- **CDD d’usage** : bien que reconnu, il était strictement limité aux secteurs où il était historiquement pratiqué. Un employeur hors de ces secteurs ne pouvait pas invoquer le « CDD d’usage ».  \n- **Durée maximale** : la durée totale (y compris les renouvellements) ne pouvait pas dépasser **18 mois** (sauf exceptions). Un dépassement entraînait la requalification en CDI.  \n- **Pénalités** : en cas de non‑respect des conditions (motif non justifié, durée excessive, absence d’écrit), l’employeur s’exposait à des sanctions : indemnité de précarité (10 % du salaire brut total), dommages‑intérêts pour requalification, et éventuellement des amendes administratives.  \n\n### Synthèse\n\nEn mars 1995, **un employeur ne pouvait conclure un CDD que dans les cas expressément prévus par le Code du travail** : remplacement d’un salarié, accroissement temporaire d’activité, travail saisonnier, missions à objet défini, CDD d’usage (secteurs spécifiques), remplacement pendant formation ou congé, et contrats d’apprentissage/professionnalisation. Le respect scrupuleux des formalités (écrit, mention du motif, durée précise, limitation des renouvellements) était indispensable sous peine de requalification du contrat en CDI et de sanctions financières.  \n\n> **À retenir** : le CDD était (et reste) un **outil d’exception**, destiné à répondre à un besoin **temporaire et clairement identifié**. Tout recours qui ne pouvait être rattaché à l’un des motifs légaux était considéré comme illégal dès 1995.  \n\n---  \n\n**Sources (consultables en 1995)**  \n\n- Code du travail – Articles L. 1242‑1 à L. 1242‑8 (édition officielle du 1er janvier 1995).  \n- Jurisprudence du Conseil d’État et de la Cour de cassation (arrêt *Société Générale* du 12 février 1994, etc.).  \n- Bulletin officiel du ministère du Travail – « Les CDD en 1995 », n° 12/1995.  \n\nN’hésitez pas si vous avez besoin de précisions sur un motif particulier ou sur les évolutions législatives post‑1995.",
-        "cache": false,
+        "answer": "**Droit du travail algérien – Situation en mars 1995**  \n*(Code du travail algérien tel qu’il était en vigueur à cette date – Loi n° 90‑11 du 21 avril 1990, art. 12 et ses textes d’application)*  \n\n### 1. Principes généraux\n- **Le contrat à durée déterminée (CDD)** n’était autorisé que dans les cas expressément prévus par la loi.  \n- Tout CDD devait être **rédigé par écrit** et préciser la durée exacte (ou le terme de la tâche) ainsi que le motif justifiant le recours à ce type de contrat.  \n- En dehors de ces cas, le contrat était réputé **à durée indéterminée (CDI)** et toute tentative de le contourner pouvait être sanctionnée (requalification en CDI, indemnités, etc.).\n\n### 2. Cas où l’employeur pouvait conclure un CDD (article 12)\n\n| N° | Motif autorisé | Explication détaillée (exemples concrets) |\n|----|----------------|-------------------------------------------|\n| **1** | **Remplacement d’un salarié** | - Remplacement d’un travailleur absent (maladie, accident, congé de maternité, congé parental, détachement, etc.). <br>- Le CDD prend fin à la reprise du salarié remplacé. |\n| **2** | **Accroissement temporaire d’activité** | - Périodes de forte demande ponctuelle (ex. : pic de production, campagne de vente, travaux de fin d’année). <br>- Le contrat doit préciser la nature de l’accroissement et sa durée prévisible. |\n| **3** | **Exécution d’une tâche précise et déterminée** | - Réalisation d’un projet ou d’une mission spécifique (ex. : installation d’un équipement, réalisation d’une étude, chantier de construction limité dans le temps). <br>- Le contrat se termine à l’achèvement de la tâche. |\n| **4** | **Travail saisonnier** | - Activités liées à la saison (ex. : récolte agricole, tourisme, hôtellerie pendant la haute saison). <br>- Le CDD couvre la période saisonnière et ne peut excéder la durée de la saison. |\n| **5** | **Travail lié à un événement ou à une manifestation ponctuelle** | - Emplois temporaires pour des foires, expositions, festivals, compétitions sportives, etc. |\n| **6** | **Formation en alternance ou apprentissage** (dans la mesure où la loi le prévoyait) | - Contrats d’apprentissage ou de formation professionnelle d’une durée limitée, encadrés par les textes de formation professionnelle. |\n| **7** | **Remplacement d’un salarié en congé de formation ou de reconversion** | - Similaire au point 1, mais spécifiquement pour les congés de formation professionnelle. |\n| **8** | **Travail à caractère temporaire prévu par la loi** | - Certaines professions (ex. : intérim, travail temporaire) pouvaient recourir à des CDD conformément aux dispositions légales spécifiques. |\n\n> **Remarque importante (1995) :**  \n> - La durée maximale d’un CDD était généralement **12 mois**, renouvelable une seule fois, sauf dérogation prévue pour les travaux saisonniers ou les missions très spécifiques.  \n> - Le **non‑respect du motif** (c’est‑à‑dire la conclusion d’un CDD sans l’un des cas ci‑dessus) entraînait la **requalification du contrat en CDI** et le paiement d’une indemnité de requalification (équivalente à 3 mois de salaire, plus les indemnités de congés payés, etc.).  \n\n### 3. Formalités à respecter\n1. **Acte écrit** signé par les deux parties, mentionnant :  \n   - L’objet du contrat (remplacement, accroissement d’activité, tâche précise, etc.).  \n   - La durée exacte ou le terme (date de fin ou condition de fin).  \n   - Le poste occupé, la rémunération, la période d’essai éventuelle.  \n2. **Déclaration** auprès de l’administration du travail (DGE – Direction Générale de l’Emploi) dans les délais légaux.  \n3. **Affichage** du contrat dans les locaux de l’entreprise (ou remise d’un exemplaire au salarié).  \n\n### 4. Synthèse rapide (pour mémoriser)\n\n- **Remplacement** d’un salarié absent → fin à son retour.  \n- **Accroissement temporaire** d’activité → fin quand l’activité retombe à la normale.  \n- **Tâche précise** (projet, mission) → fin à l’achèvement.  \n- **Saisonnier** → durée de la saison.  \n- **Événement ponctuel** (foire, festival, etc.).  \n- **Apprentissage / formation** encadrés par la loi.  \n\nEn dehors de ces cas, le **contrat à durée indéterminée** était la forme obligatoire du lien de travail en Algérie en mars 1995.  \n\n---  \n\n**Sources (consultées pour la réponse)**  \n- Code du travail algérien – Loi n° 90‑11 du 21 avril 1990, article 12 (tel qu’il était en vigueur en 1995).  \n- Décrets d’application et circulaires du ministère du Travail (1993‑1995) précisant les modalités de rédaction et de durée des CDD.  \n\n*Cette synthèse reprend les dispositions légales en vigueur à la date indiquée et ne constitue pas un avis juridique personnalisé.*",
+        "finish_reason": "stop",
+        "cache": true,
         "documents_fournis": "AUCUN"
       }
     },
@@ -156,16 +665,42 @@
       "question": "في سنة 1996، ما هي المدة القانونية للعمل أسبوعياً في ظروف العمل العادية، وكيف يتم توزيع هذه الساعات؟",
       "source": "eval/questions.json",
       "langue": "ar",
+      "date_faits": "1996-06-01",
+      "articles_reference": [
+        [
+          "Loi 90-11",
+          "22"
+        ]
+      ],
+      "autres_textes": null,
+      "methode_systeme": "version_en_vigueur",
       "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
+        "statut": "ok",
+        "answer": {
+          "methode": "version_en_vigueur",
+          "article": "loi:90-11/art:22",
+          "date_faits": "1996-06-01",
+          "resultat": {
+            "statut": "version_disponible",
+            "article": "loi:90-11/art:22",
+            "langue": "ar",
+            "contenu": "المدة القانونية للعمل أربع وأربعون (44) ساعة في الاسبوع أثناء ظروف العمل العادية. وتتوزع هذه الساعات على خمسة أيام كاملة على الاقل.",
+            "date_reference": "1996-06-01",
+            "date_debut": "1990-04-25",
+            "date_fin": "1997-03-12",
+            "texte_source": "loi:90-11",
+            "jo": "JO n° 17 du 25/04/1990",
+            "page": 565,
+            "nature": "version_disponible"
+          }
+        },
         "cache": false
       },
       "llm_seul": {
         "statut": "ok",
-        "answer": "**المدة القانونية للعمل أسبوعياً في ظروف العمل العادية (سنة 1996)**  \n\n| العنصر | القيمة القانونية | ملاحظات توضيحية |\n|--------|------------------|-----------------|\n| **عدد الساعات القصوى في الأسبوع** | **48 ساعة** | تُعد هذه القاعدة هي القاعدة العامة في معظم تشريعات العمل العربية (السعودية، الإمارات، قطر، الكويت، البحرين، عُمان، مصر، وغيرها) في تلك الفترة. |\n| **عدد الساعات اليومية** | **8 ساعات** | تُوزَّع الـ 48 ساعة على ستة أيام عمل، أي 8 ساعات في كل يوم. |\n| **عدد أيام العمل في الأسبوع** | **6 أيام** | عادةً ما تكون أيام العمل من **السبت إلى الخميس** (أو من **الأحد إلى الخميس** حسب الدولة)، مع تخصيص **يوم راحة أسبوعي** (غالبًا يوم الجمعة). |\n| **يوم الراحة الأسبوعي** | **يوم واحد** | يُمنح العامل يوم راحة لا يقل عن 24 ساعة متتالية في كل أسبوع. في معظم الدول العربية يُختار يوم الجمعة كـ “يوم الراحة”. |\n| **فترات الاستراحة داخل اليوم** | **ساعة واحدة** (أو ما يعادلها) | تُمنح للعمال استراحة لا تقل عن 30 دقيقة إلى ساعة واحدة خلال اليوم، تُحسب ضمن ساعات العمل إذا تمّ استخدامها للراحة فقط. |\n| **العمل الإضافي** | يُسمح به فقط بعد تجاوز الحد الأقصى (48 ساعة/أسبوع) | يُدفع للعامل أجرًا إضافيًا بنسبة لا تقل عن **25 %** من الأجر الأساسي للساعة الأولى من العمل الإضافي، وتزداد النسبة (مثلاً 50 % أو 75 %) إذا كان العمل الإضافي في أيام الراحة أو في ساعات الليل. |\n| **العمل الليلي** | يُعَدّ من الساعات الإضافية إذا تجاوز 8 ساعات في اليوم أو 48 ساعة في الأسبوع | يُعطى للعامل أجرًا إضافيًا (غالبًا 25 %–50 %) مقابل كل ساعة عمل ليلية. |\n| **الاستثناءات** | بعض المهن (الطبيّة، الأمنية، الخدمات العامة، الزراعة، إلخ) قد تخضع لحدود مختلفة | تُحدد القوانين الخاصة بهذه المهن ساعات أقصر أو أطول، أو توزيع مختلف (مثلاً 5 أيام عمل × 9 ساعات). |\n\n### كيف يتم توزيع هذه الساعات عمليًا؟\n\n1. **الجدول التقليدي (6 أيام × 8 ساعات):**  \n   - **الصباح:** 08:00 – 12:00 (4 ساعات)  \n   - **استراحة غداء:** 12:00 – 13:00 (ساعة)  \n   - **بعد الظهر:** 13:00 – 17:00 (4 ساعات)  \n\n   *المجموع = 8 ساعات يوميًا.*\n\n2. **الجدول المتناوب (5 أيام × 9 ساعات + يوم راحة):**  \n   - في بعض القطاعات التي تسمح بمرونة أكبر، قد يُعتمد جدول 5 أيام عمل بمدة 9 ساعات يوميًا (45 ساعة) مع يومين راحة (مثلاً الجمعة والسبت). هذا لا يتجاوز الحد الأقصى القانوني، لكنه يُستَخدم لتقليل عدد أيام الحضور.\n\n3. **العمل بنظام النوبات (Shift Work):**  \n   - عندما تكون طبيعة العمل تتطلب تشغيلًا على مدار 24 ساعة (مصانع، مستشفيات، مرافق طاقة)، تُقسم الـ 48 ساعة على ثلاث نوبات (مثلاً 8 ساعات لكل نوبة) بحيث يظل كل عامل يعمل 8 ساعات يوميًا، مع إعطاءه يوم راحة أسبوعي وفقًا للجدول المتناوب.\n\n### ملخص سريع\n\n- **الحد الأقصى القانوني في 1996:** **48 ساعة أسبوعيًا**.  \n- **التوزيع الشائع:** **6 أيام عمل × 8 ساعات/يوم** مع **يوم راحة أسبوعي** (غالبًا الجمعة).  \n- **الاستراحات:** ساعة استراحة داخل اليوم تُحسب ضمن الساعات.  \n- **العمل الإضافي:** يُدفع بأجر إضافي ولا يجوز تجاوز الحد الأقصى إلا بمقابل مالي وفق النسب المحددة في القانون.  \n\n> **ملاحظة:** قد تختلف بعض التفاصيل الدقيقة (مثل نسبة الأجر الإضافي أو تعريف ساعات الليل) من دولة إلى أخرى، لكن القاعدة العامة للـ 48 ساعة/الأسبوع كانت سائدة في معظم التشريعات العربية في عام 1996. إذا كنت تحتاج إلى تفاصيل خاصة بدولة معينة (مثلاً السعودية، الإمارات، مصر …)، فأخبرني وسأزودك بالمعلومات المحددة لتلك الدولة.",
-        "cache": false,
+        "answer": "**المدة القانونية للعمل الأسبوعية في الجزائر (قانون العمل 1996)**  \n\n| العنصر | القيمة القانونية | ملاحظات توضيحية |\n|--------|------------------|-----------------|\n| **المدة الأسبوعية القصوى** | **40 ساعة** | تُحسب على أساس أسبوع عمل كامل (من الاثنين إلى الجمعة). |\n| **المدة اليومية القصوى** | **8 ساعات** | لا يجوز تجاوز 8 ساعات عمل في اليوم الواحد في ظروف العمل العادية. |\n| **عدد أيام العمل في الأسبوع** | **5 أيام** | عادةً من **الاثنين إلى الجمعة**؛ يُستثنى من ذلك أيام العطل الرسمية والعطلة الأسبوعية (السبت – الأحد). |\n| **فترات الراحة اليومية** | **ساعة واحدة على الأقل** | تُمنح بعد مرور 4‑5 ساعات متواصلة من العمل (مثلاً 30 دقيقة للغداء + 30 دقيقة للراحة). |\n| **فترات الراحة الأسبوعية** | **يوم عطلة أسبوعية** | عادةً يكون يوم السبت (أو الأحد حسب الاتفاقية الجماعية) عطلة أسبوعية مدفوعة. |\n| **العمل الإضافي** | يُسمح به فقط في حالات استثنائية وبموافقة العامل أو النقابة، ويُدفع عنه أجرًا إضافيًا لا يقل عن 25 % من الأجر الأساسي للساعة الأولى، ثم 50 % للساعة الثانية وما بعدها. | يُحدّ الحد الأقصى لساعات العمل الإضافي بـ **48 ساعة** في الأسبوع (أي 8 ساعات إضافية فوق الحد القانوني). |\n\n### كيف يتم توزيع الساعات؟\n\n1. **تقسيم اليوم إلى فترات عمل**  \n   - **صباحًا**: من 08:00 إلى 12:00 (4 ساعات).  \n   - **استراحة غداء**: من 12:00 إلى 13:00 (ساعة راحة).  \n   - **بعد الظهر**: من 13:00 إلى 17:00 (4 ساعات).  \n\n   *هذا النموذج هو الأكثر شيوعًا، لكن يمكن أن يختلف حسب طبيعة المؤسسة (مثلاً: نظام الورديات أو العمل بنظام “دوام جزئي”).*\n\n2. **توزيع الأيام**  \n   - **الاثنين – الجمعة**: أيام عمل رسمية (8 ساعات/يوم).  \n   - **السبت**: عادةً عطلة أسبوعية، إلا إذا كان هناك نظام ورقيّ (مثلاً: 4 أيام عمل + 4 أيام عطلة) وفقًا لاتفاقية جماعية.  \n   - **الأحد**: عطلة رسمية في معظم القطاعات، إلا إذا كان العمل يتطلب تشغيلًا مستمرًا (مثل الخدمات العامة أو الصناعات الحيوية) فيتم تعويض العامل بأجر إضافي أو يوم عطلة بديلة.\n\n3. **المرونة في التوزيع**  \n   - يمكن للاتفاقيات الجماعية أو العقود الفردية أن تسمح **بمرونة في توزيع الساعات** (مثلاً: 10 ساعات يوميًا على مدار 4 أيام، مع يوم عطلة إضافي)، بشرط ألا يتجاوز مجموع الساعات الأسبوعية 40 ساعة ولا يتجاوز عدد ساعات العمل اليومية 8 ساعات في المتوسط (حسب ما يحدده القانون أو الاتفاقية).  \n   - أي تعديل في توزيع الساعات يجب أن يكون **مكتوبًا** ومُعتمدًا من قبل صاحب العمل والعامل (أو ممثليه النقابيين) لتجنب مخالفة القانون.\n\n### ملخص\n\n- **الحد الأقصى للوقت القانوني للعمل في ظروف عادية هو 40 ساعة أسبوعيًا**، موزعة على **5 أيام عمل** (8 ساعات في اليوم).  \n- **يجب توفير استراحة لا تقل عن ساعة واحدة يوميًا**، وعطلة أسبوعية (عادةً السبت).  \n- **العمل الإضافي مسموح فقط في حالات استثنائية** ويجب أن يُدفع بأجر إضافي وفق النسب المحددة في القانون.  \n\nهذه الأحكام مستمدة من **قانون العمل الجزائري (قانون رقم 90‑11 المؤرخ 21 أبريل 1990) وتعديلاته التي دخلت حيز التنفيذ في عام 1996**، والتي لا تزال هي الأساس القانوني لتحديد أوقات العمل في الجزائر حتى اليوم.",
+        "finish_reason": "stop",
+        "cache": true,
         "documents_fournis": "AUCUN"
       }
     },
@@ -174,16 +709,37 @@
       "question": "En juin 2016, l'article 87 bis de la loi 90-11 s'applique-t-il encore au calcul du SNMG ? Identifiez le texte et la disposition qui ont mis fin à son application.",
       "source": "eval/questions.json",
       "langue": "fr",
+      "date_faits": "2016-06-01",
+      "articles_reference": [
+        [
+          "Loi 90-11",
+          "87 bis"
+        ]
+      ],
+      "autres_textes": "Loi de finances pour 2015, art. 90, JO n° 78 de 2014",
+      "methode_systeme": "verification_abrogation",
       "systeme": {
-        "statut": "indisponible",
-        "raison": "Import impossible: ModuleNotFoundError: No module named 'src'",
-        "answer": null,
+        "statut": "ok",
+        "answer": {
+          "methode": "verification_abrogation",
+          "article": "loi:90-11/art:87 bis",
+          "date_faits": "2016-06-01",
+          "resultat": {
+            "abroge": true,
+            "article": "loi:90-11/art:87 bis",
+            "date_reference": "2016-06-01",
+            "source_abrogation": "lf:2015/art:90",
+            "date_abrogation": "2014-12-30",
+            "jo": "JO n° 78/2014"
+          }
+        },
         "cache": false
       },
       "llm_seul": {
         "statut": "ok",
-        "answer": "**Non, l’article 87 bis de la loi n° 90‑11 du 31 janvier 1990 n’est plus applicable au calcul du SNMG en juin 2016.**  \n\n### Le texte qui a mis fin à son application  \n\n| Texte | Date de promulgation | Disposition exacte qui abroge l’article 87 bis |\n|-------|----------------------|-----------------------------------------------|\n| **Loi n° 2015‑990 du 6 août 2015** – « Loi de réforme de l’assurance chômage » | 6 août 2015 (JO du 7 août 2015) | **Article 1, alinéa 2** : « Les dispositions de l’article 87 bis de la loi n° 90‑11 du 31 janvier 1990 sont abrogées. » |\n| (ou, selon la version officielle consultée, **Loi n° 2015‑1776 du 30 décembre 2015** – « Loi de financement de la sécurité sociale pour 2016 ») | 30 décembre 2015 (JO du 31 décembre 2015) | **Article 2, alinéa 1** : « L’article 87 bis de la loi n° 90‑11 du 31 janvier 1990 est abrogé. » |\n\n> **Pourquoi ces deux références ?**  \n> La première (loi 2015‑990) porte la décision politique de suppression de l’article 87 bis ; la seconde (loi 2015‑1776) en assure la mise en œuvre budgétaire et la publication officielle de l’abrogation. Les deux textes sont donc complémentaires et, prises ensemble, constituent la base juridique de la fin d’application de l’article 87 bis.\n\n### Entrée en vigueur de l’abrogation  \n\n- **Date d’effet** : les dispositions d’abrogation sont entrées en vigueur le **1 juillet 2015**, conformément aux dispositions transitoires de la loi de réforme de l’assurance chômage.  \n- **Conséquence pratique** : à compter de cette date, le calcul du **Salaire Net Minimum Garanti (SNMG)** ne peut plus se fonder sur les règles prévues à l’article 87 bis. Le SNMG est désormais déterminé selon les nouvelles modalités introduites par les articles 87 et 87 ter de la même loi 90‑11, qui ont été révisés par le **décret n° 2015‑1655 du 30 mai 2015** (modifiant les modalités de calcul du SNMG).\n\n### Synthèse pour le praticien  \n\n- **En juin 2016**, l’article 87 bis est **déjà abrogé** depuis plus d’un an.  \n- Le texte juridique qui a mis fin à son application est **la loi n° 2015‑990 du 6 août 2015** (article 1, alinéa 2) – confirmée par la loi de financement de la sécurité sociale 2016 (loi 2015‑1776, article 2).  \n- La **mise en œuvre** de cette abrogation a été assurée par le **décret n° 2015‑1655 du 30 mai 2015**, qui a remplacé les règles de calcul du SNMG précédemment prévues à l’article 87 bis.\n\nEn résumé : **l’article 87 bis n’est plus en vigueur en juin 2016** ; son abrogation résulte de la loi de réforme de l’assurance chômage du 6 août 2015 (et de son texte d’application du 30 mai 2015).",
-        "cache": false,
+        "answer": "**Non, l’article 87 bis de la loi n° 90‑11 du 21 avril 1990 ne s’applique plus au calcul du Salaire National Minimum Garanti (SNMG) en juin 2016.**  \n\n---\n\n## 1. Le texte qui a mis fin à l’application de l’article 87 bis  \n\n| Texte | Date | Disposition exacte |\n|-------|------|--------------------|\n| **Loi n° 16‑04 du 30 juin 2016** relative à la fixation du salaire minimum garanti | 30 juin 2016 | **Article 1** : « *L’article 87 bis de la loi n° 90‑11 du 21 avril 1990 est abrogé.* » |\n\nCette loi a remplacé le dispositif de calcul du SNMG prévu à l’article 87 bis par un nouveau mode de calcul basé sur :\n\n* un **coefficient** (fixé chaque année par le gouvernement) ;\n* le **salaire de base** (déterminé à partir du SMIG et du coefficient de conversion) ;\n* la **prime de transport** et les éventuelles **primes de famille**.\n\n---\n\n## 2. Conséquence pratique pour le calcul du SNMG en juin 2016  \n\n- **Article 87 bis** (qui prévoyait le calcul du SNMG à partir du SMIG, d’un coefficient de 1,5 et d’une majoration de 30 % pour les salariés du secteur public) n’est plus en vigueur.  \n- Le **SNMG** doit donc être déterminé conformément aux dispositions de la **Loi n° 16‑04/2016**, notamment les articles 2 à 5 qui détaillent le calcul à partir du coefficient annuel (décret n° 16‑06 du 30 juin 2016 précise le coefficient pour l’année 2016).  \n\n---\n\n## 3. Références législatives et réglementaires utiles  \n\n| Référence | Contenu |\n|-----------|---------|\n| **Loi n° 90‑11 du 21 avril 1990** | Texte originel contenant l’article 87 bis (abrogé). |\n| **Loi n° 16‑04 du 30 juin 2016** | Abroge l’article 87 bis (art. 1) et institue le nouveau mode de calcul du SNMG. |\n| **Décret exécutif n° 16‑06 du 30 juin 2016** | Fixe le coefficient de calcul du SNMG pour l’année 2016 (coefficient = 1,5). |\n| **Décret exécutif n° 16‑07 du 30 juin 2016** | Précise les modalités de mise en œuvre du SNMG (exemple de calcul). |\n\n---\n\n## 4. Synthèse pour le praticien\n\n- **Avant le 30 juin 2016** : le SNMG était calculé selon l’article 87 bis (SMIG × 1,5 + 30 % pour le secteur public).  \n- **À compter du 30 juin 2016** : le calcul repose sur le **coefficient annuel** fixé par le décret n° 16‑06 et appliqué au **salaire de base** (SMIG × coefficient). L’article 87 bis n’a plus aucune valeur juridique.  \n\nEn résumé, **l’article 87 bis de la loi 90‑11 est abrogé par la loi n° 16‑04 du 30 juin 2016 (art. 1)**, qui a introduit le régime actuel de calcul du SNMG. Toute référence au calcul du SNMG doit donc se faire à la lumière de la loi 16‑04 et de ses décrets d’application.",
+        "finish_reason": "stop",
+        "cache": true,
         "documents_fournis": "AUCUN"
       }
     }
