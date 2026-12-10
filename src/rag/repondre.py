@@ -827,7 +827,7 @@ def calcul_anciennete(question):
         return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
     return {"debut": debut, "fin": fin, **duree}
 
-PROMPT_LIBRE = "jurideazor-question-libre-v1"
+PROMPT_LIBRE = "jurideazor-question-libre-v2"
 
 
 def hierarchie_textes(gardes):
@@ -881,7 +881,9 @@ RÈGLES :
 - Chaque affirmation doit pouvoir être rattachée à un article cité.
 - Si les articles ne permettent pas de répondre, dis-le dans la réponse courte et mets "confiance" à "faible".
 - Réponds {langue_reponse}.
-- Si un écart AR/FR concerne un article cité, signale-le : l'édition arabe fait foi.
+- Si un écart AR/FR concerne un article cité, l'édition arabe fait foi : la réponse courte
+  et l'explication donnent la valeur de l'édition arabe, puis signalent l'écart avec la
+  traduction française. La réponse courte ne doit jamais contredire l'explication.
 
 Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
 {{"reponse_courte": "...", "explication": "...", "citations": ["loi:90-11/art:18"],
