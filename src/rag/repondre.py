@@ -899,17 +899,37 @@ def lire_json_llm(texte):
         raise ValueError("Le LLM n'a pas renvoyé de JSON.")
     return json.loads(texte[debut:fin + 1])
 
+def nettoyer_limites(limites):
+    """Retire « Aucune limitation particulière » (et variantes) quand d'autres limites existent."""
+    vides = re.compile(r"^\s*(aucune?|pas de|لا توجد)\b.*(limit|particuli|قيود|حدود)", re.IGNORECASE)
+    limites = [l for l in limites if l and l.strip()]
+    autres = [l for l in limites if not vides.search(l)]
+    return autres if autres else limites
+
 def appeler_llm_libre(prompt, gardes, force=False):
     """Étape 5c : appel au LLM (avec le cache de generate_answer) et lecture du JSON.
 
-    On ne garde que les citations qui font partie des articles envoyés au LLM.
+    Les citations sont renvoyées telles que le LLM les a écrites : c'est verifier.py
+    qui rejette celles qui n'existent pas ou n'ont pas été envoyées au LLM (on peut
+    ainsi compter les citations inventées).
+    Si le LLM ne renvoie pas un JSON valide, on renvoie une réponse « confiance faible »
+    au lieu de faire échouer toute la requête.
     """
     texte, appels, cache_hit, _ = generate_answer(
         model=DEFAULT_MODEL, prompt=prompt, force=force, question_id="LIBRE"
     )
-    donnees = lire_json_llm(texte)
-    autorises = {a["article"] for a in gardes}
-    donnees["citations"] = [c for c in donnees.get("citations", []) if c in autorises]
+    try:
+        donnees = lire_json_llm(texte)
+    except (ValueError, json.JSONDecodeError):
+        donnees = {
+            "reponse_courte": "La réponse du modèle n'a pas pu être lue ; elle n'est pas affichée.",
+            "explication": "",
+            "citations": [],
+            "confiance": "faible",
+            "limites": ["Réponse du LLM au format JSON invalide."],
+        }
+    if not isinstance(donnees.get("citations"), list):
+        donnees["citations"] = []
     return donnees, appels, cache_hit
 
 def repondre_question(question, date=None, langue="fr", force=False):
@@ -968,19 +988,23 @@ def repondre_question(question, date=None, langue="fr", force=False):
     trace.append({"texte": "Réponse du LLM", "ok": True,
                   "detail": f"{appels} appel(s), cache : {'oui' if cache_hit else 'non'}"})
 
-    # 6. Vérification des citations
-    verification = verifier_citations(donnees.get("citations", []), [a["article"] for a in gardes],
-                                      date_reference, langue)
+      # 6. Vérification des citations (et des articles mentionnés dans le texte)
+    verification = verifier_citations(
+        donnees.get("citations", []),
+        [a["article"] for a in gardes],
+        date_reference,
+        langue,
+        textes=[donnees.get("reponse_courte", ""), donnees.get("explication", "")],
+    )
     trace.append({"texte": "Vérification des citations", "ok": verification["ok"],
                   "detail": f"{len(verification['citations_gardees'])} gardée(s), "
                             f"{len(verification['citations_rejetees'])} rejetée(s)"})
-
     return {
         "reponse_courte": donnees.get("reponse_courte", ""),
         "explication": donnees.get("explication", ""),
-        "citations": [{"article": a, "date": date} for a in verification["citations_gardees"]],
+                "citations": [{"article": a, "date": date_reference} for a in verification["citations_gardees"]],
         "confiance": donnees.get("confiance", ""),
-        "limites": list(donnees.get("limites", [])) + verification["limites"],
+                "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"]),
         "refus": False,
         "trace": trace,
         "appels_llm": appels,
