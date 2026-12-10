@@ -725,6 +725,68 @@ def chercher_articles(question, k=5):
         articles.append({"article": article_id, "score": round(score, 3)})
     return articles[:k]
 
+ARTICLES_FILE = ROOT / "data" / "processed" / "articles.json"
+
+
+def texte_articles_json(article_id, langue="fr"):
+    """Texte d'un article dans articles.json (sans dates de version)."""
+    texte_id, numero = article_id.split("/art:")
+    noms = [nom for nom, tid in TEXTES_IDS.items() if tid == texte_id]
+    candidats = [
+        a for a in json.loads(ARTICLES_FILE.read_text(encoding="utf-8"))
+        if a.get("texte") in noms and str(a.get("numero")) == numero
+    ]
+    meme_langue = [a for a in candidats if a.get("langue") == langue]
+    choix = (meme_langue or candidats or [None])[0]
+    return choix.get("contenu") if choix else None
+
+
+def preparer_articles(articles, date_reference, langue="fr"):
+    """Étapes 2 et 3 : version en vigueur à la date, puis retrait des articles abrogés.
+
+    Renvoie (gardes, ecartes) :
+    - gardes  : articles envoyés au LLM, avec leur texte et la version utilisée ;
+    - ecartes : articles abrogés à la date (non envoyés au LLM, mais signalés).
+    """
+    gardes, ecartes = [], []
+    for item in articles:
+        article_id = item["article"]
+
+        abrogation = est_abroge(article_id, date_reference)
+        if abrogation.get("abroge"):
+            ecartes.append({
+                "article": article_id,
+                "raison": "abrogé",
+                "date_abrogation": abrogation.get("date_abrogation"),
+                "source_abrogation": abrogation.get("source_abrogation"),
+            })
+            continue
+
+        version = version_en_vigueur(article_id, date_reference, langue=langue)
+        if version.get("statut") == "version_disponible":
+            contenu = version.get("contenu")
+            datee = True
+        else:
+            contenu = texte_articles_json(article_id, langue)
+            datee = False
+
+        if not contenu:
+            ecartes.append({"article": article_id, "raison": "texte introuvable"})
+            continue
+
+        gardes.append({
+            "article": article_id,
+            "score": item.get("score"),
+            "contenu": contenu,
+            "version_datee": datee,
+            "date_debut": version.get("date_debut"),
+            "date_fin": version.get("date_fin"),
+            "texte_source": version.get("texte_source"),
+            "jo": version.get("jo"),
+            "page": version.get("page"),
+        })
+    return gardes, ecartes
+
 def main():
     parser = argparse.ArgumentParser(
         description="Générer une réponse RAG pour les questions d'évaluation."
