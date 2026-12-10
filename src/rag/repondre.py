@@ -12,7 +12,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src.reasoning.chaines import chaine_karim, question_competence
-from src.reasoning.regles import version_en_vigueur, est_abroge
+from src.reasoning.regles import anciennete, est_abroge, texte_prevaut, version_en_vigueur
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache"
@@ -786,6 +786,45 @@ def preparer_articles(articles, date_reference, langue="fr"):
             "page": version.get("page"),
         })
     return gardes, ecartes
+
+MOIS_FR = {
+    "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
+    "juillet": 7, "août": 8, "aout": 8, "septembre": 9, "octobre": 10,
+    "novembre": 11, "décembre": 12, "decembre": 12,
+}
+
+
+def extraire_dates(question):
+    """Trouve les dates écrites dans la question, dans l'ordre (format AAAA-MM-JJ)."""
+    trouvees = []
+    motifs = [
+        (r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", lambda m: (m[3], m[2], m[1])),   # 01/03/2018
+        (r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", lambda m: (m[1], m[2], m[3])),   # 2018-03-01
+        (r"\b(\d{1,2})(?:er)?\s+(" + "|".join(MOIS_FR) + r")\s+(\d{4})\b",     # 1er mars 2018
+         lambda m: (m[3], MOIS_FR[m[2].lower()], m[1])),
+    ]
+    for motif, convertir in motifs:
+        for m in re.finditer(motif, question, flags=re.IGNORECASE):
+            annee, mois, jour = convertir(m)
+            try:
+                d = datetime(int(annee), int(mois), int(jour)).date()
+            except ValueError:
+                continue  # date impossible (ex. 31/02)
+            trouvees.append((m.start(), d.isoformat()))
+    return [d for _, d in sorted(trouvees)]
+
+
+def calcul_anciennete(question):
+    """Étape 4 : si la question donne deux dates, calcule la durée en code."""
+    dates = extraire_dates(question)
+    if len(dates) < 2:
+        return None
+    debut, fin = dates[0], dates[1]
+    try:
+        duree = anciennete(debut, fin)
+    except ValueError:
+        return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
+    return {"debut": debut, "fin": fin, **duree}
 
 def main():
     parser = argparse.ArgumentParser(
