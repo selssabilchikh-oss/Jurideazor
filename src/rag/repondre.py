@@ -12,7 +12,8 @@ from pathlib import Path
 from dotenv import load_dotenv
 
 from src.reasoning.chaines import chaine_karim, question_competence
-from src.reasoning.regles import version_en_vigueur, est_abroge
+from src.reasoning.regles import anciennete, est_abroge, texte_prevaut, version_en_vigueur
+from src.rag.verifier import verifier_citations
 
 ROOT = Path(__file__).resolve().parents[2]
 CACHE_DIR = ROOT / "data" / "cache"
@@ -685,6 +686,309 @@ des capacités de recherche et de raisonnement du système.
         f"{'Oui' if result['cache_hit'] else 'Non'}"
     )
 
+# ---------------------------------------------------------------------------
+# Question libre : repondre_question(question, date=None, langue="fr")
+# ---------------------------------------------------------------------------
+
+# Nom du texte dans articles.json -> identifiant du texte dans le graphe
+# (même correspondance que data/graph/ontologie.json, « textes_articles »).
+TEXTES_IDS = {
+    "Loi 90-11": "loi:90-11",
+    "Loi 22-16": "loi:90-11",   # les art. 56 bis ajoutés en 2022 appartiennent à la loi 90-11
+    "Ordonnance 96-21": "ord:96-21",
+    "Constitution": "const:2020",
+}
+
+MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
+
+
+def chercher_articles(question, k=5):
+    """Étape 1 : recherche sémantique (top-k + seuil de refus).
+
+    Renvoie une liste [{"article": "loi:90-11/art:18", "score": 0.73}, ...],
+    sans doublon (une même loi existe en FR et en AR), du plus pertinent au moins
+    pertinent. Liste vide = la question est hors corpus (refus).
+    """
+    # Import ici : le modèle bge-m3 est lourd, on ne le charge que si on en a besoin.
+    from src.search.semantic import search
+
+    resultats = search(question, k=k * 2, seuil=True)  # k*2 car FR et AR se répètent
+    articles = []
+    vus = set()
+    for texte, numero, score in resultats:
+        texte_id = TEXTES_IDS.get(texte)
+        if texte_id is None:
+            continue  # texte inconnu du graphe : on l'ignore
+        article_id = f"{texte_id}/art:{numero}"
+        if article_id in vus:
+            continue
+        vus.add(article_id)
+        articles.append({"article": article_id, "score": round(score, 3)})
+    return articles[:k]
+
+ARTICLES_FILE = ROOT / "data" / "processed" / "articles.json"
+
+
+def texte_articles_json(article_id, langue="fr"):
+    """Texte d'un article dans articles.json (sans dates de version)."""
+    texte_id, numero = article_id.split("/art:")
+    noms = [nom for nom, tid in TEXTES_IDS.items() if tid == texte_id]
+    candidats = [
+        a for a in json.loads(ARTICLES_FILE.read_text(encoding="utf-8"))
+        if a.get("texte") in noms and str(a.get("numero")) == numero
+    ]
+    meme_langue = [a for a in candidats if a.get("langue") == langue]
+    choix = (meme_langue or candidats or [None])[0]
+    return choix.get("contenu") if choix else None
+
+
+def preparer_articles(articles, date_reference, langue="fr"):
+    """Étapes 2 et 3 : version en vigueur à la date, puis retrait des articles abrogés.
+
+    Renvoie (gardes, ecartes) :
+    - gardes  : articles envoyés au LLM, avec leur texte et la version utilisée ;
+    - ecartes : articles abrogés à la date (non envoyés au LLM, mais signalés).
+    """
+    gardes, ecartes = [], []
+    for item in articles:
+        article_id = item["article"]
+
+        abrogation = est_abroge(article_id, date_reference)
+        if abrogation.get("abroge"):
+            ecartes.append({
+                "article": article_id,
+                "raison": "abrogé",
+                "date_abrogation": abrogation.get("date_abrogation"),
+                "source_abrogation": abrogation.get("source_abrogation"),
+            })
+            continue
+
+        version = version_en_vigueur(article_id, date_reference, langue=langue)
+        if version.get("statut") == "version_disponible":
+            contenu = version.get("contenu")
+            datee = True
+        else:
+            contenu = texte_articles_json(article_id, langue)
+            datee = False
+
+        if not contenu:
+            ecartes.append({"article": article_id, "raison": "texte introuvable"})
+            continue
+
+        gardes.append({
+            "article": article_id,
+            "score": item.get("score"),
+            "contenu": contenu,
+            "version_datee": datee,
+            "date_debut": version.get("date_debut"),
+            "date_fin": version.get("date_fin"),
+            "texte_source": version.get("texte_source"),
+            "jo": version.get("jo"),
+            "page": version.get("page"),
+        })
+    return gardes, ecartes
+
+MOIS_FR = {
+    "janvier": 1, "février": 2, "fevrier": 2, "mars": 3, "avril": 4, "mai": 5, "juin": 6,
+    "juillet": 7, "août": 8, "aout": 8, "septembre": 9, "octobre": 10,
+    "novembre": 11, "décembre": 12, "decembre": 12,
+}
+
+
+def extraire_dates(question):
+    """Trouve les dates écrites dans la question, dans l'ordre (format AAAA-MM-JJ)."""
+    trouvees = []
+    motifs = [
+        (r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", lambda m: (m[3], m[2], m[1])),   # 01/03/2018
+        (r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b", lambda m: (m[1], m[2], m[3])),   # 2018-03-01
+        (r"\b(\d{1,2})(?:er)?\s+(" + "|".join(MOIS_FR) + r")\s+(\d{4})\b",     # 1er mars 2018
+         lambda m: (m[3], MOIS_FR[m[2].lower()], m[1])),
+    ]
+    for motif, convertir in motifs:
+        for m in re.finditer(motif, question, flags=re.IGNORECASE):
+            annee, mois, jour = convertir(m)
+            try:
+                d = datetime(int(annee), int(mois), int(jour)).date()
+            except ValueError:
+                continue  # date impossible (ex. 31/02)
+            trouvees.append((m.start(), d.isoformat()))
+    return [d for _, d in sorted(trouvees)]
+
+
+def calcul_anciennete(question):
+    """Étape 4 : si la question donne deux dates, calcule la durée en code."""
+    dates = extraire_dates(question)
+    if len(dates) < 2:
+        return None
+    debut, fin = dates[0], dates[1]
+    try:
+        duree = anciennete(debut, fin)
+    except ValueError:
+        return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
+    return {"debut": debut, "fin": fin, **duree}
+
+PROMPT_LIBRE = "jurideazor-question-libre-v2"
+
+
+def hierarchie_textes(gardes):
+    """texte_prevaut : si les articles viennent de textes de rangs différents."""
+    textes = sorted({a["article"].split("/art:")[0] for a in gardes})
+    comparaisons = []
+    for i, a in enumerate(textes):
+        for b in textes[i + 1:]:
+            r = texte_prevaut(a, b)
+            if r.get("statut") in ("texte_a", "texte_b"):
+                gagnant = a if r["statut"] == "texte_a" else b
+                comparaisons.append(f"{gagnant} prévaut (rang {r['rang_a']} pour {a}, rang {r['rang_b']} pour {b})")
+    return comparaisons
+
+
+def construire_prompt_libre(question, date_reference, langue, gardes, ecartes, duree, hierarchie, ecarts_ar_fr=""):
+    """Étape 5a : le prompt, avec uniquement les articles retenus."""
+    preuves = [
+        {
+            "article": a["article"],
+            "texte": a["contenu"],
+            "version": (f"{a['date_debut']} → {a['date_fin'] or 'en vigueur'} ({a['texte_source']}, {a['jo']})"
+                        if a["version_datee"] else "version non datée (texte de articles.json)"),
+        }
+        for a in gardes
+    ]
+    langue_reponse = "en arabe" if langue == "ar" else "en français"
+    return f"""[{PROMPT_LIBRE}]
+Tu es un assistant juridique sur le droit du travail algérien. Tu informes, tu ne remplaces pas un avocat.
+
+QUESTION : {question}
+DATE DE RÉFÉRENCE : {date_reference}
+
+ARTICLES DU CORPUS (seuls articles autorisés) :
+{json.dumps(preuves, ensure_ascii=False, indent=2)}
+
+ARTICLES ÉCARTÉS (abrogés à la date, à ne pas présenter comme applicables) :
+{json.dumps(ecartes, ensure_ascii=False)}
+
+CALCUL FAIT PAR LE CODE (à reprendre tel quel, ne recalcule pas) :
+{json.dumps(duree, ensure_ascii=False)}
+
+HIÉRARCHIE DES TEXTES (en cas de contradiction, le texte de rang supérieur l'emporte) :
+{json.dumps(hierarchie, ensure_ascii=False)}
+
+ÉCARTS CONSTATÉS ENTRE L'ÉDITION ARABE (ORIGINALE) ET LA TRADUCTION FRANÇAISE :
+{ecarts_ar_fr}
+
+RÈGLES :
+- Utilise uniquement les articles ci-dessus. N'invente aucun article, numéro, date, durée ni montant.
+- Chaque affirmation doit pouvoir être rattachée à un article cité.
+- Si les articles ne permettent pas de répondre, dis-le dans la réponse courte et mets "confiance" à "faible".
+- Réponds {langue_reponse}.
+- Si un écart AR/FR concerne un article cité, l'édition arabe fait foi : la réponse courte
+  et l'explication donnent la valeur de l'édition arabe, puis signalent l'écart avec la
+  traduction française. La réponse courte ne doit jamais contredire l'explication.
+
+Réponds UNIQUEMENT avec un objet JSON valide, sans texte autour, de la forme :
+{{"reponse_courte": "...", "explication": "...", "citations": ["loi:90-11/art:18"],
+  "confiance": "élevée | moyenne | faible", "limites": ["..."]}}
+"citations" ne contient que des identifiants pris dans la liste des articles ci-dessus.
+"""
+
+
+def lire_json_llm(texte):
+    """Étape 5b : le LLM renvoie du texte ; on en extrait l'objet JSON."""
+    debut, fin = texte.find("{"), texte.rfind("}")
+    if debut == -1 or fin == -1:
+        raise ValueError("Le LLM n'a pas renvoyé de JSON.")
+    return json.loads(texte[debut:fin + 1])
+
+def appeler_llm_libre(prompt, gardes, force=False):
+    """Étape 5c : appel au LLM (avec le cache de generate_answer) et lecture du JSON.
+
+    On ne garde que les citations qui font partie des articles envoyés au LLM.
+    """
+    texte, appels, cache_hit, _ = generate_answer(
+        model=DEFAULT_MODEL, prompt=prompt, force=force, question_id="LIBRE"
+    )
+    donnees = lire_json_llm(texte)
+    autorises = {a["article"] for a in gardes}
+    donnees["citations"] = [c for c in donnees.get("citations", []) if c in autorises]
+    return donnees, appels, cache_hit
+
+def repondre_question(question, date=None, langue="fr", force=False):
+    """Question libre : recherche → version → abrogation → calcul → LLM → vérification → cache.
+
+    Format de sortie attendu par l'interface (app/api.py), plus 3 champs pour l'évaluation
+    (articles_trouves, versions, verification).
+    """
+    date_reference = date or datetime.now().date().isoformat()
+    trace = []
+
+    # 1. Recherche sémantique + seuil de refus
+    trouves = chercher_articles(question)
+    trace.append({"texte": f"Recherche : {len(trouves)} article(s) au-dessus du seuil",
+                  "ok": bool(trouves), "detail": ", ".join(a["article"] for a in trouves)})
+    if not trouves:
+        message = ("لا أجد قاعدة في المدونة للإجابة عن هذا السؤال." if langue == "ar" else MESSAGE_REFUS)
+        return {
+            "reponse_courte": message, "explication": "", "citations": [],
+            "confiance": "", "limites": ["Aucun article du corpus ne dépasse le seuil de similarité."],
+            "refus": True, "trace": trace, "appels_llm": 0, "cache": False,
+            "articles_trouves": [], "versions": [], "verification": None,
+        }
+
+    # 2-3. Version en vigueur à la date et retrait des articles abrogés
+    gardes, ecartes = preparer_articles(trouves, date_reference, langue)
+    trace.append({"texte": f"Versions à la date du {date_reference}", "ok": bool(gardes),
+                  "detail": f"{len(gardes)} retenu(s), {len(ecartes)} écarté(s)"})
+    for e in ecartes:
+        trace.append({"texte": f"{e['article']} écarté", "ok": False,
+                      "detail": f"{e['raison']} {e.get('date_abrogation') or ''}".strip()})
+    versions = [{k: a[k] for k in ("article", "date_debut", "date_fin", "texte_source", "jo", "page")}
+                | {"langue": langue, "version_datee": a["version_datee"]} for a in gardes]
+
+    if not gardes:
+        return {
+            "reponse_courte": "Les articles du corpus qui traitent de cette question ne sont pas en vigueur à cette date.",
+            "explication": "; ".join(f"{e['article']} : {e['raison']} {e.get('date_abrogation') or ''}" for e in ecartes),
+            "citations": [], "confiance": "faible", "limites": ["Aucun article applicable à la date."],
+            "refus": False, "trace": trace, "appels_llm": 0, "cache": False,
+            "articles_trouves": trouves, "versions": [], "verification": None,
+        }
+
+    # 4. Calcul d'ancienneté en code + hiérarchie + écarts AR/FR
+    duree = calcul_anciennete(question)
+    if duree:
+        trace.append({"texte": "Ancienneté calculée en code", "ok": "erreur" not in duree,
+                      "detail": f"{duree.get('annees')} an(s), {duree.get('mois')} mois, {duree.get('jours')} jour(s)"
+                      if "erreur" not in duree else duree["erreur"]})
+    hierarchie = hierarchie_textes(gardes)
+    ecarts = find_relevant_discrepancies({a["article"].split("/art:")[1] for a in gardes})
+
+    # 5. LLM en JSON (avec cache)
+    prompt = construire_prompt_libre(question, date_reference, langue, gardes, ecartes, duree, hierarchie, ecarts)
+    donnees, appels, cache_hit = appeler_llm_libre(prompt, gardes, force=force)
+    trace.append({"texte": "Réponse du LLM", "ok": True,
+                  "detail": f"{appels} appel(s), cache : {'oui' if cache_hit else 'non'}"})
+
+    # 6. Vérification des citations
+    verification = verifier_citations(donnees.get("citations", []), [a["article"] for a in gardes],
+                                      date_reference, langue)
+    trace.append({"texte": "Vérification des citations", "ok": verification["ok"],
+                  "detail": f"{len(verification['citations_gardees'])} gardée(s), "
+                            f"{len(verification['citations_rejetees'])} rejetée(s)"})
+
+    return {
+        "reponse_courte": donnees.get("reponse_courte", ""),
+        "explication": donnees.get("explication", ""),
+        "citations": [{"article": a, "date": date} for a in verification["citations_gardees"]],
+        "confiance": donnees.get("confiance", ""),
+        "limites": list(donnees.get("limites", [])) + verification["limites"],
+        "refus": False,
+        "trace": trace,
+        "appels_llm": appels,
+        "cache": cache_hit,
+        "articles_trouves": trouves,
+        "versions": versions,
+        "verification": verification,
+    }
 
 def main():
     parser = argparse.ArgumentParser(
