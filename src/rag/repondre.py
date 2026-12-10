@@ -981,13 +981,17 @@ def repondre_question(question, date=None, langue="fr", force=False):
     trace.append({"texte": "Réponse du LLM", "ok": True,
                   "detail": f"{appels} appel(s), cache : {'oui' if cache_hit else 'non'}"})
 
-    # 6. Vérification des citations
-    verification = verifier_citations(donnees.get("citations", []), [a["article"] for a in gardes],
-                                      date_reference, langue)
+      # 6. Vérification des citations (et des articles mentionnés dans le texte)
+    verification = verifier_citations(
+        donnees.get("citations", []),
+        [a["article"] for a in gardes],
+        date_reference,
+        langue,
+        textes=[donnees.get("reponse_courte", ""), donnees.get("explication", "")],
+    )
     trace.append({"texte": "Vérification des citations", "ok": verification["ok"],
                   "detail": f"{len(verification['citations_gardees'])} gardée(s), "
                             f"{len(verification['citations_rejetees'])} rejetée(s)"})
-
     return {
         "reponse_courte": donnees.get("reponse_courte", ""),
         "explication": donnees.get("explication", ""),

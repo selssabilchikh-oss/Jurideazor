@@ -11,8 +11,24 @@ Une version non datée (3) est gardée mais signalée dans les limites.
 """
 from src.reasoning.regles import charger_graphe, est_abroge, version_en_vigueur
 
+import re
 
-def verifier_citations(citations, articles_envoyes, date_reference, langue="fr"):
+# « article 36 », « art. 87 bis », « articles 8 », « المادة 22 », « المادة 87 مكرر »
+MENTION_ARTICLE = re.compile(
+        r"(?:\barticles?|\bart\.|ماد[ةه]|مواد)\s*(\d+(?:-\d+)?(?:\s*(?:bis|مكرر))?)",
+    flags=re.IGNORECASE,
+)
+
+
+def articles_mentionnes(textes):
+    """Numéros d'articles écrits dans le texte de la réponse (ex. {'36', '87 bis'})."""
+    numeros = set()
+    for texte in textes:
+        for m in MENTION_ARTICLE.finditer(texte or ""):
+            numeros.add(re.sub(r"\s+", " ", m.group(1)).replace("مكرر", "bis").strip().lower())
+    return numeros
+
+def verifier_citations(citations, articles_envoyes, date_reference, langue="fr", textes=None):
     noeuds, _ = charger_graphe()
     envoyes = set(articles_envoyes)
     details, gardees, rejetees, limites = [], [], [], []
@@ -38,8 +54,15 @@ def verifier_citations(citations, articles_envoyes, date_reference, langue="fr")
         else:
             rejetees.append(article_id)
 
+        # 5. Le texte de la réponse ne doit pas parler d'un article qui n'est pas cité et vérifié
+    cites = {a.split("/art:")[1].lower() for a in gardees}
+    non_citees = sorted(articles_mentionnes(textes or []) - cites)
+    for numero in non_citees:
+        limites.append(f"Le texte de la réponse mentionne l'article {numero}, "
+                       "qui ne fait pas partie des citations vérifiées.")
     return {
-        "ok": not rejetees,
+        "ok": not rejetees and not non_citees,
+        "mentions_non_citees": non_citees,
         "citations_gardees": gardees,
         "citations_rejetees": rejetees,
         "limites": limites,
