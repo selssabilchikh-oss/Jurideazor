@@ -22,7 +22,7 @@ JSON_OUT = ROOT / "eval" / "resultats_raisonnement.json"
 MD_OUT = ROOT / "eval" / "resultats_raisonnement.md"
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
-PROMPT_VERSION = "eval-raisonnement-v2"
+PROMPT_VERSION = "eval-raisonnement-v3"
 LLM_MAX_TOKENS = 8000
 
 COMPETENCE_QUESTIONS = {
@@ -54,9 +54,6 @@ COMPETENCE_QUESTIONS = {
 
 DATED_IDS = ["Q21", "Q25", "Q28"]
 
-ARTICLE_12 = "loi:90-11/art:12"
-ARTICLE_22 = "loi:90-11/art:22"
-ARTICLE_87_BIS = "loi:90-11/art:87 bis"
 
 
 def load_questions() -> dict[str, dict]:
@@ -438,7 +435,7 @@ def main():
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Ignorer le cache et refaire les appels",
+        help="Ignorer le cache du LLM seul ; le système est toujours forcé.",
     )
 
     parser.add_argument(
@@ -447,7 +444,7 @@ def main():
         default=[],
         metavar="ID",
         help=(
-            "Recalculer uniquement les caches système et LLM de cet identifiant. "
+            "Recalculer le cache du LLM seul pour cet identifiant. "
             "Peut être répété, par exemple --refresh-id KARIM."
         ),
     )
