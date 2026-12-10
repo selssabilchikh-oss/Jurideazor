@@ -198,3 +198,92 @@ Brique visée : **Raisonnement (difficulté 7)** — règles explicites + raison
 - Corriger `est_abroge` avec les dates d'entrée en vigueur.
 - Ajouter l'indicateur `divergence_ar_fr` au graphe (art. 18, 99, 101, 150, 157).
 - Étendre `versions.json` aux autres articles modifiés (ord. 96-21, ord. 97-03, loi 91-29…).
+
+## Semaine 5 — du 05/12 au 11/12/2026
+
+Brique visée : **Évaluation du raisonnement, question libre et interface** — mesurer ce que donnent les chaînes et les réponses (système contre LLM seul), répondre à une question quelconque avec vérification des citations, et rendre le système utilisable dans une interface web.
+
+### Organisation
+- Prise en compte des remarques de l'enseignant sur la semaine 4 : justesse du graphe mesurée sur 20 relations, `versions.md` complété, évaluation du raisonnement en k sur n comparée au LLM seul.
+- Réponse de l'enseignant à notre question : la convention des dates (entrée en vigueur à la publication au JO, sauf disposition contraire) est validée et écrite dans `docs/versions.md` ; l'évaluation porte d'abord sur Karim et les questions datées, puis sera étendue aux 32 questions.
+- Nouvelle échéance annoncée par l'enseignant : le code doit être terminé pour le week-end du 12–13/12, le rapport final suit. Les tâches restantes ont été réparties pour avancer en parallèle.
+- Chaque PR est testée fusionnée avec `main` sur une branche temporaire avant d'être acceptée ; une PR basée sur un `main` ancien est mise à jour avant la revue.
+
+### Travail réalisé
+
+| Membre | Tâche | État |
+|---|---|---|
+| Selssabil | Grille d'évaluation du raisonnement : 10 questions, éléments obligatoires, erreurs graves, double correction, LLM seul sur 9 questions (`docs/grille_evaluation.md`) | ✅ PR #114 |
+| Selssabil | Trace de la réponse Karim, régénérée après #122 (`docs/trace_karim.md`) | ✅ PR #115, #123 |
+| Selssabil | Évaluation de la recherche relancée sur les 32 questions | ✅ PR #126 |
+| Selssabil | Interface web FastAPI + HTML/JS, 6 pages (`app/api.py`, `app/static/`) | ⏳ PR #124 (testée par Ikram) |
+| Selssabil | Revue et tests de toutes les PR | ✅ |
+| Ikram | `est_abroge` utilise la date d'entrée en vigueur de l'abrogation | ✅ PR #110 |
+| Ikram | Audit de justesse du graphe sur 20 relations | ✅ PR #111 |
+| Ikram | Comparaison LLM seul / système sur Karim, limites historiques des art. 14 et 73 | ✅ PR #112, #113 |
+| Ikram | `repondre(question_id)` généralisé aux 10 questions, un seul prompt, cache par question | ✅ PR #120 |
+| Ikram | Énoncé complet de Karim, réponses entièrement en arabe, relecture « non indiqué », prompt v2 | ✅ PR #122 |
+| Ikram | Règles générales du prompt v3 et suppression d'une fuite de la réponse attendue pour Q25 | ✅ PR #127 |
+| Ikram | Test complet des 6 pages de l'interface (bug trouvé sur CQ4/CQ5, corrigé) | ✅ review #124 |
+| Nada | `versions.json` complété avec l'article 13 | ✅ PR #109 |
+| Nada | Question libre `repondre_question` (recherche → version à la date → retrait des abrogés → ancienneté en code → hiérarchie des textes → écarts AR/FR → LLM en JSON avec cache) et vérificateur des citations (`src/rag/verifier.py`) + 5 tests | ✅ PR #130 |
+| Rihab | Écarts AR/FR dans le graphe (`divergence_ar_fr`), ontologie 1.2, correction de l'export GraphML | ✅ PR #117 |
+| Rihab | Évaluation du refus hors corpus sur C01–C10 (BM25 et sémantique) | ⏳ PR #118 |
+| Hadil | Script d'évaluation système contre LLM seul sur les 10 questions (`eval/eval_raisonnement.py`) ; chaînes : art. 14 et 73-x marqués « candidats non vérifiés temporellement » | ⏳ PR #129 |
+| Oum Keltoum | README complet, `docs/appels_llm.md`, collecte rejouée sur les JO n° 82 et 83/2026 sans doublon | ✅ PR #125 |
+| Oum Keltoum | README entièrement en français, instructions d'installation et de lancement de l'interface | ✅ PR #128 |
+| Oum Keltoum | Vérification de l'installation dans un environnement Python séparé : tests, `src/graph/test_ontologie.py` (« Tout est correct »), démarrage de l'interface (réponses HTTP 200) | ✅ |
+
+### Résultats
+
+- **Recherche sur les 32 questions** (28 dans le corpus, 4 hors corpus) :
+
+| Méthode | Hit@5 | MRR | Recall@5 | Hors corpus refusées | Refus à tort |
+|---|---:|---:|---:|---:|---:|
+| BM25 | 82 % | 0,66 | 77 % | 100 % | 14 % |
+| Sémantique (bge-m3) | 96 % | 0,85 | 89 % | 50 % | 0 % |
+
+Les résultats de la recherche sémantique restent stables par rapport au jeu de 20 questions (Hit@5 94 %, MRR 0,86).
+
+- **Questions d'évaluation** : `repondre(question_id)` traite les 10 questions de la grille avec un seul prompt (v3), au format a/b/c/d, 1 appel LLM par question au premier passage puis 0 grâce au cache ; réponses entièrement en arabe pour les questions arabes.
+- **Question libre** : testée sur « Un contrat de travail peut-il être conclu à l'oral ? » (art. 8, 9 et 10), sur « Quel est le jour de repos hebdomadaire légal ? » (vendredi, art. 33), sur une question hors corpus (« préavis en France » : refus « je ne trouve pas de règle dans le corpus », 0 appel LLM) et sur une question en arabe (période d'essai : 6 mois selon l'édition arabe de l'art. 18, écart avec la traduction française signalé).
+- **Exemples, même modèle et même question, avant la correction à la grille** :
+  - Q25 (durée du travail en 1996) : le système retrouve l'art. 22 dans sa version du 25/04/1990 au 12/03/1997, soit 44 heures ; le LLM seul répond 40 heures (valeur postérieure à l'ord. 97-03).
+  - Q21 (cas de CDD en mars 1995) : le système donne les 4 cas de l'art. 12 dans sa version de 1990 ; le LLM seul cite une « ordonnance n° 90-08 » et liste 7 cas, dont l'intérim et l'apprentissage.
+  - Q28 (art. 87 bis en juin 2016) : le système cite la loi de finances 2015, art. 90, avec effet au 01/01/2015 ; le LLM seul invente une « loi n° 15-06 du 30 juin 2015 ».
+- **Graphe** : 640 nœuds, 851 relations ; ontologie 1.2 ; justesse vérifiée sur 20 relations.
+- **Interface web** (6 pages) : assistant (questions d'évaluation et question libre, réponse a/b/c/d, trace, articles cités dans leur version datée, texte historique distingué du texte applicable), versions historiques (frise et différences), code du travail (texte FR et AR côte à côte, recherche, filtres, relations du graphe), comparaison AR/FR (5 écarts), graphe interactif, qualité du système (résultats lus depuis `eval/resultats/`).
+- **Tests** : 43 tests passent.
+
+### Constats
+
+- La date du texte n'est pas la date d'effet : l'abrogation de l'art. 87 bis est datée du 30/12/2014 mais prend effet le 01/01/2015. `est_abroge` et l'interface utilisent maintenant la date d'effet.
+- Sans document, le LLM seul invente des textes (lois, décrets, articles de la Constitution) avec des numéros et des dates précis, sans exprimer d'incertitude.
+- La recherche sémantique retrouve mieux les articles, mais BM25 refuse mieux les questions hors corpus : aucune des deux méthodes ne suffit seule pour le refus.
+- Une règle ajoutée dans le prompt pour une seule question (Q25) contenait la réponse attendue : repérée en revue et retirée, car elle aurait faussé l'évaluation. Seules des règles générales sont gardées.
+- Pour les articles sans version datée (art. 14, 73-2 à 73-6), la chaîne les présente maintenant comme candidats non vérifiés temporellement au lieu de preuves.
+
+### Difficultés
+
+- Une PR contenait le fichier `.env` avec une clé API : la clé a été révoquée, la PR fermée (#116) et refaite proprement (#118). Règle rappelée : ne jamais utiliser « Add files via upload » sur GitHub.
+- Plusieurs branches parties d'un `main` ancien : fonctions introuvables, trace régénérée avec un ancien cache. Solution : fusionner `origin/main` dans sa branche avant la PR.
+- Encodage sous Windows (cp1252) lors de l'affichage des réponses en arabe : résolu avec `PYTHONIOENCODING=utf-8`.
+- Conflits sur le README entre deux PR qui modifiaient la même section : résolus à la fusion.
+
+### Limites
+
+- La question libre utilise seulement la recherche sémantique pour le refus (2 questions hors corpus sur 4 acceptées sur le jeu de 32).
+- Le vérificateur contrôle la liste des citations, pas encore les numéros d'articles écrits dans le texte de la réponse.
+- Pour les questions datées de l'évaluation, l'article et la date des faits viennent de l'annotation de la question, pas d'une recherche automatique.
+- Seuls quelques articles ont des versions datées ; les autres éditions n'ont pas d'intervalle de validité.
+- La correction à la grille porte sur n = 10 : le résultat est indicatif et la correction n'est pas faite à l'aveugle.
+
+### Prévu semaine 6
+
+- Correction des 10 réponses à la grille par deux correctrices indépendantes (Selssabil, Nada) et résultat k/n du système et du LLM seul.
+- Suivi de la question libre : le vérificateur contrôle aussi le texte de la réponse et compte les citations rejetées ; JSON invalide du LLM géré (Nada).
+- Refus combinant BM25 et sémantique ; date d'effet ajoutée à la chaîne de CQ7 (Ikram).
+- Évaluation en un clic sur les 32 questions, avec la question libre (Hadil) ; LLM seul sur les 32 questions (Rihab).
+- Fusion de l'interface (#124).
+- Test d'installation de zéro sur la version finale (Oum Keltoum).
+- Rapport final.
