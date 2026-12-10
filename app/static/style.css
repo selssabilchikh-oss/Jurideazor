@@ -202,6 +202,9 @@ mark.num.diff { background: var(--bad-bg); color: var(--bad); font-weight: 700; 
 .attente-q { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .limites { margin: 0; padding-inline-start: 20px; line-height: 1.8; }
 code { font: 12px ui-monospace, Consolas, monospace; background: #F3EEE2; padding: 1px 5px; border-radius: 4px; }
+.source-text.historique { opacity: .75; border: 1px dashed var(--bad); background: #FBF6F4; }
+.source-text.non-verifie { border: 1px dashed var(--warn); }
+.source-head .badge { flex: 0 0 auto; white-space: nowrap; }
 @media (max-width: 860px) {
   .shell { flex-direction: column; }
   .sidebar { width: auto; flex: none; height: auto; position: static; }

@@ -179,9 +179,11 @@ function sourceCard(a) {
     <div class="source-head"><span>Article ${esc(a.numero)} · ${esc(joli(a.texte))}</span>${badge}</div>
     <div class="source-body">
       <div class="meta">${meta}</div>
-      ${a.abrogation?.abroge ? `<div class="alert bad">Abrogé le ${frDate(a.abrogation.date_abrogation)} par ${esc(a.abrogation.source_abrogation)}${a.abrogation.origine_date ? ` (${esc(a.abrogation.origine_date)})` : ''}. Ne pas l’appliquer comme règle actuelle.</div>` : ''}
+      ${a.abrogation?.abroge ? `<div class="alert bad">Abrogé avec effet au ${frDate(a.abrogation.date_abrogation)} par ${esc(joli(a.abrogation.source_abrogation))}${a.abrogation.origine_date ? ` (${esc(a.abrogation.origine_date)})` : ''}. Ne pas l’appliquer comme règle actuelle.</div>` : ''}
       ${a.divergence_ar_fr ? `<div class="alert info">🔀 Écart constaté entre l’édition arabe et l’édition française : ${esc(a.divergence_ar_fr)}</div>` : ''}
-      <p class="source-text" ${a.langue === 'ar' ? 'dir="rtl"' : ''}>${esc(v.contenu || 'Texte indisponible.')}</p>
+      <div class="label">${a.abrogation?.abroge ? `Texte historique (édition ${esc(v.edition || '?')}) · non applicable au ${frDate(a.date)}`
+        : datee ? `Texte applicable au ${frDate(a.date)}` : `Texte de l’édition ${esc(v.edition || '?')} · version applicable au ${frDate(a.date)} non vérifiée`}</div>
+      <p class="source-text ${a.abrogation?.abroge ? 'historique' : datee ? '' : 'non-verifie'}" ${a.langue === 'ar' ? 'dir="rtl"' : ''}>${esc(v.contenu || 'Texte indisponible.')}</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         ${a.lien_jo ? `<a class="link-btn" href="${esc(a.lien_jo)}" target="_blank" rel="noopener">PDF du Journal officiel</a>` : ''}
         <a class="link-btn" href="#/versions?article=${encodeURIComponent(a.article)}&date=${a.date}">Toutes les versions</a>
@@ -284,7 +286,7 @@ async function viewCode() {
   const liste = duTexte.filter(FILTRES[filtre]?.[1] || (() => true)).filter((a) => !q
     || norm(a.numero) === q.replace(/^art\.?\s*/, '') || norm(a.fr).includes(q) || norm(a.ar).includes(q)
     || norm(a.chapitre).includes(q) || norm(a.titre).includes(q));
-  const choisi = codeData.articles.find((a) => a.id === p.get('article')) || liste[0] || duTexte[0];
+  const choisi = codeData.articles.find((a) => a.id === p.get('article')) || liste[0] || null;
 
   // Regroupement Titre > Chapitre, dans l'ordre du texte.
   const groupes = [];
@@ -317,7 +319,7 @@ async function viewCode() {
       </nav>
       <div class="c-legende"><span><span class="mk bad"></span> abrogé</span><span>≠ écart AR/FR</span><span>◷ versions datées</span></div>
     </aside>
-    <section class="code-reader" id="c-reader">${choisi ? '<p class="hint">Chargement…</p>' : '<p class="hint">Aucun article.</p>'}</section>
+    <section class="code-reader" id="c-reader">${choisi ? '<p class="hint">Chargement…</p>' : '<div class="card attente"><p><strong>Aucun article ne correspond.</strong> Changez le mot cherché ou le filtre.</p></div>'}</section>
   </div>`;
 
   $('#c-texte').addEventListener('change', (e) => go({ texte: e.target.value, article: '', f: 'tous' }));
@@ -330,8 +332,12 @@ async function viewCode() {
 }
 
 async function lecteur(a) {
-  const liens = await api(`/api/liens/${encodeURIComponent(a.id)}`).catch(() => []);
   const ab = a.statut === 'abrogé';
+  const [liens, etat] = await Promise.all([
+    api(`/api/liens/${encodeURIComponent(a.id)}`).catch(() => []),
+    ab ? api(`/api/article/${encodeURIComponent(a.id)}`).catch(() => null) : null,
+  ]);
+  const effet = etat?.abrogation?.abroge ? etat.abrogation.date_abrogation : null;
   const surligne = (t) => { const q = (params().get('q') || '').trim(); return q.length > 2 && !/^\d/.test(q) ? esc(t).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), (m) => `<mark>${m}</mark>`) : esc(t); };
   const lien = (l) => {
     const [entrant, sortant] = REL[l.relation] || [l.relation, l.relation];
@@ -339,7 +345,7 @@ async function lecteur(a) {
       ? `<a href="#/code?${new URLSearchParams({ texte: l.autre.split('/art:')[0], article: l.autre })}">${esc(joli(l.autre))}</a>`
       : esc(l.libelle || joli(l.autre));
     return `<li class="rel rel-${esc(l.relation)}"><span class="rel-k">${l.sens === 'entrant' ? entrant : sortant}</span> ${autre}
-      <span class="meta">${l.date ? ' · ' + frDate(l.date) : ''}${l.jo ? ' · ' + esc(l.jo) : ''}</span></li>`;
+      <span class="meta">${l.date ? ' · texte du ' + frDate(l.date) : ''}${l.jo ? ' · ' + esc(l.jo) : ''}${l.relation === 'abroge' && effet ? ` · <strong>effet au ${frDate(effet)}</strong>` : ''}</span></li>`;
   };
   const prec = codeData.articles.filter((x) => x.texte === a.texte);
   const i = prec.findIndex((x) => x.id === a.id);
@@ -355,7 +361,7 @@ async function lecteur(a) {
       ${a.divergence_ar_fr ? '<span class="badge warn">≠ écart AR/FR</span>' : ''}
       ${a.ar && a.ar_relu === false ? '<span class="badge warn">AR non relu</span>' : ''}
     </div>
-    ${ab ? '<div class="alert bad" style="margin-bottom:14px">Cet article est abrogé : il n’est jamais présenté comme le droit actuel.</div>' : ''}
+    ${ab ? `<div class="alert bad" style="margin-bottom:14px">Cet article est abrogé${effet ? `, avec effet au <strong>${frDate(effet)}</strong>` : ''} : il n’est jamais présenté comme le droit actuel. Le texte ci-dessous est le texte historique.</div>` : ''}
     ${a.divergence_ar_fr ? `<div class="alert info" style="margin-bottom:14px"><strong>Écart AR/FR :</strong> ${esc(typeof a.divergence_ar_fr === 'string' ? a.divergence_ar_fr : 'les deux éditions ne disent pas la même chose (voir docs/ecarts_ar_fr.md).')}</div>` : ''}
     <div class="bilingue">
       <article class="langue-col"><div class="label">Français${a.fr_edition ? ' · édition ' + esc(a.fr_edition) : ''}</div>
@@ -534,6 +540,7 @@ async function viewGraphe() {
         ${Object.entries(COUL_CLASSE).map(([k, col]) => `<span><i style="background:${col}"></i>${k}</span>`).join('')}
         <span class="sep"></span>${['modifie', 'ajoute', 'abroge', 'applique', 'renvoie_a'].map((k) => `<span><i class="trait" style="background:${COUL_REL[k]}"></i>${k}</span>`).join('')}
       </div>
+      <p class="hint" style="margin:6px 6px 0">La flèche va du texte qui agit vers l’article concerné (ex. Ord. 96-21, art. 2 <b>modifie</b> → art. 12). La profondeur 2 ajoute au dessin les voisins des voisins ; la liste à droite reste celle du nœud central. Les nœuds « Version » sont des éditions du texte (langue + année), pas forcément la version applicable à une date : pour cela, voir Versions historiques.</p>
       ${g.tronque ? '<p class="hint">Affichage limité à 90 nœuds.</p>' : ''}
     </section>
     <aside class="card graphe-side">
@@ -584,7 +591,7 @@ async function viewQualite() {
     <div class="table-card card"><table class="qtable">
       <tr><th>Question</th><th>Système</th><th>LLM seul</th><th>Commentaire</th></tr>
       ${R.questions.map((q) => `<tr>
-        <td><b>${esc(q.id)}</b><div class="meta">${esc(LIB_Q[q.id] || '')}</div>${q.version_retenue ? `<div class="meta">Version : ${esc(q.version_retenue)}</div>` : ''}</td>
+        <td><a href="#/reponse?id=${esc(q.id)}"><b>${esc(q.id)}</b></a><div class="meta">${esc(LIB_Q[q.id] || '')}</div>${q.version_retenue ? `<div class="meta">Version : ${esc(q.version_retenue)}</div>` : ''}</td>
         <td>${juge(q.systeme?.correcte)}${(q.desaccords || []).includes('systeme') ? '<div class="meta">désaccord discuté</div>' : ''}</td>
         <td>${q.llm_seul ? juge(q.llm_seul.correcte) : '<span class="meta">non posée</span>'}${(q.desaccords || []).includes('llm_seul') ? '<div class="meta">désaccord discuté</div>' : ''}</td>
         <td class="hint">${esc([q.systeme?.commentaire, q.llm_seul?.commentaire && 'LLM seul : ' + q.llm_seul.commentaire].filter(Boolean).join(' · '))}</td></tr>`).join('')}
@@ -592,7 +599,7 @@ async function viewQualite() {
     <p class="meta">Correctrices : ${esc((R.correctrices || []).join(', ') || '—')} · modèle ${esc(R.modele || '—')} · prompt ${esc(R.prompt_version || '—')} · ${esc(R.date || '')}</p>`
   : `<div class="card attente">
       <p><strong>Correction en cours.</strong> Les 10 questions sont corrigées avec la grille (<code>docs/grille_evaluation.md</code>) par deux correctrices indépendantes. Les résultats s’afficheront ici dès que <code>eval/resultats/correction_raisonnement.json</code> sera dans le dépôt.</p>
-      <div class="attente-q">${R.questions.map((q) => `<span class="chip"><span class="tag">${esc(q)}</span>${esc(LIB_Q[q] || '')}</span>`).join('')}</div>
+      <div class="attente-q">${R.questions.map((q) => `<a class="chip" href="#/reponse?id=${esc(q)}" title="Voir la réponse du système"><span class="tag">${esc(q)}</span>${esc(LIB_Q[q] || '')}</a>`).join('')}</div>
     </div>`;
 
   const meth = Object.keys(d.recherche);
@@ -605,7 +612,7 @@ async function viewQualite() {
       ${lignesM.map(([cle, nom, aide]) => `<tr><td><b>${nom}</b><div class="meta">${aide}</div></td>${meth.map((m) => `<td>${barre(d.recherche[m].global[cle], cle)}</td>`).join('')}</tr>`).join('')}
       ${['ar', 'fr'].filter((lg) => meth.some((m) => d.recherche[m].par_langue[lg])).map((lg) => `<tr><td><b>Hit@${d.k} · questions ${lg === 'ar' ? 'en arabe' : 'en français'}</b><div class="meta">n = ${d.recherche[meth[0]].par_langue[lg]?.n ?? '—'}</div></td>${meth.map((m) => `<td>${barre(d.recherche[m].par_langue[lg]?.hit, 'hit')}</td>`).join('')}</tr>`).join('')}
     </table></div>
-    <p class="meta">${meth.map((m) => `${NOMS_M[m] || m} : ${d.recherche[m].global.n} questions du corpus + ${d.recherche[m].global.n_hors} hors corpus, calculé le ${frDate(d.recherche[m].date)}${d.recherche[m].rates.length ? ` · non trouvées : ${d.recherche[m].rates.join(', ')}` : ''}`).join('<br>')}</p>`
+    <p class="meta">Résultats enregistrés, lus dans <code>eval/resultats/&lt;méthode&gt;.json</code> (produits par <code>python eval/run_eval.py</code>) : ils ne sont pas recalculés à l’ouverture de la page.<br>${meth.map((m) => `${NOMS_M[m] || m} : ${d.recherche[m].global.n} questions du corpus + ${d.recherche[m].global.n_hors} hors corpus, calculé le ${frDate(d.recherche[m].date)}${d.recherche[m].rates.length ? ` · non trouvées : ${d.recherche[m].rates.join(', ')}` : ''}`).join('<br>')}</p>`
     : '<p class="hint">Aucun résultat de recherche (<code>eval/resultats/bm25.json</code>, <code>semantic.json</code>). Lancer <code>python eval/run_eval.py</code>.</p>';
 
   $('#view').innerHTML = `
