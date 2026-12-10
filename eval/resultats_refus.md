@@ -12,7 +12,7 @@ Le jeu de test contient 10 questions :
 ## 2. Seuils utilisés
 
 | Méthode | Seuil |
-|---|---|---|---:|---|---:|---|
+|---|---|
 | Semantic | 0.53 |
 | BM25 français | 20.09 |
 | BM25 arabe | 10.0 (provisoire) |
