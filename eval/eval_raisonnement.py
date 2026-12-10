@@ -27,32 +27,27 @@ LLM_MAX_TOKENS = 8000
 
 COMPETENCE_QUESTIONS = {
     "CQ4": {
-        "question": "Quels décrets appliquent un article de la loi 90-11 ?",
+        "question": "Quels décrets d'application appliquent un article de la loi 90-11 ?",
         "system_id": "Q4",
     },
     "CQ5": {
-        "question": "Quels articles traitent du préavis ?",
+        "question": "Quels articles de la loi 90-11 traitent du préavis (délai-congé) ?",
         "system_id": "Q5",
     },
     "CQ6": {
-        "question": "Quels articles renvoient à l'article 73 ?",
+        "question": "Quels articles de la loi 90-11 renvoient à l'article 73 ?",
         "system_id": "Q6",
     },
     "CQ7": {
-        "question": (
-            "L'article 87 bis est-il en vigueur ? "
-            "Sinon, quel texte l'a abrogé ?"
-        ),
+        "question": "L'article 87 bis de la loi 90-11 est-il en vigueur ? Sinon, quel texte l'a abrogé ?",
         "system_id": "Q7",
     },
     "CQ8": {
-        "question": "Existe-t-il une version arabe relue de l'article 22 ?",
+        "question": "Existe-t-il une version arabe relue de l'article 22 de la loi 90-11 ?",
         "system_id": "Q8",
     },
     "CQ9": {
-        "question": (
-            "Quels articles de la Constitution parlent du droit de grève ?"
-        ),
+        "question": "Quels articles de la Constitution algérienne de 2020 parlent du droit de grève ?",
         "system_id": "Q9",
     },
 }
@@ -124,7 +119,12 @@ def build_cases() -> list[dict[str, Any]]:
 
 
 def llm_prompt(question: str) -> str:
-    return f"En droit du travail algérien : {question}"
+    """Ajoute le préfixe de juridiction sans le dupliquer pour KARIM."""
+    prefix = "En droit du travail algérien :"
+    question = question.strip()
+    if question.startswith(prefix):
+        return question
+    return f"{prefix}\n{question}"
 
 
 def cache_path(kind: str, model: str, qid: str, prompt: str) -> Path:
@@ -160,99 +160,6 @@ def cached_call(kind: str, model: str, qid: str, prompt: str, fn):
     )
 
     return result, False
-
-
-def execute_system_case(case: dict[str, Any]) -> dict[str, Any]:
-    """Exécute le véritable chemin de raisonnement correspondant à la question."""
-
-    from src.reasoning.chaines import (
-        chaine_karim,
-        question_competence,
-    )
-    from src.reasoning.regles import (
-        est_abroge,
-        version_en_vigueur,
-    )
-
-    qid = case["id"]
-
-    if qid == "KARIM":
-        return chaine_karim()
-
-    if qid.startswith("CQ"):
-        return question_competence(case["system_id"])
-
-    if qid == "Q21":
-        return {
-            "question": "Q21",
-            "methode": "version_en_vigueur",
-            "resultat": version_en_vigueur(
-                ARTICLE_12,
-                "1995-03-01",
-                langue="fr",
-            ),
-        }
-
-    if qid == "Q25":
-        return {
-            "question": "Q25",
-            "methode": "version_en_vigueur",
-            "resultat": version_en_vigueur(
-                ARTICLE_22,
-                "1996-06-01",
-                langue="ar",
-            ),
-        }
-
-    if qid == "Q28":
-        date_reference = "2016-06-01"
-
-        return {
-            "question": "Q28",
-            "date_reference": date_reference,
-            "version": version_en_vigueur(
-                ARTICLE_87_BIS,
-                date_reference,
-                langue="fr",
-            ),
-            "abrogation": est_abroge(
-                ARTICLE_87_BIS,
-                date_reference,
-            ),
-        }
-
-    raise ValueError(f"Aucun chemin système défini pour {qid}")
-
-
-def get_system_function():
-    """Vérifie que les véritables modules de raisonnement sont importables."""
-
-    try:
-        from src.reasoning.chaines import (
-            chaine_karim,
-            question_competence,
-        )
-        from src.reasoning.regles import (
-            est_abroge,
-            version_en_vigueur,
-        )
-
-        functions = [
-            chaine_karim,
-            question_competence,
-            est_abroge,
-            version_en_vigueur,
-        ]
-
-        if not all(callable(fn) for fn in functions):
-            return None, "Une fonction de raisonnement n'est pas disponible."
-
-        return execute_system_case, None
-
-    except Exception as exc:
-        return None, (
-            f"Import impossible: {type(exc).__name__}: {exc}"
-        )
 
 
 def call_groq(model: str, question: str) -> dict[str, Any]:
@@ -292,95 +199,62 @@ def run(
     system_only: bool = False,
     refresh_ids: set[str] | None = None,
 ) -> dict[str, Any]:
+    # Le système passe par son véritable point d'entrée. force=True évite
+    # de réutiliser une ancienne réponse système, même si un cache existe.
+    from src.rag.repondre import repondre
 
     cases = build_cases()
     refresh_ids = refresh_ids or set()
-
     unknown_ids = refresh_ids - {case["id"] for case in cases}
-
     if unknown_ids:
         raise ValueError(
             f"Identifiants inconnus pour --refresh-id : {sorted(unknown_ids)}"
         )
 
-    system_fn, system_error = get_system_function()
     results = []
-
     for case in cases:
-        row = {
-            **case,
-            "systeme": {},
-            "llm_seul": {},
-        }
+        row = {**case, "systeme": {}, "llm_seul": {}}
 
-        # -------------------------------------------------
-        # 1. Système Jurideazor : preuves issues du corpus
-        # -------------------------------------------------
-
-        if system_fn is None:
+        # 1. Véritable système Jurideazor : repondre(qid), sans cache d'évaluation.
+        try:
+            system_result = repondre(
+                case["id"],
+                model=model,
+                force=True,
+            )
             row["systeme"] = {
-                "statut": "indisponible",
-                "raison": system_error,
+                "statut": "ok",
+                "answer": system_result.get("answer"),
+                "chain": system_result.get("chain"),
+                "question": system_result.get("question"),
+                "langue": system_result.get("langue"),
+                "llm_calls": int(system_result.get("llm_calls", 0) or 0),
+                "cache": bool(system_result.get("cache_hit", False)),
+                "cache_hit": bool(system_result.get("cache_hit", False)),
+                "cache_file": system_result.get("cache_file"),
+                "discrepancies": system_result.get("discrepancies"),
+            }
+        except Exception as exc:
+            row["systeme"] = {
+                "statut": "erreur",
+                "raison": f"{type(exc).__name__}: {exc}",
                 "answer": None,
+                "chain": None,
+                "llm_calls": 0,
                 "cache": False,
+                "cache_hit": False,
             }
 
-        else:
-            try:
-                system_prompt = case["question"]
-
-                def system_request():
-                    return system_fn(case)
-
-                if force or case["id"] in refresh_ids:
-                    p = cache_path(
-                        "systeme",
-                        model,
-                        case["id"],
-                        system_prompt,
-                    )
-
-                    if p.exists():
-                        p.unlink()
-
-                answer, hit = cached_call(
-                    "systeme",
-                    model,
-                    case["id"],
-                    system_prompt,
-                    system_request,
-                )
-
-                row["systeme"] = {
-                    "statut": "ok",
-                    "answer": answer,
-                    "cache": hit,
-                }
-
-            except Exception as exc:
-                row["systeme"] = {
-                    "statut": "erreur",
-                    "raison": f"{type(exc).__name__}: {exc}",
-                    "answer": None,
-                    "cache": False,
-                }
-
-        # -------------------------------------------------
-        # 2. LLM seul : aucun document fourni
-        # -------------------------------------------------
-
+        # 2. LLM seul : même question, sans document. CQ8 est exclue par la grille.
         if not case["llm_applicable"]:
             row["llm_seul"] = {
                 "statut": "non_applicable",
-                "raison": (
-                    "Question spécifique à la version relue du corpus."
-                ),
+                "raison": "Question spécifique à une propriété de relecture du corpus.",
                 "answer": None,
                 "finish_reason": None,
                 "cache": False,
                 "documents_fournis": "AUCUN",
             }
-
         elif system_only:
             row["llm_seul"] = {
                 "statut": "non_execute",
@@ -390,19 +264,11 @@ def run(
                 "cache": False,
                 "documents_fournis": "AUCUN",
             }
-
         else:
             prompt = llm_prompt(case["question"])
-
             try:
                 if force or case["id"] in refresh_ids:
-                    p = cache_path(
-                        "llm_seul",
-                        model,
-                        case["id"],
-                        prompt,
-                    )
-
+                    p = cache_path("llm_seul", model, case["id"], prompt)
                     if p.exists():
                         p.unlink()
 
@@ -413,15 +279,14 @@ def run(
                     prompt,
                     lambda: call_groq(model, prompt),
                 )
-
                 row["llm_seul"] = {
                     "statut": "ok",
                     "answer": result["answer"],
                     "finish_reason": result["finish_reason"],
                     "cache": hit,
                     "documents_fournis": "AUCUN",
+                    "prompt": prompt,
                 }
-
             except Exception as exc:
                 row["llm_seul"] = {
                     "statut": "erreur",
@@ -433,42 +298,37 @@ def run(
                 }
 
         results.append(row)
-
         print(
-            f'{case["id"]}: '
-            f'système={row["systeme"]["statut"]}, '
+            f'{case["id"]}: système={row["systeme"]["statut"]}, '
             f'LLM seul={row["llm_seul"]["statut"]}'
         )
 
-    expected_llm_calls = (
-        0
-        if system_only
-        else sum(case["llm_applicable"] for case in cases)
+    expected_llm_calls = 0 if system_only else sum(
+        case["llm_applicable"] for case in cases
     )
-
     payload = {
         "model": model,
         "prompt_version": PROMPT_VERSION,
         "date_execution": datetime.now().isoformat(timespec="seconds"),
         "nombre_questions": len(results),
         "nombre_appels_llm_attendus": expected_llm_calls,
+        "nombre_appels_systeme": sum(r["systeme"].get("llm_calls", 0) for r in results),
+        "nombre_cache_hits_systeme": sum(bool(r["systeme"].get("cache_hit")) for r in results),
+        "nombre_appels_llm_seul": sum(
+            0 if r["llm_seul"].get("cache") else 1
+            for r in results if r["llm_seul"].get("statut") == "ok"
+        ),
         "mode_system_only": system_only,
         "cache": str(CACHE_DIR.relative_to(ROOT)),
-        "systeme_entrypoint": (
-            "src.reasoning.chaines.chaine_karim / "
-            "question_competence ; "
-            "src.reasoning.regles.version_en_vigueur / est_abroge"
-        ),
-        "systeme_entrypoint_disponible": system_fn is not None,
+        "systeme_entrypoint": "src.rag.repondre.repondre(qid, model=model, force=True)",
+        "systeme_entrypoint_disponible": True,
         "note": (
-            "Le système Jurideazor retourne des preuves structurées "
-            "issues du corpus, et non une réponse générée en langage naturel. "
-            "Le LLM seul reçoit uniquement la question précédée de "
-            "'En droit du travail algérien : ', sans document. "
-            "CQ8 est exclue du LLM seul car elle dépend de la version "
-            "relue du corpus. "
-            "Q21 et Q25 utilisent les versions applicables à leurs dates. "
-            "Q28 combine la recherche de version et le contrôle d'abrogation."
+            "Le système appelle directement repondre(qid) pour les 10 questions. "
+            "Aucun cache externe cached_call(systeme) n'est utilisé ; force=True "
+            "empêche la réutilisation d'anciennes réponses. Le LLM seul reçoit "
+            "la même question sans document, précédée une seule fois de "
+            "'En droit du travail algérien : '. CQ8 est exclue du LLM seul "
+            "conformément à docs/grille_evaluation.md."
         ),
         "resultats": results,
     }
@@ -477,9 +337,7 @@ def run(
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-
     write_markdown(payload)
-
     return payload
 
 
@@ -494,7 +352,7 @@ def write_markdown(payload: dict[str, Any]) -> None:
         f"- Appels LLM attendus : {payload['nombre_appels_llm_attendus']}",
         f"- Mode système uniquement : {payload['mode_system_only']}",
         "- LLM seul : aucun document fourni",
-        f"- Point d'entrée système : `{payload['systeme_entrypoint']}`",
+        f"- Point d'entrée système : {payload['systeme_entrypoint']}",
         "",
         "| Question | Système | LLM seul | Finish reason | Cache système | Cache LLM |",
         "|---|---|---|---|---|---|",
@@ -523,15 +381,19 @@ def write_markdown(payload: dict[str, Any]) -> None:
             "",
             r["question"],
             "",
-            "**Système Jurideazor — preuves du corpus**",
+            "**Système Jurideazor — réponse et preuves**",
             "",
         ]
 
         if r["systeme"].get("answer") is not None:
+            lines.append(str(r["systeme"]["answer"]))
+            lines.append("")
+            lines.append("**Chaîne / preuves structurées**")
+            lines.append("")
             lines.append("```json")
             lines.append(
                 json.dumps(
-                    r["systeme"]["answer"],
+                    r["systeme"].get("chain"),
                     ensure_ascii=False,
                     indent=2,
                 )
