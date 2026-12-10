@@ -1,4 +1,4 @@
-﻿# Appels au LLM
+# Appels au LLM
 
 Ce document recense les scripts qui communiquent directement avec le modèle
 de langage Groq dans le projet Jurideazor.
@@ -19,6 +19,18 @@ La fonction `generate_answer()` applique les règles suivantes :
 - `force=True` : la génération est relancée, avec 1 appel au LLM.
 
 Chaque génération utilise le modèle configuré dans le script et `temperature=0`.
+
+### Cas des questions libres : `repondre_question()`
+
+La fonction `repondre_question(question, date=None, langue="fr", force=False)`
+gère les questions libres. Le nombre d'appels au LLM dépend du résultat de
+la recherche et de l'état du cache :
+
+- Question acceptée, sans réponse en cache : 1 appel à Groq pour générer la réponse.
+- Question hors corpus : 0 appel ; le système refuse de répondre avant la génération.
+- Réponse déjà présente dans le cache : 0 appel ; la réponse existante est réutilisée.
+
+Après la génération, le système vérifie les citations de la réponse.
 
 ## 3. Scripts sans appel direct au LLM
 

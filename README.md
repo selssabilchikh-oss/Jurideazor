@@ -34,6 +34,8 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
+**Premier lancement :** lors de la première recherche sémantique ou de la première question libre, le modèle `bge-m3` (environ 2,27 Go) est téléchargé automatiquement. Ce téléchargement n'est nécessaire qu'une seule fois. Les avertissements Hugging Face concernant `HF_TOKEN` et les liens symboliques (`symlinks`) sont normaux et n'empêchent pas nécessairement le fonctionnement du projet.
+
 ## 3. Configuration de l'environnement
 
 Créer un fichier `.env` à la racine du projet :
@@ -264,7 +266,9 @@ Ouvrir ensuite http://localhost:8000. L'interface comporte six pages :
 - **Graphe juridique** : voisinage interactif de n'importe quel nœud de `data/graph/graphe.json`.
 - **Qualité du système** : résultats de la recherche (`eval/resultats/`) et de l'évaluation du raisonnement (`eval/resultats/correction_raisonnement.json`, rempli après la correction).
 
-L'interface lit uniquement les fichiers du projet et les réponses en cache. Les questions libres ne sont pas encore disponibles : seules les questions d'évaluation peuvent être posées.
+L'interface permet de poser des questions libres en plus des questions d'évaluation. L'utilisateur peut formuler une question sur le droit du travail algérien. Le système recherche les articles pertinents dans le corpus, tient compte des versions applicables à la date demandée et vérifie les citations de la réponse.
+
+Si aucun article pertinent n'est trouvé dans le corpus, le système refuse de répondre et indique : « Je ne trouve pas de règle dans le corpus. »
 
 
 Pour lancer l'application depuis la racine du dépôt, exécuter :
