@@ -685,6 +685,45 @@ des capacités de recherche et de raisonnement du système.
         f"{'Oui' if result['cache_hit'] else 'Non'}"
     )
 
+# ---------------------------------------------------------------------------
+# Question libre : repondre_question(question, date=None, langue="fr")
+# ---------------------------------------------------------------------------
+
+# Nom du texte dans articles.json -> identifiant du texte dans le graphe
+# (même correspondance que data/graph/ontologie.json, « textes_articles »).
+TEXTES_IDS = {
+    "Loi 90-11": "loi:90-11",
+    "Loi 22-16": "loi:90-11",   # les art. 56 bis ajoutés en 2022 appartiennent à la loi 90-11
+    "Ordonnance 96-21": "ord:96-21",
+    "Constitution": "const:2020",
+}
+
+MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
+
+
+def chercher_articles(question, k=5):
+    """Étape 1 : recherche sémantique (top-k + seuil de refus).
+
+    Renvoie une liste [{"article": "loi:90-11/art:18", "score": 0.73}, ...],
+    sans doublon (une même loi existe en FR et en AR), du plus pertinent au moins
+    pertinent. Liste vide = la question est hors corpus (refus).
+    """
+    # Import ici : le modèle bge-m3 est lourd, on ne le charge que si on en a besoin.
+    from src.search.semantic import search
+
+    resultats = search(question, k=k * 2, seuil=True)  # k*2 car FR et AR se répètent
+    articles = []
+    vus = set()
+    for texte, numero, score in resultats:
+        texte_id = TEXTES_IDS.get(texte)
+        if texte_id is None:
+            continue  # texte inconnu du graphe : on l'ignore
+        article_id = f"{texte_id}/art:{numero}"
+        if article_id in vus:
+            continue
+        vus.add(article_id)
+        articles.append({"article": article_id, "score": round(score, 3)})
+    return articles[:k]
 
 def main():
     parser = argparse.ArgumentParser(
