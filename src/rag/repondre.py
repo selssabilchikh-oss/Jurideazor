@@ -276,10 +276,12 @@ def build_prompt(
     language="fr",
 ):
     """Build one common prompt for all evaluation questions."""
+    # JSON compact : conserve toutes les preuves sans gaspiller des tokens
+    # avec l'indentation, notamment pour le cas KARIM.
     evidence = json.dumps(
         chain,
         ensure_ascii=False,
-        indent=2,
+        separators=(",", ":"),
     )
 
     if language == "ar":
