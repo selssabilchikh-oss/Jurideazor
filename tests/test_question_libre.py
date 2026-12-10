@@ -31,3 +31,39 @@ def test_verification_rejette_article_invente_et_abroge():
                            ["loi:90-11/art:18", "loi:90-11/art:22"], "2020-06-01")
     assert r["citations_gardees"] == ["loi:90-11/art:18"]
     assert set(r["citations_rejetees"]) == {"loi:90-11/art:999", "loi:90-11/art:22"}
+
+import json
+
+import src.rag.repondre as moteur
+
+
+def faux_llm(reponse):
+    """Remplace l'appel au LLM par une réponse fixe (aucun appel réel)."""
+    def generate_answer(model, prompt, force=False, question_id="LIBRE"):
+        return reponse, 0, True, None
+    return generate_answer
+
+
+def test_citation_inventee_et_mention_non_citee(monkeypatch):
+    reponse = json.dumps({
+        "reponse_courte": "Six (6) mois.",
+        "explication": "Selon l'article 18, et aussi l'article 36.",
+        "citations": ["loi:90-11/art:18", "loi:90-11/art:999"],
+        "confiance": "élevée",
+        "limites": ["Aucune limitation particulière."],
+    })
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm(reponse))
+    r = moteur.repondre_question("Quelle est la durée de la période d'essai ?", date="2024-01-01")
+
+    assert "loi:90-11/art:999" in r["verification"]["citations_rejetees"]   # point 1
+    assert "36" in r["verification"]["mentions_non_citees"]                  # point 2
+    assert r["verification"]["ok"] is False
+    assert r["citations"] == [{"article": "loi:90-11/art:18", "date": "2024-01-01"}]  # point 4
+    assert "Aucune limitation particulière." not in r["limites"]            # point 4
+
+
+def test_json_invalide_confiance_faible(monkeypatch):
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm("Désolé, je ne peux pas répondre."))
+    r = moteur.repondre_question("Quelle est la durée de la période d'essai ?", date="2024-01-01")
+    assert r["confiance"] == "faible"                                        # point 3
+    assert r["citations"] == []
