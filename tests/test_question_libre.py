@@ -95,3 +95,31 @@ def test_article_d_un_autre_texte_ignore():
                            textes=["L'article 90 de la loi de finances 2015 abroge l'article 87 bis."])
     assert "90" not in r["mentions_non_citees"]       # article de la loi de finances
     assert "87 bis" in r["mentions_non_citees"]       # article de la loi 90-11, non cité
+
+from datetime import datetime
+
+
+def test_meme_question_sans_date_meme_cle_de_cache(monkeypatch):
+    """Deux jours différents, même question sans date -> même prompt, donc même clé de cache."""
+    prompts = []
+
+    def generate_answer(model, prompt, force=False, question_id="LIBRE"):
+        prompts.append(prompt)
+        return '{"reponse_courte": "", "explication": "", "citations": [], "confiance": "faible", "limites": []}', 0, True, None
+
+    class FauxDatetime(datetime):
+        jour = "2026-12-10"
+
+        @classmethod
+        def now(cls, tz=None):
+            return datetime.fromisoformat(cls.jour + "T12:00:00")
+
+    monkeypatch.setattr(moteur, "generate_answer", generate_answer)
+    monkeypatch.setattr(moteur, "datetime", FauxDatetime)
+
+    moteur.repondre_question("Quelle est la durée de la période d'essai ?")
+    FauxDatetime.jour = "2026-12-11"
+    moteur.repondre_question("Quelle est la durée de la période d'essai ?")
+
+    assert len(prompts) == 2 and prompts[0] == prompts[1]
+    assert "aujourd'hui" in prompts[0]
