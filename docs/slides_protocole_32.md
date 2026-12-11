@@ -75,6 +75,8 @@ Commande : `python eval/run_all.py`.
 - Refus corrects hors corpus : **3/4** ; refus à tort : **0/28**.
 - Versions datées : **4/5** contrôles automatiques corrects ; Q31 reste à vérifier.
 
+**Zoom Q31 :** l'art. 22 version 1990 fixe 44 h/semaine en 1995 ; 20 % de 44 h = 8,8 h. Jurideazor donne le taux de 20 % mais omet la citation de l'art. 22. L'art. 31 a été modifié en 1996 et sa version 1995 n'est pas suivie dans `versions.json` : le calcul est indicatif, à confirmer sur les JO avant de conclure. Le LLM seul annonce 10 h et 48 h au total, chiffres à vérifier.
+
 **Précaution :** ces chiffres ne mesurent pas la justesse juridique globale des réponses. Le JSON ne contient pas de correction humaine complète des 32 réponses ; ne pas annoncer de taux de réponses correctes sans cette correction.
 
 ## Diapositive 8 — Limites et conclusion
