@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Un employeur ne peut recourir à un CDD qu’en l’une des situations prévues à l’article 12 de la loi 90‑11, et le contrat doit préciser la durée et le motif justifiant cette limitation.\",\n  \"explication\": \"L’article 12 énumère les cas où le contrat à durée déterminée est autorisé : \\n- exécution d’un travail lié à des contrats de travaux ou de prestation non renouvelables ;\\n- remplacement temporaire d’un titulaire absent, avec obligation de conserver le poste ;\\n- réalisation de travaux périodiques à caractère discontinu ;\\n- surcroît d’activité ou motifs saisonniers ;\\n- activités ou emplois à durée limitée ou naturellement temporaires. \\nDans tous ces cas, le contrat doit indiquer clairement la durée de la relation de travail ainsi que les motifs de cette durée. L’article 12 bis précise que l’inspecteur du travail contrôle que le CDD est conclu pour l’un des cas cités et que la durée prévue correspond à l’activité pour laquelle le travailleur a été recruté. Ainsi, l’employeur doit respecter ces conditions de forme (mention du motif et de la durée) et de fond (motif légalement admis).\",\n  \"citations\": [\n    \"loi:90-11/art:12\",\n    \"loi:90-11/art:12 bis\"\n  ],\n  \"confiance\": \"élevée\",\n  \"limites\": [\n    \"La réponse se limite aux situations et conditions explicitement mentionnées dans les articles 12 et 12 bis de la loi 90‑11 ; aucun autre critère n’est couvert par les textes fournis.\"\n  ]\n}",
+  "created_at": "2026-12-11T14:41:09.488769+01:00",
+  "llm_calls_to_generate": 1
+}

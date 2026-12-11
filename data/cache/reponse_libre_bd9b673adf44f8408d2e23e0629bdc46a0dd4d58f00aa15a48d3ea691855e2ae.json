@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Il faut consulter la version de l'article 33 (et, le cas échéant, l'article 37) telle qu’elle apparaît dans le texte actuel du corpus, car aucune date de modification n’est indiquée et aucune évolution post‑2005 n’est mentionnée.\",\n  \"explication\": \"L'article 33 dispose que le travailleur a droit à une journée entière de repos hebdomadaire, le vendredi étant le jour normal de repos. L'article 37 précise les possibilités de différer ce repos en fonction des impératifs économiques ou de production. Les deux articles sont présentés sans indication de date de version ni de modification ultérieure, ce qui signifie que la version disponible (texte non daté) est celle applicable à la date de référence du 1 juin 2005. Aucun des articles fournis ne signale de modification après 2005, on peut donc conclure que la disposition est restée inchangée depuis cette date.\",\n  \"citations\": [\"loi:90-11/art:33\", \"loi:90-11/art:37\"],\n  \"confiance\": \"élevée\",\n  \"limites\": []\n}",
+  "created_at": "2026-12-11T14:39:11.863682+01:00",
+  "llm_calls_to_generate": 1
+}

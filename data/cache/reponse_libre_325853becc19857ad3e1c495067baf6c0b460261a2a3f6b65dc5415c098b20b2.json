@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v3",
+  "answer": "{\n  \"reponse_courte\": \"Le jour de repos hebdomadaire légal est le vendredi.\",\n  \"explication\": \"Selon l'article 33 de la loi n°90-11, le jour normal de repos hebdomadaire, correspondant aux conditions de travail ordinaires, est fixé au vendredi. L'article 35 confirme que le jour de repos hebdomadaire est un jour de repos légal, mais ne précise pas le jour, ce qui renvoie à la disposition de l'article 33. L'article 37 prévoit des dérogations possibles (repos par roulement, différé) lorsque les impératifs économiques ou d'organisation le nécessitent, mais le jour de référence reste le vendredi.\",\n  \"citations\": [\"loi:90-11/art:33\", \"loi:90-11/art:35\", \"loi:90-11/art:37\"],\n  \"confiance\": \"élevée\",\n  \"limites\": [\"Aucune limitation particulière ; la réponse repose directement sur les articles fournis.\"]\n}",
+  "created_at": "2026-12-10T13:07:53.189433+01:00",
+  "llm_calls_to_generate": 1
+}

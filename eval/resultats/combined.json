@@ -1,0 +1,650 @@
+[
+  {
+    "id": "Q01",
+    "niveau": 1,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 33 (0.634)",
+      "Loi 90-11 art. 37 (0.603)",
+      "Loi 90-11 art. 38 (0.603)",
+      "Loi 90-11 art. 23 (0.590)",
+      "Loi 90-11 art. 143 (0.564)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 33"
+    ]
+  },
+  {
+    "id": "Q02",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": 2,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 157 (0.615)",
+      "Loi 90-11 art. 33 (0.600)",
+      "Loi 90-11 art. 23 (0.573)",
+      "Loi 90-11 art. 37 (0.569)",
+      "Loi 90-11 art. 143 (0.558)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 33"
+    ]
+  },
+  {
+    "id": "Q03",
+    "niveau": 1,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 4,
+    "n_refs": 4,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 8 (0.588)",
+      "Loi 90-11 art. 10 (0.574)",
+      "Loi 90-11 art. 9 (0.562)",
+      "Loi 90-11 art. 11 (0.559)",
+      "Loi 90-11 art. 126 (0.556)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 8",
+      "Loi 90-11 art. 9",
+      "Loi 90-11 art. 10",
+      "Loi 90-11 art. 11"
+    ]
+  },
+  {
+    "id": "Q04",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 7 (0.616)",
+      "Loi 90-11 art. 157 (0.553)",
+      "Loi 90-11 art. 120 (0.549)",
+      "Loi 90-11 art. 75 (0.545)",
+      "Loi 90-11 art. 1 (0.543)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 5",
+      "Loi 90-11 art. 7"
+    ]
+  },
+  {
+    "id": "Q05",
+    "niveau": 1,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 12 (0.595)",
+      "Loi 90-11 art. 12 bis (0.551)",
+      "Loi 90-11 art. 45 (0.550)",
+      "Loi 90-11 art. 59 (0.550)",
+      "Loi 90-11 art. 23 (0.549)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 12",
+      "Loi 90-11 art. 12 bis"
+    ]
+  },
+  {
+    "id": "Q06",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 7 (0.704)",
+      "Loi 90-11 art. 6 (0.654)",
+      "Loi 90-11 art. 8 (0.644)",
+      "Loi 90-11 art. 5 (0.639)",
+      "Loi 90-11 art. 1 (0.629)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 6",
+      "Loi 90-11 art. 7"
+    ]
+  },
+  {
+    "id": "Q07",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": null,
+    "trouves": 0,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 146 bis (0.555)",
+      "Loi 90-11 art. 12 bis (0.515)",
+      "Loi 90-11 art. 157 (0.514)",
+      "Loi 90-11 art. 14 (0.486)",
+      "Loi 90-11 art. 62 (0.483)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 12"
+    ]
+  },
+  {
+    "id": "Q08",
+    "niveau": 3,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 12 (0.557)",
+      "Loi 90-11 art. 13 (0.539)",
+      "Loi 90-11 art. 157 (0.533)",
+      "Loi 90-11 art. 60 (0.532)",
+      "Loi 90-11 art. 14 (0.527)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 12"
+    ]
+  },
+  {
+    "id": "Q09",
+    "niveau": 3,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 3,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 73-4 (0.640)",
+      "Loi 90-11 art. 73-5 (0.619)",
+      "Loi 90-11 art. 5 (0.610)",
+      "Loi 90-11 art. 50 (0.606)",
+      "Loi 90-11 art. 6 (0.595)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 73-2",
+      "Loi 90-11 art. 73-3",
+      "Loi 90-11 art. 73-4"
+    ]
+  },
+  {
+    "id": "Q10",
+    "niveau": "hors",
+    "langue": "fr",
+    "hors": true,
+    "rang": null,
+    "trouves": 0,
+    "n_refs": 0,
+    "refuse": true,
+    "top5": [
+      "Loi 90-11 art. 68 (0.595)",
+      "Loi 90-11 art. 157 (0.561)",
+      "Loi 90-11 art. 72 (0.560)",
+      "Loi 22-16 art. 56 bis 2 (0.557)",
+      "Loi 90-11 art. 73 (0.537)"
+    ],
+    "reference": []
+  },
+  {
+    "id": "Q11",
+    "niveau": 1,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 3,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 39 (0.661)",
+      "Loi 90-11 art. 40 (0.646)",
+      "Loi 90-11 art. 50 (0.641)",
+      "Loi 90-11 art. 49 (0.638)",
+      "Loi 90-11 art. 46 (0.634)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 39",
+      "Loi 90-11 art. 40",
+      "Loi 90-11 art. 41"
+    ]
+  },
+  {
+    "id": "Q12",
+    "niveau": 3,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 68 (0.676)",
+      "Loi 90-11 art. 120 (0.620)",
+      "Loi 90-11 art. 72 (0.618)",
+      "Loi 90-11 art. 19 (0.618)",
+      "Loi 90-11 art. 73-4 (0.614)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 68",
+      "Loi 90-11 art. 120"
+    ]
+  },
+  {
+    "id": "Q13",
+    "niveau": 2,
+    "langue": "ar",
+    "hors": false,
+    "rang": 3,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 157 (0.552)",
+      "Loi 90-11 art. 23 (0.537)",
+      "Loi 90-11 art. 22 (0.499)",
+      "Loi 90-11 art. 26 (0.491)",
+      "Loi 90-11 art. 143 (0.490)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 22"
+    ]
+  },
+  {
+    "id": "Q14",
+    "niveau": 2,
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 31 (0.729)",
+      "Loi 90-11 art. 32 (0.613)",
+      "Loi 90-11 art. 56 (0.606)",
+      "Loi 90-11 art. 106 (0.592)",
+      "Loi 90-11 art. 48 (0.590)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 31"
+    ]
+  },
+  {
+    "id": "Q15",
+    "niveau": 1,
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 32 (0.692)",
+      "Loi 90-11 art. 31 (0.632)",
+      "Loi 90-11 art. 36 (0.606)",
+      "Loi 90-11 art. 45 (0.584)",
+      "Loi 90-11 art. 42 (0.582)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 32"
+    ]
+  },
+  {
+    "id": "Q16",
+    "niveau": 1,
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 39 (0.726)",
+      "Loi 90-11 art. 41 (0.634)",
+      "Loi 90-11 art. 49 (0.631)",
+      "Loi 90-11 art. 50 (0.620)",
+      "Loi 90-11 art. 52 (0.620)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 39"
+    ]
+  },
+  {
+    "id": "Q17",
+    "niveau": 1,
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 84 (0.702)",
+      "Loi 90-11 art. 88 (0.617)",
+      "Loi 90-11 art. 80 (0.586)",
+      "Loi 90-11 art. 6 (0.567)",
+      "Loi 90-11 art. 30 (0.551)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 84"
+    ]
+  },
+  {
+    "id": "Q18",
+    "niveau": "hors",
+    "langue": "fr",
+    "hors": true,
+    "rang": null,
+    "trouves": 0,
+    "n_refs": 0,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 87 bis (0.598)",
+      "Loi 90-11 art. 87 (0.582)",
+      "Loi 90-11 art. 149 (0.574)",
+      "Loi 90-11 art. 15 (0.504)",
+      "Loi 90-11 art. 145 (0.494)"
+    ],
+    "reference": []
+  },
+  {
+    "id": "Q19",
+    "niveau": "hors",
+    "langue": "fr",
+    "hors": true,
+    "rang": null,
+    "trouves": 0,
+    "n_refs": 0,
+    "refuse": true,
+    "top5": [
+      "Loi 90-11 art. 158 (0.512)",
+      "Loi 90-11 art. 73-2 (0.431)",
+      "Loi 90-11 art. 126 (0.430)",
+      "Loi 90-11 art. 73-4 (0.425)",
+      "Loi 90-11 art. 68 (0.425)"
+    ],
+    "reference": []
+  },
+  {
+    "id": "Q20",
+    "niveau": "hors",
+    "langue": "fr",
+    "hors": true,
+    "rang": null,
+    "trouves": 0,
+    "n_refs": 0,
+    "refuse": true,
+    "top5": [
+      "Loi 90-11 art. 41 (0.515)",
+      "Loi 90-11 art. 150 (0.503)",
+      "Loi 90-11 art. 52 (0.497)",
+      "Loi 90-11 art. 99 (0.497)",
+      "Loi 90-11 art. 145 (0.492)"
+    ],
+    "reference": []
+  },
+  {
+    "id": "Q21",
+    "niveau": "datée",
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 12 (0.584)",
+      "Loi 90-11 art. 12 bis (0.540)",
+      "Loi 90-11 art. 13 (0.527)",
+      "Loi 90-11 art. 157 (0.526)",
+      "Loi 90-11 art. 14 (0.516)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 12"
+    ]
+  },
+  {
+    "id": "Q22",
+    "niveau": "multi-étapes",
+    "langue": "ar",
+    "hors": false,
+    "rang": 2,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 11 (0.668)",
+      "Loi 90-11 art. 14 (0.664)",
+      "Loi 90-11 art. 12 (0.662)",
+      "Loi 90-11 art. 13 (0.610)",
+      "Loi 90-11 art. 21 (0.598)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 12",
+      "Loi 90-11 art. 14"
+    ]
+  },
+  {
+    "id": "Q23",
+    "niveau": "datée",
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 87 bis (0.620)",
+      "Loi 90-11 art. 87 (0.596)",
+      "Loi 90-11 art. 81 (0.498)",
+      "Loi 90-11 art. 149 (0.482)",
+      "Loi 90-11 art. 120 (0.461)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 87 bis",
+      "Loi 90-11 art. 87"
+    ]
+  },
+  {
+    "id": "Q24",
+    "niveau": "multi-étapes",
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 68 (0.737)",
+      "Loi 90-11 art. 67 (0.674)",
+      "Loi 90-11 art. 73-2 (0.602)",
+      "Loi 90-11 art. 73-4 (0.601)",
+      "Loi 90-11 art. 66 (0.594)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 68",
+      "Loi 90-11 art. 67"
+    ]
+  },
+  {
+    "id": "Q25",
+    "niveau": "datée",
+    "langue": "ar",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 22 (0.648)",
+      "Loi 90-11 art. 26 (0.573)",
+      "Loi 90-11 art. 43 (0.569)",
+      "Loi 90-11 art. 143 (0.548)",
+      "Loi 90-11 art. 24 (0.537)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 22"
+    ]
+  },
+  {
+    "id": "Q26",
+    "niveau": "comparaison",
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 101 (0.676)",
+      "Loi 90-11 art. 97 (0.596)",
+      "Loi 90-11 art. 106 (0.582)",
+      "Loi 90-11 art. 99 (0.581)",
+      "Loi 90-11 art. 93 (0.557)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 101"
+    ]
+  },
+  {
+    "id": "Q27",
+    "niveau": "multi-étapes",
+    "langue": "fr",
+    "hors": false,
+    "rang": 4,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 43 (0.551)",
+      "Loi 90-11 art. 22 (0.538)",
+      "Loi 90-11 art. 23 (0.536)",
+      "Loi 90-11 art. 18 (0.532)",
+      "Loi 90-11 art. 46 (0.531)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 18"
+    ]
+  },
+  {
+    "id": "Q28",
+    "niveau": "datée",
+    "langue": "fr",
+    "hors": false,
+    "rang": 4,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 87 (0.542)",
+      "Loi 90-11 art. 157 (0.537)",
+      "Loi 90-11 art. 52 ter (0.472)",
+      "Loi 90-11 art. 87 bis (0.461)",
+      "Loi 90-11 art. 46 (0.459)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 87 bis"
+    ]
+  },
+  {
+    "id": "Q29",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 106 (0.798)",
+      "Loi 90-11 art. 101 (0.673)",
+      "Loi 90-11 art. 107 (0.660)",
+      "Loi 90-11 art. 108 (0.658)",
+      "Loi 90-11 art. 97 (0.631)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 106"
+    ]
+  },
+  {
+    "id": "Q30",
+    "niveau": 2,
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 1,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 124 (0.800)",
+      "Loi 90-11 art. 122 (0.644)",
+      "Loi 90-11 art. 121 (0.636)",
+      "Loi 90-11 art. 114 (0.618)",
+      "Loi 90-11 art. 116 (0.606)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 124"
+    ]
+  },
+  {
+    "id": "Q31",
+    "niveau": "datée",
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 1,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 31 (0.613)",
+      "Loi 90-11 art. 32 (0.568)",
+      "Loi 90-11 art. 23 (0.564)",
+      "Loi 90-11 art. 143 (0.560)",
+      "Loi 90-11 art. 143 bis (0.548)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 22",
+      "Loi 90-11 art. 31"
+    ]
+  },
+  {
+    "id": "Q32",
+    "niveau": "multi-étapes",
+    "langue": "fr",
+    "hors": false,
+    "rang": 1,
+    "trouves": 2,
+    "n_refs": 2,
+    "refuse": false,
+    "top5": [
+      "Loi 90-11 art. 43 (0.656)",
+      "Loi 90-11 art. 41 (0.635)",
+      "Loi 90-11 art. 44 (0.607)",
+      "Loi 90-11 art. 40 (0.599)",
+      "Loi 90-11 art. 39 (0.579)"
+    ],
+    "reference": [
+      "Loi 90-11 art. 43",
+      "Loi 90-11 art. 41"
+    ]
+  }
+]
