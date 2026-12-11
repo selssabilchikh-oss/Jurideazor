@@ -281,6 +281,7 @@ def voisinage(noeud_id: str, profondeur: int = 1, versions: bool = False, limite
 # ------------------------------------------------------------------ qualité
 RESULTATS = ROOT / "eval" / "resultats"
 CORRECTION = RESULTATS / "correction_raisonnement.json"
+RAISONNEMENT_BRUT = ROOT / "eval" / "resultats_raisonnement.json"
 K_RECHERCHE = 5
 
 
@@ -331,7 +332,45 @@ def qualite():
             "llm_seul": {"k": len(llm_ok), "n": len(llm)},
             "accord": {"k": jugements - desaccords, "n": jugements},
         }
-    return {"recherche": recherche, "raisonnement": raisonnement, "k": K_RECHERCHE}
+    comparaison_brute = {"disponible": False, "questions": []}
+    if RAISONNEMENT_BRUT.exists():
+        brut = json.loads(RAISONNEMENT_BRUT.read_text(encoding="utf-8-sig"))
+        questions_brutes = []
+        for r in brut.get("resultats", []):
+            sys_rep = r.get("systeme") or {}
+            llm_rep = r.get("llm_seul") or {}
+            questions_brutes.append({
+                "id": r.get("id"),
+                "question": r.get("question"),
+                "llm_applicable": r.get("llm_applicable", False),
+                "systeme": {
+                    "statut": sys_rep.get("statut"),
+                    "answer": sys_rep.get("answer"),
+                    "cache_hit": sys_rep.get("cache_hit"),
+                },
+                "llm_seul": {
+                    "statut": llm_rep.get("statut"),
+                    "answer": llm_rep.get("answer"),
+                    "raison": llm_rep.get("raison"),
+                },
+            })
+        comparaison_brute = {
+            "disponible": True,
+            "model": brut.get("model"),
+            "prompt_version": brut.get("prompt_version"),
+            "date_execution": brut.get("date_execution"),
+            "nombre_questions": brut.get("nombre_questions"),
+            "nombre_cache_hits_systeme": brut.get("nombre_cache_hits_systeme"),
+            "nombre_appels_llm_seul": brut.get("nombre_appels_llm_seul"),
+            "questions": questions_brutes,
+        }
+
+    return {
+        "recherche": recherche,
+        "raisonnement": raisonnement,
+        "comparaison_brute": comparaison_brute,
+        "k": K_RECHERCHE,
+    }
 
 
 # ------------------------------------------------------------------ réponse

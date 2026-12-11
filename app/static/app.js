@@ -119,6 +119,46 @@ async function viewReponse() {
   catch (e) { console.error(e); rendu = `<pre style="white-space:pre-wrap">${esc(markdown)}</pre>`; }
   const html = rendu
     .replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+  let comparaisonLLM = '';
+  if (id) {
+    try {
+      const qualite = await api('/api/qualite');
+      const comparaison = qualite.comparaison_brute || {};
+      const item = (comparaison.questions || []).find((q) => q.id === id);
+
+      if (item) {
+        let contenuLLM = '';
+        if (!item.llm_applicable) {
+          contenuLLM = `<p class="hint">${esc(item.llm_seul?.raison || 'Comparaison non applicable.')}</p>`;
+        } else if (item.llm_seul?.statut === 'ok' && typeof item.llm_seul.answer === 'string') {
+          const texteLLM = item.llm_seul.answer;
+          let renduLLM;
+          try {
+            renduLLM = window.marked && window.DOMPurify
+              ? DOMPurify.sanitize(marked.parse(texteLLM))
+              : miniMarkdown(texteLLM);
+          } catch (e) {
+            renduLLM = `<pre style="white-space:pre-wrap">${esc(texteLLM)}</pre>`;
+          }
+          contenuLLM = renduLLM
+            .replace(/<table>/g, '<div class="table-wrap"><table>')
+            .replace(/<\/table>/g, '</table></div>');
+        } else {
+          contenuLLM = `<p class="hint">Réponse indisponible (statut : ${esc(item.llm_seul?.statut || 'inconnu')}).</p>`;
+        }
+
+        comparaisonLLM = `
+          <section class="q-section" style="margin-top:18px">
+            <h2>Réponse du LLM seul (sans documents)</h2>
+            <p class="meta">Même question · Modèle : ${esc(comparaison.model || '?')} · Résultat enregistré, sans nouvel appel.</p>
+            <div ${ar ? 'dir="rtl"' : ''}>${contenuLLM}</div>
+          </section>`;
+      }
+    } catch (e) {
+      console.warn('Comparaison LLM seul indisponible :', e);
+    }
+  }
+
   const citations = (r.citations || []).filter((c) => c && c.article);
   const trace = (r.trace || []).filter(Boolean);
 
@@ -132,6 +172,7 @@ async function viewReponse() {
       </div>
       <pre class="trace" id="trace" hidden>${esc(trace.map((t) => `${t.ok ? '✓' : '⚠'} ${t.texte}${t.detail ? ' — ' + t.detail : ''}`).join('\n'))}\n\nAppels au LLM : ${esc(r.appels_llm)} · cache : ${r.cache ? 'oui' : 'non'}</pre>
       <article class="fiche" ${ar ? 'dir="rtl"' : ''}><h1>${ar ? 'بطاقة الجواب' : 'Fiche de réponse'}</h1>${html}</article>
+      ${comparaisonLLM}
       <p class="meta" ${ar ? 'dir="rtl"' : ''}>${ar ? 'النظام يُعلم ولا يعوّض المحامي.' : 'Le système informe ; il ne remplace pas un avocat.'}</p>
     </section>
     <aside class="answer-side">
@@ -581,6 +622,44 @@ async function viewQualite() {
   markActive('qualite'); setCrumb('Qualité du système');
   const d = await api('/api/qualite');
   const R = d.raisonnement;
+  const B = d.comparaison_brute || {};
+
+  const comparaisonBrute = B.disponible ? `
+    <div class="card" style="margin-top:14px">
+      <p><b>Comparaison des réponses enregistrées</b></p>
+      <p class="meta">
+        Modèle : ${esc(B.model || "?")} · Prompt : ${esc(B.prompt_version || "?")}
+        · ${esc(B.date_execution || "")}
+      </p>
+      <p class="meta">
+        ${B.nombre_questions} questions · ${B.nombre_cache_hits_systeme} réponses système issues du cache
+        · ${B.nombre_appels_llm_seul} appels LLM seul durant cette exécution.
+      </p>
+      ${B.questions.map((q) => `
+        <details style="border-top:1px solid var(--border, #ddd);padding:12px 0">
+          <summary style="cursor:pointer">
+            <b>${esc(q.id)}</b> · ${esc(LIB_Q[q.id] || "")}
+            <span class="meta"> · ${q.llm_applicable ? "Comparaison disponible" : "LLM seul non applicable"}</span>
+          </summary>
+          <p class="hint">${esc(q.question || "")}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+            <div>
+              <b>Système Jurideazor</b>
+              <div class="meta">Statut : ${esc(q.systeme?.statut || "?")} | Cache : ${q.systeme?.cache_hit ? "oui" : "non"}</div>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;padding:12px;background:var(--surface,#f5f5f5);border-radius:8px;font:inherit;font-size:13px">${esc(q.systeme?.answer || "Aucune réponse enregistrée.")}</pre>
+            </div>
+            <div>
+              <b>LLM seul, sans documents</b>
+              <div class="meta">Statut : ${esc(q.llm_seul?.statut || "?")}</div>
+              ${q.llm_applicable
+                ? `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;padding:12px;background:var(--surface,#f5f5f5);border-radius:8px;font:inherit;font-size:13px">${esc(q.llm_seul?.answer || "Aucune réponse enregistrée.")}</pre>`
+                : `<p class="hint">${esc(q.llm_seul?.raison || "Question non applicable au LLM seul.")}</p>`}
+            </div>
+          </div>
+        </details>
+      `).join("")}
+    </div>`
+  : `<p class="hint">Aucun fichier de comparaison brute disponible.</p>`;
 
   const score = (titre, { k, n }, cls, note) => `<div class="score ${cls}">
     <div class="label">${titre}</div><b>${k}<small> / ${n}</small></b>
@@ -624,6 +703,7 @@ async function viewQualite() {
   <h1 class="hero-title" style="font-size:30px">Est-ce que les réponses sont justes ?</h1>
   <p class="hero-sub" style="margin-bottom:18px">Chaque chiffre vient d’un fichier de résultats du dépôt. Rien n’est saisi à la main dans l’interface.</p>
   <section class="q-section"><div class="q-head"><span class="q-num">1</span><div><h2>Raisonnement : système contre LLM seul</h2><p class="hint">Même modèle, même question, même grille. Une réponse est correcte si tous les éléments obligatoires sont présents et sans erreur grave (mauvaise version, article abrogé présenté comme en vigueur, chiffre inventé, droit d’un autre pays).</p></div></div>${raisonnement}</section>
+  <section class="q-section"><div class="q-head"><span class="q-num">1 bis</span><div><h2>Comparaison des réponses brutes</h2><p class="hint">Réponses réellement enregistrées : système avec son corpus et ses chaînes de raisonnement, contre LLM seul sans documents. Cette comparaison ne constitue pas une correction de justesse.</p></div></div>${comparaisonBrute}</section>
   <section class="q-section"><div class="q-head"><span class="q-num">2</span><div><h2>Recherche des articles</h2><p class="hint">Sur <code>eval/questions.json</code> : retrouver les articles de référence et refuser les questions hors corpus.</p></div></div>${recherche}</section>
   <section class="q-section"><div class="q-head"><span class="q-num">3</span><div><h2>Ce que ces chiffres ne disent pas</h2></div></div>
     <ul class="hint limites">
