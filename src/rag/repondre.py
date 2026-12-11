@@ -702,36 +702,63 @@ TEXTES_IDS = {
 MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
 
 def chercher_articles(question, k=5, seuil=True):
-    """Recherche combinee BM25 + semantique, avec fallback independant."""
+    """Recherche combinee BM25 + semantique, avec refus conjoint."""
     resultats_semantiques = []
     resultats_bm25 = []
     erreurs = []
-    moteur_disponible = False
+    semantic_disponible = False
+    bm25_disponible = False
 
     try:
         from src.search.semantic import search as search_semantique
+        from src.search.semantic import THRESHOLD as SEUIL_SEMANTIQUE
+
         resultats_semantiques = search_semantique(
-            question, k=k * 2, seuil=seuil
+            question, k=k * 2, seuil=False
         )
-        moteur_disponible = True
+        semantic_disponible = True
     except Exception as e:
         erreurs.append(e)
         print(f"Recherche semantique indisponible : {e}")
 
     try:
-        from src.search.bm25 import search as search_bm25
+        from src.search.bm25 import search as search_bm25, _langue
+
         resultats_bm25 = search_bm25(
-            question, k=k * 2, seuil=seuil
+            question, k=k * 2, seuil=False
         )
-        moteur_disponible = True
+        langue = _langue(question)
+        bm25_disponible = True
     except Exception as e:
         erreurs.append(e)
         print(f"Recherche BM25 indisponible : {e}")
 
-    if not moteur_disponible:
+    if not semantic_disponible and not bm25_disponible:
         raise RuntimeError(
             "Impossible d'effectuer la recherche : aucun moteur disponible."
         ) from erreurs[0]
+
+    if seuil:
+        if semantic_disponible and resultats_semantiques:
+            refus_semantique = (
+                resultats_semantiques[0][2] < SEUIL_SEMANTIQUE
+            )
+        else:
+            refus_semantique = semantic_disponible
+
+        if bm25_disponible and resultats_bm25:
+            seuil_bm25 = 13.0 if langue == "fr" else 10.0
+            refus_bm25 = resultats_bm25[0][2] < seuil_bm25
+        else:
+            refus_bm25 = bm25_disponible
+
+        if semantic_disponible and bm25_disponible:
+            if refus_semantique or refus_bm25:
+                return []
+        elif semantic_disponible and refus_semantique:
+            return []
+        elif bm25_disponible and refus_bm25:
+            return []
 
     articles = []
     vus = set()

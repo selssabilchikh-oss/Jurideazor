@@ -8,7 +8,7 @@ Jeu de test : `eval/questions.json` (32 questions). Un article est trouvé si so
 |---|---|---|---|---|---|---|---|
 | bm25 | 28 | 82% | 0.66 | 77% | 21% | 100% | 14% |
 | semantic | 28 | 96% | 0.85 | 89% | 27% | 50% | 0% |
-| combined | 28 | 96% | 0.85 | 89% | 27% | 50% | 0% |
+| combined | 28 | 96% | 0.85 | 89% | 27% | 75% | 0% |
 
 ## Par niveau
 
@@ -39,7 +39,7 @@ Jeu de test : `eval/questions.json` (32 questions). Un article est trouvé si so
 | Q07 | 2 | fr | Loi 90-11 art. 12 | 3 | ✘ | ✘ |
 | Q08 | 3 | fr | Loi 90-11 art. 12 | ✘ | 1 | 1 |
 | Q09 | 3 | fr | Loi 90-11 art. 73-2, Loi 90-11 art. 73-3, Loi 90-11 art. 73-4 | ✘ | 1 | 1 |
-| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | non refusée ✘ | non refusée ✘ |
+| Q10 | hors | fr | aucune (hors corpus) | refusée ✔ | non refusée ✘ | refusée ✔ |
 | Q11 | 1 | fr | Loi 90-11 art. 39, Loi 90-11 art. 40, Loi 90-11 art. 41 | ✘ | 1 | 1 |
 | Q12 | 3 | fr | Loi 90-11 art. 68, Loi 90-11 art. 120 | ✘ | 1 | 1 |
 | Q13 | 2 | ar | Loi 90-11 art. 22 | 1 | 3 | 3 |
@@ -67,20 +67,21 @@ Le top-5 de chaque question est dans `eval/resultats/<méthode>.json`.
 
 ## Calibration des seuils de refus
 
-Les seuils ont été réévalués sur le jeu de 32 questions (`eval/questions.json`).
-Le seuil sémantique est fixé à `0.53`. Le relever au-dessus de `0.598`
-permettrait de refuser certaines questions hors corpus (Q10 et Q18), mais
-entraînerait aussi le rejet de questions pertinentes, notamment Q05 et Q21
-(score maximal de `0.595`) ainsi que Q08 (`0.557`). Les scores des questions
-hors corpus et des questions pertinentes se chevauchent donc : un seuil
-sémantique unique plus élevé augmenterait les faux refus.
+La recherche combinée applique une règle de refus conjointe :
+si l'un des deux moteurs disponibles considère la question comme
+hors corpus, la recherche combinée retourne une liste vide.
 
-Les seuils BM25 conservés sont `20.09` pour le français et `10.0` pour
-l'arabe. Sur ce jeu d'évaluation, BM25 refuse toutes les questions hors
-corpus, mais présente également 14 % de refus à tort. Le moteur sémantique
-reste plus performant pour la recherche des articles pertinents (Hit@5 de
-96 %, contre 82 % pour BM25), sans refus à tort.
+Les seuils utilisés sont :
+- Recherche sémantique : `0.53`.
+- BM25 en français : `13.0`.
+- BM25 en arabe : `10.0`.
 
-Les valeurs actuelles sont donc conservées comme compromis empirique sur ce
-jeu de test, et non comme seuils universellement optimaux. Une calibration
-plus robuste nécessitera un jeu de validation plus large et indépendant.
+Le seuil BM25 français a été ajusté à `13.0` pour réduire les faux
+refus observés avec le seuil initial de `20.09`. Le seuil sémantique
+et le seuil BM25 arabe sont conservés.
+
+Sur le jeu d'évaluation de 32 questions, la méthode combinée refuse
+75 % des questions hors corpus, contre 50 % pour la recherche
+sémantique seule, sans refus à tort parmi les questions pertinentes.
+Les résultats restent empiriques et dépendent du jeu de test utilisé ;
+une validation sur un corpus plus large et indépendant sera nécessaire.

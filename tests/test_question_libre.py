@@ -31,6 +31,7 @@ def test_verification_rejette_article_invente_et_abroge():
                            ["loi:90-11/art:18", "loi:90-11/art:22"], "2020-06-01")
     assert r["citations_gardees"] == ["loi:90-11/art:18"]
     assert set(r["citations_rejetees"]) == {"loi:90-11/art:999", "loi:90-11/art:22"}
+
 def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     import sys
     from types import ModuleType
@@ -43,6 +44,9 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     module_semantique = ModuleType("src.search.semantic")
     module_bm25 = ModuleType("src.search.bm25")
 
+    module_semantique.THRESHOLD = 0.53
+    module_bm25._langue = lambda question: "fr"
+
     module_semantique.search = (
         lambda question, k, seuil: resultats_semantiques
     )
@@ -53,26 +57,26 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     monkeypatch.setitem(sys.modules, "src.search.semantic", module_semantique)
     monkeypatch.setitem(sys.modules, "src.search.bm25", module_bm25)
 
-    # Cas 1 : les deux méthodes refusent -> résultat vide
+    # Cas 1 : les deux moteurs ne trouvent rien
     assert chercher_articles("question hors corpus") == []
 
-    # Cas 2 : Semantic trouve, BM25 ne trouve rien
+    # Cas 2 : Semantic accepte, mais BM25 refuse
     resultats_semantiques[:] = [(texte, "18", 0.8)]
-    articles = chercher_articles("question test")
-    assert articles[0]["article"] == f"{TEXTES_IDS[texte]}/art:18"
+    resultats_bm25.clear()
+    assert chercher_articles("question test") == []
 
-    # Cas 3 : Semantic ne trouve rien, BM25 trouve
+    # Cas 3 : BM25 accepte, mais Semantic refuse
     resultats_semantiques.clear()
     resultats_bm25[:] = [(texte, "22", 30.0)]
-    articles = chercher_articles("question test")
-    assert articles[0]["article"] == f"{TEXTES_IDS[texte]}/art:22"
+    assert chercher_articles("question test") == []
 
-    # Cas 4 : les deux trouvent, sans doublon
+    # Cas 4 : les deux moteurs acceptent, sans doublon
     resultats_semantiques[:] = [(texte, "18", 0.8)]
     resultats_bm25[:] = [
         (texte, "18", 30.0),
         (texte, "22", 25.0)
     ]
+
     articles = chercher_articles("question test")
     ids = [a["article"] for a in articles]
 
@@ -88,7 +92,7 @@ def test_chercher_articles_un_moteur_en_panne_et_autre_refuse(monkeypatch):
 
     module_semantique = ModuleType("src.search.semantic")
     module_bm25 = ModuleType("src.search.bm25")
-
+    module_bm25._langue = lambda question: "fr"
     def moteur_en_panne(*args, **kwargs):
         raise RuntimeError("Moteur indisponible")
 
