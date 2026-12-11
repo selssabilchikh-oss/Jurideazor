@@ -1,0 +1,142 @@
+{
+  "date": "2026-12-11",
+  "modele": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v2",
+  "correctrices": [
+    "Selssabil",
+    "Nada"
+  ],
+  "questions": [
+    {
+      "id": "KARIM",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": false,
+        "commentaire": "La réponse conclut « le contrat doit être requalifié en CDI », alors que la grille demande l'art. 14 comme disposition candidate, sans conclusion automatique."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Références et règles juridiques erronées ou non justifiées."
+      },
+      "desaccords": [
+        "Système : A non, B oui. Décision : non (conclusion automatique de requalification en CDI, contraire à la grille)."
+      ]
+    },
+    {
+      "id": "CQ4",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Identifie les quatre relations attendues."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Donne des décrets et des relations non fiables."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ5",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Retrouve les six articles attendus."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Ne fournit pas correctement les articles attendus."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ6",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Identifie les deux articles attendus."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Cite des articles sans établir les relations demandées."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "CQ7",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": false,
+        "commentaire": "La date d'entrée en vigueur est « non indiquée » : l'élément obligatoire 01/01/2015 manque."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Cite une référence juridique erronée."
+      },
+      "desaccords": [
+        "Système : A non, B oui. Décision : non (date du 01/01/2015 absente)."
+      ]
+    },
+    {
+      "id": "CQ8",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "La preuve confirme une version arabe de 1990 avec relu = true."
+      },
+      "llm_seul": null,
+      "desaccords": []
+    },
+    {
+      "id": "CQ9",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Signale l'absence de relation et présente l'article 70 comme candidat non confirmé."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Ne respecte pas les limites des preuves disponibles."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q21",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Présente les quatre cas prévus par l'article 12, sans ajouter de cinquième cas."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Ajoute des cas et des conditions non justifiés."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q25",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Donne la durée hebdomadaire attendue et sa répartition."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Donne une durée de 40 heures au lieu de 44 heures."
+      },
+      "desaccords": []
+    },
+    {
+      "id": "Q28",
+      "version_retenue": "",
+      "systeme": {
+        "correcte": true,
+        "commentaire": "Confirme que l'article 87 bis n'est plus applicable depuis le 01/01/2015."
+      },
+      "llm_seul": {
+        "correcte": false,
+        "commentaire": "Donne une référence erronée pour l'abrogation."
+      },
+      "desaccords": []
+    }
+  ]
+}
