@@ -300,3 +300,12 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 ### Sécurité des clés
 - L'historique du projet mentionne déjà une clé Groq exposée dans une ancienne PR (#118), ensuite révoquée.
 - Le contrôle exhaustif de toutes les références Git avec `git log --all` reste à exécuter et à consigner ; aucune conclusion d'audit complet n'est annoncée dans cette mise à jour.
+
+
+### Complément — résultat du scan Git (11/12/2026)
+- Vérification effectuée localement après récupération des références distantes (`git fetch --all --prune`), avec recherche des changements contenant le motif `gsk_`.
+- Un commit correspondant a été identifié : `d92997760d44c242cdd5b6ca625a66b11a4bc344` (`Create .env`, 08/12/2026), fichier `.env`.
+- Inspection limitée aux noms des variables : le fichier contenait `GROQ_API_KEY`. La valeur de la clé n'a pas été affichée ni recopiée.
+- **Action de sécurité requise :** vérifier dans la console Groq que la clé concernée est révoquée, puis vérifier que les secrets GitHub/Codespaces utilisent une nouvelle clé. L'audit ne doit être marqué « traité » qu'après confirmation de cette rotation.
+- Le scan avec `git log --all -G 'gsk_' --format="COMMIT %H %s" --name-only` a retourné ce commit dans le clone local et les références récupérées. Ce résultat couvre les références disponibles localement, pas d'éventuelles copies externes ou forks.
+- Aucun contenu de clé n'est consigné dans le journal.
