@@ -6,8 +6,9 @@ Depuis la racine du dépôt :
 Le système utilise repondre_question avec date_faits et langue.
 Le LLM seul reçoit le même texte de question, précédé du préfixe
 « En droit du travail algérien : », sans aucun document.
-Les deux passent par le cache natif generate_answer.
-En cas de quota Groq (429), arrêt propre et reprise possible sans --force.
+Les deux utilisent le même répertoire de cache, avec des clés distinctes.
+Température 0 pour les deux appels. En cas de quota Groq (429),
+arrêt propre et reprise possible sans --force.
 """
 from __future__ import annotations
 
