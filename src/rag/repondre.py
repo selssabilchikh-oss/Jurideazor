@@ -852,6 +852,19 @@ MOIS_FR = {
     "novembre": 11, "décembre": 12, "decembre": 12,
 }
 
+# Une date juste après « loi … du », « ordonnance … du », « رقم … », « المؤرخ في » est la date
+# d'un texte (sa signature), pas la date des faits : on l'ignore.
+TEXTE_AVANT_DATE = re.compile(
+    r"(?:\b(?:loi|ordonnance|décret|decret|arrêté|arrete)\b[^.;:?!]{0,40}\bdu\s*(?:\d{1,2}(?:er)?\s*)?$"
+    r"|رقم[^.;:؟!]{0,40}$"
+    r"|مؤرخ\s+في\s*(?:\d{1,2}\s*)?$)",
+    flags=re.IGNORECASE,
+)
+
+
+def _date_de_texte(question, debut):
+    """True si la date qui commence à la position `debut` est la date d'un texte juridique."""
+    return bool(TEXTE_AVANT_DATE.search(question[max(0, debut - 60):debut]))
 
 def extraire_dates(question):
     """Trouve les dates écrites dans la question, dans l'ordre (format AAAA-MM-JJ)."""
@@ -864,6 +877,8 @@ def extraire_dates(question):
     ]
     for motif, convertir in motifs:
         for m in re.finditer(motif, question, flags=re.IGNORECASE):
+            if _date_de_texte(question, m.start()):
+                continue  # date d'un texte (« loi 90-11 du 21 avril 1990 »)
             annee, mois, jour = convertir(m)
             try:
                 d = datetime(int(annee), int(mois), int(jour)).date()
@@ -884,6 +899,43 @@ def calcul_anciennete(question):
     except ValueError:
         return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
     return {"debut": debut, "fin": fin, **duree}
+
+MOIS_AR = {
+    "جانفي": 1, "يناير": 1, "فيفري": 2, "فبراير": 2, "مارس": 3, "أفريل": 4, "ابريل": 4, "أبريل": 4,
+    "ماي": 5, "مايو": 5, "جوان": 6, "يونيو": 6, "جويلية": 7, "يوليو": 7, "أوت": 8, "غشت": 8,
+    "أغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12,
+}
+
+
+def analyser_date_question(question):
+    """Date des faits écrite dans la question, et sa forme.
+
+    Renvoie {"date": "AAAA-MM-JJ" ou None, "forme": "complete" | "mois" | "annee" | None, "nb_dates": n}.
+    Ordre : date complète (la dernière si plusieurs), puis mois + année (→ 1er du mois),
+    puis année seule (→ 1er juin, convention du jeu de test). Les dates de textes sont ignorées.
+    """
+    completes = extraire_dates(question)
+    if completes:
+        return {"date": completes[-1], "forme": "complete", "nb_dates": len(completes)}
+
+    mois = "|".join(list(MOIS_FR) + list(MOIS_AR))
+    for m in re.finditer(r"(?<!\d)(" + mois + r")\s+(\d{4})(?!\d)", question, flags=re.IGNORECASE):
+        if _date_de_texte(question, m.start()):
+            continue
+        numero_mois = MOIS_FR.get(m.group(1).lower()) or MOIS_AR.get(m.group(1))
+        return {"date": f"{m.group(2)}-{numero_mois:02d}-01", "forme": "mois", "nb_dates": 1}
+
+    for m in re.finditer(r"(?:\ben|\bannée|\bannee|سنة|عام)\s+((?:19|20)\d{2})(?!\d)", question, flags=re.IGNORECASE):
+        if _date_de_texte(question, m.start()):
+            continue
+        return {"date": f"{m.group(1)}-06-01", "forme": "annee", "nb_dates": 1}
+
+    return {"date": None, "forme": None, "nb_dates": 0}
+
+
+def date_de_la_question(question):
+    """Date des faits écrite dans la question (AAAA-MM-JJ) ou None."""
+    return analyser_date_question(question)["date"]
 
 PROMPT_LIBRE = "jurideazor-question-libre-v2"
 
@@ -996,8 +1048,24 @@ def repondre_question(question, date=None, langue="fr", force=False):
     Format de sortie attendu par l'interface (app/api.py), plus 3 champs pour l'évaluation
     (articles_trouves, versions, verification).
     """
-    date_reference = date or datetime.now().date().isoformat()
+        # Date de référence : paramètre date, sinon date écrite dans la question, sinon date du jour.
+    analyse = {"date": None, "forme": None, "nb_dates": 0} if date else analyser_date_question(question)
+    date_question = analyse["date"]
+    date_reference = date or date_question or datetime.now().date().isoformat()
+    origine_date = "paramètre" if date else ("question" if date_question else "date du jour")
+
+    # Limites sur la date retenue (dites à l'utilisateur).
+    limites_date = []
+    if origine_date == "date du jour":
+        limites_date.append(f"Aucune date dans la question : réponse donnée à la date du jour ({date_reference}).")
+    elif analyse["forme"] == "annee":
+        limites_date.append(f"Année seule dans la question : version retenue au 1er juin {date_reference[:4]}.")
+    if analyse["nb_dates"] > 1:
+        jour, mois, annee = date_reference.split("-")[::-1]
+        limites_date.append(f"Plusieurs dates dans la question : date retenue {jour}/{mois}/{annee}.")
     trace = []
+    trace.append({"texte": f"Date de référence : {date_reference}", "ok": origine_date != "date du jour",
+                  "detail": f"source : {origine_date}"})
 
     # 1. Recherche sémantique + seuil de refus
     trouves = chercher_articles(question)
@@ -1043,7 +1111,7 @@ def repondre_question(question, date=None, langue="fr", force=False):
     # 5. LLM en JSON (avec cache)
        # Dans le prompt : la date seulement si l'utilisateur l'a donnée. Sinon « aujourd'hui »,
     # pour que la clé de cache ne change pas chaque jour (les versions restent choisies à la date du jour).
-    date_prompt = date or "aujourd'hui (date non précisée)"
+    date_prompt = date or date_question or "aujourd'hui (date non précisée)"
     prompt = construire_prompt_libre(question, date_prompt, langue, gardes, ecartes, duree, hierarchie, ecarts)
     donnees, appels, cache_hit = appeler_llm_libre(prompt, gardes, force=force)
     trace.append({"texte": "Réponse du LLM", "ok": True,
@@ -1065,7 +1133,7 @@ def repondre_question(question, date=None, langue="fr", force=False):
         "explication": donnees.get("explication", ""),
                 "citations": [{"article": a, "date": date_reference} for a in verification["citations_gardees"]],
         "confiance": donnees.get("confiance", ""),
-                "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"]),
+        "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"] + limites_date),
         "refus": False,
         "trace": trace,
         "appels_llm": appels,
