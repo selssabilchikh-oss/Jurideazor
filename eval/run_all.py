@@ -12,11 +12,15 @@ En cas de quota Groq (429), arrêt propre et reprise possible sans --force.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import os
 import sys
 from datetime import datetime
 from pathlib import Path
 from typing import Any
+
+from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -119,6 +123,65 @@ def dated_version_status(question, result):
     }
 
 
+
+def call_llm_alone(rag, question_id, prompt, force=False):
+    """Appel baseline sans message système ni document, avec cache partagé."""
+    model = rag.DEFAULT_MODEL
+    cache_key = hashlib.sha256(
+        (
+            f"{rag.PROMPT_VERSION}\nLLM32_{question_id}\n{model}\n"
+            f"temperature=0\n{prompt}"
+        ).encode("utf-8")
+    ).hexdigest()
+    cache_file = rag.CACHE_DIR / f"llm32_{question_id.lower()}_{cache_key}.json"
+
+    if cache_file.exists() and not force:
+        try:
+            cached = json.loads(cache_file.read_text(encoding="utf-8"))
+            if cached.get("answer"):
+                return cached["answer"], 0, True, cache_file
+        except (json.JSONDecodeError, OSError):
+            pass
+
+    load_dotenv(ROOT / ".env")
+    api_key = os.getenv("GROQ_API_KEY")
+    if not api_key:
+        raise RuntimeError("GROQ_API_KEY introuvable dans le fichier .env.")
+
+    from groq import Groq
+
+    client = Groq(api_key=api_key)
+    response = client.chat.completions.create(
+        model=model,
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0,
+        max_tokens=2000,
+    )
+    answer = response.choices[0].message.content
+    if not answer or not answer.strip():
+        raise RuntimeError("Le LLM seul a retourné une réponse vide.")
+    answer = answer.strip()
+
+    cache_file.parent.mkdir(parents=True, exist_ok=True)
+    cache_file.write_text(
+        json.dumps(
+            {
+                "question_id": question_id,
+                "model": model,
+                "prompt_version": rag.PROMPT_VERSION,
+                "temperature": 0,
+                "answer": answer,
+                "created_at": datetime.now().astimezone().isoformat(),
+                "llm_calls_to_generate": 1,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+    return answer, 1, False, cache_file
+
+
 def run(force=False):
     from src.rag import repondre as rag
 
@@ -209,11 +272,8 @@ def run(force=False):
         else:
             prompt = f"{PREFIX}\n{question['question'].strip()}"
             try:
-                answer, calls, cache_hit, cache_file = rag.generate_answer(
-                    model=rag.DEFAULT_MODEL,
-                    prompt=prompt,
-                    force=force,
-                    question_id=f"LLM32_{qid}",
+                answer, calls, cache_hit, cache_file = call_llm_alone(
+                    rag, qid, prompt, force=force
                 )
                 row["llm_seul"] = {
                     "statut": "ok",
