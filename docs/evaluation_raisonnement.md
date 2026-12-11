@@ -39,3 +39,6 @@ Accord entre correctrices : **17 / 19**.
 
 ## 4. Limites
 Voir `docs/grille_evaluation.md`, section 7.
+## 5. Évaluation étendue sur 32 questions
+
+Le protocole de l'évaluation comparative du jeu complet est décrit séparément dans [`docs/protocole_evaluation_32.md`](protocole_evaluation_32.md). Il compare Jurideazor au même modèle utilisé seul, sans documents, et distingue les résultats de recherche des résultats de justesse des réponses.
