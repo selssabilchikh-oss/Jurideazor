@@ -287,3 +287,16 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 - Fusion de l'interface (#124).
 - Test d'installation de zéro sur la version finale (Oum Keltoum).
 - Rapport final.
+
+
+## Complément — préparation de l'évaluation finale (11/12/2026)
+
+### Travail documentaire préparé
+- Hadil : création de `docs/utilisation_ia.md`, avec sa déclaration d'utilisation des outils IA et un modèle à compléter individuellement par les autres membres.
+- Hadil : rédaction du protocole comparatif des 32 questions dans `docs/protocole_evaluation_32.md` et préparation du contenu des diapositives dans `docs/slides_protocole_32.md`.
+- Le protocole distingue explicitement les métriques de recherche déjà disponibles des scores de justesse des réponses finales.
+- Les résultats comparatifs Jurideazor / LLM seul restent à compléter après vérification des sorties réelles et de la correction des réponses.
+
+### Sécurité des clés
+- L'historique du projet mentionne déjà une clé Groq exposée dans une ancienne PR (#118), ensuite révoquée.
+- Le contrôle exhaustif de toutes les références Git avec `git log --all` reste à exécuter et à consigner ; aucune conclusion d'audit complet n'est annoncée dans cette mise à jour.
