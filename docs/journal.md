@@ -309,3 +309,14 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 - **Action de sécurité requise :** vérifier dans la console Groq que la clé concernée est révoquée, puis vérifier que les secrets GitHub/Codespaces utilisent une nouvelle clé. L'audit ne doit être marqué « traité » qu'après confirmation de cette rotation.
 - Le scan avec `git log --all -G 'gsk_' --format="COMMIT %H %s" --name-only` a retourné ce commit dans le clone local et les références récupérées. Ce résultat couvre les références disponibles localement, pas d'éventuelles copies externes ou forks.
 - Aucun contenu de clé n'est consigné dans le journal.
+
+
+### Complément — résultats de l'évaluation des 32 questions (11/12/2026)
+
+- Analyse du fichier `eval/resultats_32.json`, exécuté le 11/12/2026 à 20:39:21 UTC avec `openai/gpt-oss-120b`, température 0 ; aucun quota atteint.
+- Couverture technique : Jurideazor 32/32 et LLM seul 32/32.
+- Jurideazor : 35/44 citations de référence correctes ; rappel 79,55 %, précision 62,5 % ; 3/4 refus corrects hors corpus ; 0/28 refus à tort.
+- Vérification temporelle automatique : 4/5 questions datées marquées correctes ; Q31 reste à vérifier (articles 22 et 31 manquants dans la couverture temporelle).
+- Appels LLM : 5 pour chaque système ; cache hits : 24 pour Jurideazor et 27 pour le LLM seul.
+- **Limite d'interprétation :** les statuts techniques `ok` ne signifient pas que les réponses sont juridiquement correctes. Le JSON ne fournit pas de correction humaine globale des 32 réponses ; aucun taux global de justesse des réponses n'est donc annoncé.
+- Les résultats détaillés et les précautions de publication sont consignés dans `docs/protocole_evaluation_32.md` et `docs/slides_protocole_32.md`.
