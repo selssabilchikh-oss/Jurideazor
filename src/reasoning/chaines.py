@@ -88,7 +88,7 @@ def question_competence(question_id: str,
     Une absence de relation est rendue comme une lacune du graphe, jamais
     comme une preuve que le fait juridique n'existe pas.
     """
-    noeuds, relations, _ = charger_donnees(graph_path, VERSIONS_PATH)
+    noeuds, relations, versions = charger_donnees(graph_path, VERSIONS_PATH)
     qid = question_id.upper().strip()
 
     if qid == "Q4":
@@ -138,8 +138,25 @@ def question_competence(question_id: str,
         abrogations = _articles_lies(
             noeuds, relations, article_id, "abroge", "entrant"
         )
+        dates_fin = [
+            v["date_fin"]
+            for v in versions
+            if v.get("article") == article_id
+            and v.get("statut") == "disponible"
+            and v.get("date_fin")
+        ]
 
-        verification = est_abroge(article_id, "2015-01-01")
+        date_reference = max(dates_fin) if dates_fin else None
+
+        verification = (
+            est_abroge(article_id, date_reference)
+            if date_reference
+            else {
+                "abroge": None,
+                "date_abrogation": None,
+                "statut": "donnees_insuffisantes"
+            }
+        )
 
         return {
             "question": qid,

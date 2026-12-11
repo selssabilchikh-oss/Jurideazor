@@ -701,47 +701,57 @@ TEXTES_IDS = {
 
 MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
 
-
-def chercher_articles(question, k=5):
+def chercher_articles(question, k=5, seuil=True):
     """Recherche combinee BM25 + semantique, avec fallback independant."""
     resultats_semantiques = []
     resultats_bm25 = []
     erreurs = []
+    moteur_disponible = False
 
     try:
         from src.search.semantic import search as search_semantique
-        resultats_semantiques = search_semantique(question, k=k * 2, seuil=True)
+        resultats_semantiques = search_semantique(
+            question, k=k * 2, seuil=seuil
+        )
+        moteur_disponible = True
     except Exception as e:
         erreurs.append(e)
         print(f"Recherche semantique indisponible : {e}")
 
     try:
         from src.search.bm25 import search as search_bm25
-        resultats_bm25 = search_bm25(question, k=k * 2, seuil=True)
+        resultats_bm25 = search_bm25(
+            question, k=k * 2, seuil=seuil
+        )
+        moteur_disponible = True
     except Exception as e:
         erreurs.append(e)
         print(f"Recherche BM25 indisponible : {e}")
 
-    if erreurs and not resultats_semantiques and not resultats_bm25:
+    if not moteur_disponible:
         raise RuntimeError(
             "Impossible d'effectuer la recherche : aucun moteur disponible."
         ) from erreurs[0]
 
     articles = []
     vus = set()
+
     for resultats in (resultats_semantiques, resultats_bm25):
         for texte, numero, score in resultats:
             texte_id = TEXTES_IDS.get(texte)
             if texte_id is None:
                 continue
+
             article_id = f"{texte_id}/art:{numero}"
             if article_id in vus:
                 continue
+
             vus.add(article_id)
             articles.append({
                 "article": article_id,
                 "score": round(float(score), 3)
             })
+
             if len(articles) >= k:
                 return articles
 

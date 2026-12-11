@@ -81,6 +81,46 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
         f"{TEXTES_IDS[texte]}/art:22"
     ]
 
+
+def test_chercher_articles_un_moteur_en_panne_et_autre_refuse(monkeypatch):
+    import sys
+    from types import ModuleType
+
+    module_semantique = ModuleType("src.search.semantic")
+    module_bm25 = ModuleType("src.search.bm25")
+
+    def moteur_en_panne(*args, **kwargs):
+        raise RuntimeError("Moteur indisponible")
+
+    module_semantique.search = moteur_en_panne
+    module_bm25.search = lambda *args, **kwargs: []
+
+    monkeypatch.setitem(sys.modules, "src.search.semantic", module_semantique)
+    monkeypatch.setitem(sys.modules, "src.search.bm25", module_bm25)
+
+    assert chercher_articles("question hors corpus") == []
+
+
+def test_chercher_articles_deux_moteurs_en_panne(monkeypatch):
+    import sys
+    from types import ModuleType
+
+    module_semantique = ModuleType("src.search.semantic")
+    module_bm25 = ModuleType("src.search.bm25")
+
+    def moteur_en_panne(*args, **kwargs):
+        raise RuntimeError("Moteur indisponible")
+
+    module_semantique.search = moteur_en_panne
+    module_bm25.search = moteur_en_panne
+
+    monkeypatch.setitem(sys.modules, "src.search.semantic", module_semantique)
+    monkeypatch.setitem(sys.modules, "src.search.bm25", module_bm25)
+
+    import pytest
+    with pytest.raises(RuntimeError, match="aucun moteur disponible"):
+        chercher_articles("question test")
+
 import json
 
 import src.rag.repondre as moteur

@@ -29,48 +29,52 @@ from collections import defaultdict
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1]
+if str(BASE) not in sys.path:
+    sys.path.insert(0, str(BASE))
 QUESTIONS = BASE / "eval/questions.json"
 SORTIE_MD = BASE / "docs/recherche_resultats.md"
 SORTIE_JSON = BASE / "eval/resultats"
 METHODES = ["bm25", "semantic", "combined"]
 K = 5
 
+
 def charger_methode(nom):
     if nom == "combined":
-        search_semantique = charger_methode("semantic")
-        search_bm25 = charger_methode("bm25")
+        from src.rag.repondre import chercher_articles, TEXTES_IDS
 
-        if not search_semantique or not search_bm25:
-            return None
+        articles_json = json.loads(
+            (BASE / "data/processed/articles.json").read_text(encoding="utf-8")
+        )
+
+        correspondance = {}
+        for article in articles_json:
+            texte = article.get("texte")
+            numero = str(article.get("numero"))
+            texte_id = TEXTES_IDS.get(texte)
+
+            if texte_id is None:
+                continue
+
+            article_id = f"{texte_id}/art:{numero}"
+            correspondance.setdefault(article_id, (texte, numero))
 
         def search_combinee(question, k=5, seuil=True):
-            resultats_sem = search_semantique(
-                question, k=k, seuil=seuil
-            )
-            resultats_bm = search_bm25(
-                question, k=k, seuil=seuil
-            )
+            resultats = chercher_articles(question, k=k, seuil=seuil)
 
-            if seuil and not resultats_sem and not resultats_bm:
-                return []
+            convertis = []
+            for resultat in resultats:
+                info = correspondance.get(resultat["article"])
+                if info is None:
+                    continue
 
-            fusion = []
-            vus = set()
+                texte, numero = info
+                convertis.append((
+                    texte,
+                    numero,
+                    float(resultat["score"])
+                ))
 
-            for resultats in (resultats_sem, resultats_bm):
-                for texte, numero, score in resultats:
-                    cle = (texte, str(numero))
-
-                    if cle in vus:
-                        continue
-
-                    vus.add(cle)
-                    fusion.append((texte, numero, float(score)))
-
-                    if len(fusion) >= k:
-                        return fusion
-
-            return fusion
+            return convertis
 
         return search_combinee
 
@@ -89,6 +93,8 @@ def charger_methode(nom):
         return None
 
     return module.search
+
+
 def chercher(search, question, seuil):
     """Appelle search() et garde les K premiers articles DISTINCTS (FR et AR = même article)."""
     try:

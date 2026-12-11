@@ -5,7 +5,7 @@ from sentence_transformers import SentenceTransformer
 
 BASE = Path(__file__).resolve().parents[2]
 arts = json.load(open(BASE / "data/processed/articles.json", encoding="utf-8"))
-model = SentenceTransformer("BAAI/bge-m3")
+model = SentenceTransformer("BAAI/bge-m3", local_files_only=True, model_kwargs={"use_safetensors": False})
 model.max_seq_length = 512
 
 # encode once, reuse the saved file, recompute if it doesn't match the articles
