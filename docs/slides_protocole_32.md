@@ -59,16 +59,23 @@ Commande : `python eval/run_all.py`.
 
 **Attention :** ces chiffres mesurent la recherche documentaire, pas la justesse des réponses finales.
 
-## Diapositive 7 — Comparaison des réponses : à compléter
+## Diapositive 7 — Résultats de l'exécution sur 32 questions
 
-| Mesure | Jurideazor | LLM seul |
-|---|---:|---:|
-| Réponses correctes | À compléter | À compléter |
-| Refus corrects (hors corpus) | À compléter | À compléter |
-| Refus à tort | À compléter | À compléter |
-| Questions exécutées / 32 | À compléter | À compléter |
+**Exécution (11/12/2026)**
 
-Ne remplacer les champs « À compléter » qu'après vérification des résultats réels et de la correction humaine.
+- Jurideazor : **32/32** questions exécutées.
+- LLM seul : **32/32** questions exécutées.
+- Aucun quota atteint.
+- Appels LLM : 5 pour Jurideazor, 5 pour le LLM seul (le reste provient du cache).
+
+**Indicateurs automatiques de Jurideazor**
+
+- Citations correctes : **35/44**.
+- Rappel des citations : **79,55 %** ; précision : **62,5 %**.
+- Refus corrects hors corpus : **3/4** ; refus à tort : **0/28**.
+- Versions datées : **4/5** contrôles automatiques corrects ; Q31 reste à vérifier.
+
+**Précaution :** ces chiffres ne mesurent pas la justesse juridique globale des réponses. Le JSON ne contient pas de correction humaine complète des 32 réponses ; ne pas annoncer de taux de réponses correctes sans cette correction.
 
 ## Diapositive 8 — Limites et conclusion
 
