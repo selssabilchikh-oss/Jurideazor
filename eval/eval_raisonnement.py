@@ -23,7 +23,7 @@ MD_OUT = ROOT / "eval" / "resultats_raisonnement.md"
 
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 PROMPT_VERSION = "eval-raisonnement-v3"
-LLM_MAX_TOKENS = 8000
+LLM_MAX_TOKENS = 2000
 
 COMPETENCE_QUESTIONS = {
     "CQ4": {
