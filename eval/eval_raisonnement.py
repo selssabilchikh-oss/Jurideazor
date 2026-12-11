@@ -513,7 +513,7 @@ def main():
     parser.add_argument(
         "--force",
         action="store_true",
-        help="Ignorer le cache du LLM seul ; le système est toujours forcé.",
+        help="Ignorer les caches du système et du LLM seul.",
     )
 
     parser.add_argument(
@@ -530,7 +530,7 @@ def main():
     parser.add_argument(
         "--system-only",
         action="store_true",
-        help="Tester uniquement le système, sans aucun appel API",
+        help="Exécuter uniquement Jurideazor, sans appel du LLM seul.",
     )
 
     args = parser.parse_args()
@@ -545,7 +545,8 @@ def main():
     print(f"\nJSON : {JSON_OUT}")
     print(f"Markdown : {MD_OUT}")
     print(f"Questions traitées : {payload['nombre_questions']}")
-    print(f"Appels LLM prévus : {payload['nombre_appels_llm_attendus']}")
+    print(f"Appels LLM prévus (LLM seul) : {payload['nombre_appels_llm_attendus']}")
+    print(f"Appels LLM système : {payload['nombre_appels_systeme']}")
 
 
 if __name__ == "__main__":
