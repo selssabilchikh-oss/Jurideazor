@@ -328,3 +328,10 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 - Jurideazor répond que les heures supplémentaires ne peuvent dépasser 20 % de la durée légale hebdomadaire et cite l'article 31, mais sa réponse ne cite pas l'article 22. Le calcul indicatif est 20 % × 44 = 8,8 heures par semaine.
 - **Réserve :** l'article 31 a été modifié par l'ordonnance 96-21 et sa version applicable en 1995 n'est pas suivie dans `versions.json`. Il faut comparer le texte original du JO n° 17/1990 et le texte modificatif du JO n° 43/1996 avant de valider juridiquement le résultat. Q31 reste donc à vérifier dans le contrôle temporel.
 - Le LLM seul annonce 10 heures supplémentaires et un plafond global de 48 heures ; ces affirmations restent à vérifier sur les textes officiels et ne sont pas considérées comme validées par le JSON.
+
+
+### Vérification documentaire officielle de Q31 (11/12/2026)
+- Source officielle : JO n° 17 du 25/04/1990, p. 491, article 31 : plafond général des heures supplémentaires fixé à 20 % de la durée légale.
+- Source officielle : ordonnance n° 96-21 du 09/07/1996, JO n° 43 du 10/07/1996, article 5 : ajout de dérogations exceptionnelles à l'article 31, sans remplacement du plafond général.
+- Pour la question datée du 01/06/1995, l'article 22 applicable fixe la durée légale à 44 h/semaine ; le plafond est donc 8,8 h/semaine (20 % × 44). La réponse Jurideazor indique le taux mais omet de citer l'article 22. La réponse LLM seul (10 h et 48 h total) n'est pas étayée par les références vérifiées.
+- Le contrôle automatique reste à 4/5 car l'article 31 n'est pas encore intégré au suivi historique de `versions.json`. La vérification juridique manuelle de Q31 est faite ; l'enrichissement de la base temporelle reste un travail technique distinct.
