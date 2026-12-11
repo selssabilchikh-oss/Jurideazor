@@ -794,6 +794,19 @@ MOIS_FR = {
     "novembre": 11, "décembre": 12, "decembre": 12,
 }
 
+# Une date juste après « loi … du », « ordonnance … du », « رقم … », « المؤرخ في » est la date
+# d'un texte (sa signature), pas la date des faits : on l'ignore.
+TEXTE_AVANT_DATE = re.compile(
+    r"(?:\b(?:loi|ordonnance|décret|decret|arrêté|arrete)\b[^.;:?!]{0,40}\bdu\s*(?:\d{1,2}(?:er)?\s*)?$"
+    r"|رقم[^.;:؟!]{0,40}$"
+    r"|مؤرخ\s+في\s*(?:\d{1,2}\s*)?$)",
+    flags=re.IGNORECASE,
+)
+
+
+def _date_de_texte(question, debut):
+    """True si la date qui commence à la position `debut` est la date d'un texte juridique."""
+    return bool(TEXTE_AVANT_DATE.search(question[max(0, debut - 60):debut]))
 
 def extraire_dates(question):
     """Trouve les dates écrites dans la question, dans l'ordre (format AAAA-MM-JJ)."""
@@ -806,6 +819,8 @@ def extraire_dates(question):
     ]
     for motif, convertir in motifs:
         for m in re.finditer(motif, question, flags=re.IGNORECASE):
+            if _date_de_texte(question, m.start()):
+                continue  # date d'un texte (« loi 90-11 du 21 avril 1990 »)
             annee, mois, jour = convertir(m)
             try:
                 d = datetime(int(annee), int(mois), int(jour)).date()
@@ -834,27 +849,35 @@ MOIS_AR = {
 }
 
 
-def date_de_la_question(question):
-    """Date des faits écrite dans la question, au format AAAA-MM-JJ (ou None).
+def analyser_date_question(question):
+    """Date des faits écrite dans la question, et sa forme.
 
-    Ordre : date complète (« 15/03/2010 », « 1er mars 2018 » ; la dernière si plusieurs),
-    puis mois + année (« en mars 1995 », « في مارس 1995 » → 1er du mois),
-    puis année seule (« en 1995 », « في سنة 1996 » → 1er juin, convention du jeu de test).
+    Renvoie {"date": "AAAA-MM-JJ" ou None, "forme": "complete" | "mois" | "annee" | None, "nb_dates": n}.
+    Ordre : date complète (la dernière si plusieurs), puis mois + année (→ 1er du mois),
+    puis année seule (→ 1er juin, convention du jeu de test). Les dates de textes sont ignorées.
     """
     completes = extraire_dates(question)
     if completes:
-        return completes[-1]
+        return {"date": completes[-1], "forme": "complete", "nb_dates": len(completes)}
 
     mois = "|".join(list(MOIS_FR) + list(MOIS_AR))
-    m = re.search(r"(?<!\d)(" + mois + r")\s+(\d{4})(?!\d)", question, flags=re.IGNORECASE)
-    if m:
+    for m in re.finditer(r"(?<!\d)(" + mois + r")\s+(\d{4})(?!\d)", question, flags=re.IGNORECASE):
+        if _date_de_texte(question, m.start()):
+            continue
         numero_mois = MOIS_FR.get(m.group(1).lower()) or MOIS_AR.get(m.group(1))
-        return f"{m.group(2)}-{numero_mois:02d}-01"
+        return {"date": f"{m.group(2)}-{numero_mois:02d}-01", "forme": "mois", "nb_dates": 1}
 
-    m = re.search(r"(?:\ben|\bannée|\bannee|سنة|عام)\s+((?:19|20)\d{2})(?!\d)", question, flags=re.IGNORECASE)
-    if m:
-        return f"{m.group(1)}-06-01"
-    return None
+    for m in re.finditer(r"(?:\ben|\bannée|\bannee|سنة|عام)\s+((?:19|20)\d{2})(?!\d)", question, flags=re.IGNORECASE):
+        if _date_de_texte(question, m.start()):
+            continue
+        return {"date": f"{m.group(1)}-06-01", "forme": "annee", "nb_dates": 1}
+
+    return {"date": None, "forme": None, "nb_dates": 0}
+
+
+def date_de_la_question(question):
+    """Date des faits écrite dans la question (AAAA-MM-JJ) ou None."""
+    return analyser_date_question(question)["date"]
 
 PROMPT_LIBRE = "jurideazor-question-libre-v2"
 
@@ -968,9 +991,20 @@ def repondre_question(question, date=None, langue="fr", force=False):
     (articles_trouves, versions, verification).
     """
         # Date de référence : paramètre date, sinon date écrite dans la question, sinon date du jour.
-    date_question = None if date else date_de_la_question(question)
+    analyse = {"date": None, "forme": None, "nb_dates": 0} if date else analyser_date_question(question)
+    date_question = analyse["date"]
     date_reference = date or date_question or datetime.now().date().isoformat()
     origine_date = "paramètre" if date else ("question" if date_question else "date du jour")
+
+    # Limites sur la date retenue (dites à l'utilisateur).
+    limites_date = []
+    if origine_date == "date du jour":
+        limites_date.append(f"Aucune date dans la question : réponse donnée à la date du jour ({date_reference}).")
+    elif analyse["forme"] == "annee":
+        limites_date.append(f"Année seule dans la question : version retenue au 1er juin {date_reference[:4]}.")
+    if analyse["nb_dates"] > 1:
+        jour, mois, annee = date_reference.split("-")[::-1]
+        limites_date.append(f"Plusieurs dates dans la question : date retenue {jour}/{mois}/{annee}.")
     trace = []
     trace.append({"texte": f"Date de référence : {date_reference}", "ok": origine_date != "date du jour",
                   "detail": f"source : {origine_date}"})
@@ -1041,11 +1075,8 @@ def repondre_question(question, date=None, langue="fr", force=False):
         "explication": donnees.get("explication", ""),
                 "citations": [{"article": a, "date": date_reference} for a in verification["citations_gardees"]],
         "confiance": donnees.get("confiance", ""),
-                        "limites": nettoyer_limites(
-            list(donnees.get("limites", [])) + verification["limites"]
-            + ([f"Aucune date dans la question : réponse donnée à la date du jour ({date_reference})."]
-               if origine_date == "date du jour" else [])
-        ),
+        "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"] + limites_date),
+        "refus": False,
         "trace": trace,
         "appels_llm": appels,
         "cache": cache_hit,
