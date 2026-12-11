@@ -82,27 +82,44 @@ Les résultats suivants concernent uniquement la recherche des articles sur les 
 
 Ces chiffres sont ceux déjà consignés dans le journal du projet. Ils doivent être conservés dans une sous-section « Recherche documentaire » et ne pas être mélangés avec les résultats de la comparaison Jurideazor / LLM seul.
 
-## 7. Résultats de la comparaison des réponses
+## 7. Résultats de la comparaison des réponses — exécution du 11/12/2026
 
-**À compléter après réception et vérification de `eval/resultats_32.json` et `eval/resultats_32.md`.** Aucun score de justesse globale n'est indiqué ici tant que les 32 exécutions et la correction correspondante ne sont pas disponibles.
+Fichier analysé : `eval/resultats_32.json`, généré le 11/12/2026 à 20:39:21 UTC. Modèle : `openai/gpt-oss-120b`, température 0. Le quota n'a pas été atteint.
+
+### Couverture et métriques automatiques
 
 | Indicateur | Jurideazor | LLM seul |
 |---|---:|---:|
-| Questions exécutées | À compléter | À compléter |
-| Réponses correctes | À compléter | À compléter |
-| Taux de réponses correctes | À compléter | À compléter |
-| Refus corrects parmi les 4 questions hors corpus | À compléter | À compléter |
-| Refus à tort parmi les 28 questions dans le corpus | À compléter | À compléter |
-| Erreurs techniques / questions non exécutées | À compléter | À compléter |
-| Nombre d'appels LLM | À compléter | À compléter |
+| Questions exécutées | 32/32 | 32/32 |
+| Appels LLM réellement effectués | 5 | 5 |
+| Réponses réutilisées depuis le cache | 24 | 27 |
+
+| Indicateur Jurideazor | Résultat |
+|---|---:|
+| Citations de référence correctes | 35/44 |
+| Rappel des citations de référence | 79,55 % |
+| Précision des citations de référence | 62,5 % |
+| Refus corrects hors corpus | 3/4 |
+| Refus à tort dans le corpus | 0/28 |
+| Vérification automatique des versions datées | 4/5 |
+
+Les quatre questions hors corpus sont Q10, Q18, Q19 et Q20. Le JSON enregistre trois refus corrects et aucun refus à tort. Pour les cinq questions datées, quatre sont marquées `correcte` par le contrôle automatique et une, Q31, reste `à_verifier` : les articles 22 et 31 sont indiqués comme manquants dans la couverture temporelle.
+
+### Interprétation et limites
+
+- Les deux systèmes ont été exécutés sur les 32 questions ; aucune limite de quota n'a interrompu cette exécution.
+- Les statuts `ok` indiquent une exécution technique réussie, pas une réponse juridiquement correcte.
+- Les métriques de citations sont calculées par rapport aux références annotées. Elles ne constituent pas une correction complète de la qualité juridique du texte généré.
+- Le JSON ne contient pas de score global de justesse des réponses ni de correction humaine systématique des 32 réponses. **Aucun taux de réponses juridiquement correctes ne peut donc être annoncé à partir de ce fichier seul.**
+- La comparaison qualitative des réponses Jurideazor / LLM seul doit être complétée par une grille de correction humaine, en signalant les erreurs factuelles, les références inventées et les réponses incomplètes.
 
 ### Règles de publication des chiffres
 
 - Indiquer le numérateur et le dénominateur avec chaque pourcentage.
-- Ne pas compter une question interrompue par une limite de quota comme un refus ou une réponse incorrecte.
 - Distinguer les réponses générées des réponses réellement corrigées.
-- Signaler les questions pour lesquelles la correction humaine est encore en attente.
-- Conserver la date d'exécution, le modèle et la version du prompt utilisés.
+- Ne pas assimiler les statuts techniques `ok` à la justesse juridique.
+- Signaler Q31 comme contrôle temporel à vérifier.
+- Conserver la date d'exécution, le modèle, la température et les informations de cache.
 
 ## 8. Limites
 
