@@ -84,7 +84,7 @@ for s, rel, c, _ in aretes:
          f"{s} —{rel}→ {c} : les deux nœuds existent avec les bonnes classes")
     test(all(_.get(x) for x in regle["attributs"] if x == "date"), f"{s} —{rel}→ {c} : date présente")
 
-q1 = sorted(c for s, rel, c, _ in aretes if s == "ord:97-03" and rel == "abroge")
+q1 = sorted(c for s, rel, c, _ in aretes if s.split("/art:")[0] == "ord:97-03" and rel == "abroge")
 test(q1 == ["loi:90-11/art:22"], f"Q1 (abrogés par 97-03, exemple du doc) → {q1}")
 q2 = [(s, r["date"]) for s, rel, c, r in aretes if c == "loi:90-11/art:12" and rel == "modifie"]
 test(q2 == [("ord:96-21/art:2", "1996-07-09")], f"Q2 (qui a modifié l'art. 12) → {q2}")
