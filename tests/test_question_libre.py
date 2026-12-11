@@ -123,3 +123,38 @@ def test_meme_question_sans_date_meme_cle_de_cache(monkeypatch):
 
     assert len(prompts) == 2 and prompts[0] == prompts[1]
     assert "aujourd'hui" in prompts[0]
+
+from src.rag.repondre import date_de_la_question
+
+
+def test_date_de_la_question():
+    assert date_de_la_question("En 2010, le SNMG comprenait-il les primes ?") == "2010-06-01"   # Q23
+    assert date_de_la_question("En 1995, quelle était la limite des heures supplémentaires ?") == "1995-06-01"  # Q31
+    assert date_de_la_question("En mars 1995, dans quels cas un CDD ?") == "1995-03-01"
+    assert date_de_la_question("في سنة 1996، ما هي المدة القانونية للعمل؟") == "1996-06-01"
+    assert date_de_la_question("Au 15/03/2010, quel était le préavis ?") == "2010-03-15"
+    assert date_de_la_question("Quelle est la durée de la période d'essai ?") is None
+
+
+def faux_llm_qui_note(prompts):
+    def generate_answer(model, prompt, force=False, question_id="LIBRE"):
+        prompts.append(prompt)
+        return ('{"reponse_courte": "", "explication": "", "citations": ["loi:90-11/art:22"], '
+                '"confiance": "moyenne", "limites": []}'), 0, True, None
+    return generate_answer
+
+
+def test_repondre_question_utilise_la_date_de_la_question(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts))
+    r = moteur.repondre_question("En 1995, quelle était la durée légale hebdomadaire du travail ?")
+    assert "DATE DE RÉFÉRENCE : 1995-06-01" in prompts[0]
+    assert r["citations"] and all(c["date"] == "1995-06-01" for c in r["citations"])
+    assert not any("date du jour" in l for l in r["limites"])
+
+
+def test_sans_date_limite_date_du_jour(monkeypatch):
+    prompts = []
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts))
+    r = moteur.repondre_question("Quelle est la durée légale hebdomadaire du travail ?")
+    assert any("date du jour" in l for l in r["limites"])

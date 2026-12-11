@@ -827,6 +827,35 @@ def calcul_anciennete(question):
         return {"debut": debut, "fin": fin, "erreur": "la date de fin est avant la date de début"}
     return {"debut": debut, "fin": fin, **duree}
 
+MOIS_AR = {
+    "جانفي": 1, "يناير": 1, "فيفري": 2, "فبراير": 2, "مارس": 3, "أفريل": 4, "ابريل": 4, "أبريل": 4,
+    "ماي": 5, "مايو": 5, "جوان": 6, "يونيو": 6, "جويلية": 7, "يوليو": 7, "أوت": 8, "غشت": 8,
+    "أغسطس": 8, "سبتمبر": 9, "أكتوبر": 10, "نوفمبر": 11, "ديسمبر": 12,
+}
+
+
+def date_de_la_question(question):
+    """Date des faits écrite dans la question, au format AAAA-MM-JJ (ou None).
+
+    Ordre : date complète (« 15/03/2010 », « 1er mars 2018 » ; la dernière si plusieurs),
+    puis mois + année (« en mars 1995 », « في مارس 1995 » → 1er du mois),
+    puis année seule (« en 1995 », « في سنة 1996 » → 1er juin, convention du jeu de test).
+    """
+    completes = extraire_dates(question)
+    if completes:
+        return completes[-1]
+
+    mois = "|".join(list(MOIS_FR) + list(MOIS_AR))
+    m = re.search(r"(?<!\d)(" + mois + r")\s+(\d{4})(?!\d)", question, flags=re.IGNORECASE)
+    if m:
+        numero_mois = MOIS_FR.get(m.group(1).lower()) or MOIS_AR.get(m.group(1))
+        return f"{m.group(2)}-{numero_mois:02d}-01"
+
+    m = re.search(r"(?:\ben|\bannée|\bannee|سنة|عام)\s+((?:19|20)\d{2})(?!\d)", question, flags=re.IGNORECASE)
+    if m:
+        return f"{m.group(1)}-06-01"
+    return None
+
 PROMPT_LIBRE = "jurideazor-question-libre-v2"
 
 
@@ -938,8 +967,13 @@ def repondre_question(question, date=None, langue="fr", force=False):
     Format de sortie attendu par l'interface (app/api.py), plus 3 champs pour l'évaluation
     (articles_trouves, versions, verification).
     """
-    date_reference = date or datetime.now().date().isoformat()
+        # Date de référence : paramètre date, sinon date écrite dans la question, sinon date du jour.
+    date_question = None if date else date_de_la_question(question)
+    date_reference = date or date_question or datetime.now().date().isoformat()
+    origine_date = "paramètre" if date else ("question" if date_question else "date du jour")
     trace = []
+    trace.append({"texte": f"Date de référence : {date_reference}", "ok": origine_date != "date du jour",
+                  "detail": f"source : {origine_date}"})
 
     # 1. Recherche sémantique + seuil de refus
     trouves = chercher_articles(question)
@@ -985,7 +1019,7 @@ def repondre_question(question, date=None, langue="fr", force=False):
     # 5. LLM en JSON (avec cache)
        # Dans le prompt : la date seulement si l'utilisateur l'a donnée. Sinon « aujourd'hui »,
     # pour que la clé de cache ne change pas chaque jour (les versions restent choisies à la date du jour).
-    date_prompt = date or "aujourd'hui (date non précisée)"
+    date_prompt = date or date_question or "aujourd'hui (date non précisée)"
     prompt = construire_prompt_libre(question, date_prompt, langue, gardes, ecartes, duree, hierarchie, ecarts)
     donnees, appels, cache_hit = appeler_llm_libre(prompt, gardes, force=force)
     trace.append({"texte": "Réponse du LLM", "ok": True,
@@ -1007,8 +1041,11 @@ def repondre_question(question, date=None, langue="fr", force=False):
         "explication": donnees.get("explication", ""),
                 "citations": [{"article": a, "date": date_reference} for a in verification["citations_gardees"]],
         "confiance": donnees.get("confiance", ""),
-                "limites": nettoyer_limites(list(donnees.get("limites", [])) + verification["limites"]),
-        "refus": False,
+                        "limites": nettoyer_limites(
+            list(donnees.get("limites", [])) + verification["limites"]
+            + ([f"Aucune date dans la question : réponse donnée à la date du jour ({date_reference})."]
+               if origine_date == "date du jour" else [])
+        ),
         "trace": trace,
         "appels_llm": appels,
         "cache": cache_hit,
