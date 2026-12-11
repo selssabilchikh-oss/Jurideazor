@@ -22,7 +22,7 @@ QUESTIONS_FILE = ROOT / "eval" / "questions.json"
 MISSION_FILE = ROOT / "docs" / "mission.md"
 DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
 
-PROMPT_VERSION = "jurideazor-evaluation-v3"
+PROMPT_VERSION = "jurideazor-evaluation-v4"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 QUESTION_IDS = (
@@ -276,10 +276,12 @@ def build_prompt(
     language="fr",
 ):
     """Build one common prompt for all evaluation questions."""
+    # JSON compact : conserve toutes les preuves sans gaspiller des tokens
+    # avec l'indentation, notamment pour le cas KARIM.
     evidence = json.dumps(
         chain,
         ensure_ascii=False,
-        indent=2,
+        separators=(",", ":"),
     )
 
     if language == "ar":
@@ -302,7 +304,7 @@ def build_prompt(
 ج) المواد القانونية والنسخ
 اعرض كل مادة قانونية في قائمة نقطية مستقلة، واذكر عند توفر المعلومات:
 - رقم المادة ومصدر النص القانوني.
-- رقم الجريدة الرسمية وتاريخ نشرها.
+- تاريخ توقيع النص، وتاريخ نشره في الجريدة الرسمية.
 - اللغة والنسخة والصفحة.
 - تاريخ بداية الصلاحية وتاريخ نهايتها.
 - المحتوى القانوني المفيد للسؤال.
@@ -310,7 +312,7 @@ def build_prompt(
 
 ممنوع استعمال جداول Markdown في هذا القسم.
 لا تدمج معلومات النسخة العربية والفرنسية إذا كانت بياناتهما مختلفة.
-ميّز بين تاريخ نشر النص وتاريخ دخوله حيز التطبيق.
+ميّز صراحة بين تاريخ توقيع النص، وتاريخ نشره في الجريدة الرسمية، وتاريخ دخوله حيز التطبيق؛ ولا تخلط بينها.
 إذا انتهت صلاحية مادة قانونية، اذكر تاريخ النهاية كما ورد في البيانات.
 لا تصف الإلغاء أو التعديل بأنه محتمل إذا كانت البيانات تثبت طبيعته.
 ولا تستنتج إجراءً تشريعياً غير مثبت في الأدلة.
@@ -345,7 +347,7 @@ c) Articles cités et versions
 Présente chaque article dans une liste à puces distincte.
 Indique lorsque disponible :
 - numéro de l'article et texte source ;
-- numéro et date de publication du JO ;
+- date de signature du texte et date de publication au Journal officiel (JO) ;
 - langue, édition et page ;
 - dates de début et de fin de validité ;
 - contenu juridique utile ;
@@ -354,7 +356,7 @@ Indique lorsque disponible :
 N'utilise pas de tableaux Markdown dans cette section.
 Ne fusionne pas les informations des éditions arabe et française
 si leurs données sont différentes.
-Distingue la date de publication et la date d'entrée en vigueur.
+Distingue explicitement la date de signature du texte, la date de publication au Journal officiel (JO) et la date d'entrée en vigueur ; ne les confonds jamais.
 Si la validité d'un article est terminée, indique la date
 de fin telle qu'elle figure dans les données.
 Ne qualifie pas une abrogation ou une modification de probable
@@ -374,36 +376,32 @@ sans preuve explicite dans les données.
 """
 
     return f"""
-Tu es un assistant juridique spécialisé dans le droit algérien.
+Tu es un assistant juridique spécialisé en droit algérien.
 
 QUESTION ({question_id}) :
 {question}
 
-DONNÉES STRUCTURÉES DU CORPUS :
+PREUVES DU CORPUS (JSON) :
 {evidence}
 
-CONTEXTE DES ÉCARTS AR/FR :
+ÉCARTS AR/FR :
 {discrepancy_context}
 
-RÈGLES OBLIGATOIRES :
-- Utilise uniquement les preuves et données fournies.
-- N'invente aucun article, texte juridique, date, durée ou conséquence.
-- Distingue les faits établis, les faits déclarés et les hypothèses.
-- Cite les articles, textes sources, numéros de JO et dates disponibles.
-- Respecte la date des faits et la version applicable à cette date.
+RÈGLES :
+- Fonde chaque conclusion uniquement sur les données fournies.
+- N'invente ni texte, ni article, ni date, ni durée, ni conséquence.
+- Distingue faits établis, faits déclarés et hypothèses.
+- Respecte la version applicable à la date des faits.
+- Cite les références, JO, dates et statuts disponibles.
 - Ne présente jamais une version indisponible comme disponible.
-- Ne présente jamais une version non relue comme vérifiée.
+- Ne présente pas une version absente ou non relue comme vérifiée.
 - {review_instruction}
-- Signale explicitement les preuves manquantes et les limites du corpus.
-- Une absence de relation dans le graphe ne prouve pas qu'un droit
-  ou un article n'existe pas.
-- Distingue la date de signature d'un texte et sa date d'effet
-  lorsque les données permettent cette distinction.
-- Si un écart AR/FR pertinent est fourni, signale-le sans choisir
-  arbitrairement une version.
-- N'extrapole pas au-delà des données disponibles.
-- Ne transforme pas une hypothèse en conclusion juridique certaine.
-- Ne calcule aucune indemnité et ne promets aucun résultat judiciaire.
+- Signale les preuves manquantes ; l'absence d'un lien du graphe
+  ne prouve pas l'inexistence d'un droit.
+- Distingue publication et entrée en vigueur si les données le permettent.
+- Signale les écarts AR/FR pertinents sans choisir arbitrairement.
+- N'extrapole pas, ne transforme pas une hypothèse en certitude,
+  ne calcule pas d'indemnité et ne promets aucun résultat judiciaire.
 
 {language_instruction}
 """.strip()
