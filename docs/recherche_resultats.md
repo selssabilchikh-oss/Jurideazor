@@ -80,8 +80,15 @@ Le seuil BM25 français a été ajusté à `13.0` pour réduire les faux
 refus observés avec le seuil initial de `20.09`. Le seuil sémantique
 et le seuil BM25 arabe sont conservés.
 
-Sur le jeu d'évaluation de 32 questions, la méthode combinée refuse
-75 % des questions hors corpus, contre 50 % pour la recherche
-sémantique seule, sans refus à tort parmi les questions pertinentes.
+Sur les 4 questions hors corpus du jeu d'évaluation :
+- Recherche sémantique seule : 2/4 refusées (50 %).
+- Recherche combinée : 3/4 refusées (75 %).
+
+Cette amélioration provient de Q10 : elle n'est pas refusée par le
+moteur sémantique seul, mais elle est refusée par la recherche combinée.
+Q18 reste non refusée par les deux méthodes. Q19 et Q20 sont refusées
+par les deux méthodes.
+
+Aucun refus à tort n'est observé parmi les 28 questions pertinentes.
 Les résultats restent empiriques et dépendent du jeu de test utilisé ;
 une validation sur un corpus plus large et indépendant sera nécessaire.

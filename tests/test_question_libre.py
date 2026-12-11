@@ -42,10 +42,10 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     resultats_bm25 = []
 
     module_semantique = ModuleType("src.search.semantic")
-    module_bm25 = ModuleType("src.search.bm25")
-
     module_semantique.THRESHOLD = 0.53
+    module_bm25 = ModuleType("src.search.bm25")
     module_bm25._langue = lambda question: "fr"
+    module_bm25.SEUIL_COMBINE = {"fr": 13.0, "ar": 10.0}
 
     module_semantique.search = (
         lambda question, k, seuil: resultats_semantiques
@@ -91,8 +91,10 @@ def test_chercher_articles_un_moteur_en_panne_et_autre_refuse(monkeypatch):
     from types import ModuleType
 
     module_semantique = ModuleType("src.search.semantic")
+    module_semantique.THRESHOLD = 0.53
     module_bm25 = ModuleType("src.search.bm25")
     module_bm25._langue = lambda question: "fr"
+    module_bm25.SEUIL_COMBINE = {"fr": 13.0, "ar": 10.0}
     def moteur_en_panne(*args, **kwargs):
         raise RuntimeError("Moteur indisponible")
 
@@ -110,6 +112,7 @@ def test_chercher_articles_deux_moteurs_en_panne(monkeypatch):
     from types import ModuleType
 
     module_semantique = ModuleType("src.search.semantic")
+    module_semantique.THRESHOLD = 0.53
     module_bm25 = ModuleType("src.search.bm25")
 
     def moteur_en_panne(*args, **kwargs):

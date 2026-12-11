@@ -722,7 +722,7 @@ def chercher_articles(question, k=5, seuil=True):
         print(f"Recherche semantique indisponible : {e}")
 
     try:
-        from src.search.bm25 import search as search_bm25, _langue
+        from src.search.bm25 import search as search_bm25, _langue, SEUIL_COMBINE
 
         resultats_bm25 = search_bm25(
             question, k=k * 2, seuil=False
@@ -747,7 +747,7 @@ def chercher_articles(question, k=5, seuil=True):
             refus_semantique = semantic_disponible
 
         if bm25_disponible and resultats_bm25:
-            seuil_bm25 = 13.0 if langue == "fr" else 10.0
+            seuil_bm25 = SEUIL_COMBINE[langue]
             refus_bm25 = resultats_bm25[0][2] < seuil_bm25
         else:
             refus_bm25 = bm25_disponible
