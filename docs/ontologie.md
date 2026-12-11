@@ -44,7 +44,7 @@ classDiagram
     Article --> Notion : concerne
 ```
 
-Une relation `modifie`, `abroge` ou `ajoute` part de l'**article** du texte modificatif quand on le connaît (ex. ordonnance 96-21, art. 2), sinon du **texte** entier (ex. ordonnance 97-03).
+Une relation `modifie`, `abroge` ou `ajoute` part de l'**article** du texte modificatif quand on le connaît (ex. ordonnance 96-21, art. 2), sinon du **texte** entier (ex. ordonnance 97-02).
 
 ## 2. Classes
 
@@ -116,7 +116,7 @@ L'ontologie est validée si le graphe peuplé permet de répondre à ces questio
 
 | # | Question | Chemin dans le graphe |
 |---|---|---|
-| Q1 | Quels articles l'ordonnance 97-03 a-t-elle abrogés ? | `ord:97-03` —abroge→ Article |
+| Q1 | Quels articles l'ordonnance 97-03 a-t-elle abrogés ? | `ord:97-03` ou un de ses articles (`ord:97-03/art:8`) —abroge→ Article |
 | Q2 | Quels textes ont modifié l'article 12 de la loi 90-11, et quand ? | Article/Texte —modifie→ `loi:90-11/art:12` (attribut `date`) |
 | Q3 | Quels articles du chapitre « Durée du travail » sont encore en vigueur ? | Article (`chapitre`, `statut = en vigueur`) |
 | Q4 | Quels décrets appliquent un article de la loi 90-11 ? | Texte —applique→ Article |
