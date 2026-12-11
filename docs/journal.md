@@ -287,8 +287,6 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 - Fusion de l'interface (#124).
 - Test d'installation de zéro sur la version finale (Oum Keltoum).
 - Rapport final.
-
-
 ## Complément — préparation de l'évaluation finale (11/12/2026)
 
 ### Travail documentaire préparé
