@@ -1,7 +1,7 @@
 {
   "date": "2026-12-11",
   "modele": "openai/gpt-oss-120b",
-  "prompt_version": "jurideazor-evaluation-v2",
+  "prompt_version": "jurideazor-evaluation-v4",
   "correctrices": [
     "Selssabil",
     "Nada"
