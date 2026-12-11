@@ -337,7 +337,7 @@ def run(force=False):
             }
         except Exception as exc:
             row["systeme"] = {
-                "statut": "erreur",
+                "statut": "erreur_413" if is_request_too_large_error(exc) else "erreur",
                 "raison": f"{type(exc).__name__}: {exc}",
                 "answer": None,
                 "refus": None,
@@ -373,7 +373,7 @@ def run(force=False):
                 }
             except Exception as exc:
                 row["llm_seul"] = {
-                    "statut": "erreur",
+                    "statut": "erreur_413" if is_request_too_large_error(exc) else "erreur",
                     "raison": f"{type(exc).__name__}: {exc}",
                     "answer": None,
                     "appels_llm": 0,
