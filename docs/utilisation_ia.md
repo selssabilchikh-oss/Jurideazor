@@ -8,9 +8,9 @@ Ce document recense les outils d'IA utilisés pendant le développement de Jurid
 |---|---|---|---|
 | Hadil | ChatGPT (OpenAI) | Compréhension du code Python, explication et débogage des erreurs, aide à la préparation des scripts d'évaluation, analyse des erreurs Groq (429/413), aide à la rédaction de la documentation et du protocole | Assistance au développement et à la compréhension ; les modifications sont vérifiées dans le dépôt et les tests |
 | Hadil | Groq API — `openai/gpt-oss-120b` | Exécution du modèle comparatif « LLM seul » dans les évaluations ; le même modèle est également utilisé par le pipeline de réponse Jurideazor | Modèle testé dans le cadre de l'évaluation, sans documents juridiques pour la baseline LLM seul |
-| Selssabil | Claude AI | Revue de pull requests (PR), aide au débogage, commandes Git et assistance à la résolution de conflits | Assistance à la revue de code et au développement |
+| Selssabil | Claude (Anthropic) | Revue des PR, aide au débogage et aux commandes Git, rédaction des messages d'équipe et du rapport, pré-correction de la grille d'évaluation (relue et validée) | Assistance ; décisions, revues et corrections finales faites par Selssabil |
 | Ikram | À compléter par la membre | À compléter : outil exact et tâche | Déclaration personnelle à confirmer |
-| Nada | À compléter par la membre | À compléter : outil exact et tâche | Déclaration personnelle à confirmer |
+| Nada | ChatGPT (OpenAI) | Pré-correction de la grille d'évaluation (relue et validée) | Assistance ; contenu relu et validé par Nada |
 | Rihab | À compléter par la membre | À compléter : outil exact et tâche | Déclaration personnelle à confirmer |
 | Oum Keltoum | À compléter par la membre | À compléter : outil exact et tâche | Déclaration personnelle à confirmer |
 
