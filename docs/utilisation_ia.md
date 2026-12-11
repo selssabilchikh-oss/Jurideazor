@@ -6,7 +6,7 @@ Ce document recense les outils d'IA utilisés pendant le développement de Jurid
 
 | Membre | Outil d'IA | Tâches concernées | Nature de l'utilisation |
 |---|---|---|---|
-| Hadil | ChatGPT (OpenAI) | Compréhension du code Python, explication et débogage des erreurs, aide à la préparation des scripts d'évaluation, analyse des erreurs Groq (429/413), aide à la rédaction de la documentation et du protocole | Assistance au développement et à la compréhension ; les modifications sont vérifiées dans le dépôt et les tests |
+| Hadil | ChatGPT (OpenAI) | Débogage, intégration et gestion de l'API Groq, création et correction de code Python, amélioration des prompts et de la gestion du cache, création et correction de tests | Assistance au développement ; le code et les tests sont vérifiés avant validation |
 | Hadil | Groq API — `openai/gpt-oss-120b` | Exécution du modèle comparatif « LLM seul » dans les évaluations ; le même modèle est également utilisé par le pipeline de réponse Jurideazor | Modèle testé dans le cadre de l'évaluation, sans documents juridiques pour la baseline LLM seul |
 | Selssabil | Claude (Anthropic) | Revue des PR, aide au débogage et aux commandes Git, rédaction des messages d'équipe et du rapport, pré-correction de la grille d'évaluation (relue et validée) | Assistance ; décisions, revues et corrections finales faites par Selssabil |
 | Ikram | ChatGPT (OpenAI) | Génération et correction de code Python, débogage, création et correction de tests, travail sur le graphe juridique et les versions des articles, amélioration des requêtes RAG et des prompts, comparaison des réponses du système avec celles du LLM seul | Assistance au développement et à l'évaluation |
