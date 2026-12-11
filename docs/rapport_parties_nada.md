@@ -128,7 +128,7 @@ L'objectif est de vérifier si le système complet raisonne mieux qu'un LLM util
 - Questions : 10 questions (le cas de Karim, CQ4 à CQ9, Q21, Q25 et Q28), qui touchent aux versions des articles, aux abrogations, aux relations entre textes et au calcul des durées.
 - Deux conditions : le système complet (recherche, versions, graphe, vérificateur) et le même LLM seul, sans accès au corpus. Le LLM seul est jugé sur 9 questions : CQ8 porte sur une version relue dans notre corpus, il ne peut donc pas y répondre.
 - Grille : pour chaque question, la grille (`docs/grille_evaluation.md`) fixe les éléments obligatoires et les erreurs graves. Une réponse est correcte seulement si tous les éléments obligatoires sont présents et qu'elle ne contient aucune erreur grave.
-- Correction : deux correctrices (Selssabil et Nada) ont noté les 19 réponses chacune de leur côté, sans voir les notes de l'autre. On a ensuite comparé les jugements, discuté les désaccords en relisant le texte des réponses et noté la décision finale.
+- Correction : deux correctrices (Selssabil et Nada) ont noté les 19 réponses chacune de leur côté, sans voir les notes de l'autre. On a ensuite comparé les jugements, discuté les désaccords en relisant le texte des réponses et noté la décision finale. Les deux correctrices ont utilisé une pré-correction assistée par l'IA (Claude pour Selssabil, ChatGPT pour Nada), qu'elles ont relue et validée.
 
 ### Résultats
 
@@ -164,3 +164,4 @@ Le système donne la bonne réponse dans la majorité des cas, alors que le LLM 
 - Comparaison avec un LLM sans documents : le LLM seul n'a pas accès au corpus, donc l'écart montre surtout l'apport des données et des contrôles, pas une différence entre deux modèles.
 - Une seule exécution : chaque question a été posée une fois, alors que la réponse d'un LLM peut changer d'un appel à l'autre.
 - Grille stricte : une réponse est jugée incorrecte dès qu'un seul élément obligatoire manque, même si le reste est juste (CQ7).
+- Correction assistée par l'IA : les deux pré-corrections ont été faites avec l'aide d'un LLM, ce qui réduit l'indépendance de la correction, même si chaque décision a été relue et validée.
