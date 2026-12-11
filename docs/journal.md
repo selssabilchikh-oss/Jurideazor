@@ -228,8 +228,8 @@ Brique visée : **Évaluation du raisonnement, question libre et interface** —
 | Nada | `versions.json` complété avec l'article 13 | ✅ PR #109 |
 | Nada | Question libre `repondre_question` (recherche → version à la date → retrait des abrogés → ancienneté en code → hiérarchie des textes → écarts AR/FR → LLM en JSON avec cache) et vérificateur des citations (`src/rag/verifier.py`) + 5 tests | ✅ PR #130 |
 | Rihab | Écarts AR/FR dans le graphe (`divergence_ar_fr`), ontologie 1.2, correction de l'export GraphML | ✅ PR #117 |
-| Rihab | Évaluation du refus hors corpus sur C01–C10 (BM25 et sémantique) | ⏳ PR #118 |
-| Hadil | Script d'évaluation système contre LLM seul sur les 10 questions (`eval/eval_raisonnement.py`) ; chaînes : art. 14 et 73-x marqués « candidats non vérifiés temporellement » | ⏳ PR #129 |
+| Rihab | Corrections de #118 → #136 (fermée, doublon), puis règle du LLM seul dans la grille | ✅ PR #140 |
+| Hadil | Script d'évaluation système contre LLM seul sur les 10 questions (`eval/eval_raisonnement.py`) ; chaînes : art. 14 et 73-x marqués « candidats non vérifiés temporellement » | ⏳ PR #141 (remplace #118 et #129) |
 | Oum Keltoum | README complet, `docs/appels_llm.md`, collecte rejouée sur les JO n° 82 et 83/2026 sans doublon | ✅ PR #125 |
 | Oum Keltoum | README entièrement en français, instructions d'installation et de lancement de l'interface | ✅ PR #128 |
 | Oum Keltoum | Vérification de l'installation dans un environnement Python séparé : tests, `src/graph/test_ontologie.py` (« Tout est correct »), démarrage de l'interface (réponses HTTP 200) | ✅ |
@@ -265,7 +265,7 @@ Les résultats de la recherche sémantique restent stables par rapport au jeu de
 
 ### Difficultés
 
-- Une PR contenait le fichier `.env` avec une clé API : la clé a été révoquée, la PR fermée (#116) et refaite proprement (#118). Règle rappelée : ne jamais utiliser « Add files via upload » sur GitHub.
+- Une PR contenait le fichier `.env` avec une clé API : la clé a été révoquée, la PR fermée (#118, puis #141). Règle rappelée : ne jamais utiliser « Add files via upload » sur GitHub.
 - Plusieurs branches parties d'un `main` ancien : fonctions introuvables, trace régénérée avec un ancien cache. Solution : fusionner `origin/main` dans sa branche avant la PR.
 - Encodage sous Windows (cp1252) lors de l'affichage des réponses en arabe : résolu avec `PYTHONIOENCODING=utf-8`.
 - Conflits sur le README entre deux PR qui modifiaient la même section : résolus à la fusion.
