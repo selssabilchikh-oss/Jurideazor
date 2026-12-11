@@ -149,7 +149,7 @@ Les requêtes du graphe nécessitent la présence du fichier `data/graph/graphe.
 
 ## 8. Évaluation de la recherche
 
-Évaluer la recherche BM25 et la recherche sémantique :
+Évaluer les méthodes BM25, recherche sémantique et recherche combinée :
 
 ```powershell
 python eval/run_eval.py
@@ -174,6 +174,70 @@ Les résultats sont enregistrés dans :
 - `docs/recherche_resultats.md`
 - `eval/resultats/bm25.json`
 - `eval/resultats/semantic.json`
+- `eval/resultats/combined.json`
+
+### Recherche combinée BM25 + sémantique
+
+La recherche combinée associe les résultats de BM25 et de la recherche sémantique afin d'améliorer la pertinence des articles retrouvés.
+
+Sur le jeu de test actuel (`eval/questions.json`, 32 questions), les résultats de la recherche combinée sont :
+
+| Indicateur | Résultat |
+|---|---:|
+| Hit@5 | 96 % |
+| MRR | 0,85 |
+| Recall@5 | 89 % |
+| Precision@5 | 27 % |
+| Questions hors corpus refusées | 75 % (3 sur 4) |
+| Faux refus | 0 % (0 sur 28 questions pertinentes) |
+
+Ces résultats sont empiriques et mesurés sur le jeu de test actuel. Une validation sur un corpus indépendant reste nécessaire pour évaluer la généralisation des seuils.
+
+Le détail des résultats, les comparaisons par méthode, langue et niveau de difficulté, ainsi que la calibration des seuils sont disponibles dans `docs/recherche_resultats.md`.
+
+### Évaluation du raisonnement
+
+Comparer les réponses du système Jurideazor à celles d'un LLM seul sur les questions prévues pour cette évaluation :
+
+```powershell
+python eval/eval_raisonnement.py
+```
+
+Ce script évalue 10 questions du système et compare le système au LLM seul sur 9 questions applicables. La question CQ8 n'est pas incluse dans la comparaison avec le LLM seul.
+
+Pour exécuter uniquement l'évaluation du système :
+
+```powershell
+python eval/eval_raisonnement.py --system-only
+```
+
+Forcer une nouvelle génération :
+
+```powershell
+python eval/eval_raisonnement.py --force
+```
+
+Actualiser le cache du LLM seul pour une question précise :
+
+```powershell
+python eval/eval_raisonnement.py --refresh-id CQ4
+```
+
+Exécuter l'évaluation complète sur le jeu de questions :
+
+```powershell
+python eval/run_all.py
+```
+
+Ce script évalue jusqu'à 32 questions avec le système Jurideazor et jusqu'à 32 questions avec le LLM seul. Les réponses du système et du LLM seul sont enregistrées dans le même répertoire de cache, avec des clés distinctes.
+
+Les résultats déjà disponibles dans le cache sont réutilisés lors des exécutions suivantes. En cas d'interruption liée à une limite de quota API, le script peut être relancé sans `--force` afin de reprendre le travail sans régénérer les réponses déjà mises en cache.
+
+Les options `--force` permettent de forcer de nouvelles générations et peuvent donc entraîner des appels supplémentaires à l'API Groq.
+
+Les nombres de questions évaluées ne correspondent pas nécessairement au nombre d'appels API : le cache, les questions ne nécessitant pas de génération et les limites de quota peuvent réduire le nombre d'appels effectués.
+
+Consulter `eval/resultats_raisonnement.md` et `docs/appels_llm.md` pour les détails des évaluations et de la gestion des appels au LLM.
 
 ## 9. Assistant RAG
 
@@ -249,6 +313,7 @@ Exécuter uniquement les tests du RAG :
 ```powershell
 python -m unittest tests.test_repondre -v
 ```
+
 ## 13. Interface web
 
 L'interface web est développée avec FastAPI (sans étape de build). Depuis la racine du dépôt :
@@ -266,10 +331,11 @@ Ouvrir ensuite http://localhost:8000. L'interface comporte six pages :
 - **Graphe juridique** : voisinage interactif de n'importe quel nœud de `data/graph/graphe.json`.
 - **Qualité du système** : résultats de la recherche (`eval/resultats/`) et de l'évaluation du raisonnement (`eval/resultats/correction_raisonnement.json`, rempli après la correction).
 
-L'interface permet de poser des questions libres en plus des questions d'évaluation. L'utilisateur peut formuler une question sur le droit du travail algérien. Le système recherche les articles pertinents dans le corpus, tient compte des versions applicables à la date demandée et vérifie les citations de la réponse.
+L'interface permet de poser des questions libres en plus des questions d'évaluation. L'utilisateur peut formuler une question sur le droit du travail algérien. Le système recherche les articles pertinents dans le corpus, tient compte des versions applicables à la date de la question et vérifie les citations de la réponse.
+
+Lorsqu'une question libre contient une date pertinente, le système extrait cette date et l'utilise comme `date_reference` pour rechercher les versions des textes juridiques applicables à cette date.
 
 Si aucun article pertinent n'est trouvé dans le corpus, le système refuse de répondre et indique : « Je ne trouve pas de règle dans le corpus. »
-
 
 Pour lancer l'application depuis la racine du dépôt, exécuter :
 
@@ -316,8 +382,10 @@ Les scripts qui appellent directement Groq sont :
 
 - `src/rag/repondre.py` : un appel pour chaque nouvelle génération de réponse ; aucun appel lorsque la réponse est présente dans le cache.
 - `src/rag/llm_seul.py` : un appel à chaque exécution.
+- `eval/eval_raisonnement.py` : appels au LLM pour les évaluations du système et du LLM seul, avec réutilisation du cache.
+- `eval/run_all.py` : appels au LLM pour l'évaluation complète, avec des clés de cache distinctes pour le système et le LLM seul.
 
-Consulter `docs/appels_llm.md` pour plus de détails.
+Consulter `docs/appels_llm.md` pour plus de détails sur les scripts, les appels API, le cache et les limites de quota.
 
 ### Vérification de la collecte
 
@@ -333,6 +401,7 @@ Le processus de collecte a été testé avec des numéros récents de l'année 2
 - Jurideazor est un outil d'information juridique et ne remplace pas les conseils d'un avocat ou d'un professionnel du droit.
 - Le corpus est limité à la loi 90-11 et à ses textes modificatifs, ainsi qu'à la Constitution de 2020.
 - Certaines versions arabes des textes n'ont pas encore été relues manuellement. Elles sont signalées dans les données du projet.
+- Les résultats d'évaluation présentés dépendent des jeux de test utilisés et ne garantissent pas la généralisation du système à toutes les questions juridiques.
 
 ## 17. Usage de l'IA
 
