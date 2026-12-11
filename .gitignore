@@ -225,9 +225,7 @@ data/raw/
 # R�sultats g�n�r�s par les scripts
 eval/bm25_results.json
 eval/bm25_evaluation.json
-eval/resultats/
 semantic_evaluation.json
-data/cache/
 
 .venv_test/
 

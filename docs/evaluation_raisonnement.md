@@ -12,7 +12,7 @@ Grille complète : `docs/grille_evaluation.md`. 10 questions (Karim, CQ4 à CQ9,
 
 ## 2. Résultats
 
-Correctrice A : Selssabil · Correctrice B : Nada.
+Correctrice A : Selssabil (pré-correction assistée par Claude, relue et validée) · Correctrice B : Nada (pré-correction assistée par ChatGPT, relue et validée).
 
 | Id | Système : correctrice A | Système : correctrice B | Système : décision finale | LLM seul : correctrice A | LLM seul : correctrice B | LLM seul : décision finale |
 |---|---|---|---|---|---|---|

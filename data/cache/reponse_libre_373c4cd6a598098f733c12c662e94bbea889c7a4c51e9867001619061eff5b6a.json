@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v3",
+  "answer": "{\n  \"reponse_courte\": \"Oui, un contrat de travail peut être conclu à l'oral.\",\n  \"explication\": \"L'article 8 précise que la relation de travail naît « par le contrat écrit ou non écrit », ce qui inclut les accords oraux. L'article 9 indique que le contrat est établi selon les formes que les parties décident d'adopter, sans imposer obligatoirement une forme écrite. Enfin, l'article 10 prévoit que la preuve du contrat ou de la relation de travail peut être faite par tout moyen, permettant ainsi de justifier un accord oral.\",\n  \"citations\": [\n    \"loi:90-11/art:8\",\n    \"loi:90-11/art:9\",\n    \"loi:90-11/art:10\"\n  ],\n  \"confiance\": \"élevée\",\n  \"limites\": []\n}",
+  "created_at": "2026-12-10T13:15:24.448910+01:00",
+  "llm_calls_to_generate": 1
+}
