@@ -216,8 +216,8 @@ def run(
     system_only: bool = False,
     refresh_ids: set[str] | None = None,
 ) -> dict[str, Any]:
-    # Le système passe par son véritable point d'entrée. force=True évite
-    # de réutiliser une ancienne réponse système, même si un cache existe.
+    # Le système passe par son véritable point d'entrée.
+    # force suit l'option CLI : False réutilise le cache, True le contourne.
     from src.rag.repondre import repondre
 
     cases = build_cases()
@@ -266,7 +266,7 @@ def run(
             system_result = repondre(
                 case["id"],
                 model=model,
-                force=True,
+                force=force,
             )
             row["systeme"] = {
                 "statut": "ok",
@@ -393,12 +393,12 @@ def run(
         "arret_quota": quota_stop,
         "raison_arret_quota": quota_reason,
         "cache": str(CACHE_DIR.relative_to(ROOT)),
-        "systeme_entrypoint": "src.rag.repondre.repondre(qid, model=model, force=True)",
+        "systeme_entrypoint": "src.rag.repondre.repondre(qid, model=model, force=force)",
         "systeme_entrypoint_disponible": True,
         "note": (
             "Le système appelle directement repondre(qid) pour les 10 questions. "
-            "Aucun cache externe cached_call(systeme) n'est utilisé ; force=True "
-            "empêche la réutilisation d'anciennes réponses. Le LLM seul reçoit "
+            "Aucun cache externe cached_call(systeme) n'est utilisé ; le paramètre "
+            "force contrôle la réutilisation du cache système. Le LLM seul reçoit "
             "la même question sans document, précédée une seule fois de "
             "'En droit du travail algérien : '. CQ8 est exclue du LLM seul "
             "conformément à docs/grille_evaluation.md. En cas de quota Groq "
