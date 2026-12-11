@@ -23,7 +23,7 @@ if emb is None or len(emb) != len(arts):
 index = faiss.IndexFlatIP(emb.shape[1])   # inner product = cosine
 index.add(emb)
 
-THRESHOLD = 0.53   # seuil provisoire retenu après évaluation sur questions.json
+THRESHOLD = 0.525   # seuil provisoire retenu après évaluation sur questions.json
 #THRESHOLD = 0.606   # calibré sur C01 - C10 (eval/calibration.json)
 
 def search(question, k=5, seuil=True):

@@ -1,6 +1,24 @@
 """Tests de la question libre (sans appel au LLM)."""
-from src.rag.repondre import calcul_anciennete, chercher_articles, preparer_articles
+from src.rag.repondre import calcul_anciennete, chercher_articles, preparer_articles, question_hors_juridiction_algerienne
 from src.rag.verifier import verifier_citations
+
+
+def test_question_droit_francais_hors_juridiction():
+    assert question_hors_juridiction_algerienne(
+        "Quelle est la durée du préavis en France ?"
+    ) is True
+
+
+def test_comparaison_algerie_france_non_rejetee():
+    assert question_hors_juridiction_algerienne(
+        "Compare la durée du préavis en France et en Algérie."
+    ) is False
+
+
+def test_question_droit_algerien_non_rejetee():
+    assert question_hors_juridiction_algerienne(
+        "Quelle est la durée légale du travail en Algérie ?"
+    ) is False
 
 
 def test_refus_hors_corpus():
@@ -42,10 +60,10 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     resultats_bm25 = []
 
     module_semantique = ModuleType("src.search.semantic")
-    module_semantique.THRESHOLD = 0.53
+    module_semantique.THRESHOLD = 0.525
     module_bm25 = ModuleType("src.search.bm25")
     module_bm25._langue = lambda question: "fr"
-    module_bm25.SEUIL_COMBINE = {"fr": 13.0, "ar": 10.0}
+    module_bm25.SEUIL_COMBINE = {"fr": 9.5, "ar": 10.0}
 
     module_semantique.search = (
         lambda question, k, seuil: resultats_semantiques
@@ -60,10 +78,11 @@ def test_chercher_articles_combine_bm25_semantique(monkeypatch):
     # Cas 1 : les deux moteurs ne trouvent rien
     assert chercher_articles("question hors corpus") == []
 
-    # Cas 2 : Semantic accepte, mais BM25 refuse
+    # Cas 2 : Semantic accepte avec un score fort, BM25 ne trouve rien
     resultats_semantiques[:] = [(texte, "18", 0.8)]
     resultats_bm25.clear()
-    assert chercher_articles("question test") == []
+    articles = chercher_articles("question test")
+    assert articles == [{"article": f"{TEXTES_IDS[texte]}/art:18", "score": 0.8}]
 
     # Cas 3 : BM25 accepte, mais Semantic refuse
     resultats_semantiques.clear()
@@ -91,10 +110,10 @@ def test_chercher_articles_un_moteur_en_panne_et_autre_refuse(monkeypatch):
     from types import ModuleType
 
     module_semantique = ModuleType("src.search.semantic")
-    module_semantique.THRESHOLD = 0.53
+    module_semantique.THRESHOLD = 0.525
     module_bm25 = ModuleType("src.search.bm25")
     module_bm25._langue = lambda question: "fr"
-    module_bm25.SEUIL_COMBINE = {"fr": 13.0, "ar": 10.0}
+    module_bm25.SEUIL_COMBINE = {"fr": 9.5, "ar": 10.0}
     def moteur_en_panne(*args, **kwargs):
         raise RuntimeError("Moteur indisponible")
 
@@ -112,7 +131,7 @@ def test_chercher_articles_deux_moteurs_en_panne(monkeypatch):
     from types import ModuleType
 
     module_semantique = ModuleType("src.search.semantic")
-    module_semantique.THRESHOLD = 0.53
+    module_semantique.THRESHOLD = 0.525
     module_bm25 = ModuleType("src.search.bm25")
 
     def moteur_en_panne(*args, **kwargs):
@@ -235,16 +254,17 @@ def test_date_de_la_question():
     assert date_de_la_question("Quelle est la durée de la période d'essai ?") is None
 
 
-def faux_llm_qui_note(prompts):
+def faux_llm_qui_note(prompts, article="loi:90-11/art:22"):
     def generate_answer(model, prompt, force=False, question_id="LIBRE"):
         prompts.append(prompt)
-        return ('{"reponse_courte": "", "explication": "", "citations": ["loi:90-11/art:22"], '
+        return (f'{{"reponse_courte": "", "explication": "", "citations": ["{article}"], '
                 '"confiance": "moyenne", "limites": []}'), 0, True, None
     return generate_answer
 
 
 def test_repondre_question_utilise_la_date_de_la_question(monkeypatch):
     prompts = []
+    monkeypatch.setattr(moteur, "chercher_articles", lambda question: [{"article": "loi:90-11/art:22", "score": 1.0}])
     monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts))
     r = moteur.repondre_question("En 1995, quelle était la durée légale hebdomadaire du travail ?")
     assert "DATE DE RÉFÉRENCE : 1995-06-01" in prompts[0]
@@ -254,7 +274,8 @@ def test_repondre_question_utilise_la_date_de_la_question(monkeypatch):
 
 def test_sans_date_limite_date_du_jour(monkeypatch):
     prompts = []
-    monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts))
+    monkeypatch.setattr(moteur, "chercher_articles", lambda question: [{"article": "loi:90-11/art:18", "score": 1.0}])
+    monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts, article="loi:90-11/art:18"))
     r = moteur.repondre_question("Quelle est la durée légale hebdomadaire du travail ?")
     assert any("date du jour" in l for l in r["limites"])
     assert r["refus"] is False
@@ -271,6 +292,7 @@ def test_date_d_un_texte_ignoree():
 
 def test_limite_annee_seule(monkeypatch):
     prompts = []
+    monkeypatch.setattr(moteur, "chercher_articles", lambda question: [{"article": "loi:90-11/art:22", "score": 1.0}])
     monkeypatch.setattr(moteur, "generate_answer", faux_llm_qui_note(prompts))
     r = moteur.repondre_question("En 1995, quelle était la durée légale hebdomadaire du travail ?")
     assert any("Année seule" in l and "1er juin 1995" in l for l in r["limites"])

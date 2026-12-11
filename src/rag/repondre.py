@@ -700,9 +700,37 @@ TEXTES_IDS = {
 }
 
 MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
+def question_hors_juridiction_algerienne(question):
+    """Détecte une demande explicite d'application du droit français."""
+    q = re.sub(r"\s+", " ", question.lower()).strip()
+
+    marqueurs_francais = (
+        r"\ben france\b",
+        r"\ben droit français\b",
+        r"\bdroit français\b",
+        r"\blégislation française\b",
+        r"\bloi française\b",
+        r"\bselon le droit français\b",
+        r"\bselon la loi française\b",
+    )
+
+    mention_algerie = re.search(
+        r"\b(algérie|algérien|algérienne)\b", q
+    )
+
+    comparaison = re.search(
+        r"\b(compare|comparaison|différence|différences|comparer)\b", q
+    )
+
+    demande_france = any(re.search(p, q) for p in marqueurs_francais)
+
+    return demande_france and not (mention_algerie and comparaison)
 
 def chercher_articles(question, k=5, seuil=True):
     """Recherche combinee BM25 + semantique, avec refus conjoint."""
+    if seuil and question_hors_juridiction_algerienne(question):
+        return []
+
     resultats_semantiques = []
     resultats_bm25 = []
     erreurs = []
@@ -753,7 +781,14 @@ def chercher_articles(question, k=5, seuil=True):
             refus_bm25 = bm25_disponible
 
         if semantic_disponible and bm25_disponible:
-            if refus_semantique or refus_bm25:
+            score_semantique = (
+                resultats_semantiques[0][2] if resultats_semantiques else 0.0
+            )
+            seuil_securite_semantique = 0.65
+
+            if refus_semantique or (
+                refus_bm25 and score_semantique < seuil_securite_semantique
+            ):
                 return []
         elif semantic_disponible and refus_semantique:
             return []

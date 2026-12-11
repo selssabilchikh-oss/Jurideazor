@@ -63,32 +63,22 @@ Jeu de test : `eval/questions.json` (32 questions). Un article est trouvé si so
 | Q31 | datée | fr | Loi 90-11 art. 22, Loi 90-11 art. 31 | 1 | 1 | 1 |
 | Q32 | multi-étapes | fr | Loi 90-11 art. 43, Loi 90-11 art. 41 | 1 | 1 | 1 |
 
-Le top-5 de chaque question est dans `eval/resultats/<méthode>.json`.
+## Calibration des seuils
 
-## Calibration des seuils de refus
+Les seuils ont été ajustés après l'évaluation initiale sur `eval/questions.json` et la découverte d'un faux refus sur une question hors jeu de test concernant la durée légale hebdomadaire du travail.
 
-La recherche combinée applique une règle de refus conjointe :
-si l'un des deux moteurs disponibles considère la question comme
-hors corpus, la recherche combinée retourne une liste vide.
-
-Les seuils utilisés sont :
-- Recherche sémantique : `0.53`.
-- BM25 en français : `13.0`.
+Seuils de la recherche combinée :
+- Recherche sémantique : `0.525`.
+- BM25 en français : `9.5`.
 - BM25 en arabe : `10.0`.
+- Seuil de sécurité sémantique : `0.65`.
 
-Le seuil BM25 français a été ajusté à `13.0` pour réduire les faux
-refus observés avec le seuil initial de `20.09`. Le seuil sémantique
-et le seuil BM25 arabe sont conservés.
+La recherche combinée refuse une question si le score sémantique est inférieur à `0.525`, ou si BM25 refuse et que le score sémantique est inférieur à `0.65`. Les demandes explicites relevant du droit français sont également filtrées par le contrôle de juridiction.
 
-Sur les 4 questions hors corpus du jeu d'évaluation :
-- Recherche sémantique seule : 2/4 refusées (50 %).
-- Recherche combinée : 3/4 refusées (75 %).
+Après ajustement, les deux formulations de la question sur la durée légale du travail (sans date et en 1995) sont acceptées. Q10, Q19 et Q20 restent refusées ; Q18 demeure non refusée.
 
-Cette amélioration provient de Q10 : elle n'est pas refusée par le
-moteur sémantique seul, mais elle est refusée par la recherche combinée.
-Q18 reste non refusée par les deux méthodes. Q19 et Q20 sont refusées
-par les deux méthodes.
+Sur les 4 questions hors corpus de ce jeu d'évaluation, 3 sont refusées (75 %). Aucun faux refus n'est observé parmi les 28 questions pertinentes (0 %).
 
-Aucun refus à tort n'est observé parmi les 28 questions pertinentes.
-Les résultats restent empiriques et dépendent du jeu de test utilisé ;
-une validation sur un corpus plus large et indépendant sera nécessaire.
+Ces résultats sont empiriques et mesurés sur le jeu de test actuel. Une validation sur un corpus indépendant reste nécessaire pour évaluer la généralisation des seuils.
+
+Le top-5 de chaque question est dans `eval/resultats/<méthode>.json`.

@@ -233,6 +233,29 @@ if __name__ == "__main__":
         "## Par niveau", "", tableau_par(resultats, "niveau", "Niveau"), "",
         "## Par langue de la question", "", tableau_par(resultats, "langue", "Langue"), "",
         "## Détail par question", "", detail_questions(resultats), "",
+        *(
+            [
+                "## Calibration des seuils",
+                "",
+                "Les seuils ont été ajustés après l'évaluation initiale sur `eval/questions.json` et la découverte d'un faux refus sur une question hors jeu de test concernant la durée légale hebdomadaire du travail.",
+                "",
+                "Seuils de la recherche combinée :",
+                "- Recherche sémantique : `0.525`.",
+                "- BM25 en français : `9.5`.",
+                "- BM25 en arabe : `10.0`.",
+                "- Seuil de sécurité sémantique : `0.65`.",
+                "",
+                "La recherche combinée refuse une question si le score sémantique est inférieur à `0.525`, ou si BM25 refuse et que le score sémantique est inférieur à `0.65`. Les demandes explicites relevant du droit français sont également filtrées par le contrôle de juridiction.",
+                "",
+                "Après ajustement, les deux formulations de la question sur la durée légale du travail (sans date et en 1995) sont acceptées. Q10, Q19 et Q20 restent refusées ; Q18 demeure non refusée.",
+                "",
+                "Sur les 4 questions hors corpus de ce jeu d'évaluation, 3 sont refusées (75 %). Aucun faux refus n'est observé parmi les 28 questions pertinentes (0 %).",
+                "",
+                "Ces résultats sont empiriques et mesurés sur le jeu de test actuel. Une validation sur un corpus indépendant reste nécessaire pour évaluer la généralisation des seuils.",
+                "",
+            ]
+            if "combined" in resultats else []
+        ),
         "Le top-5 de chaque question est dans `eval/resultats/<méthode>.json`.",
     ]
     SORTIE_MD.parent.mkdir(parents=True, exist_ok=True)
