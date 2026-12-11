@@ -50,9 +50,9 @@ Un manque de prudence sans erreur (ex. limites peu détaillées) n'est **pas** u
 
 ## 4. Le LLM seul
 
-- Même modèle (`openai/gpt-oss-120b`), température 0, **aucun document**, même texte de question. Le pays est précisé (« en droit algérien ») pour ne pas pénaliser le modèle sur l'essai sans juridiction.
+- Même modèle (`openai/gpt-oss-120b`), température 0, **aucun document**. Le LLM seul reçoit le même texte de question (colonne « Question » de la section 1), précédé de « En droit du travail algérien : ».
 - Jugé avec **la même grille** et les mêmes éléments obligatoires.
-- Le LLM seul reçoit **le même texte de question** (colonne « Question » de la section 1), précédé de « En droit du travail algérien : ».
+
 - **CQ8 n'est pas posée au LLM seul** : « version relue » est une propriété de notre corpus (relecture de l'OCR), le LLM seul ne peut pas y répondre. Résultat LLM seul sur **n = 9**, système sur **n = 10**.
 
 ## 5. Procédure de correction
