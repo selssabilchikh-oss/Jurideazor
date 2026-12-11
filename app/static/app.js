@@ -581,6 +581,44 @@ async function viewQualite() {
   markActive('qualite'); setCrumb('Qualité du système');
   const d = await api('/api/qualite');
   const R = d.raisonnement;
+  const B = d.comparaison_brute || {};
+
+  const comparaisonBrute = B.disponible ? `
+    <div class="card" style="margin-top:14px">
+      <p><b>Comparaison des reponses enregistrees</b></p>
+      <p class="meta">
+        Modele : ${esc(B.model || "?")} | Prompt : ${esc(B.prompt_version || "?")}
+        ? ${esc(B.date_execution || "")}
+      </p>
+      <p class="meta">
+        ${B.nombre_questions} questions | ${B.nombre_cache_hits_systeme} reponses systeme issues du cache
+        | ${B.nombre_appels_llm_seul} appels LLM seul durant cette execution.
+      </p>
+      ${B.questions.map((q) => `
+        <details style="border-top:1px solid var(--border, #ddd);padding:12px 0">
+          <summary style="cursor:pointer">
+            <b>${esc(q.id)}</b> ? ${esc(LIB_Q[q.id] || "")}
+            <span class="meta"> | ${q.llm_applicable ? "Comparaison disponible" : "LLM seul non applicable"}</span>
+          </summary>
+          <p class="hint">${esc(q.question || "")}</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px">
+            <div>
+              <b>Systeme Jurideazor</b>
+              <div class="meta">Statut : ${esc(q.systeme?.statut || "?")} | Cache : ${q.systeme?.cache_hit ? "oui" : "non"}</div>
+              <pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;padding:12px;background:var(--surface,#f5f5f5);border-radius:8px;font:inherit;font-size:13px">${esc(q.systeme?.answer || "Aucune reponse enregistree.")}</pre>
+            </div>
+            <div>
+              <b>LLM seul, sans documents</b>
+              <div class="meta">Statut : ${esc(q.llm_seul?.statut || "?")}</div>
+              ${q.llm_applicable
+                ? `<pre style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:480px;overflow:auto;padding:12px;background:var(--surface,#f5f5f5);border-radius:8px;font:inherit;font-size:13px">${esc(q.llm_seul?.answer || "Aucune reponse enregistree.")}</pre>`
+                : `<p class="hint">${esc(q.llm_seul?.raison || "Question non applicable au LLM seul.")}</p>`}
+            </div>
+          </div>
+        </details>
+      `).join("")}
+    </div>`
+  : `<p class="hint">Aucun fichier de comparaison brute disponible.</p>`;
 
   const score = (titre, { k, n }, cls, note) => `<div class="score ${cls}">
     <div class="label">${titre}</div><b>${k}<small> / ${n}</small></b>
@@ -624,6 +662,7 @@ async function viewQualite() {
   <h1 class="hero-title" style="font-size:30px">Est-ce que les réponses sont justes ?</h1>
   <p class="hero-sub" style="margin-bottom:18px">Chaque chiffre vient d’un fichier de résultats du dépôt. Rien n’est saisi à la main dans l’interface.</p>
   <section class="q-section"><div class="q-head"><span class="q-num">1</span><div><h2>Raisonnement : système contre LLM seul</h2><p class="hint">Même modèle, même question, même grille. Une réponse est correcte si tous les éléments obligatoires sont présents et sans erreur grave (mauvaise version, article abrogé présenté comme en vigueur, chiffre inventé, droit d’un autre pays).</p></div></div>${raisonnement}</section>
+  <section class="q-section"><div class="q-head"><span class="q-num">1 bis</span><div><h2>Comparaison des reponses brutes</h2><p class="hint">Reponses reellement enregistrees : systeme avec son corpus et ses chaines de raisonnement, contre LLM seul sans documents. Cette comparaison ne constitue pas une correction de justesse.</p></div></div>${comparaisonBrute}</section>
   <section class="q-section"><div class="q-head"><span class="q-num">2</span><div><h2>Recherche des articles</h2><p class="hint">Sur <code>eval/questions.json</code> : retrouver les articles de référence et refuser les questions hors corpus.</p></div></div>${recherche}</section>
   <section class="q-section"><div class="q-head"><span class="q-num">3</span><div><h2>Ce que ces chiffres ne disent pas</h2></div></div>
     <ul class="hint limites">
