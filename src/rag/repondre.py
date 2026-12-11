@@ -22,7 +22,7 @@ QUESTIONS_FILE = ROOT / "eval" / "questions.json"
 MISSION_FILE = ROOT / "docs" / "mission.md"
 DEFAULT_OUTPUT = ROOT / "docs" / "reponse_karim.md"
 
-PROMPT_VERSION = "jurideazor-evaluation-v3"
+PROMPT_VERSION = "jurideazor-evaluation-v4"
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 
 QUESTION_IDS = (
