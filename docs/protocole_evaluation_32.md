@@ -105,6 +105,13 @@ Fichier analysé : `eval/resultats_32.json`, généré le 11/12/2026 à 20:39:21
 
 Les quatre questions hors corpus sont Q10, Q18, Q19 et Q20. Le JSON enregistre trois refus corrects et aucun refus à tort. Pour les cinq questions datées, quatre sont marquées `correcte` par le contrôle automatique et une, Q31, reste `à_verifier` : les articles 22 et 31 sont indiqués comme manquants dans la couverture temporelle.
 
+### Point à vérifier — Q31 (heures supplémentaires en 1995)
+
+- L'annotation attend les articles 22 et 31. La version 1990 de l'article 22 est bien présente dans `versions.json` : du 25/04/1990 au 12/03/1997, avec une durée légale de 44 heures par semaine. Elle était donc applicable à la date de la question (01/06/1995).
+- La réponse de Jurideazor indique une limite de 20 % de la durée légale hebdomadaire et cite l'article 31, mais ne cite pas l'article 22. Le calcul à partir des 44 heures de l'article 22 donne 8,8 heures supplémentaires par semaine (0,20 × 44), sous réserve de confirmer la rédaction exacte de l'article 31 applicable en 1995.
+- Le texte de l'article 31 présent dans `articles.json` ne suffit pas à établir sa version historique : l'article 31 a été modifié par l'ordonnance 96-21 et n'est pas suivi dans `versions.json`. La vérification automatique de Q31 reste donc `à_verifier` ; il ne faut pas présenter 8,8 heures comme un résultat juridiquement validé avant comparaison du texte original de 1990 et de sa modification de 1996.
+- Le LLM seul répond « 10 heures » et ajoute un plafond global de 48 heures ; ces éléments ne sont pas justifiés par les références attendues dans le jeu de test et doivent être vérifiés sur le texte officiel avant toute notation humaine.
+
 ### Interprétation et limites
 
 - Les deux systèmes ont été exécutés sur les 32 questions ; aucune limite de quota n'a interrompu cette exécution.
