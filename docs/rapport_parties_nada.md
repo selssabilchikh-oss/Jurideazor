@@ -7,7 +7,7 @@ L’objectif est de permettre à l’utilisateur de poser ses propres questions 
 
 ### Les étapes
 0. Date de référence : Le système choisit la date donnée par l’utilisateur, celle mentionnée dans la question ou, par défaut, la date du jour.
-1. Recherche : Il cherche les 5 articles les plus pertinents. Si aucun article ne dépasse le seuil de similarité, il refuse de répondre sans faire appel à l’IA.
+1. Recherche : Il fait une recherche combinée BM25 + sémantique pour trouver les 5 articles les plus pertinents. Si les scores sont trop faibles, il refuse de répondre sans faire appel à l'IA.
 2. Version en vigueur : Il vérifie quelle version de chaque article était applicable à la date de référence.
 3. Abrogation : Il élimine les articles qui ne sont plus en vigueur à cette date. S'il ne reste aucun article, il répond que les textes ne sont pas en vigueur à cette date, sans appeler le LLM.
 4. Calculs en code : Si la question contient deux dates, le système calcule l'ancienneté directement avec le code. Il prend aussi en compte la hiérarchie des textes et les différences connues entre les versions arabe et française.
@@ -95,7 +95,7 @@ Par exemple, en 1996, l'article 22 prévoyait 44 heures. À partir du 12 mars 19
 L'objectif est de récupérer la date des faits directement à partir de la question de l'utilisateur. Comme ça, le système peut choisir la bonne version de la loi au lieu de toujours utiliser le droit actuel.
 
 ### Comment ça fonctionne ?
-Le système choisit la date selon cet ordre :
+La fonction `date_de_la_question()` choisit la date selon cet ordre :
 1. La date donnée en paramètre.
 2. Sinon, la date mentionnée dans la question.
 3. Si aucune date n'est trouvée, il utilise la date du jour et le signale dans les limites.
@@ -105,7 +105,7 @@ Pour reconnaître les dates, il utilise la fonction `analyser_date_question()` :
 - Mois et année : par exemple mars 1995, le système prend le premier jour du mois.
 - Année seule : par exemple « en 1996 » ou « في سنة 1996 », il prend le 1er juin de cette année.
 
-Il ignore aussi les dates qui correspondent aux textes juridiques, comme la date de signature d'une loi ou d'une ordonnance. Si plusieurs dates complètes sont présentes, la dernière sert de date de référence et les deux premières peuvent servir au calcul de l'ancienneté.
+Il ignore aussi les dates qui correspondent aux textes juridiques, comme la date de signature d'une loi ou d'une ordonnance. Si plusieurs dates complètes sont présentes, la dernière sert de date de référence ; deux dates permettent aussi de calculer l'ancienneté.
 
 ### Pourquoi on a choisi cette méthode ?
 - On utilise les expressions régulières plutôt que le LLM pour avoir une détection précise et toujours le même résultat.
