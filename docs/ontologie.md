@@ -149,7 +149,7 @@ Q1 à Q3 sont les 3 requêtes d'exemple demandées par l'enseignant (Hadil).
   "date": "1996-07-09", "jo": "JO n° 43/1996"},
  {"source": "ord:96-21/art:3", "relation": "ajoute", "cible": "loi:90-11/art:12 bis",
   "date": "1996-07-09", "jo": "JO n° 43/1996"},
- {"source": "ord:97-03", "relation": "abroge", "cible": "loi:90-11/art:22",
+  {"source": "ord:97-03/art:8", "relation": "abroge", "cible": "loi:90-11/art:22",
   "date": "1997-01-11", "jo": "JO n° 3/1997"},
  {"source": "loi:22-16/art:2", "relation": "ajoute", "cible": "loi:90-11/art:56 bis",
   "date": "2022-07-20", "jo": "JO n° 49/2022"},
