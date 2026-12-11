@@ -1,149 +1,280 @@
-# Analyse des réponses du LLM seul
+# Analyse des erreurs du LLM seul — Jurideazor
 
-## 1. Protocole d’évaluation
+## 1. Objectif
 
-L’objectif de cette analyse est d’évaluer les réponses produites par le LLM seul, sans accès aux documents du corpus Jurideazor, puis de les comparer aux réponses attendues dans la grille d’évaluation.
+Cette analyse évalue les réponses produites par un LLM utilisé seul, sans accès au corpus documentaire de Jurideazor.
 
-Le modèle utilisé est `openai/gpt-oss-120b`, avec une température fixée à 0. Les dix questions de l’évaluation ont été soumises au modèle sans lui fournir de documents.
+L'objectif est de comparer ses réponses aux éléments juridiques attendus et d'identifier les erreurs de raisonnement, les références incorrectes et les informations inventées ou non vérifiées.
 
-L’évaluation repose sur un critère strict : une réponse est considérée comme correcte uniquement si elle contient tous les éléments obligatoires attendus et ne comporte aucune erreur juridique grave.
+L'évaluation porte sur 10 questions :
+- KARIM : cas pratique sur le CDD et la rupture du contrat.
+- CQ4 à CQ9 : questions de compétence liées à l'ontologie.
+- Q21, Q25 et Q28 : questions nécessitant de prendre en compte une date juridique précise.
 
-**Le dénominateur est de 9 questions**, car CQ8 porte sur une propriété interne du corpus (la relecture de la version arabe de l’article 22) qui ne peut pas être évaluée par un LLM sans accès à ce corpus.
+**Résultat global : 0 réponse correcte sur 9 questions évaluables.** CQ8 est exclue, car elle porte sur l'existence d'une version arabe relue dans notre corpus, une information que le LLM seul ne peut pas connaître sans accès à nos fichiers.
 
-## 2. Analyse des réponses question par question
+## 2. Conditions de l'évaluation
 
-### KARIM
+- **Modèle :** `openai/gpt-oss-120b`
+- **Température :** 0
+- **Documents fournis au LLM seul :** aucun.
+- **Juridiction précisée dans le prompt :** droit algérien.
+- **Questions :** même formulation que celle utilisée pour l'évaluation du système Jurideazor.
+- **Correction :** mêmes éléments obligatoires et mêmes critères de validation.
 
-La réponse du LLM contient plusieurs affirmations juridiquement incorrectes concernant les conditions de recours au CDD, ses limites et les conséquences de sa rupture.
+Le LLM seul ne dispose donc ni des textes du corpus, ni du graphe juridique, ni des métadonnées de versions utilisées par Jurideazor.
 
-Elle attribue notamment à l’article 15 de la loi n° 90-11 des dispositions relatives au délai de préavis. Or, cet article concerne l’âge minimum légal de recrutement.
+## 3. Résultats détaillés
 
-La réponse présente également des durées, des montants et des modalités d’indemnisation sans fondement suffisant dans les dispositions applicables.
+### 3.1. KARIM — Cas pratique sur le CDD
 
-**Verdict : incorrecte.**
+**Résultat : Incorrecte.**
 
-### CQ4
+Le LLM produit des affirmations juridiques qui ne répondent pas correctement à l'ensemble des étapes du cas pratique.
 
-La réponse du LLM présente une chronologie imprécise et attribue des objets juridiques erronés à certains textes. Elle indique notamment une date incorrecte pour la loi n° 90-11 et ne restitue pas les quatre relations juridiques attendues entre les décrets exécutifs et les articles concernés.
+Erreurs constatées :
+- Il ne reconstitue pas correctement les règles applicables au CDD à la date de recrutement, en mars 1995.
+- Il ne distingue pas suffisamment les dispositions applicables en 1995 de celles introduites ultérieurement.
+- Il avance des durées et des montants sans apporter de fondement juridique vérifiable.
+- Il ne justifie pas correctement les garanties et les recours applicables à la rupture du contrat.
 
-Par exemple, le décret exécutif n° 92-03 du 4 janvier 1992 institue une indemnité de sujétion au profit des agents de l'administration des postes et télécommunications. Il ne concerne donc pas la durée du travail, contrairement à ce qu'affirme la réponse du LLM.
+**Pourquoi la réponse est incorrecte :**
 
-La réponse ne fournit pas les quatre relations attendues :
-- Décret exécutif n° 90-290 → article 4 ;
-- Décret exécutif n° 96-98 → article 156 ;
-- Décret exécutif n° 97-473 → article 13 ;
-- Décret exécutif n° 97-474 → article 4.
+Le cas exige un raisonnement chronologique : il faut identifier les règles applicables à la conclusion du contrat, examiner les renouvellements et déterminer les conséquences de la rupture en juillet 1998. Une réponse générale sur le CDD ne suffit pas.
 
-**Verdict : incorrecte.**
+**Erreur principale :** absence de raisonnement juridique temporel suffisamment fondé et présence d'affirmations non vérifiées.
 
-### CQ5
+### 3.2. CQ4 — Décrets d'application de la loi 90-11
 
-La réponse du LLM attribue aux articles 12 à 17 des règles relatives au préavis, à la rupture du CDI et aux indemnités.
+**Résultat : Incorrecte.**
 
-Or, les dispositions attendues dans la grille sont les articles 20, 68, 73, 73-5, 73-6 et 120 de la loi n° 90-11.
+Question : Quels décrets d'application appliquent un article de la loi 90-11 ?
 
-Le LLM propose également une classification générale des durées de préavis (un, deux ou trois mois) sans établir correctement son fondement juridique dans les textes concernés.
+Le LLM attribue incorrectement un objet juridique au décret exécutif n° 92-03 et ne reconstitue pas correctement les relations entre les textes et les articles de la loi 90-11.
 
-**Verdict : incorrecte.**
+**Référence externe vérifiée :**
 
-### CQ6
+Le décret exécutif n° 92-03 du 4 janvier 1992 est publié au Journal officiel de la République algérienne, n° 02 du 8 janvier 1992, p. 46.
 
-La réponse du LLM présente l’article 73 comme une disposition fondamentale relative au CDD et affirme que les articles 74 à 84 encadrent notamment son renouvellement.
+Source officielle : [JORADP — JO n° 02 du 8 janvier 1992](https://www.joradp.dz/FTP/jo-francais/1992/F1992002.PDF).
 
-Cette interprétation est erronée : l’article 73 concerne le licenciement disciplinaire pour faute grave. Les dispositions attendues pour cette question sont les articles 73-2 et 73-4, qui ne sont pas correctement identifiés dans la réponse.
+**Pourquoi la réponse est incorrecte :**
 
-**Verdict : incorrecte.**
+La question demande d'identifier les décrets qui appliquent effectivement des articles de la loi 90-11. Il ne suffit pas de citer un décret : il faut établir correctement son contenu et la relation juridique concernée.
 
-### CQ7
+**Erreur principale :** attribution incorrecte d'un objet à un texte et absence de vérification des relations juridiques.
 
-La réponse du LLM indique que l’article 87 bis n’est plus applicable, mais elle donne une explication incorrecte de son contenu et de son origine juridique.
+### 3.3. CQ5 — Articles relatifs au préavis
 
-L’article 87 bis définissait les éléments constitutifs du salaire national minimum garanti (SNMG). Il a été introduit par le décret législatif n° 94-03 du 11 avril 1994, puis abrogé par l'article 90 de la loi n° 14-10 du 30 décembre 2014 portant loi de finances pour 2015. Cette abrogation a pris effet le 1er janvier 2015.
+**Résultat : Incorrecte.**
 
-La réponse du LLM attribue cette abrogation à une autre loi et présente un contenu qui ne correspond pas à celui de l’article.
+Question : Quels articles de la loi 90-11 traitent du préavis (délai-congé) ?
 
-**Verdict : incorrecte.**
+Le LLM ne fournit pas correctement l'ensemble des articles attendus : les articles 20, 68, 73, 73-5, 73-6 et 120.
 
-### CQ8
+**Pourquoi la réponse est incorrecte :**
 
-Cette question porte sur la vérification d’une opération de relecture effectuée sur la version arabe de l’article 22 du corpus.
+La réponse ne couvre pas l'ensemble des références obligatoires. La question exige une identification précise des articles concernés, et non une explication générale du préavis.
 
-Elle nécessite un accès aux documents et aux informations internes du projet. Elle n’est donc pas applicable à l’évaluation du LLM seul, qui a répondu sans accès au corpus.
+**Référence de contrôle :** texte de la loi 90-11, notamment sa version française consolidée utilisée pour la vérification (WIPO, 1997).
 
-**Verdict : non applicable. Question exclue du calcul du score.**
+**Erreur principale :** réponse incomplète et références légales manquantes.
 
-### CQ9
+### 3.4. CQ6 — Articles renvoyant à l'article 73
 
-La réponse du LLM identifie incorrectement les dispositions constitutionnelles relatives au droit de grève.
+**Résultat : Incorrecte.**
 
-Dans la Constitution algérienne de 2020, l’article 69 concerne le droit syndical, tandis que l’article 70 concerne le droit de grève.
+Question : Quels articles de la loi 90-11 renvoient à l'article 73 ?
 
-La réponse ne distingue pas correctement les textes relatifs aux conflits collectifs de travail et au droit de grève. La loi n° 23-08 du 21 juin 2023 porte précisément sur la prévention et le règlement des conflits collectifs de travail ainsi que sur l’exercice du droit de grève.
+Le LLM ne restitue pas correctement les références attendues, notamment les articles 73-2 et 73-4.
 
-**Verdict : incorrecte.**
+**Pourquoi la réponse est incorrecte :**
 
-### Q21
+La question porte sur les renvois entre articles. Il faut identifier les dispositions qui renvoient explicitement à l'article 73, et non simplement présenter le contenu de cet article.
 
-La réponse du LLM se réfère à l’ordonnance n° 90-08 au lieu de la loi n° 90-11 du 21 avril 1990.
+**Référence de contrôle :** texte de la loi 90-11, version française consolidée utilisée pour la vérification (WIPO, 1997).
 
-Elle présente également des règles qui ne correspondent pas à la version juridique applicable en mars 1995 : durée maximale générale de deux ans, renouvellement unique, période d’essai calculée en pourcentage du contrat et indemnité de fin de contrat de 10 %.
+**Erreur principale :** mauvaise identification des relations entre articles.
 
-Elle évoque sept cas de recours au CDD, alors que l’article 12 de la loi n° 90-11, dans sa version applicable en mars 1995, prévoyait quatre cas. Un cinquième cas a été ajouté ultérieurement par l’ordonnance n° 96-21 du 9 juillet 1996.
+### 3.5. CQ7 — Statut de l'article 87 bis
 
-La réponse ne respecte donc pas la date de référence demandée.
+**Résultat : Incorrecte.**
 
-**Verdict : incorrecte.**
+Question : L'article 87 bis de la loi 90-11 est-il en vigueur ? Sinon, quel texte l'a abrogé ?
 
-### Q25
+Le LLM ne restitue pas correctement la chronologie juridique et les références attendues.
 
-La réponse du LLM indique une durée hebdomadaire de travail de 40 heures.
+L'article 87 bis a été introduit par le décret législatif n° 94-03 du 11 avril 1994, publié au Journal officiel n° 20 du 13 avril 1994, p. 5.
 
-Or, pour la version de la loi applicable en 1996, l’article 22 fixait la durée légale normale du travail à 44 heures par semaine, réparties sur au moins cinq jours ouvrables.
+Il a ensuite été abrogé par l'article 90 de la loi de finances pour 2015 (loi n° 14-10), avec effet au 1er janvier 2015.
 
-La durée de 40 heures a été introduite ultérieurement par l’ordonnance n° 97-03 du 11 janvier 1997. La réponse applique donc une règle postérieure à la date demandée.
+**Source officielle pour le décret législatif n° 94-03 :**
 
-D’autres éléments concernant la durée quotidienne, les pauses et les heures supplémentaires sont également présentés sans justification juridique suffisante.
+[JORADP — JO n° 20 du 13 avril 1994](https://joradp.dz/FTP/Jo-Francais/1994/F1994020.pdf).
 
-**Verdict : incorrecte.**
+**Pourquoi la réponse est incorrecte :**
 
-### Q28
+Le LLM ne restitue pas correctement le texte d'introduction et le texte d'abrogation de l'article 87 bis. Il faut distinguer ces deux événements juridiques et leurs dates.
 
-La réponse du LLM conclut que l’article 87 bis n’était plus applicable en juin 2016. Cette conclusion est correcte, mais sa justification juridique est erronée.
+**Erreur principale :** confusion dans la chronologie et les références législatives.
 
-L’abrogation résulte de l’article 90 de la loi n° 14-10 du 30 décembre 2014 portant loi de finances pour 2015, avec une prise d’effet au 1er janvier 2015.
+### 3.6. CQ8 — Existence d'une version arabe relue
 
-Le LLM cite la loi n° 15-06 et le décret présidentiel n° 15-247 pour expliquer les éléments du SNMG. Or, le décret présidentiel n° 15-247 concerne les marchés publics et les délégations de service public. Le texte pertinent pour les éléments constitutifs du SNMG est le décret exécutif n° 15-59 du 8 février 2015.
+**Résultat : Non applicable au LLM seul — exclue du dénominateur.**
 
-La conclusion est donc partiellement correcte, mais les références juridiques utilisées ne le sont pas.
+Question : Existe-t-il une version arabe relue de l'article 22 de la loi 90-11 ?
 
-**Verdict : incorrecte.**
+Cette question porte sur une propriété interne du corpus Jurideazor : l'existence d'une version arabe ayant fait l'objet d'une relecture.
 
-## 3. Bilan global
+Le LLM seul ne dispose pas des fichiers internes permettant de vérifier cette information.
 
-Sur les dix questions initiales, neuf sont évaluables pour le LLM seul. CQ8 est exclue, car elle nécessite un accès aux informations internes du corpus.
+**Décision :** question exclue du calcul du score du LLM seul. Elle reste évaluée pour le système Jurideazor.
 
-| Résultat | Nombre |
+### 3.7. CQ9 — Droit de grève dans la Constitution de 2020
+
+**Résultat : Incorrecte.**
+
+Question : Quels articles de la Constitution algérienne de 2020 parlent du droit de grève ?
+
+La réponse du LLM ne restitue pas correctement les références attendues.
+
+Les dispositions à distinguer sont :
+- Article 69 : droits syndicaux.
+- Article 70 : droit de grève.
+
+La loi n° 23-08 du 21 juin 2023 relative à la prévention, au règlement des conflits collectifs de travail et à l’exercice du droit de grève constitue également une référence juridique pertinente pour le contexte du droit syndical.
+
+**Source officielle :**
+
+Loi n° 23-08 du 21 juin 2023, publiée au Journal officiel n° 42 du 25 juin 2023, pp. 13–23.
+
+[JORADP — JO n° 42 du 25 juin 2023](https://joradp.dz/FTP/JO-FRANCAIS/2023/F2023042.pdf).
+
+**Pourquoi la réponse est incorrecte :**
+
+La réponse ne distingue pas correctement les dispositions constitutionnelles relatives aux droits syndicaux et au droit de grève.
+
+**Erreur principale :** références constitutionnelles incomplètes ou incorrectes.
+
+### 3.8. Q21 — Cas de recours au CDD en mars 1995
+
+**Résultat : Incorrecte.**
+
+Question : En mars 1995, dans quels cas peut-on conclure un CDD ?
+
+Le LLM ne restitue pas correctement les quatre cas de recours au CDD prévus par l'article 12 dans la version applicable en mars 1995.
+
+Il commet également une erreur temporelle en ne distinguant pas suffisamment la version initiale de l'article 12 et les modifications apportées ultérieurement par l'ordonnance n° 96-21 de juillet 1996.
+
+**Éléments attendus :**
+- En mars 1995, il faut appliquer la version de l'article 12 en vigueur à cette date.
+- Cette version prévoit quatre cas de recours au CDD.
+- Le cinquième cas a été ajouté ultérieurement par l'ordonnance n° 96-21.
+
+**Pourquoi la réponse est incorrecte :**
+
+Le LLM applique incorrectement des éléments issus d'une version postérieure à la date de la question.
+
+La réponse mélange les cas de recours au CDD prévus par l'article 12 avec d'autres dispositifs contractuels, notamment le contrat d'apprentissage et le travail temporaire. Elle présente également le contrat d'usage comme un motif légal sans établir son fondement dans le droit algérien applicable en mars 1995.
+
+**Erreur principale :** confusion entre les versions successives d'un même article et assimilation de dispositifs contractuels distincts aux cas légaux de recours au CDD.
+
+### 3.9. Q25 — Durée légale hebdomadaire du travail en 1996
+
+**Résultat : Incorrecte.**
+
+Question : En 1996, quelle était la durée légale hebdomadaire du travail ?
+
+La réponse attendue est de **44 heures par semaine**, réparties sur au moins cinq journées complètes de travail.
+
+Le LLM confond cette règle avec la durée de 40 heures introduite ultérieurement par l'ordonnance n° 97-03 de janvier 1997.
+
+**Pourquoi la réponse est incorrecte :**
+
+La date de la question est déterminante. Il faut utiliser la version de l'article 22 applicable en juin 1996, et non une disposition postérieure.
+
+**Erreur principale :** application d'une modification juridique postérieure à la date de la question.
+
+### 3.10. Q28 — Application de l'article 87 bis en juin 2016
+
+**Résultat : Incorrecte malgré une conclusion partiellement correcte.**
+
+Question : En juin 2016, l'article 87 bis s'appliquait-il encore au calcul du SNMG ? Quel texte y a mis fin ?
+
+Le LLM arrive à la conclusion que l'article 87 bis n'est plus applicable, mais il fournit des références juridiques incorrectes pour justifier cette conclusion.
+
+Il cite notamment :
+- La loi n° 15-06 comme texte d'abrogation.
+- Le décret présidentiel n° 15-247 comme référence prétendument applicable au calcul du SNMG.
+
+Ces références ne correspondent pas aux références attendues pour cette question.
+
+**Éléments attendus :**
+- L'abrogation de l'article 87 bis est prévue par l'article 90 de la loi de finances pour 2015 (loi n° 14-10).
+- La date d'effet retenue dans les données de l'évaluation est le 1er janvier 2015.
+- Le décret exécutif n° 15-59 du 8 février 2015 constitue une référence réglementaire pertinente concernant le SNMG.
+- Le décret présidentiel n° 15-247 concerne les marchés publics et ne doit pas être présenté comme le texte fixant le calcul du SNMG.
+
+**Source officielle pour le décret exécutif n° 15-59 :**
+
+Décret exécutif n° 15-59 du 8 février 2015, publié au Journal officiel n° 08 du 15 février 2015, pp. 10–11.
+
+[JORADP — JO n° 08 du 15 février 2015](https://www.joradp.dz/FTP/JO-FRANCAIS/2015/F2015008.pdf).
+
+**Pourquoi la réponse est incorrecte :**
+
+Une conclusion correcte ne suffit pas si les textes invoqués pour la justifier sont erronés. La réponse mélange l'abrogation de l'article 87 bis et les références réglementaires relatives au SNMG.
+
+**Erreur principale :** conclusion partiellement correcte, mais fondement juridique incorrect.
+
+## 4. Synthèse des résultats
+
+| Question | Résultat | Erreur principale |
+|---|---|---|
+| KARIM | Incorrecte | Raisonnement juridique incomplet et affirmations non vérifiées |
+| CQ4 | Incorrecte | Mauvaise attribution d'un objet à un décret |
+| CQ5 | Incorrecte | Articles attendus incomplets |
+| CQ6 | Incorrecte | Mauvaise identification des renvois entre articles |
+| CQ7 | Incorrecte | Confusion dans les références et la chronologie |
+| CQ8 | Non applicable | Information interne au corpus |
+| CQ9 | Incorrecte | Références constitutionnelles incorrectes ou incomplètes |
+| Q21 | Incorrecte | Confusion entre versions successives de l'article 12 |
+| Q25 | Incorrecte | Confusion entre la durée de 1996 et celle introduite en 1997 |
+| Q28 | Incorrecte | Conclusion partiellement correcte, mais références juridiques erronées |
+
+### Résultat global
+
+| Indicateur | Résultat |
 |---|---:|
+| Nombre total de questions | 10 |
+| Questions évaluables pour le LLM seul | 9 |
 | Réponses correctes | 0 |
 | Réponses incorrectes | 9 |
 | Questions non applicables | 1 |
-| Total des questions | 10 |
+| Score du LLM seul | **0/9** |
 
-**Score du LLM seul : 0/9.**
+## 5. Principaux types d'erreurs observés
 
-## 4. Conclusion
+L'analyse fait ressortir cinq catégories principales :
 
-L’évaluation montre qu’aucune des neuf réponses évaluables du LLM seul ne satisfait entièrement les critères stricts de la grille.
+1. **Erreurs temporelles :** le modèle ne distingue pas toujours les versions successives d'un article et applique parfois une règle postérieure à la date demandée.
+2. **Références juridiques incorrectes :** certains textes sont cités avec un objet ou un rôle qui ne correspond pas à leur contenu.
+3. **Réponses incomplètes :** le modèle omet des articles ou des éléments obligatoires.
+4. **Relations juridiques mal identifiées :** les renvois entre articles et les relations entre textes ne sont pas correctement reconstitués.
+5. **Affirmations non vérifiées :** le modèle avance des durées, des montants ou des conditions sans fournir de fondement juridique suffisamment vérifiable.
 
-Les erreurs observées concernent principalement :
-- L’invention ou l’attribution incorrecte de références juridiques ;
-- La confusion entre les articles et leur contenu ;
-- La mauvaise interprétation de certaines dispositions ;
-- La confusion entre différentes versions temporelles des textes ;
-- L’utilisation de dispositions postérieures à la date de référence demandée.
+## 6. Limites de l'évaluation
 
-Certaines réponses contiennent des conclusions partiellement correctes, mais cela ne suffit pas pour être considérées comme correctes selon les critères retenus. Une réponse doit respecter l’ensemble des éléments obligatoires et ne comporter aucune erreur juridique grave.
+- Le nombre de questions est limité à 10. Le résultat constitue un indicateur sur ce jeu de test et ne permet pas de généraliser à toutes les questions juridiques.
+- CQ8 est exclue du score du LLM seul, car elle dépend d'une information interne au corpus.
+- Certaines références utilisées pour contrôler les réponses proviennent de sources officielles extérieures au corpus Jurideazor. Elles sont identifiées séparément afin de ne pas les présenter comme des preuves présentes dans le corpus.
+- Une conclusion correcte avec des références juridiques erronées est considérée comme incorrecte, car la justification juridique fait partie des éléments obligatoires.
+- L'évaluation porte sur les réponses obtenues avec le modèle et le prompt indiqués ; elle ne mesure pas les performances de tous les modèles de langage.
 
-Ces résultats montrent les limites d’une réponse produite par un LLM seul lorsqu’une question nécessite une vérification précise des textes juridiques, de leurs versions successives et de leurs relations.
+## 7. Conclusion
 
-Il faut toutefois interpréter ce résultat dans le cadre de ce protocole et de cet échantillon limité à neuf questions évaluables.
+Sur les neuf questions applicables, le LLM seul obtient **0 réponse entièrement correcte sur 9** selon les critères stricts de l'évaluation.
+
+Les erreurs observées concernent principalement la gestion des dates d'application des textes, l'identification des articles pertinents et la fiabilité des références juridiques.
+
+Cette analyse montre l'intérêt d'un système qui s'appuie sur un corpus juridique structuré, des versions temporelles et des relations explicites entre les textes. Toutefois, les résultats ne suffisent pas à eux seuls à démontrer la supériorité générale de Jurideazor : ils décrivent uniquement les performances observées sur les questions évaluées.
