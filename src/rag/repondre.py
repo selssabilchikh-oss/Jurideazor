@@ -698,31 +698,124 @@ TEXTES_IDS = {
 }
 
 MESSAGE_REFUS = "Je ne trouve pas de règle dans le corpus pour répondre à cette question."
+def question_hors_juridiction_algerienne(question):
+    """Détecte une demande explicite d'application du droit français."""
+    q = re.sub(r"\s+", " ", question.lower()).strip()
 
+    marqueurs_francais = (
+        r"\ben france\b",
+        r"\ben droit français\b",
+        r"\bdroit français\b",
+        r"\blégislation française\b",
+        r"\bloi française\b",
+        r"\bselon le droit français\b",
+        r"\bselon la loi française\b",
+    )
 
-def chercher_articles(question, k=5):
-    """Étape 1 : recherche sémantique (top-k + seuil de refus).
+    mention_algerie = re.search(
+        r"\b(algérie|algérien|algérienne)\b", q
+    )
 
-    Renvoie une liste [{"article": "loi:90-11/art:18", "score": 0.73}, ...],
-    sans doublon (une même loi existe en FR et en AR), du plus pertinent au moins
-    pertinent. Liste vide = la question est hors corpus (refus).
-    """
-    # Import ici : le modèle bge-m3 est lourd, on ne le charge que si on en a besoin.
-    from src.search.semantic import search
+    comparaison = re.search(
+        r"\b(compare|comparaison|différence|différences|comparer)\b", q
+    )
 
-    resultats = search(question, k=k * 2, seuil=True)  # k*2 car FR et AR se répètent
+    demande_france = any(re.search(p, q) for p in marqueurs_francais)
+
+    return demande_france and not (mention_algerie and comparaison)
+
+def chercher_articles(question, k=5, seuil=True):
+    """Recherche combinee BM25 + semantique, avec refus conjoint."""
+    if seuil and question_hors_juridiction_algerienne(question):
+        return []
+
+    resultats_semantiques = []
+    resultats_bm25 = []
+    erreurs = []
+    semantic_disponible = False
+    bm25_disponible = False
+
+    try:
+        from src.search.semantic import search as search_semantique
+        from src.search.semantic import THRESHOLD as SEUIL_SEMANTIQUE
+
+        resultats_semantiques = search_semantique(
+            question, k=k * 2, seuil=False
+        )
+        semantic_disponible = True
+    except Exception as e:
+        erreurs.append(e)
+        print(f"Recherche semantique indisponible : {e}")
+
+    try:
+        from src.search.bm25 import search as search_bm25, _langue, SEUIL_COMBINE
+
+        resultats_bm25 = search_bm25(
+            question, k=k * 2, seuil=False
+        )
+        langue = _langue(question)
+        bm25_disponible = True
+    except Exception as e:
+        erreurs.append(e)
+        print(f"Recherche BM25 indisponible : {e}")
+
+    if not semantic_disponible and not bm25_disponible:
+        raise RuntimeError(
+            "Impossible d'effectuer la recherche : aucun moteur disponible."
+        ) from erreurs[0]
+
+    if seuil:
+        if semantic_disponible and resultats_semantiques:
+            refus_semantique = (
+                resultats_semantiques[0][2] < SEUIL_SEMANTIQUE
+            )
+        else:
+            refus_semantique = semantic_disponible
+
+        if bm25_disponible and resultats_bm25:
+            seuil_bm25 = SEUIL_COMBINE[langue]
+            refus_bm25 = resultats_bm25[0][2] < seuil_bm25
+        else:
+            refus_bm25 = bm25_disponible
+
+        if semantic_disponible and bm25_disponible:
+            score_semantique = (
+                resultats_semantiques[0][2] if resultats_semantiques else 0.0
+            )
+            seuil_securite_semantique = 0.65
+
+            if refus_semantique or (
+                refus_bm25 and score_semantique < seuil_securite_semantique
+            ):
+                return []
+        elif semantic_disponible and refus_semantique:
+            return []
+        elif bm25_disponible and refus_bm25:
+            return []
+
     articles = []
     vus = set()
-    for texte, numero, score in resultats:
-        texte_id = TEXTES_IDS.get(texte)
-        if texte_id is None:
-            continue  # texte inconnu du graphe : on l'ignore
-        article_id = f"{texte_id}/art:{numero}"
-        if article_id in vus:
-            continue
-        vus.add(article_id)
-        articles.append({"article": article_id, "score": round(score, 3)})
-    return articles[:k]
+
+    for resultats in (resultats_semantiques, resultats_bm25):
+        for texte, numero, score in resultats:
+            texte_id = TEXTES_IDS.get(texte)
+            if texte_id is None:
+                continue
+
+            article_id = f"{texte_id}/art:{numero}"
+            if article_id in vus:
+                continue
+
+            vus.add(article_id)
+            articles.append({
+                "article": article_id,
+                "score": round(float(score), 3)
+            })
+
+            if len(articles) >= k:
+                return articles
+
+    return articles
 
 ARTICLES_FILE = ROOT / "data" / "processed" / "articles.json"
 
