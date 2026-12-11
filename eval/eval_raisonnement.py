@@ -190,6 +190,26 @@ def call_groq(model: str, question: str) -> dict[str, Any]:
     }
 
 
+def is_rate_limit_error(exc: Exception) -> bool:
+    """Reconnaît les erreurs de quota Groq pour arrêter les appels inutiles."""
+    message = str(exc).lower()
+    return (
+        "ratelimiterror" in type(exc).__name__.lower()
+        or "rate_limit_exceeded" in message
+        or ("error code: 429" in message and "rate limit" in message)
+    )
+
+
+def quota_skipped_result(reason: str) -> dict[str, Any]:
+    return {
+        "statut": "non_execute_quota",
+        "raison": reason,
+        "answer": None,
+        "finish_reason": None,
+        "cache": False,
+    }
+
+
 def run(
     model: str,
     force: bool = False,
@@ -209,8 +229,37 @@ def run(
         )
 
     results = []
+    quota_stop = False
+    quota_reason = None
+
     for case in cases:
         row = {**case, "systeme": {}, "llm_seul": {}}
+
+        # Après un 429, ne plus envoyer de requêtes à Groq.
+        if quota_stop:
+            reason = (
+                "Évaluation arrêtée après une erreur de quota Groq (429). "
+                "Cette question n'a pas été exécutée."
+            )
+            row["systeme"] = quota_skipped_result(reason)
+            if not case["llm_applicable"]:
+                row["llm_seul"] = {
+                    **quota_skipped_result(reason),
+                    "statut": "non_applicable",
+                    "raison": "Question spécifique à une propriété de relecture du corpus.",
+                    "documents_fournis": "AUCUN",
+                }
+            else:
+                row["llm_seul"] = {
+                    **quota_skipped_result(reason),
+                    "documents_fournis": "AUCUN",
+                }
+            results.append(row)
+            print(
+                f'{case["id"]}: système={row["systeme"]["statut"]}, '
+                f'LLM seul={row["llm_seul"]["statut"]} (arrêt quota)'
+            )
+            continue
 
         # 1. Véritable système Jurideazor : repondre(qid), sans cache d'évaluation.
         try:
@@ -241,9 +290,31 @@ def run(
                 "cache": False,
                 "cache_hit": False,
             }
+            if is_rate_limit_error(exc):
+                quota_stop = True
+                quota_reason = f"Quota Groq atteint pendant le système ({case['id']}): {exc}"
 
         # 2. LLM seul : même question, sans document. CQ8 est exclue par la grille.
-        if not case["llm_applicable"]:
+        if quota_stop:
+            row["llm_seul"] = (
+                {
+                    "statut": "non_applicable",
+                    "raison": "Question spécifique à une propriété de relecture du corpus.",
+                    "answer": None,
+                    "finish_reason": None,
+                    "cache": False,
+                    "documents_fournis": "AUCUN",
+                }
+                if not case["llm_applicable"]
+                else {
+                    **quota_skipped_result(
+                        "Appel ignoré : le quota Groq a été atteint pendant "
+                        "l'appel système de cette question."
+                    ),
+                    "documents_fournis": "AUCUN",
+                }
+            )
+        elif not case["llm_applicable"]:
             row["llm_seul"] = {
                 "statut": "non_applicable",
                 "raison": "Question spécifique à une propriété de relecture du corpus.",
@@ -293,6 +364,9 @@ def run(
                     "cache": False,
                     "documents_fournis": "AUCUN",
                 }
+                if is_rate_limit_error(exc):
+                    quota_stop = True
+                    quota_reason = f"Quota Groq atteint pendant le LLM seul ({case['id']}): {exc}"
 
         results.append(row)
         print(
@@ -316,6 +390,8 @@ def run(
             for r in results if r["llm_seul"].get("statut") == "ok"
         ),
         "mode_system_only": system_only,
+        "arret_quota": quota_stop,
+        "raison_arret_quota": quota_reason,
         "cache": str(CACHE_DIR.relative_to(ROOT)),
         "systeme_entrypoint": "src.rag.repondre.repondre(qid, model=model, force=True)",
         "systeme_entrypoint_disponible": True,
@@ -325,7 +401,9 @@ def run(
             "empêche la réutilisation d'anciennes réponses. Le LLM seul reçoit "
             "la même question sans document, précédée une seule fois de "
             "'En droit du travail algérien : '. CQ8 est exclue du LLM seul "
-            "conformément à docs/grille_evaluation.md."
+            "conformément à docs/grille_evaluation.md. En cas de quota Groq "
+            "429, l'évaluation s'arrête immédiatement et les questions "
+            "restantes sont marquées non_execute_quota."
         ),
         "resultats": results,
     }
