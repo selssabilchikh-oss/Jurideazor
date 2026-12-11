@@ -7,8 +7,10 @@ Le système utilise repondre_question avec date_faits et langue.
 Le LLM seul reçoit le même texte de question, précédé du préfixe
 « En droit du travail algérien : », sans aucun document.
 Les deux utilisent le même répertoire de cache, avec des clés distinctes.
-Température 0 pour les deux appels. En cas de quota Groq (429),
-arrêt propre et reprise possible sans --force.
+Température 0 pour les deux appels. Les limites TPM déclenchent jusqu'à
+3 nouvelles tentatives après 60 secondes ; les limites TPD arrêtent
+proprement l'évaluation. Une requête trop volumineuse (413) ne bloque
+que la question concernée.
 """
 from __future__ import annotations
 
@@ -17,6 +19,7 @@ import hashlib
 import json
 import os
 import sys
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -42,14 +45,91 @@ def load_questions():
     return questions
 
 
-def is_quota_error(exc):
-    message = str(exc).lower()
-    name = type(exc).__name__.lower()
+def error_status_code(exc):
+    """Récupère le code HTTP des exceptions SDK Groq/OpenAI."""
+    status = getattr(exc, "status_code", None) or getattr(exc, "status", None)
+    if status is None:
+        response = getattr(exc, "response", None)
+        status = getattr(response, "status_code", None)
+    try:
+        return int(status) if status is not None else None
+    except (TypeError, ValueError):
+        return None
+
+
+def error_message(exc):
+    """Inclut le message et, si disponible, le corps de la réponse HTTP."""
+    parts = [str(exc)]
+    body = getattr(exc, "body", None)
+    if body is not None:
+        parts.append(str(body))
+    response = getattr(exc, "response", None)
+    if response is not None:
+        try:
+            parts.append(str(response.text))
+        except Exception:
+            pass
+    return " ".join(parts).lower()
+
+
+def is_http_error(exc, code):
+    message = error_message(exc)
     return (
-        "ratelimiterror" in name
-        or "rate_limit_exceeded" in message
-        or ("error code: 429" in message and "rate limit" in message)
+        error_status_code(exc) == code
+        or f"error code: {code}" in message
+        or f"status code: {code}" in message
+        or f"http {code}" in message
     )
+
+
+def is_daily_quota_error(exc):
+    """Vrai uniquement pour une limite quotidienne de tokens (TPD)."""
+    if not is_http_error(exc, 429):
+        return False
+    message = error_message(exc)
+    return any(marker in message for marker in (
+        "tokens per day", "tokens_per_day", "(tpd)", " tpd ",
+        "daily token", "daily limit",
+    ))
+
+
+def is_tpm_error(exc):
+    """Détecte explicitement une limite de tokens par minute."""
+    if not is_http_error(exc, 429):
+        return False
+    message = error_message(exc)
+    return any(marker in message for marker in (
+        "tokens per minute", "tokens_per_minute", "(tpm)", " tpm ",
+    ))
+
+
+def is_request_too_large_error(exc):
+    """Détecte une requête trop volumineuse (HTTP 413)."""
+    message = error_message(exc)
+    return (
+        is_http_error(exc, 413)
+        or "request too large" in message
+        or "request_too_large" in message
+    )
+
+
+def call_with_tpm_retry(call, description):
+    """Réessaie uniquement les limites TPM : 60 s, 3 retries maximum."""
+    max_retries = 3
+    for attempt in range(max_retries + 1):
+        try:
+            return call()
+        except Exception as exc:
+            if is_daily_quota_error(exc):
+                raise
+            if not is_tpm_error(exc) or attempt >= max_retries:
+                raise
+            retry_number = attempt + 1
+            print(
+                f"  Limite TPM pour {description}. "
+                f"Nouvel essai {retry_number}/{max_retries} dans 60 s..."
+            )
+            time.sleep(60)
 
 
 def skipped(reason):
@@ -152,11 +232,14 @@ def call_llm_alone(rag, question_id, prompt, force=False):
     from groq import Groq
 
     client = Groq(api_key=api_key)
-    response = client.chat.completions.create(
-        model=model,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0,
-        max_tokens=7000,
+    response = call_with_tpm_retry(
+        lambda: client.chat.completions.create(
+            model=model,
+            messages=[{"role": "user", "content": prompt}],
+            temperature=0,
+            max_tokens=7000,
+        ),
+        f"LLM seul ({question_id})",
     )
     answer = response.choices[0].message.content
     if not answer or not answer.strip():
@@ -215,11 +298,14 @@ def run(force=False):
 
         # 1. Système complet : recherche, versions, citations, réponse.
         try:
-            result = rag.repondre_question(
-                question["question"],
-                date=question.get("date_faits"),
-                langue=question.get("langue", "fr"),
-                force=force,
+            result = call_with_tpm_retry(
+                lambda: rag.repondre_question(
+                    question["question"],
+                    date=question.get("date_faits"),
+                    langue=question.get("langue", "fr"),
+                    force=force,
+                ),
+                f"Jurideazor ({qid})",
             )
             answer = "\n\n".join(
                 part for part in [
@@ -251,7 +337,7 @@ def run(force=False):
             }
         except Exception as exc:
             row["systeme"] = {
-                "statut": "erreur",
+                "statut": "erreur_413" if is_request_too_large_error(exc) else "erreur",
                 "raison": f"{type(exc).__name__}: {exc}",
                 "answer": None,
                 "refus": None,
@@ -261,9 +347,9 @@ def run(force=False):
                 "appels_llm": 0,
                 "cache": False,
             }
-            if is_quota_error(exc):
+            if is_daily_quota_error(exc):
                 quota_stop = True
-                quota_reason = f"Quota Groq atteint pendant Jurideazor ({qid}) : {exc}"
+                quota_reason = f"Quota Groq quotidien (TPD) atteint pendant Jurideazor ({qid}) : {exc}"
 
         # 2. LLM seul : même question et préfixe, aucun document.
         if quota_stop:
@@ -287,16 +373,16 @@ def run(force=False):
                 }
             except Exception as exc:
                 row["llm_seul"] = {
-                    "statut": "erreur",
+                    "statut": "erreur_413" if is_request_too_large_error(exc) else "erreur",
                     "raison": f"{type(exc).__name__}: {exc}",
                     "answer": None,
                     "appels_llm": 0,
                     "cache": False,
                     "documents_fournis": "AUCUN",
                 }
-                if is_quota_error(exc):
+                if is_daily_quota_error(exc):
                     quota_stop = True
-                    quota_reason = f"Quota Groq atteint pendant le LLM seul ({qid}) : {exc}"
+                    quota_reason = f"Quota Groq quotidien (TPD) atteint pendant le LLM seul ({qid}) : {exc}"
 
         rows.append(row)
         print(
@@ -470,7 +556,7 @@ def main():
     print(f"JSON : {JSON_OUT}")
     print(f"Markdown : {MD_OUT}")
     if payload["quota_atteint"]:
-        print("Quota Groq atteint : relancer plus tard sans --force pour reprendre grâce au cache.")
+        print("Quota Groq quotidien (TPD) atteint : relancer plus tard sans --force pour reprendre grâce au cache.")
 
 
 if __name__ == "__main__":
