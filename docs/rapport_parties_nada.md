@@ -118,3 +118,49 @@ Il ignore aussi les dates qui correspondent aux textes juridiques, comme la date
 - Si plusieurs dates sont présentes, une seule sert à choisir la version des articles.
 - En arabe, le système reconnaît le mois avec l'année et l'année seule, mais pas toutes les formes de dates complètes.
 - Les expressions comme « l'année dernière » ou « il y a trois ans » ne sont pas reconnues. Dans ce cas, il utilise la date du jour.
+
+## 5. Évaluation du raisonnement
+
+### Objectif
+L'objectif est de vérifier si le système complet raisonne mieux qu'un LLM utilisé seul. On a posé les mêmes questions aux deux et on a comparé leurs réponses avec une grille fixée à l'avance.
+
+### Méthode
+- Questions : 10 questions (le cas de Karim, CQ4 à CQ9, Q21, Q25 et Q28), qui touchent aux versions des articles, aux abrogations, aux relations entre textes et au calcul des durées.
+- Deux conditions : le système complet (recherche, versions, graphe, vérificateur) et le même LLM seul, sans accès au corpus. Le LLM seul est jugé sur 9 questions : CQ8 porte sur une version relue dans notre corpus, il ne peut donc pas y répondre.
+- Grille : pour chaque question, la grille (`docs/grille_evaluation.md`) fixe les éléments obligatoires et les erreurs graves. Une réponse est correcte seulement si tous les éléments obligatoires sont présents et qu'elle ne contient aucune erreur grave.
+- Correction : deux correctrices (Selssabil et Nada) ont noté les 19 réponses chacune de leur côté, sans voir les notes de l'autre. On a ensuite comparé les jugements, discuté les désaccords en relisant le texte des réponses et noté la décision finale.
+
+### Résultats
+
+| Condition | Réponses correctes |
+|---|---|
+| Système complet | **8 / 10** |
+| LLM seul | **0 / 9** |
+
+Accord entre les deux correctrices avant discussion : **17 / 19**. Les deux désaccords concernaient le système (Karim et CQ7). Après relecture du texte des réponses, on a retenu « non » pour les deux. Le détail des jugements est dans `docs/evaluation_raisonnement.md` et `eval/resultats/correction_raisonnement.json`.
+
+Le système donne la bonne réponse dans la majorité des cas, alors que le LLM seul n'en réussit aucune : il connaît le sujet en général, mais il se trompe sur les références, les versions et les dates.
+
+### Analyse des erreurs
+
+**Erreurs du système (2 réponses sur 10)**
+- Karim : la réponse conclut directement que « le contrat doit être requalifié en CDI ». La grille demande de présenter l'article 14 comme une disposition possible, sans conclusion automatique, car la requalification dépend des faits et du juge.
+- CQ7 : le système trouve que l'article 87 bis n'est plus en vigueur et cite la LF 2015, art. 90, mais il indique la date d'entrée en vigueur comme « non indiquée ». Ses preuves viennent de la relation du graphe, qui donne seulement la date de publication (30/12/2014). Pour Q28, la date du 01/01/2015 vient des versions datées : les deux sources ne donnent pas la même date.
+
+**Erreurs du LLM seul (9 réponses sur 9)**
+- Références inventées : il cite la « loi n° 18-05 de 2018 » (CQ7) et la « loi n° 15-06 de 2015 » (Q28) pour l'abrogation de l'article 87 bis, et une liste de décrets qui n'existent pas (CQ4).
+- Mauvaise version de la loi : pour 1996, il donne 40 h, la durée actuelle, au lieu de 44 h (Q25). Pour mars 1995, il donne 7 cas de CDD au lieu des 4 cas de l'article 12 (Q21).
+- Pas de limites : il présente comme certaines des informations qu'il ne peut pas prouver (CQ9).
+
+**Pourquoi le système fait mieux**
+- Les versions datées et les abrogations du graphe lui donnent le texte applicable à la date de la question.
+- Le vérificateur supprime les citations d'articles inexistants, non envoyés ou abrogés.
+- Il signale ce qu'il ne sait pas au lieu d'inventer une réponse.
+
+### Les limites
+- Peu de questions : avec 10 questions, le résultat donne une tendance, pas une mesure statistique précise.
+- Correction pas à l'aveugle : on reconnaît la réponse du système grâce à son format (a, b, c, d), ce qui peut influencer la note.
+- Correctrices de l'équipe : les deux correctrices ont participé au projet, elles ne sont donc pas totalement neutres.
+- Comparaison avec un LLM sans documents : le LLM seul n'a pas accès au corpus, donc l'écart montre surtout l'apport des données et des contrôles, pas une différence entre deux modèles.
+- Une seule exécution : chaque question a été posée une fois, alors que la réponse d'un LLM peut changer d'un appel à l'autre.
+- Grille stricte : une réponse est jugée incorrecte dès qu'un seul élément obligatoire manque, même si le reste est juste (CQ7).
