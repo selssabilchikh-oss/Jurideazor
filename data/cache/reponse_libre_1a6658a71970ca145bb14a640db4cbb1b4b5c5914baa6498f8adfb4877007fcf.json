@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Oui, le contrat de travail peut être conclu verbalement ; la loi n’impose pas obligatoirement l’écrit.\",\n  \"explication\": \"L’article 8 de la loi 90‑11 précise que la relation de travail naît « par le contrat écrit ou non écrit », ce qui autorise les accords verbaux. L’article 9 indique que le contrat est établi « dans les formes qu’il convient aux parties contractantes d’adopter », laissant aux parties le choix de la forme (écrite ou orale). L’article 10 ajoute que la preuve du contrat ou de la relation de travail peut être faite « par tout moyen », confirmant que l’absence d’écrit n’empêche pas la reconnaissance du contrat. Enfin, l’article 11 stipule que le contrat est réputé conclu pour une durée indéterminée sauf s’il est disposé autrement « par écrit », ce qui montre que l’écrit est requis uniquement pour fixer une durée déterminée, mais pas pour la validité du contrat lui‑même.\",\n  \"citations\": [\n    \"loi:90-11/art:8\",\n    \"loi:90-11/art:9\",\n    \"loi:90-11/art:10\",\n    \"loi:90-11/art:11\"\n  ],\n  \"confiance\": \"élevée\",\n  \"limites\": []\n}",
+  "created_at": "2026-12-11T20:41:32.805088+01:00",
+  "llm_calls_to_generate": 1
+}

@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Le droit algérien du travail prévoit une journée entière de repos hebdomadaire, normalement le vendredi (art. 33). Ce repos peut être différé ou attribué à un autre jour en cas d’impératifs économiques ou d’organisation de la production (art. 37), et, pour le commerce de détail, il est fixé par arrêté du wali tenant compte des besoins d’approvisionnement (art. 38).\",\n  \"explication\": \"Selon l'article 33 de la loi n°90-11, chaque travailleur a droit à une journée complète de repos chaque semaine, le jour de repos habituel étant le vendredi. L'article 37 précise que, lorsque les exigences économiques ou l'organisation de la production le nécessitent, le repos hebdomadaire peut être reporté ou pris un autre jour, et que le repos par roulement est autorisé pour les structures où une interruption le jour de repos serait incompatible avec l'activité ou préjudiciable au public. Enfin, l'article 38 indique que, dans les établissements de commerce de détail, le jour de repos du personnel est déterminé par un arrêté du wali, qui prend en compte les besoins d'approvisionnement des consommateurs et assure une rotation entre les établissements de la même catégorie.\",\n  \"citations\": [\n    \"loi:90-11/art:33\",\n    \"loi:90-11/art:37\",\n    \"loi:90-11/art:38\"\n  ],\n  \"confiance\": \"élevée\",\n  \"limites\": [\n    \"La réponse se fonde uniquement sur les articles 33, 37 et 38 de la loi n°90-11 ; aucun autre texte n’a été consulté.\"\n  ]\n}",
+  "created_at": "2026-12-11T20:41:16.153976+01:00",
+  "llm_calls_to_generate": 1
+}

@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Le préavis est fixé par les conventions ou accords collectifs applicables à l’entreprise.\",\n  \"explication\": \"L’article 68 de la loi 90‑11 précise que le travailleur qui démissionne doit quitter son poste après une période de préavis « dans les conditions fixées par les conventions ou accords collectifs ». L’article 120 indique que les conventions collectives peuvent notamment traiter de la « période d’essai et préavis ». Ainsi, la durée du préavis pour un salarié ayant 3 ans et 4 mois d’ancienneté dépendra des dispositions prévues dans la convention collective ou l’accord d’entreprise auquel il est soumis. Il convient donc de consulter la convention collective de branche ou d’entreprise ainsi que les éventuels accords d’entreprise pour connaître la durée exacte du préavis et les modalités d’exécution.\",\n  \"citations\": [\"loi:90-11/art:68\", \"loi:90-11/art:120\"],\n  \"confiance\": \"moyenne\",\n  \"limites\": [\"Les articles fournis ne précisent pas de durée chiffrée du préavis ; ils renvoient uniquement aux conventions collectives.\"]\n}",
+  "created_at": "2026-12-11T20:54:13.294743+01:00",
+  "llm_calls_to_generate": 1
+}

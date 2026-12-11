@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"الزيادة الدنيا هي 50 % من الأجر العادي للساعة.\",\n  \"explication\": \"المادة 32 من قانون 90‑11 تنص صراحةً على أن أداء الساعات الإضافية يمنح العامل زيادة لا تقل بأي حال من الأحوال عن 50 % من الأجر العادي للساعة. وبالتالي، لا يمكن أن تكون الزيادة أقل من هذا النسبة.\",\n  \"citations\": [\"loi:90-11/art:32\"],\n  \"confiance\": \"élevée\",\n  \"limites\": []\n}",
+  "created_at": "2026-12-11T20:56:03.550504+01:00",
+  "llm_calls_to_generate": 1
+}

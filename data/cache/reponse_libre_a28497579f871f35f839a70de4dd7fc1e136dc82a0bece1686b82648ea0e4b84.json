@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"En 1995, le motif « emploi par nature temporaire » n’était pas prévu par la loi ; il n’est toujours pas prévu aujourd’hui.\",\n  \"explication\": \"L’article 12 de la loi n° 90‑11 précise les cas dans lesquels un contrat à durée déterminée peut être conclu : travaux ou prestations non renouvelables, remplacement d’un titulaire, travaux périodiques à caractère discontinu, surcroît de travail ou motifs saisonniers. Aucun de ces libellés ne correspond à la notion « emploi par nature temporaire ». Ainsi, à la date de référence (1995) ce motif n’était pas autorisé. Aucun texte ultérieur n’est fourni dans le corpus qui viendrait modifier cet article, de sorte que la situation reste la même aujourd’hui : le motif n’est toujours pas prévu par la loi.\",\n  \"citations\": [\"loi:90-11/art:12\"],\n  \"confiance\": \"élevée\",\n  \"limites\": [\"La réponse se fonde uniquement sur l’article 12 tel qu’il apparaît dans le corpus fourni ; aucune évolution législative post‑1996 n’est prise en compte.\"]\n}",
+  "created_at": "2026-12-11T20:51:59.568535+01:00",
+  "llm_calls_to_generate": 1
+}

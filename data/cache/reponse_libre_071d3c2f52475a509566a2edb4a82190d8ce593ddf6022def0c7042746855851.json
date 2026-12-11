@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Le montant du salaire minimum garanti en Tunisie n'est pas indiqué dans les articles fournis.\",\n  \"explication\": \"Les articles de la loi algérienne cités (loi:90-11/art:87) définissent le salaire national minimum garanti (SNMG) et précisent les critères de fixation ainsi que le fait qu'il est fixé par décret, mais aucun texte ne mentionne le montant exact du SNMG en Tunisie. En l'absence de cette information, il n'est pas possible de répondre à la question.\",\n  \"citations\": [\"loi:90-11/art:87\"],\n  \"confiance\": \"faible\",\n  \"limites\": [\"Les articles fournis ne contiennent pas de valeur chiffrée du salaire minimum garanti.\"]\n}",
+  "created_at": "2026-12-11T20:57:12.938787+01:00",
+  "llm_calls_to_generate": 1
+}

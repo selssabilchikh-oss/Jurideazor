@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"En 2010, le SNMG comprenait le salaire de base, les indemnités et les primes ; les textes fournis ne permettent pas de confirmer si cela reste le cas aujourd’hui.\",\n  \"explication\": \"L'article 87 bis de la loi n° 90‑11, en vigueur du 13/04/1994 au 01/01/2015, précise que le salaire national minimum garanti « comprend le salaire de base, les indemnités et primes de toute nature, à l'exclusion des indemnités de remboursement de frais ». Ainsi, en 2010, le SNMG incluait bien les indemnités et les primes. Aucun article post‑2015 n’est fourni pour indiquer si la même composition est maintenue aujourd’hui, ce qui empêche de répondre avec certitude à la deuxième partie de la question.\",\n  \"citations\": [\"loi:90-11/art:87 bis\"],\n  \"confiance\": \"moyenne\",\n  \"limites\": [\"Absence de texte législatif ou réglementaire post‑2015 précisant la composition actuelle du SNMG.\"]\n}",
+  "created_at": "2026-12-11T20:59:13.786063+01:00",
+  "llm_calls_to_generate": 1
+}

@@ -1,0 +1,8 @@
+{
+  "question_id": "LIBRE",
+  "model": "openai/gpt-oss-120b",
+  "prompt_version": "jurideazor-evaluation-v4",
+  "answer": "{\n  \"reponse_courte\": \"Il faut consulter la version de l'article 33 (et l'article 37 pour les cas de différé) telle qu’elle apparaît dans le texte actuel du corpus, car aucune modification post‑2005 n’est mentionnée.\",\n  \"explication\": \"L'article 33 dispose que le travailleur a droit à une journée entière de repos hebdomadaire, le vendredi étant le jour normal de repos. L'article 37 précise les possibilités de différer ce repos ou de le donner par roulement lorsque l'organisation de la production l'exige. Aucun des articles fournis n’indique de modification ou d’abrogation après le 1er juin 2005, et aucune référence à une version ultérieure n’est donnée. Ainsi, la version non datée présentée dans le corpus est celle à consulter pour connaître les règles en vigueur en 2005, et la disposition n’a pas été modifiée depuis cette date.\",\n  \"citations\": [\"loi:90-11/art:33\", \"loi:90-11/art:37\"],\n  \"confiance\": \"élevée\",\n  \"limites\": []\n}",
+  "created_at": "2026-12-11T20:41:23.153593+01:00",
+  "llm_calls_to_generate": 1
+}
