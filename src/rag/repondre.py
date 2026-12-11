@@ -304,7 +304,7 @@ def build_prompt(
 ج) المواد القانونية والنسخ
 اعرض كل مادة قانونية في قائمة نقطية مستقلة، واذكر عند توفر المعلومات:
 - رقم المادة ومصدر النص القانوني.
-- رقم الجريدة الرسمية وتاريخ نشرها.
+- تاريخ توقيع النص، وتاريخ نشره في الجريدة الرسمية.
 - اللغة والنسخة والصفحة.
 - تاريخ بداية الصلاحية وتاريخ نهايتها.
 - المحتوى القانوني المفيد للسؤال.
@@ -312,7 +312,7 @@ def build_prompt(
 
 ممنوع استعمال جداول Markdown في هذا القسم.
 لا تدمج معلومات النسخة العربية والفرنسية إذا كانت بياناتهما مختلفة.
-ميّز بين تاريخ نشر النص وتاريخ دخوله حيز التطبيق.
+ميّز صراحة بين تاريخ توقيع النص، وتاريخ نشره في الجريدة الرسمية، وتاريخ دخوله حيز التطبيق؛ ولا تخلط بينها.
 إذا انتهت صلاحية مادة قانونية، اذكر تاريخ النهاية كما ورد في البيانات.
 لا تصف الإلغاء أو التعديل بأنه محتمل إذا كانت البيانات تثبت طبيعته.
 ولا تستنتج إجراءً تشريعياً غير مثبت في الأدلة.
@@ -347,7 +347,7 @@ c) Articles cités et versions
 Présente chaque article dans une liste à puces distincte.
 Indique lorsque disponible :
 - numéro de l'article et texte source ;
-- numéro et date de publication du JO ;
+- date de signature du texte et date de publication au Journal officiel (JO) ;
 - langue, édition et page ;
 - dates de début et de fin de validité ;
 - contenu juridique utile ;
@@ -356,7 +356,7 @@ Indique lorsque disponible :
 N'utilise pas de tableaux Markdown dans cette section.
 Ne fusionne pas les informations des éditions arabe et française
 si leurs données sont différentes.
-Distingue la date de publication et la date d'entrée en vigueur.
+Distingue explicitement la date de signature du texte, la date de publication au Journal officiel (JO) et la date d'entrée en vigueur ; ne les confonds jamais.
 Si la validité d'un article est terminée, indique la date
 de fin telle qu'elle figure dans les données.
 Ne qualifie pas une abrogation ou une modification de probable
@@ -393,6 +393,7 @@ RÈGLES :
 - Distingue faits établis, faits déclarés et hypothèses.
 - Respecte la version applicable à la date des faits.
 - Cite les références, JO, dates et statuts disponibles.
+- Ne présente jamais une version indisponible comme disponible.
 - Ne présente pas une version absente ou non relue comme vérifiée.
 - {review_instruction}
 - Signale les preuves manquantes ; l'absence d'un lien du graphe
