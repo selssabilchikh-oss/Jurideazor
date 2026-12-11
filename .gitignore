@@ -228,3 +228,7 @@ eval/bm25_evaluation.json
 eval/resultats/
 semantic_evaluation.json
 data/cache/
+
+.venv_test/
+
+tessdata/
