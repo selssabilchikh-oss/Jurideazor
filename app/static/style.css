@@ -12,7 +12,7 @@ a { color: var(--gold-text); }
 button { font: inherit; cursor: pointer; }
 
 .shell { display: flex; min-height: 100vh; }
-.sidebar { width: 264px; flex: 0 0 264px; background: var(--navy); color: #C9CFDB; padding: 18px 14px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; }
+.sidebar { width: 264px; flex: 0 0 264px; background: var(--navy); color: #C9CFDB; padding: 18px 14px; display: flex; flex-direction: column; gap: 18px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .brand { display: flex; gap: 12px; align-items: center; text-decoration: none; color: #F3EAD3; }
 .brand-mark { width: 44px; height: 44px; border-radius: 10px; background: #2A2213; border: 1px solid var(--gold-text); display: flex; align-items: center; justify-content: center; }
 .brand-name { display: block; font-family: var(--display); font-size: 18px; font-weight: 700; letter-spacing: .04em; }
